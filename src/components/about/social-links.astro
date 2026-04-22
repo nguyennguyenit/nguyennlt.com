@@ -1,0 +1,24 @@
+---
+import type { SocialLink } from '../../lib/authors';
+
+interface Props {
+  links: SocialLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-3 font-mono text-sm">
+  {links.map((s) => (
+    <li>
+      <a
+        href={s.href}
+        rel="noopener me"
+        target="_blank"
+        class="inline-flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+      >
+        {s.label}
+      </a>
+    </li>
+  ))}
+</ul>

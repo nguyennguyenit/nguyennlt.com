@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import ProjectCard from '../components/projects/project-card.astro';
+import { loadProjects } from '../lib/projects';
+
+const projects = loadProjects();
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+
+const seo = {
+  title: 'Projects — nguyennlt.com',
+  description: 'Các project SEO / digital marketing đã triển khai.',
+  url: `${site}/projects`,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="mx-auto max-w-4xl px-4 py-16">
+    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      Projects
+    </h1>
+    <p class="mt-4 max-w-prose font-serif text-lg text-[var(--color-muted)]">
+      Một số project tôi đã/đang tham gia — tập trung vào SEO và content strategy.
+    </p>
+
+    <ul class="mt-10 grid gap-4 md:grid-cols-2">
+      {projects.map((p) => (
+        <li>
+          <ProjectCard project={p} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

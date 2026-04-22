@@ -1,0 +1,37 @@
+---
+import type { Project } from '../../lib/projects';
+import Tag from '../ui/tag.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const refUrl = new URL(project.url);
+refUrl.searchParams.set('ref', 'nguyennlt.com');
+---
+
+<article class="group rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]">
+  <h3 class="font-sans text-xl font-semibold tracking-tight">
+    <a
+      href={refUrl.toString()}
+      rel="noopener"
+      target="_blank"
+      class="transition-colors group-hover:text-[var(--color-accent)]"
+    >
+      {project.name}
+    </a>
+  </h3>
+  <p class="mt-2 font-serif text-base text-[var(--color-muted)]">
+    {project.description}
+  </p>
+  {project.tags.length > 0 && (
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {project.tags.map((t) => (
+        <li>
+          <Tag>{t}</Tag>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>

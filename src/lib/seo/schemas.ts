@@ -59,6 +59,7 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]): object {
 
 export interface PersonInput {
   name: string;
+  alternateName?: string;
   url: string;
   description?: string;
   image?: string;
@@ -71,6 +72,7 @@ export function buildPersonSchema(i: PersonInput): object {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: i.name,
+    ...(i.alternateName && { alternateName: i.alternateName }),
     url: i.url,
     ...(i.description && { description: i.description }),
     ...(i.image && { image: i.image }),

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import SocialLinks from '../components/about/social-links.astro';
+import { getAuthor } from '../lib/authors';
+
+const author = getAuthor('Nguyễn NLT');
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const email = 'nguyennlt.ncc@gmail.com';
+
+const seo = {
+  title: 'Liên hệ — nguyennlt.com',
+  description: 'Email + social links. Phản hồi trong 24-48h giờ làm việc.',
+  url: `${site}/contact`,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="mx-auto max-w-2xl px-4 py-16">
+    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      Liên hệ
+    </h1>
+    <p class="mt-4 font-serif text-lg text-[var(--color-muted)]">
+      Phản hồi trong 24–48 giờ làm việc.
+    </p>
+
+    <div class="mt-10 space-y-8">
+      <div>
+        <h2 class="mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+          Email
+        </h2>
+        <a
+          href={`mailto:${email}`}
+          class="font-mono text-lg text-[var(--color-accent)] underline-offset-2 hover:underline"
+        >
+          {email}
+        </a>
+      </div>
+
+      <div>
+        <h2 class="mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+          Social
+        </h2>
+        <SocialLinks links={author.social} />
+      </div>
+
+      <div class="rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] p-4 text-sm text-[var(--color-muted)]">
+        Muốn nhận bản tin?
+        <a href="/newsletter" class="text-[var(--color-accent)] underline">
+          Đăng ký tại /newsletter
+        </a>
+        (Phase 9).
+      </div>
+    </div>
+  </section>
+</BaseLayout>
