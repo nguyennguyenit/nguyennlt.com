@@ -9,7 +9,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22)
 - **Effort:** 8h
 - **Brief:** Ship all public pages on the NEW URL architecture (no `/blog/` prefix):
   - `/` — homepage (hero + latest 5 posts + email capture slot)
@@ -166,16 +166,16 @@ tests/e2e/route-collision.spec.ts  (asserts /about resolves to static, not [cate
 14. **Verify** `pnpm build` generates `dist/pagefind/`. All tests green. `dist/` tree contains `dist/ai/index.html`, `dist/ai/<slug>/index.html`, etc.
 
 ## Todo List
-- [ ] `lib/posts.ts` + unit tests
-- [ ] Homepage + e2e
-- [ ] `pillars` content collection + 3 pillar MD files
-- [ ] `src/pages/[category]/index.astro` + pagination + e2e
-- [ ] `src/pages/[category]/[slug].astro` post page + e2e
-- [ ] Tag routes `/tags/[tag]`
-- [ ] Route-collision e2e (asserts `/about`, `/ai` resolve correctly)
-- [ ] Pagefind integration + search dialog
-- [ ] Vietnamese tokenization verified via e2e
-- [ ] Delete any Phase 4 stub `/blog/*` route
+- [x] `lib/posts.ts` + unit tests
+- [x] Homepage + e2e
+- [x] `pillars` content collection + 3 pillar MD files
+- [x] `src/pages/[category]/index.astro` + pagination + e2e
+- [x] `src/pages/[category]/[slug].astro` post page + e2e
+- [x] Tag routes `/tags/[tag]`
+- [x] Route-collision e2e (asserts `/about`, `/ai` resolve correctly)
+- [x] Pagefind integration + search dialog
+- [x] Vietnamese tokenization verified via e2e
+- [x] Delete any Phase 4 stub `/blog/*` route
 
 ## Success Criteria
 - All listing/pillar/post/search routes 200 with expected content under V7 URLs.

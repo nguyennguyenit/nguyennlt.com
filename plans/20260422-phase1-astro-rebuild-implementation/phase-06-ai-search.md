@@ -6,7 +6,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22)
 - **Effort:** 5h (reduced — IndexNow Worker + link-suggest descoped)
 - **Brief:** Build-time `llms.txt` + `llms-full.txt` via `astro:build:generated` hook. Dynamic OG image route `src/pages/og/[slug].png.ts` using `satori` + `@resvg/resvg-js` + Be Vietnam Pro TTF (asset import, build-time only). IndexNow ping via GitHub Action `curl` post-deploy (no standalone Worker). Internal-link-suggest deferred out of Phase 1. Blocks: Phase 7 (OG URL resolves at build).
 
@@ -112,16 +112,16 @@ tests/e2e/build-artifacts.spec.ts     (asserts llms.txt + pagefind co-exist in d
 15. **Verify** all tests green; `dist/` contains `llms.txt`, `llms-full.txt`, `pagefind/pagefind.js`, `og/*.png`.
 
 ## Todo List
-- [ ] Red/green llms.txt generator unit test
-- [ ] Register `llmsTxtIntegration()` BEFORE `pagefindIntegration()` in astro.config.mjs `integrations: [...]`
-- [ ] Integration uses `astro:build:generated` hook (not `astro:build:done`)
-- [ ] Be Vietnam Pro TTF placed in `src/assets/fonts/` (NOT public/)
-- [ ] Red/green OG renderer unit test
-- [ ] OG endpoint `src/pages/og/[slug].png.ts`
-- [ ] Wire OG URL into BlogLayout SEO
-- [ ] e2e: llms.txt, OG pixel-snapshot VN diacritics, build-artifacts (llms + pagefind coexist)
-- [ ] IndexNow key file at `public/indexnow-key.txt`
-- [ ] robots.txt references llms.txt (verify from Phase 5)
+- [x] Red/green llms.txt generator unit test
+- [x] Register `llmsTxtIntegration()` BEFORE `pagefindIntegration()` in astro.config.mjs `integrations: [...]`
+- [x] Integration uses `astro:build:generated` hook (not `astro:build:done`)
+- [x] Be Vietnam Pro TTF placed in `src/assets/fonts/` (NOT public/)
+- [x] Red/green OG renderer unit test
+- [x] OG endpoint `src/pages/og/[slug].png.ts`
+- [x] Wire OG URL into BlogLayout SEO
+- [x] e2e: llms.txt, OG pixel-snapshot VN diacritics, build-artifacts (llms + pagefind coexist)
+- [x] IndexNow key file at `public/indexnow-key.txt`
+- [x] robots.txt references llms.txt (verify from Phase 5)
 
 ## Success Criteria
 - Build produces `dist/llms.txt`, `dist/llms-full.txt`, `dist/pagefind/pagefind.js`, `dist/og/*.png` — all four present.

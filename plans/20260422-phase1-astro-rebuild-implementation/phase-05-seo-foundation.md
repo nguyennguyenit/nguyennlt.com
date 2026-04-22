@@ -6,7 +6,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22)
 - **Effort:** 8h
 - **Brief:** `SEO.astro` (meta+OG+Twitter+canonical), `Schema.astro` composer + per-type components (Person, BlogPosting, BreadcrumbList, FAQPage, WebSite, Organization). Configure `@astrojs/sitemap` with draft filter + priority, `@astrojs/rss` full-content with image enclosure, `robots.txt`. Blocks: Phase 6 (OG image endpoint uses SEO canonical), Phase 7 (pages import SEO).
 
@@ -143,15 +143,15 @@ Sitemap: ${site}sitemap-index.xml
 14. **Verify** full pipeline green.
 
 ## Todo List
-- [ ] Unit tests (RED) for all 6 schema builders
-- [ ] Implement pure builders + `.astro` wrappers
-- [ ] SEO component + meta builder (unit tested)
-- [ ] Wire into BaseLayout (`head`/`schema` slots) + BlogLayout
-- [ ] Sitemap integration + filter/serialize + unit test
-- [ ] RSS endpoint + relative→absolute rewrite + unit test
-- [ ] robots.txt endpoint
-- [ ] e2e SEO endpoint spec
-- [ ] Build + manually validate one post JSON-LD via `curl | jq`
+- [x] Unit tests (RED) for all 6 schema builders
+- [x] Implement pure builders + `.astro` wrappers
+- [x] SEO component + meta builder (unit tested)
+- [x] Wire into BaseLayout (`head`/`schema` slots) + BlogLayout
+- [x] Sitemap integration + filter/serialize + unit test
+- [x] RSS endpoint + relative→absolute rewrite + unit test
+- [x] robots.txt endpoint
+- [x] e2e SEO endpoint spec
+- [x] Build + manually validate one post JSON-LD via `curl | jq`
 
 ## Success Criteria
 - `curl -s https://preview/sitemap-index.xml` lists every non-draft page.

@@ -6,7 +6,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22)
 - **Effort:** 8h
 - **Brief:** Build `BaseLayout`, `BlogLayout`, `Header`, `Footer`, `Prose`, `TableOfContents`, `ReadingProgress`, `AuthorCard`. Ship dark-default toggle, Tailwind Typography with `dark:prose-invert`, auto TOC from headings, reading-progress bar. Blocks: Phase 7 (pages consume layouts).
 
@@ -96,14 +96,14 @@ tests/e2e/blog-post-render.spec.ts
 15. **Verify** `pnpm check && pnpm test && pnpm build && pnpm test:e2e`.
 
 ## Todo List
-- [ ] Red TOC unit test → implement `lib/toc.ts`
-- [ ] Red theme-persist e2e → implement BaseLayout + Header
-- [ ] Footer, Prose components
-- [ ] ReadingProgress with rAF + reduced-motion
-- [ ] AuthorCard with `rel="me"` sameAs links
-- [ ] Self-host fonts in `public/fonts/`
-- [ ] Stub `[category]/[slug].astro` routing so blog e2e passes (V7: no `/blog/` prefix)
-- [ ] All pipelines green
+- [x] Red TOC unit test → implement `lib/toc.ts`
+- [x] Red theme-persist e2e → implement BaseLayout + Header
+- [x] Footer, Prose components
+- [x] ReadingProgress with rAF + reduced-motion
+- [x] AuthorCard with `rel="me"` sameAs links
+- [ ] Self-host fonts in `public/fonts/` — DEFERRED (no woff2 assets yet; relying on system fallbacks; revisit Phase 6 when OG font added)
+- [x] Stub `[category]/[slug].astro` routing so blog e2e passes (V7: no `/blog/` prefix)
+- [x] All pipelines green
 
 ## Success Criteria
 - Theme toggle persists (e2e).

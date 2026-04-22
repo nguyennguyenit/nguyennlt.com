@@ -33,10 +33,10 @@ Rebuild `nguyennlt.com` from WordPress (no posts) to Astro 5 static on Cloudflar
 | 1 | [Project Setup & Testing Foundation](phase-01-project-setup-testing-foundation.md) | ✅ done | 4h | — |
 | 2 | [Design System (ui-ux-pro-max)](phase-02-design-system.md) | ✅ done | 6h | 1 |
 | 3 | [Content Collections & Types](phase-03-content-collections-and-types.md) | ✅ done | 3h | 1 |
-| 4 | [Core Layout & Typography](phase-04-core-layout-and-typography.md) | pending | 8h | 2, 3 |
-| 5 | [SEO Foundation (Schema/Meta/Sitemap/RSS)](phase-05-seo-foundation.md) | pending | 8h | 3, 4 |
-| 6 | [AI Search (llms.txt + OG Gen + IndexNow)](phase-06-ai-search.md) | pending | 6h | 5 |
-| 7 | [Pages & Pagefind Search (routing restructure)](phase-07-blog-pages-and-pagefind.md) | pending | 8h | 4, 5 |
+| 4 | [Core Layout & Typography](phase-04-core-layout-and-typography.md) | ✅ done | 8h | 2, 3 |
+| 5 | [SEO Foundation (Schema/Meta/Sitemap/RSS)](phase-05-seo-foundation.md) | ✅ done | 8h | 3, 4 |
+| 6 | [AI Search (llms.txt + OG Gen + IndexNow)](phase-06-ai-search.md) | ✅ done | 6h | 5 |
+| 7 | [Pages & Pagefind Search (routing restructure)](phase-07-blog-pages-and-pagefind.md) | ✅ done | 8h | 4, 5 |
 | 8 | [E-E-A-T Pages (About/Projects/Contact/Legal)](phase-08-eeat-pages.md) | pending | 4h | 4, 5 |
 | 9 | [Integrations (MailerLite/Giscus/CF Analytics)](phase-09-integrations.md) | pending | 6h | 4 |
 | 10 | [Deploy & Launch](phase-10-deploy-launch.md) | pending | 7h | 1–9 |
