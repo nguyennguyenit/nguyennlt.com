@@ -6,7 +6,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22) — Kit + Turnstile; Giscus deferred to post-launch
 - **Effort:** 7h (Worker-first from day one; no mid-plan architecture switch)
 - **Brief:** Ship newsletter as a dedicated Cloudflare Worker (NOT Astro hybrid API route). Giscus comments wired with dark-mode sync (postMessage) + lazy mount after LCP + `vi` locale. Cloudflare Web Analytics beacon auto-injected (document). GSC + Bing WMT DNS TXT docs. Env var matrix finalized. Turnstile MANDATORY in production.
 
