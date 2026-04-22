@@ -1,0 +1,45 @@
+---
+import type { TocNode } from '../../lib/toc';
+
+interface Props {
+  nodes: TocNode[];
+}
+
+const { nodes } = Astro.props;
+---
+
+{
+  nodes.length > 0 && (
+    <nav aria-label="Mục lục" class="text-sm text-[var(--color-muted)]">
+      <p class="mb-2 font-sans font-semibold uppercase tracking-wide text-[var(--color-ink)]">
+        Mục lục
+      </p>
+      <ol class="space-y-1">
+        {nodes.map((n) => (
+          <li>
+            <a
+              href={`#${n.slug}`}
+              class="block transition-colors hover:text-[var(--color-ink)]"
+            >
+              {n.text}
+            </a>
+            {n.children.length > 0 && (
+              <ol class="ml-4 mt-1 space-y-1">
+                {n.children.map((c) => (
+                  <li>
+                    <a
+                      href={`#${c.slug}`}
+                      class="block transition-colors hover:text-[var(--color-ink)]"
+                    >
+                      {c.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

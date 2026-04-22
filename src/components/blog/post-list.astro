@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from './post-card.astro';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  empty?: string;
+}
+
+const { posts, empty = 'Chưa có bài nào.' } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="text-sm text-[var(--color-muted)]">{empty}</p>
+  ) : (
+    <ul class="grid gap-4">
+      {posts.map((entry) => (
+        <li>
+          <PostCard entry={entry} />
+        </li>
+      ))}
+    </ul>
+  )
+}

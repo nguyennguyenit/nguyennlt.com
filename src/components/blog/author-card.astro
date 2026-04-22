@@ -1,0 +1,43 @@
+---
+import { getAuthor } from '../../lib/authors';
+
+interface Props {
+  author: string;
+}
+
+const { author } = Astro.props;
+const a = getAuthor(author);
+---
+
+<aside class="mt-12 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+  <div class="flex items-start gap-4">
+    {a.avatar ? (
+      <img src={a.avatar} alt="" class="h-12 w-12 rounded-full" />
+    ) : (
+      <div
+        class="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-accent)] font-sans font-bold text-[var(--color-bg)]"
+        aria-hidden="true"
+      >
+        {a.name.charAt(0)}
+      </div>
+    )}
+    <div class="flex-1">
+      <p class="font-sans text-base font-semibold text-[var(--color-ink)]">{a.name}</p>
+      <p class="mt-1 text-sm text-[var(--color-muted)]">{a.bio}</p>
+      <ul class="mt-3 flex flex-wrap gap-3 font-mono text-xs">
+        {a.social.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              rel="noopener me"
+              target="_blank"
+              class="text-[var(--color-accent)] underline underline-offset-2"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  pillar: CollectionEntry<'pillars'>;
+  body: string;
+}
+
+const { pillar, body } = Astro.props;
+---
+
+<header class="border-b border-[var(--color-border)] py-12">
+  <div class="mx-auto max-w-4xl px-4">
+    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      {pillar.data.title}
+    </h1>
+    <p class="mt-4 max-w-prose font-serif text-lg text-[var(--color-muted)]">
+      {pillar.data.description}
+    </p>
+    {body && (
+      <div class="mt-6 max-w-prose font-serif text-base text-[var(--color-ink)]">
+        {body}
+      </div>
+    )}
+  </div>
+</header>

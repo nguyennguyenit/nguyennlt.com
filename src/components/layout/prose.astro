@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: cls = '' } = Astro.props;
+
+const proseClasses = [
+  'prose max-w-none dark:prose-invert',
+  'prose-headings:font-sans prose-headings:tracking-tight',
+  'prose-p:font-serif prose-p:text-[var(--color-ink)]',
+  'prose-a:text-[var(--color-accent)] prose-a:underline-offset-2',
+  'prose-code:font-mono prose-code:text-[var(--color-accent)]',
+  'prose-pre:bg-[var(--color-surface)]',
+  'prose-blockquote:border-l-[var(--color-accent)]',
+  cls,
+].join(' ');
+---
+
+<article class={proseClasses}>
+  <slot />
+</article>

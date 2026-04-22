@@ -1,0 +1,43 @@
+---
+/**
+ * Reading progress bar — fixed top, CSS width driven by scroll via rAF.
+ * Respects `prefers-reduced-motion` (hidden entirely).
+ */
+---
+
+<div
+  id="reading-progress"
+  role="progressbar"
+  aria-label="Reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  class="fixed left-0 top-0 z-50 h-0.5 w-0 bg-[var(--color-accent)] motion-reduce:hidden"
+></div>
+
+<script is:inline>
+  (() => {
+    const bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let ticking = false;
+    const update = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+      bar.setAttribute('aria-valuenow', String(Math.round(pct)));
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+  })();
+</script>

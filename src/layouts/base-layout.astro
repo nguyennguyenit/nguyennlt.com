@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/header.astro';
+import Footer from '../components/layout/footer.astro';
+import SEO from '../components/seo/seo.astro';
+import type { SeoInput } from '../lib/seo/meta';
+
+interface Props {
+  seo: SeoInput;
+  lang?: 'vi' | 'en';
+}
+
+const { seo, lang = 'vi' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{seo.title}</title>
+
+    <SEO {...seo} />
+
+    <script is:inline>
+      (() => {
+        const s = localStorage.getItem('theme');
+        const isLight = s
+          ? s === 'light'
+          : matchMedia('(prefers-color-scheme: light)').matches;
+        if (!isLight) document.documentElement.classList.add('dark');
+      })();
+    </script>
+
+    <slot name="schema" />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-ink)]">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

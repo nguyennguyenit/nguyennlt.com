@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from '../lib/toc';
+import BaseLayout from './base-layout.astro';
+import Prose from '../components/layout/prose.astro';
+import TableOfContents from '../components/blog/table-of-contents.astro';
+import ReadingProgress from '../components/blog/reading-progress.astro';
+import AuthorCard from '../components/blog/author-card.astro';
+import Tag from '../components/ui/tag.astro';
+import Schema from '../components/seo/schema.astro';
+import { buildToc } from '../lib/toc';
+import { categoryUrl, postUrl } from '../lib/category';
+import { getAuthor } from '../lib/authors';
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+} from '../lib/seo/schemas';
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+  headings: MarkdownHeading[];
+}
+
+const { entry, headings } = Astro.props;
+const { title, description, pubDatetime, modDatetime, category, tags, author, lang, ogImage } =
+  entry.data;
+
+const toc = buildToc(headings);
+const pubIso = pubDatetime.toISOString();
+const modIso = modDatetime?.toISOString();
+
+const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const [catDir, ...rest] = entry.id.split('/');
+const slug = rest.join('/') || catDir!;
+const canonical = `${site}${postUrl(category, slug)}`;
+const ogImageAbs = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${site}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
+  : `${site}/og/${slug}.png`;
+
+const authorData = getAuthor(author);
+
+const seo = {
+  title,
+  description,
+  url: canonical,
+  image: ogImageAbs,
+  isArticle: true,
+  publishedTime: pubIso,
+  modifiedTime: modIso,
+};
+
+const blogPostingSchema = buildBlogPostingSchema({
+  title,
+  description,
+  url: canonical,
+  image: ogImageAbs,
+  datePublished: pubIso,
+  dateModified: modIso,
+  authorName: authorData.name,
+  siteUrl: site,
+});
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Trang chủ', url: `${site}/` },
+  { name: category, url: `${site}${categoryUrl(category)}` },
+  { name: title, url: canonical },
+]);
+---
+
+<BaseLayout seo={seo} lang={lang}>
+  <Fragment slot="schema">
+    <Schema data={blogPostingSchema} />
+    <Schema data={breadcrumbSchema} />
+  </Fragment>
+
+  <ReadingProgress />
+
+  <article class="mx-auto max-w-4xl px-4 py-8 md:grid md:grid-cols-[1fr_16rem] md:gap-8">
+    <div>
+      <header class="mb-8">
+        <div class="mb-3 flex items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
+          <a href={categoryUrl(category)} class="hover:text-[var(--color-ink)]">
+            {category}
+          </a>
+          <span>·</span>
+          <time datetime={pubIso}>{pubDisplay}</time>
+          {modIso && <time datetime={modIso} class="italic">(updated)</time>}
+        </div>
+        <h1 class="font-sans text-3xl font-bold tracking-tight md:text-4xl">
+          {title}
+        </h1>
+        {tags.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {tags.map((t) => (
+              <li>
+                <Tag>#{t}</Tag>
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      <div class="max-w-[680px]">
+        <Prose>
+          <slot />
+        </Prose>
+      </div>
+
+      <AuthorCard author={author} />
+    </div>
+
+    <aside class="mt-8 md:mt-0">
+      <div class="md:sticky md:top-8">
+        <TableOfContents nodes={toc} />
+      </div>
+    </aside>
+  </article>
+</BaseLayout>
