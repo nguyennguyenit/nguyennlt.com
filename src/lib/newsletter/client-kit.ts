@@ -28,7 +28,13 @@ export async function addSubscriber(
 ): Promise<KitSubscribeResult> {
   const { email, formId, apiKey, firstName, fetcher = fetch } = input;
 
-  const url = `https://api.kit.com/v4/forms/${encodeURIComponent(formId)}/subscribers`;
+  // Direct add via /v4/subscribers — subscriber `active` immediately, no
+  // confirmation email. Kit free-tier new accounts throttle confirmation
+  // emails (send silently blocked for 24-48h). Revisit double-opt-in via
+  // `/v4/forms/{uid}/subscribe` after sending a manual broadcast to warm
+  // up the account, then verify an external email actually receives it.
+  const url = 'https://api.kit.com/v4/subscribers';
+  void formId;
 
   try {
     const res = await fetcher(url, {

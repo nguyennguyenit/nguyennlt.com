@@ -3,7 +3,7 @@ import { handleSubscribe } from '@/lib/newsletter/handler';
 
 const baseDeps = (overrides: Partial<Parameters<typeof handleSubscribe>[1]> = {}) => ({
   kitApiKey: 'kit_test',
-  kitFormId: '9357495',
+  kitFormId: '51a076c173',
   turnstileSecret: 'ts_secret',
   skipTurnstile: true,
   ...overrides,
@@ -44,7 +44,7 @@ describe('handleSubscribe', () => {
     expect(body.ok).toBe(true);
     expect(fetcher).toHaveBeenCalled();
     const url = (fetcher as unknown as { mock: { calls: unknown[][] } }).mock.calls[0]![0];
-    expect(String(url)).toContain('/forms/9357495/subscribers');
+    expect(String(url)).toContain('/forms/51a076c173/subscribe');
   });
 
   it('honeypot filled → silent success, kit NOT called', async () => {
