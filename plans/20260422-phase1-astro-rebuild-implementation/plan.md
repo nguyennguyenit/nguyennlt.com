@@ -39,7 +39,7 @@ Rebuild `nguyennlt.com` from WordPress (no posts) to Astro 5 static on Cloudflar
 | 7 | [Pages & Pagefind Search (routing restructure)](phase-07-blog-pages-and-pagefind.md) | ✅ done | 8h | 4, 5 |
 | 8 | [E-E-A-T Pages (About/Projects/Contact/Legal)](phase-08-eeat-pages.md) | ✅ done | 4h | 4, 5 |
 | 9 | [Integrations (MailerLite/Giscus/CF Analytics)](phase-09-integrations.md) | ✅ done (Kit + Turnstile; Giscus deferred) | 6h | 4 |
-| 10 | [Deploy & Launch](phase-10-deploy-launch.md) | pending | 7h | 1–9 |
+| 10 | [Deploy & Launch](phase-10-deploy-launch.md) | 🟡 code ready (awaiting manual deploy) | 7h | 1–9 |
 
 ## Dependency graph
 ```
