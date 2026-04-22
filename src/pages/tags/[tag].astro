@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/base-layout.astro';
+import PostList from '../../components/blog/post-list.astro';
+import { filterNonDraft, sortByDateDesc, byTag, uniqueTags } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const all = filterNonDraft(await getCollection('blog'));
+  return uniqueTags(all).map((tag) => ({ params: { tag } }));
+}
+
+const { tag } = Astro.params;
+const all = await getCollection('blog');
+const posts = sortByDateDesc(byTag(filterNonDraft(all), tag!));
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const seo = {
+  title: `#${tag} — nguyennlt.com`,
+  description: `Bài viết gắn tag ${tag}.`,
+  url: `${site}/tags/${tag}`,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="mx-auto max-w-4xl px-4 py-12">
+    <p class="mb-2 font-mono text-sm text-[var(--color-muted)]">Tag</p>
+    <h1 class="mb-8 font-sans text-3xl font-bold tracking-tight">#{tag}</h1>
+    <PostList posts={posts} empty="Không tìm thấy bài nào." />
+  </section>
+</BaseLayout>

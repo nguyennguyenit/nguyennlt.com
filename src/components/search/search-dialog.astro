@@ -1,0 +1,114 @@
+---
+/**
+ * Pagefind search dialog. Lazy-loads `/pagefind/pagefind.js` on first open.
+ * Uses a native `<dialog>` element — no framework needed.
+ */
+---
+
+<dialog
+  id="search-dialog"
+  aria-label="Tìm kiếm"
+  class="mx-auto mt-20 w-full max-w-xl rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-0 text-[var(--color-ink)] backdrop:bg-black/60"
+>
+  <form method="dialog" class="flex items-center gap-2 border-b border-[var(--color-border)] p-3">
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Tìm kiếm… (thử từ có dấu)"
+      autocomplete="off"
+      class="flex-1 bg-transparent px-2 py-1 font-sans text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
+    />
+    <button
+      type="submit"
+      class="rounded border border-[var(--color-border)] px-2 py-1 font-mono text-xs text-[var(--color-muted)] hover:border-[var(--color-accent)]"
+    >
+      Esc
+    </button>
+  </form>
+  <div id="search-results" class="max-h-[60vh] overflow-y-auto p-3 text-sm">
+    <p class="text-[var(--color-muted)]">Gõ để tìm…</p>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    if (window.__pagefindInit) return;
+    window.__pagefindInit = true;
+
+    const dialog = document.getElementById('search-dialog');
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    if (!dialog || !input || !results) return;
+
+    let pagefindLib = null;
+    let debounceHandle;
+
+    const loadPagefind = async () => {
+      if (pagefindLib) return pagefindLib;
+      try {
+        pagefindLib = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+        await pagefindLib.options({ excerptLength: 30 });
+        return pagefindLib;
+      } catch (err) {
+        results.innerHTML =
+          '<p class="text-[var(--color-muted)]">Không tải được chỉ mục tìm kiếm.</p>';
+        throw err;
+      }
+    };
+
+    const runSearch = async (q) => {
+      if (!q || q.trim().length < 2) {
+        results.innerHTML =
+          '<p class="text-[var(--color-muted)]">Gõ để tìm…</p>';
+        return;
+      }
+      const lib = await loadPagefind();
+      const search = await lib.search(q);
+      if (!search.results.length) {
+        results.innerHTML =
+          '<p class="text-[var(--color-muted)]">Không có kết quả.</p>';
+        return;
+      }
+      const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+      results.innerHTML = top
+        .map(
+          (d) =>
+            `<a href="${d.url}" class="block rounded border border-transparent p-2 transition-colors hover:border-[var(--color-border)] hover:bg-[var(--color-bg)]">
+              <div class="font-sans font-semibold text-[var(--color-ink)]">${d.meta.title ?? d.url}</div>
+              <div class="mt-1 text-xs text-[var(--color-muted)]">${d.excerpt}</div>
+            </a>`,
+        )
+        .join('');
+    };
+
+    input.addEventListener('input', (e) => {
+      const q = e.target.value;
+      clearTimeout(debounceHandle);
+      debounceHandle = setTimeout(() => runSearch(q), 150);
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-search-trigger]')) {
+        e.preventDefault();
+        dialog.showModal();
+        setTimeout(() => input.focus(), 50);
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      input.value = '';
+      results.innerHTML =
+        '<p class="text-[var(--color-muted)]">Gõ để tìm…</p>';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        dialog.showModal();
+        setTimeout(() => input.focus(), 50);
+      }
+    });
+  })();
+</script>

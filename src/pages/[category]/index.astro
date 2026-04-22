@@ -1,0 +1,60 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/base-layout.astro';
+import PostList from '../../components/blog/post-list.astro';
+import PillarHero from '../../components/blog/pillar-hero.astro';
+import Schema from '../../components/seo/schema.astro';
+import { buildBreadcrumbSchema } from '../../lib/seo/schemas';
+import { CATEGORY_SLUGS_ARRAY, type Category } from '../../lib/category';
+import { filterNonDraft, sortByDateDesc, byCategory } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return CATEGORY_SLUGS_ARRAY.map((slug) => ({ params: { category: slug } }));
+}
+
+const SLUG_TO_ENUM: Record<string, Category> = {
+  ai: 'AI',
+  seo: 'SEO',
+  'digital-marketing': 'DigitalMarketing',
+};
+
+const { category: slug } = Astro.params;
+const enumKey = SLUG_TO_ENUM[slug!];
+if (!enumKey) throw new Error(`Unknown category slug: ${slug}`);
+
+const pillar = await getEntry('pillars', slug!);
+if (!pillar) throw new Error(`Pillar content missing: ${slug}`);
+const { Content } = await render(pillar);
+
+const all = await getCollection('blog');
+const posts = sortByDateDesc(byCategory(filterNonDraft(all), enumKey));
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const pageUrl = `${site}/${slug}`;
+
+const seo = {
+  title: `${pillar.data.title} — nguyennlt.com`,
+  description: pillar.data.description,
+  url: pageUrl,
+};
+
+const breadcrumb = buildBreadcrumbSchema([
+  { name: 'Trang chủ', url: `${site}/` },
+  { name: pillar.data.title, url: pageUrl },
+]);
+---
+
+<BaseLayout seo={seo}>
+  <Fragment slot="schema">
+    <Schema data={breadcrumb} />
+  </Fragment>
+
+  <PillarHero pillar={pillar} body="">
+    <Content />
+  </PillarHero>
+
+  <section class="mx-auto max-w-4xl px-4 py-12">
+    <h2 class="mb-6 font-sans text-2xl font-semibold">Bài viết</h2>
+    <PostList posts={posts} empty="Chưa có bài trong chuyên mục này." />
+  </section>
+</BaseLayout>

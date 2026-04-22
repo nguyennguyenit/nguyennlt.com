@@ -1,20 +1,69 @@
 ---
-import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/base-layout.astro';
+import PostList from '../components/blog/post-list.astro';
+import Schema from '../components/seo/schema.astro';
+import {
+  buildWebsiteSchema,
+  buildOrganizationSchema,
+} from '../lib/seo/schemas';
+import { filterNonDraft, sortByDateDesc } from '../lib/posts';
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const siteName = 'nguyennlt.com';
+const description = 'AI, SEO và Digital Marketing cho thị trường Việt Nam.';
+
+const all = await getCollection('blog');
+const latest = sortByDateDesc(filterNonDraft(all)).slice(0, 5);
+
+const websiteSchema = buildWebsiteSchema({
+  name: siteName,
+  url: `${site}/`,
+  description,
+  locale: 'vi-VN',
+});
+
+const orgSchema = buildOrganizationSchema({
+  name: siteName,
+  url: `${site}/`,
+  sameAs: [
+    'https://github.com/nguyennguyenit',
+    'https://linkedin.com/in/nguyennlt',
+  ],
+});
+
+const seo = {
+  title: siteName,
+  description,
+  url: `${site}/`,
+};
 ---
 
-<!doctype html>
-<html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>nguyennlt.com</title>
-  </head>
-  <body class="bg-white text-black">
-    <main class="mx-auto max-w-2xl p-8">
-      <h1 class="text-3xl font-bold">nguyennlt.com</h1>
-      <p class="mt-4">Astro 6 + Tailwind v4. Phase 1 foundation.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout seo={seo}>
+  <Fragment slot="schema">
+    <Schema data={websiteSchema} />
+    <Schema data={orgSchema} />
+  </Fragment>
+
+  <section class="mx-auto max-w-4xl px-4 py-16">
+    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      {siteName}
+    </h1>
+    <p class="mt-4 max-w-prose font-serif text-lg text-[var(--color-muted)]">
+      {description} Editorial minimal — content-first.
+    </p>
+
+    <div
+      id="newsletter-signup-slot"
+      data-newsletter-slot
+      class="mt-8 rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] p-4 font-mono text-xs text-[var(--color-muted)]"
+    >
+      Newsletter signup — wired in Phase 9.
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-8">
+    <h2 class="mb-6 font-sans text-2xl font-semibold">Bài mới nhất</h2>
+    <PostList posts={latest} empty="Chưa có bài nào." />
+  </section>
+</BaseLayout>

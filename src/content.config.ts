@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { stripDatePrefix } from './lib/slug';
 import { blogSchema } from './lib/content-schema';
@@ -16,4 +16,16 @@ const blog = defineCollection({
   schema: blogSchema,
 });
 
-export const collections = { blog };
+const pillars = defineCollection({
+  loader: glob({
+    pattern: '*.md',
+    base: './src/content/pillars',
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    heroImage: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, pillars };

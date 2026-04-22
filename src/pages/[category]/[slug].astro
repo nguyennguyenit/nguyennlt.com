@@ -1,0 +1,28 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BlogLayout from '../../layouts/blog-layout.astro';
+import { categorySlug } from '../../lib/category';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => {
+    const [catDir, ...rest] = post.id.split('/');
+    const slug = rest.join('/') || catDir!;
+    return {
+      params: { category: categorySlug(post.data.category), slug },
+      props: { post },
+    };
+  });
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BlogLayout entry={post} headings={headings}>
+  <Content />
+</BlogLayout>
