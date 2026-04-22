@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, external = false, class: cls = '' } = Astro.props;
+
+const base =
+  'text-[var(--color-accent)] underline decoration-[var(--color-accent)]/40 underline-offset-2 transition-colors hover:decoration-[var(--color-accent)]';
+const classes = `${base} ${cls}`.trim();
+
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+<a class={classes} href={href} rel={rel} target={target}>
+  <slot />
+</a>

@@ -1,0 +1,40 @@
+/**
+ * Design tokens — Editorial Minimal, dark default.
+ * Source: plan phase-02 §6, brainstorm §4.4.
+ * Accent provisional until ui-ux-pro-max finalization (mitigation: H/M risk row 1).
+ */
+
+@theme {
+  /* ── Color: dark mode defaults ───────────────────────────── */
+  --color-bg: #0F0F10;
+  --color-surface: #1A1A1C;
+  --color-ink: #EDEDEE;
+  --color-muted: #9A9A9E;
+  --color-border: #2A2A2D;
+  --color-accent: #E5B341;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-serif: "Charter", "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-vn: "Be Vietnam Pro", var(--font-sans);
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* ── Breakpoints ─────────────────────────────────────────── */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}

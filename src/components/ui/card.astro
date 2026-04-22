@@ -1,0 +1,24 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+}
+
+const { href, class: cls = '' } = Astro.props;
+
+const base =
+  'block rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]';
+const classes = `${base} ${cls}`.trim();
+---
+
+{
+  href ? (
+    <a class={classes} href={href}>
+      <slot />
+    </a>
+  ) : (
+    <div class={classes}>
+      <slot />
+    </div>
+  )
+}
