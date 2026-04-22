@@ -1,0 +1,91 @@
+import { categoryUrl, postUrl, type Category } from '../category';
+
+export interface LlmsPostInput {
+  title: string;
+  description: string;
+  category: Category;
+  slug: string;
+  pubDatetime: Date;
+  body?: string;
+}
+
+export interface LlmsOptions {
+  siteName?: string;
+  siteUrl: string;
+  authorName?: string;
+}
+
+const CATEGORIES: Category[] = ['AI', 'SEO', 'DigitalMarketing'];
+const CATEGORY_LABELS: Record<Category, string> = {
+  AI: 'AI',
+  SEO: 'SEO',
+  DigitalMarketing: 'Digital Marketing',
+};
+
+export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
+  const siteName = opts.siteName ?? 'Nguyễn NLT';
+  const nowIso = new Date().toISOString().slice(0, 10);
+  const origin = opts.siteUrl.replace(/\/+$/, '');
+
+  const sorted = [...posts].sort(
+    (a, b) => b.pubDatetime.getTime() - a.pubDatetime.getTime(),
+  );
+
+  const header = [
+    `# ${siteName}`,
+    '',
+    `> AI, SEO và Digital Marketing cho thị trường Việt Nam.`,
+    '',
+  ].join('\n');
+
+  const categorySection = [
+    '## Categories',
+    '',
+    ...CATEGORIES.map((c) => `- [${CATEGORY_LABELS[c]}](${origin}${categoryUrl(c)})`),
+    '',
+  ].join('\n');
+
+  const postsSection = [
+    '## Posts',
+    '',
+    ...sorted.map(
+      (p) =>
+        `- [${p.title}](${origin}${postUrl(p.category, p.slug)}) — ${p.description}`,
+    ),
+    '',
+  ].join('\n');
+
+  const footer = `Generated: ${nowIso}`;
+
+  return [header, categorySection, postsSection, footer].join('\n');
+}
+
+export function buildLlmsFullTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
+  const siteName = opts.siteName ?? 'Nguyễn NLT';
+  const nowIso = new Date().toISOString().slice(0, 10);
+  const origin = opts.siteUrl.replace(/\/+$/, '');
+
+  const sorted = [...posts].sort(
+    (a, b) => b.pubDatetime.getTime() - a.pubDatetime.getTime(),
+  );
+
+  const parts: string[] = [`# ${siteName} — Full content archive`, ''];
+
+  for (const p of sorted) {
+    parts.push(
+      `## ${p.title}`,
+      '',
+      `URL: ${origin}${postUrl(p.category, p.slug)}`,
+      `Category: ${CATEGORY_LABELS[p.category]}`,
+      `Published: ${p.pubDatetime.toISOString().slice(0, 10)}`,
+      '',
+      p.body ?? p.description,
+      '',
+      '---',
+      '',
+    );
+  }
+
+  parts.push(`Generated: ${nowIso}`);
+  return parts.join('\n');
+}
