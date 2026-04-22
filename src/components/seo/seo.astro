@@ -1,0 +1,19 @@
+---
+import { buildMetaTags, type SeoInput } from '../../lib/seo/meta';
+
+type Props = SeoInput;
+
+const props = Astro.props;
+const tags = buildMetaTags(props);
+---
+
+<link rel="canonical" href={props.url} />
+{
+  tags.map((t) =>
+    t.name ? (
+      <meta name={t.name} content={t.content} />
+    ) : (
+      <meta property={t.property} content={t.content} />
+    ),
+  )
+}
