@@ -1,0 +1,15 @@
+# WordPress legacy paths → 410 Gone (signal deprecation)
+/wp-admin/*        /    410
+/wp-admin          /    410
+/wp-login.php      /    410
+/wp-json/*         /    410
+/wp-content/*      /    410
+/wp-includes/*     /    410
+
+# Legacy feeds
+/feed              /rss.xml    301
+/feed/             /rss.xml    301
+
+# Greenfield — no WP permalinks to redirect (/?p=* rule removed: caused
+# redirect loop on CF Pages because `?` is not treated as a query-string
+# matcher here — pattern matched the root path itself).

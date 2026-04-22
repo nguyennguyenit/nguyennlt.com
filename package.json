@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "lint": "eslint . --ext .ts,.astro",
     "format": "prettier --write .",
+    "new:post": "node --experimental-strip-types scripts/new-post.ts",
     "astro": "astro"
   },
   "dependencies": {
