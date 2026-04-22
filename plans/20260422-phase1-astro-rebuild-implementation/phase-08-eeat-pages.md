@@ -6,7 +6,7 @@
 
 ## Overview
 - **Priority:** P1
-- **Status:** pending
+- **Status:** ✅ done (2026-04-22)
 - **Effort:** 4h (reduced — contact form removed V1)
 - **Brief:** Ship `/about` (bio + Person schema + `sameAs` social verify), `/projects` (portfolio: guvadental.com, kienthucnhakhoa.com, langtuyen.vn), `/privacy` (Decree 13/2023 compliant), `/terms`, `/contact` (mailto + social links, NO FORM — V1), `/disclosure`. Legal pages drafted via Claude CLI + author review (V2). Establishes Trust + Authority signals required before launch.
 
@@ -88,14 +88,14 @@ tests/e2e/legal-pages.spec.ts
 13. **Verify** `pnpm check && pnpm test && pnpm build && pnpm test:e2e`.
 
 ## Todo List
-- [ ] `pages` collection schema + projects YAML schema
-- [ ] `about.astro` + Person schema + social verify
-- [ ] `projects.astro` with 3 real projects
-- [ ] Privacy/terms/disclosure MD authored
-- [ ] Contact page — mailto + social links ONLY (no form — V1)
-- [ ] Legal MDs drafted via Claude CLI + author reviewed + disclaimer appended
-- [ ] Footer updated
-- [ ] All e2e pages 200 + schema present
+- [x] `pages` collection schema + projects YAML schema
+- [x] `about.astro` + Person schema + social verify
+- [x] `projects.astro` with 3 real projects
+- [x] Privacy/terms/disclosure MD authored
+- [x] Contact page — mailto + social links ONLY (no form — V1)
+- [x] Legal MDs drafted via Claude CLI + author reviewed + disclaimer appended
+- [x] Footer updated
+- [x] All e2e pages 200 + schema present
 
 ## Success Criteria
 - Google Rich Results Test passes Person schema (manual, Phase 10).
