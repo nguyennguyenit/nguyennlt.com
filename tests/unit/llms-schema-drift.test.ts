@@ -1,0 +1,53 @@
+import { describe, it, expect } from 'vitest';
+import path from 'node:path';
+import { z } from 'zod';
+import { blogSchema } from '@/lib/content-schema';
+import {
+  collectPosts,
+  HANDLED_FRONTMATTER_FIELDS,
+} from '@/lib/ai-search/collect-posts';
+
+/**
+ * Guard: when `blogSchema` grows a required field (no default, not optional),
+ * the llms integration's `collectPosts` must be taught to read it —
+ * otherwise llms.txt silently drops data.
+ *
+ * This test fails when:
+ *   1. A new required field is added to blogSchema
+ *   2. It is NOT listed in HANDLED_FRONTMATTER_FIELDS
+ *
+ * Fix: read the field in `collect-posts.ts` and add its name to the list.
+ */
+describe('llms-integration schema drift guard', () => {
+  it('every required frontmatter field is read by collectPosts', () => {
+    const shape = blogSchema.shape as Record<string, z.ZodTypeAny>;
+    const requiredNoDefault: string[] = [];
+
+    for (const [key, zType] of Object.entries(shape)) {
+      const isOptional =
+        zType.isOptional?.() === true || zType instanceof z.ZodOptional;
+      const hasDefault = zType instanceof z.ZodDefault;
+      if (!isOptional && !hasDefault) requiredNoDefault.push(key);
+    }
+
+    for (const field of requiredNoDefault) {
+      expect(
+        HANDLED_FRONTMATTER_FIELDS,
+        `schema field "${field}" is required but not handled by llms integration`,
+      ).toContain(field);
+    }
+  });
+
+  it('collectPosts returns non-empty for the real fixtures', async () => {
+    const posts = await collectPosts(
+      path.resolve(process.cwd(), 'src/content/blog'),
+    );
+    expect(posts.length).toBeGreaterThan(0);
+    for (const p of posts) {
+      expect(p.title).toBeTruthy();
+      expect(p.description).toBeTruthy();
+      expect(p.pubDatetime).toBeInstanceOf(Date);
+      expect(['AI', 'SEO', 'DigitalMarketing']).toContain(p.category);
+    }
+  });
+});
