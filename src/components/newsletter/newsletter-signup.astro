@@ -1,0 +1,144 @@
+---
+import TurnstileWidget from './turnstile-widget.astro';
+
+interface Props {
+  variant?: 'hero' | 'sidebar' | 'footer';
+  heading?: string;
+  description?: string;
+}
+
+const {
+  variant = 'hero',
+  heading = 'Đăng ký nhận bản tin',
+  description = 'Bài viết mới về AI, SEO và Digital Marketing. 1-2 email mỗi tuần, không spam.',
+} = Astro.props;
+
+const workerUrl = import.meta.env.PUBLIC_NEWSLETTER_WORKER_URL ?? '';
+const isDev = import.meta.env.DEV;
+
+const wrapperClass = {
+  hero:
+    'rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6',
+  sidebar:
+    'rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4',
+  footer: 'py-2',
+}[variant];
+---
+
+<div class={wrapperClass} data-newsletter-variant={variant}>
+  <h3 class="font-sans text-lg font-semibold tracking-tight">{heading}</h3>
+  <p class="mt-1 font-serif text-sm text-[var(--color-muted)]">{description}</p>
+
+  <form
+    class="mt-4 flex flex-col gap-3"
+    data-newsletter-form
+    data-worker-url={workerUrl}
+    data-skip-turnstile={isDev ? 'true' : 'false'}
+    novalidate
+  >
+    <label class="sr-only" for={`newsletter-email-${variant}`}>Email</label>
+    <input
+      id={`newsletter-email-${variant}`}
+      type="email"
+      name="email"
+      placeholder="email@cua-ban.com"
+      required
+      autocomplete="email"
+      class="w-full rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 font-sans text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
+    />
+
+    <!-- Honeypot: hidden from humans, tempting to bots -->
+    <input
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      style="position:absolute;left:-10000px;height:0;width:0;opacity:0;pointer-events:none"
+    />
+
+    {!isDev && <TurnstileWidget />}
+
+    <button
+      type="submit"
+      class="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 font-sans text-sm font-medium text-[var(--color-bg)] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      Đăng ký
+    </button>
+
+    <p
+      data-newsletter-status
+      class="font-mono text-xs text-[var(--color-muted)]"
+      aria-live="polite"
+    ></p>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__newsletterInit) return;
+    window.__newsletterInit = true;
+
+    const getToken = () => {
+      const el = document.querySelector('[name="cf-turnstile-response"]');
+      return el instanceof HTMLInputElement ? el.value : '';
+    };
+
+    const submit = async (form) => {
+      const status = form.querySelector('[data-newsletter-status]');
+      const btn = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      const email = String(data.get('email') ?? '').trim();
+      const website = String(data.get('website') ?? '');
+      const workerUrl = form.dataset.workerUrl;
+      const skipTurnstile = form.dataset.skipTurnstile === 'true';
+      const token = skipTurnstile ? '' : getToken();
+
+      if (!email) {
+        status.textContent = 'Vui lòng nhập email.';
+        return;
+      }
+
+      if (!workerUrl) {
+        status.textContent =
+          'Dev mode: chưa cấu hình PUBLIC_NEWSLETTER_WORKER_URL.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'Đang gửi…';
+
+      try {
+        const res = await fetch(`${workerUrl}/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, website, token }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          status.textContent = body.duplicate
+            ? 'Bạn đã đăng ký trước đó — cảm ơn!'
+            : 'Kiểm tra email để xác nhận đăng ký.';
+          form.reset();
+        } else {
+          status.textContent =
+            body.reason === 'invalid_email'
+              ? 'Email không hợp lệ.'
+              : 'Có lỗi xảy ra. Thử lại sau ít phút.';
+        }
+      } catch {
+        status.textContent = 'Không kết nối được máy chủ. Thử lại sau.';
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      if (!form.hasAttribute('data-newsletter-form')) return;
+      e.preventDefault();
+      submit(form);
+    });
+  })();
+</script>

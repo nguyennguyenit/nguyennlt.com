@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+
+const seo = {
+  title: 'Newsletter — nguyennlt.com',
+  description:
+    'Đăng ký bản tin AI, SEO và Digital Marketing. 1-2 email mỗi tuần, không spam.',
+  url: `${site}/newsletter`,
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="mx-auto max-w-2xl px-4 py-16">
+    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+      Newsletter
+    </h1>
+    <p class="mt-4 font-serif text-lg text-[var(--color-muted)]">
+      Đăng ký nhận bài viết mới về AI, SEO và Digital Marketing cho thị trường
+      Việt Nam. 1-2 email mỗi tuần, không spam, huỷ đăng ký bất cứ lúc nào.
+    </p>
+
+    <div class="mt-10">
+      <NewsletterSignup variant="hero" heading="Tham gia danh sách" />
+    </div>
+
+    <p class="mt-6 text-xs text-[var(--color-muted)]">
+      Bằng việc đăng ký, bạn đồng ý với
+      <a href="/privacy" class="text-[var(--color-accent)] underline">
+        Chính sách riêng tư
+      </a>.
+    </p>
+  </section>
+</BaseLayout>

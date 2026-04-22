@@ -8,6 +8,7 @@ import {
   buildOrganizationSchema,
 } from '../lib/seo/schemas';
 import { filterNonDraft, sortByDateDesc } from '../lib/posts';
+import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const siteName = 'nguyennlt.com';
@@ -53,12 +54,8 @@ const seo = {
       {description} Editorial minimal — content-first.
     </p>
 
-    <div
-      id="newsletter-signup-slot"
-      data-newsletter-slot
-      class="mt-8 rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] p-4 font-mono text-xs text-[var(--color-muted)]"
-    >
-      Newsletter signup — wired in Phase 9.
+    <div class="mt-8 max-w-lg" data-newsletter-slot>
+      <NewsletterSignup variant="hero" />
     </div>
   </section>
 
