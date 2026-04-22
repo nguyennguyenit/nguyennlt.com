@@ -1,0 +1,21 @@
+import { z } from 'zod';
+
+/**
+ * Blog frontmatter schema — kept in pure module so Vitest can import it
+ * without needing the Astro runtime (`astro:content`).
+ */
+export const blogSchema = z.object({
+  title: z.string().min(1).max(120).describe('Post title, ≤120 chars'),
+  description: z.string().max(160).describe('Meta description, ≤160 chars'),
+  pubDatetime: z.coerce.date().describe('Publish datetime (ISO)'),
+  modDatetime: z.coerce.date().optional().describe('Last modified datetime'),
+  category: z.enum(['AI', 'SEO', 'DigitalMarketing']).describe('Pillar category'),
+  tags: z.array(z.string()).default([]).describe('Free-form tags'),
+  ogImage: z.string().optional().describe('Override OG image URL'),
+  draft: z.boolean().default(false).describe('Exclude from build listings'),
+  featured: z.boolean().default(false).describe('Promote on homepage'),
+  author: z.string().default('Nguyễn NLT').describe('Author name'),
+  lang: z.enum(['vi', 'en']).default('vi').describe('Content language'),
+});
+
+export type BlogFrontmatter = z.infer<typeof blogSchema>;
