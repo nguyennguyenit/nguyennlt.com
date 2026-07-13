@@ -15,40 +15,43 @@ const seo = {
 ---
 
 <BaseLayout seo={seo}>
-  <section class="mx-auto max-w-2xl px-4 py-16">
-    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
-      Liên hệ
-    </h1>
-    <p class="mt-4 font-serif text-lg text-[var(--color-muted)]">
+  <section class="mx-auto max-w-[var(--container-hero)] px-4 py-12 sm:px-6 sm:py-16">
+    <h1 class="text-[clamp(2.5rem,6vw,4rem)] leading-tight tracking-[-0.03em]">Liên hệ</h1>
+    <p class="mt-4 text-lg leading-8 text-[var(--color-muted)]">
       Phản hồi trong 24–48 giờ làm việc.
     </p>
 
     <div class="mt-10 space-y-8">
-      <div>
-        <h2 class="mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+      <div
+        class="rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 sm:p-6"
+      >
+        <h2 class="mb-2 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-muted)]">
           Email
         </h2>
         <a
           href={`mailto:${email}`}
-          class="font-mono text-lg text-[var(--color-accent)] underline-offset-2 hover:underline"
+          class="break-all font-mono text-base text-[var(--color-accent)] underline-offset-2 hover:underline sm:text-lg"
         >
           {email}
         </a>
       </div>
 
-      <div>
-        <h2 class="mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+      <div
+        class="rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 sm:p-6"
+      >
+        <h2 class="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-muted)]">
           Social
         </h2>
         <SocialLinks links={author.social} />
       </div>
 
-      <div class="rounded-[var(--radius-md)] border border-dashed border-[var(--color-border)] p-4 text-sm text-[var(--color-muted)]">
+      <div
+        class="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 text-sm text-[var(--color-muted)]"
+      >
         Muốn nhận bản tin?
         <a href="/newsletter" class="text-[var(--color-accent)] underline">
           Đăng ký tại /newsletter
         </a>
-        (Phase 9).
       </div>
     </div>
   </section>

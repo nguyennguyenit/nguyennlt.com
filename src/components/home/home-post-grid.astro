@@ -1,23 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PostCard from '../blog/post-card.astro';
+import { categoryLabel } from '../../lib/category';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
 }
 
 const { posts } = Astro.props;
-const labels = {
-  AI: 'AI',
-  SEO: 'SEO',
-  DigitalMarketing: 'Digital Marketing',
-} as const;
 const categories = [...new Set(posts.map((post) => post.data.category))];
 const filters = [
   { value: 'all', label: 'Tất cả', count: posts.length },
   ...categories.map((category) => ({
     value: category,
-    label: labels[category],
+    label: categoryLabel(category),
     count: posts.filter((post) => post.data.category === category).length,
   })),
 ];

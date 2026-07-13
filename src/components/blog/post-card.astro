@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Tag from '../ui/tag.astro';
-import { postUrl, categoryUrl } from '../../lib/category';
+import { categoryLabel, postUrl, categoryUrl } from '../../lib/category';
 import { postSlug } from '../../lib/posts';
 
 interface Props {
@@ -18,12 +18,7 @@ const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
   month: 'short',
   day: 'numeric',
 });
-const categoryLabels = {
-  AI: 'AI',
-  SEO: 'SEO',
-  DigitalMarketing: 'Digital Marketing',
-} as const;
-const categoryLabel = categoryLabels[category];
+const displayCategory = categoryLabel(category);
 const gradients = {
   AI: 'from-[var(--gradient-ai-from)] to-[var(--gradient-ai-to)]',
   SEO: 'from-[var(--gradient-seo-from)] to-[var(--gradient-seo-to)]',
@@ -48,7 +43,7 @@ const gradients = {
       />
       <div class="p-5">
         <span class="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-muted)]">
-          {categoryLabel}
+          {displayCategory}
         </span>
         <h3 class="mt-4 text-xl tracking-tight">
           <a
@@ -66,7 +61,7 @@ const gradients = {
     <article class="group rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 transition-colors hover:border-[var(--color-hover-border)]">
       <div class="mb-3 flex items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
         <a href={categoryUrl(category)} class="hover:text-[var(--color-ink)]">
-          {categoryLabel}
+          {displayCategory}
         </a>
         <span>·</span>
         <time datetime={pubDatetime.toISOString()}>{pubDisplay}</time>

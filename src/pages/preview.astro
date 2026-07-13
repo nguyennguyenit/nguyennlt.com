@@ -6,6 +6,16 @@ import Card from '../components/ui/card.astro';
 import Link from '../components/ui/link.astro';
 import ThemeToggle from '../components/ui/theme-toggle.astro';
 import ThemeBootstrap from '../components/ui/theme-bootstrap.astro';
+import TableOfContents from '../components/blog/table-of-contents.astro';
+
+const tocPreview = [
+  {
+    slug: 'buttons',
+    text: 'Buttons',
+    depth: 2,
+    children: [{ slug: 'tags', text: 'Tags', depth: 3, children: [] }],
+  },
+];
 ---
 
 <!doctype html>
@@ -17,15 +27,15 @@ import ThemeBootstrap from '../components/ui/theme-bootstrap.astro';
     <ThemeBootstrap />
   </head>
   <body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-ink)]">
-    <main class="mx-auto max-w-2xl space-y-12 p-8">
+    <main class="mx-auto max-w-[var(--container-hero)] space-y-12 px-4 py-10 sm:px-6 sm:py-16">
       <header class="flex items-center justify-between">
         <h1 class="text-2xl font-bold">UI Primitives</h1>
         <ThemeToggle />
       </header>
 
       <section>
-        <h2 class="mb-4 text-xl font-semibold">Buttons</h2>
-        <div class="flex gap-3">
+        <h2 id="buttons" class="mb-4 text-xl font-semibold">Buttons</h2>
+        <div class="flex flex-wrap gap-3">
           <Button>Primary</Button>
           <Button variant="ghost">Ghost</Button>
           <Button size="sm">Small</Button>
@@ -33,7 +43,7 @@ import ThemeBootstrap from '../components/ui/theme-bootstrap.astro';
       </section>
 
       <section>
-        <h2 class="mb-4 text-xl font-semibold">Tags</h2>
+        <h2 id="tags" class="mb-4 text-xl font-semibold">Tags</h2>
         <div class="flex gap-2">
           <Tag>AI</Tag>
           <Tag>SEO</Tag>
@@ -56,6 +66,11 @@ import ThemeBootstrap from '../components/ui/theme-bootstrap.astro';
         <p>
           Visit <Link href="https://astro.build" external>Astro</Link> for more.
         </p>
+      </section>
+
+      <section>
+        <h2 class="mb-4 text-xl font-semibold">Table of contents</h2>
+        <TableOfContents nodes={tocPreview} />
       </section>
     </main>
   </body>

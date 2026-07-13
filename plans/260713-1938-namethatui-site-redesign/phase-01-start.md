@@ -1,7 +1,7 @@
 ---
 phase: 1
 title: "Establish green baseline"
-status: todo
+status: complete
 priority: P1
 effort: "1h"
 dependencies: []
@@ -48,10 +48,10 @@ Create: none. Delete: none.
 
 ## Function and Interface Checklist
 
-- [ ] `handleSubscribe(request, deps)` signature unchanged.
-- [ ] `addSubscriber(input)` implementation unchanged.
-- [ ] `HandlerDeps.kitFormId` remains accepted for compatibility.
-- [ ] Only test expectation changes.
+- [x] `handleSubscribe(request, deps)` signature unchanged.
+- [x] `addSubscriber(input)` implementation unchanged.
+- [x] `HandlerDeps.kitFormId` remains accepted for compatibility.
+- [x] Only test expectation changes.
 
 ## Dependency Map
 
@@ -82,16 +82,16 @@ Update the valid-email test to inspect exact endpoint, request method, `X-Kit-Ap
 
 ## Todo
 
-- [ ] Record known failure.
-- [ ] Assert Kit v4 request contract.
-- [ ] Pass focused and full unit suites.
-- [ ] Commit and push isolated baseline checkpoint.
+- [x] Record known failure.
+- [x] Assert Kit v4 request contract.
+- [x] Pass focused and full unit suites.
+- [x] Commit and push isolated baseline checkpoint.
 
 ## Success Criteria
 
-- [ ] Newsletter handler spec passes 10/10.
-- [ ] Unit suite passes 88/88 or current discovered total with zero failures.
-- [ ] No `src/**` file changed.
+- [x] Newsletter handler spec passes 10/10.
+- [x] Unit suite passes 88/88 or current discovered total with zero failures.
+- [x] No `src/**` file changed.
 
 ## Regression Gate
 

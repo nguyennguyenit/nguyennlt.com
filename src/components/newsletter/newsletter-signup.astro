@@ -17,16 +17,16 @@ const workerUrl = import.meta.env.PUBLIC_NEWSLETTER_WORKER_URL ?? '';
 const isDev = import.meta.env.DEV;
 
 const wrapperClass = {
-  hero: '-mx-4 rounded-none border-y border-[var(--color-border)] bg-[var(--color-surface)] p-2 sm:mx-0 sm:rounded-[var(--radius-md)] sm:border sm:p-6',
+  hero: '-mx-4 rounded-none border-y border-[var(--color-border-strong)] bg-[var(--color-card)] p-2 sm:mx-0 sm:rounded-[var(--radius-lg)] sm:border sm:p-6',
   sidebar:
-    'rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4',
+    'rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-4',
   footer: 'py-2',
 }[variant];
 ---
 
 <div class={wrapperClass} data-newsletter-variant={variant}>
   <h3 class="font-sans text-lg font-semibold tracking-tight">{heading}</h3>
-  <p class="mt-1 font-serif text-sm text-[var(--color-muted)]">{description}</p>
+  <p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{description}</p>
 
   <form
     class="mt-4 flex min-w-0 flex-col gap-3"

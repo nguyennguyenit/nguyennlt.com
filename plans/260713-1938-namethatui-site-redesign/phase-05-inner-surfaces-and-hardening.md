@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Inner surfaces and hardening"
-status: todo
+status: complete
 priority: P1
 effort: "8h"
 dependencies: [4]
@@ -83,13 +83,13 @@ Explicitly no direct edits expected: `src/components/seo/**`, `src/lib/seo/**`, 
 
 ## Function and Interface Checklist
 
-- [ ] `BlogLayout` props/slots and `BlogPosting` schema inputs unchanged.
-- [ ] `PostCard` and `PostList` existing props/callers remain compatible.
-- [ ] `TableOfContents` input shape and anchor hrefs unchanged.
-- [ ] `ReadingProgress` ID/ARIA/script remain; only tested inset/stacking styles change.
-- [ ] Newsletter `data-*`, input names, status live region, Turnstile, worker URL, and submit flow unchanged.
-- [ ] Project external URL/ref behavior unchanged.
-- [ ] Page routes, SEO components, content schema, and collections untouched.
+- [x] `BlogLayout` props/slots and `BlogPosting` schema inputs unchanged.
+- [x] `PostCard` and `PostList` existing props/callers remain compatible.
+- [x] `TableOfContents` input shape and anchor hrefs unchanged.
+- [x] `ReadingProgress` ID/ARIA/script remain; only tested inset/stacking styles change.
+- [x] Newsletter `data-*`, input names, status live region, Turnstile, worker URL, and submit flow unchanged.
+- [x] Project external URL/ref behavior unchanged.
+- [x] Page routes, SEO components, content schema, and collections untouched.
 
 ## Dependency Map
 
@@ -140,24 +140,24 @@ Full gate:
 
 ## Todo
 
-- [ ] Add failing inner/responsive tests.
-- [ ] Align article/listing/project/newsletter/EEAT surfaces.
-- [ ] Resolve header/progress/anchor stacking and test it.
-- [ ] Prove routes, schema, search, theme, and newsletter remain intact.
-- [ ] Close a11y/responsive/fidelity defects.
-- [ ] Sync README and design guidelines.
-- [ ] Pass complete automated and manual gates.
-- [ ] Complete code review remediation.
-- [ ] Commit and push final implementation checkpoint.
+- [x] Add failing inner/responsive tests.
+- [x] Align article/listing/project/newsletter/EEAT surfaces.
+- [x] Resolve header/progress/anchor stacking and test it.
+- [x] Prove routes, schema, search, theme, and newsletter remain intact.
+- [x] Close a11y/responsive/fidelity defects.
+- [x] Sync README and design guidelines.
+- [x] Pass complete automated and manual gates.
+- [x] Complete code review remediation.
+- [x] Commit and push final implementation checkpoint.
 
 ## Success Criteria
 
-- [ ] Every requested site surface uses the approved NameThatUI language.
-- [ ] Light-first and complete dark mode render consistently.
-- [ ] Representative routes work at 320/768/1280 without overflow.
-- [ ] Article readability and all business/SEO contracts remain.
-- [ ] Full gates pass with no hidden baseline failure.
-- [ ] Docs match actual implementation.
+- [x] Every requested site surface uses the approved NameThatUI language.
+- [x] Light-first and complete dark mode render consistently.
+- [x] Representative routes work at 320/768/1280 without overflow.
+- [x] Article readability and all business/SEO contracts remain.
+- [x] Full gates pass with no hidden baseline failure.
+- [x] Docs match actual implementation.
 
 ## Regression Gate
 

@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Shared shell and search"
-status: todo
+status: complete
 priority: P1
 effort: "5h"
 dependencies: [2]
@@ -85,14 +85,14 @@ Delete: none. New dependencies: none.
 
 ## Function and Interface Checklist
 
-- [ ] `SearchTrigger` default remains compatible with existing zero-prop call sites.
-- [ ] `[data-search-trigger]` is intentionally repeatable; exactly one visible header trigger exists per viewport plus one hero trigger on home.
-- [ ] `#search-dialog`, `#search-input`, and `#search-results` remain globally unique.
-- [ ] `window.__pagefindInit` and `window.__themeToggleInit` guards remain.
-- [ ] Search result URL/title/excerpt no longer flow through unsanitized `innerHTML`.
-- [ ] Header nav hrefs unchanged.
-- [ ] Footer legal/social hrefs and external `rel`/`target` remain.
-- [ ] UI primitive current props remain accepted.
+- [x] `SearchTrigger` default remains compatible with existing zero-prop call sites.
+- [x] `[data-search-trigger]` is intentionally repeatable; exactly one visible header trigger exists per viewport plus one hero trigger on home.
+- [x] `#search-dialog`, `#search-input`, and `#search-results` remain globally unique.
+- [x] `window.__pagefindInit` and `window.__themeToggleInit` guards remain.
+- [x] Search result URL/title/excerpt no longer flow through unsanitized `innerHTML`.
+- [x] Header nav hrefs unchanged.
+- [x] Footer legal/social hrefs and external `rel`/`target` remain.
+- [x] UI primitive current props remain accepted.
 
 ## Dependency Map
 
@@ -129,24 +129,24 @@ Restyle shell, search, primitives, and social controls. Add the narrow trigger v
 
 ## Todo
 
-- [ ] Add failing shell and search tests.
-- [ ] Deliver sticky responsive header and mobile menu.
-- [ ] Preserve one functional search dialog for all triggers.
-- [ ] Harden result rendering, query races, repeated opening, and opener focus.
-- [ ] Add skip navigation and deterministic mobile disclosure close.
-- [ ] Align footer/primitives and preserve URLs.
-- [ ] Pass focused and broad gates.
-- [ ] Commit and push shell checkpoint.
+- [x] Add failing shell and search tests.
+- [x] Deliver sticky responsive header and mobile menu.
+- [x] Preserve one functional search dialog for all triggers.
+- [x] Harden result rendering, query races, repeated opening, and opener focus.
+- [x] Add skip navigation and deterministic mobile disclosure close.
+- [x] Align footer/primitives and preserve URLs.
+- [x] Pass focused and broad gates.
+- [x] Commit and push shell checkpoint.
 
 ## Success Criteria
 
-- [ ] Shared shell matches reference hierarchy at desktop.
-- [ ] Mobile navigation and controls fit at 320px and work by keyboard.
-- [ ] Search shortcut, focus, results, Escape, and close/reset work.
-- [ ] Hostile Pagefind fields cannot create executable DOM and stale results cannot win.
-- [ ] Controls meet accepted touch and focus contracts.
-- [ ] Footer links and themes remain correct.
-- [ ] Focused WebKit shell/search/theme contract passes.
+- [x] Shared shell matches reference hierarchy at desktop.
+- [x] Mobile navigation and controls fit at 320px and work by keyboard.
+- [x] Search shortcut, focus, results, Escape, and close/reset work.
+- [x] Hostile Pagefind fields cannot create executable DOM and stale results cannot win.
+- [x] Controls meet accepted touch and focus contracts.
+- [x] Footer links and themes remain correct.
+- [x] Focused WebKit shell/search/theme contract passes.
 
 ## Regression Gate
 

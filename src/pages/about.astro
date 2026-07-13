@@ -35,9 +35,11 @@ const seo = {
     <Schema data={personSchema} />
   </Fragment>
 
-  <section class="mx-auto max-w-4xl px-4 py-16 md:grid md:grid-cols-[1fr_18rem] md:gap-8">
-    <div class="max-w-[680px]">
-      <h1 class="mb-6 font-sans text-4xl font-bold tracking-tight md:text-5xl">
+  <section
+    class="mx-auto max-w-[calc(var(--container-prose)+20rem)] px-4 py-12 sm:px-6 sm:py-16 lg:grid lg:grid-cols-[minmax(0,var(--container-prose))_16rem] lg:gap-12"
+  >
+    <div class="min-w-0 max-w-[var(--container-prose)]">
+      <h1 class="mb-8 text-[clamp(2.5rem,6vw,4rem)] leading-tight tracking-[-0.03em]">
         {entry.data.title}
       </h1>
       <Prose>
@@ -45,9 +47,9 @@ const seo = {
       </Prose>
     </div>
 
-    <aside class="mt-8 md:mt-0">
-      <div class="md:sticky md:top-8">
-        <h2 class="mb-3 font-sans text-sm font-semibold uppercase tracking-wide text-[var(--color-muted)]">
+    <aside class="mt-10 lg:mt-0">
+      <div class="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
+        <h2 class="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-muted)]">
           Kết nối
         </h2>
         <SocialLinks links={author.social} />

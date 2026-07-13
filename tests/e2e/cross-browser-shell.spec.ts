@@ -5,7 +5,7 @@ test('dialog, disclosure, theme, and overflow shell contract', async ({ page }) 
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
-  const search = page.locator('[data-search-trigger]:visible');
+  const search = page.locator('[data-search-trigger-variant="compact"]:visible');
   await search.click();
   await expect(page.locator('#search-dialog')).toHaveJSProperty('open', true);
   await expect(page.locator('#search-input')).toBeFocused();

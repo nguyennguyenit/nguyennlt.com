@@ -1,7 +1,7 @@
 ---
 phase: 4
 title: "Homepage composition and filters"
-status: todo
+status: complete
 priority: P1
 effort: "6h"
 dependencies: [3]
@@ -72,14 +72,14 @@ Delete: none. Content/schema files: unchanged.
 
 ## Function and Interface Checklist
 
-- [ ] `PostCard` default variant preserves all existing call sites.
-- [ ] `HomePostGrid` accepts `CollectionEntry<'blog'>[]` only.
-- [ ] `filterNonDraft`, `sortByDateDesc`, `postSlug`, `postUrl`, `categoryUrl` remain unchanged.
-- [ ] Existing `SearchTrigger` selector/variant contract reused.
-- [ ] Newsletter data attributes, field names, live region, and submit script unchanged.
-- [ ] Website/Organization schema inputs unchanged.
-- [ ] Chip is a deterministic human category label; no tag/chip schema addition.
-- [ ] Demo-only policy is documented; content/schema files stay unchanged.
+- [x] `PostCard` default variant preserves all existing call sites.
+- [x] `HomePostGrid` accepts `CollectionEntry<'blog'>[]` only.
+- [x] `filterNonDraft`, `sortByDateDesc`, `postSlug`, `postUrl`, `categoryUrl` remain unchanged.
+- [x] Existing `SearchTrigger` selector/variant contract reused.
+- [x] Newsletter data attributes, field names, live region, and submit script unchanged.
+- [x] Website/Organization schema inputs unchanged.
+- [x] Chip is a deterministic human category label; no tag/chip schema addition.
+- [x] Demo-only policy is documented; content/schema files stay unchanged.
 
 ## Dependency Map
 
@@ -117,22 +117,22 @@ Implement hero and home grid. Add only one new production boundary. Extend `Post
 
 ## Todo
 
-- [ ] Add failing homepage/filter/responsive tests.
-- [ ] Render existing demo content and reference hero/search.
-- [ ] Apply demo-only policy without fabricated replacements or content edits.
-- [ ] Implement progressive filters and tile cards.
-- [ ] Preserve newsletter and schema contracts.
-- [ ] Pass focused and broad gates.
-- [ ] Commit and push homepage checkpoint.
+- [x] Add failing homepage/filter/responsive tests.
+- [x] Render existing demo content and reference hero/search.
+- [x] Apply demo-only policy without fabricated replacements or content edits.
+- [x] Implement progressive filters and tile cards.
+- [x] Preserve newsletter and schema contracts.
+- [x] Pass focused and broad gates.
+- [x] Commit and push homepage checkpoint.
 
 ## Success Criteria
 
-- [ ] Homepage hierarchy visibly matches NameThatUI reference.
-- [ ] All current demo posts render without JavaScript and filters work with it.
-- [ ] Both search affordances and shortcut open one dialog.
-- [ ] Grid is 1/2/3 columns with no 320px overflow.
-- [ ] Newsletter remains after grid and functional.
-- [ ] No additional fake content, demo-content edit, route, schema, or backend change exists.
+- [x] Homepage hierarchy visibly matches NameThatUI reference.
+- [x] All current demo posts render without JavaScript and filters work with it.
+- [x] Both search affordances and shortcut open one dialog.
+- [x] Grid is 1/2/3 columns with no 320px overflow.
+- [x] Newsletter remains after grid and functional.
+- [x] No additional fake content, demo-content edit, route, schema, or backend change exists.
 
 ## Regression Gate
 

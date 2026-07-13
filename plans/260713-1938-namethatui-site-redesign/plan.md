@@ -1,7 +1,7 @@
 ---
 title: "NameThatUI site redesign"
 description: "TDD site-wide adaptation of the approved NameThatUI light/dark design system."
-status: pending
+status: complete
 priority: P1
 effort: "26h"
 branch: feature/namethatui-site-redesign
@@ -32,11 +32,11 @@ Context: [approved brainstorm](../260713-1932-namethatui-site-redesign-brainstor
 
 | # | Phase | Status |
 |---|-------|--------|
-| 1 | [Establish green baseline](./phase-01-start.md) | Pending |
-| 2 | [Design foundation and theme](./phase-02-design-foundation-and-theme.md) | Pending |
-| 3 | [Shared shell and search](./phase-03-shared-shell-and-search.md) | Pending |
-| 4 | [Homepage composition and tabs](./phase-04-homepage-composition-and-tabs.md) | Pending |
-| 5 | [Inner surfaces and hardening](./phase-05-inner-surfaces-and-hardening.md) | Pending |
+| 1 | [Establish green baseline](./phase-01-start.md) | Complete |
+| 2 | [Design foundation and theme](./phase-02-design-foundation-and-theme.md) | Complete |
+| 3 | [Shared shell and search](./phase-03-shared-shell-and-search.md) | Complete |
+| 4 | [Homepage composition and tabs](./phase-04-homepage-composition-and-tabs.md) | Complete |
+| 5 | [Inner surfaces and hardening](./phase-05-inner-surfaces-and-hardening.md) | Complete |
 
 ## Dependency Map
 
@@ -50,12 +50,12 @@ This plan blocks `20260422-phase1-astro-rebuild-implementation` because its rema
 
 ## Success Criteria
 
-- [ ] Exact approved light and dark token contracts render with a pre-body stored-dark bootstrap and light-safe CSS defaults.
-- [ ] Homepage matches reference hierarchy with functional search, progressive filters, current demo cards, and newsletter after grid.
-- [ ] Grid responds 1/2/3 columns; representative pages have no horizontal overflow at 320/768/1280px.
-- [ ] Search, theme, newsletter, routes, content, SEO/schema, TOC, reading progress, and Pagefind behavior remain intact.
-- [ ] Focus, keyboard, reduced-motion, meaningful-text contrast, and 44px touch contracts pass.
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build`, and `pnpm test:e2e` pass.
+- [x] Exact approved light and dark token contracts render with a pre-body stored-dark bootstrap and light-safe CSS defaults.
+- [x] Homepage matches reference hierarchy with functional search, progressive filters, current demo cards, and newsletter after grid.
+- [x] Grid responds 1/2/3 columns; representative pages have no horizontal overflow at 320/768/1280px.
+- [x] Search, theme, newsletter, routes, content, SEO/schema, TOC, reading progress, and Pagefind behavior remain intact.
+- [x] Focus, keyboard, reduced-motion, meaningful-text contrast, and 44px touch contracts pass.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build`, and `pnpm test:e2e` pass.
 
 ## Scope Boundary
 
@@ -142,6 +142,15 @@ Rejected after threat/scope verification:
 - Decision deltas checked: demo-only content policy.
 - Reconciled stale references: 9.
 - Unresolved contradictions: 0.
+
+### Final Implementation Verification — 2026-07-13
+
+- Phase checkpoints: `1ff318c`, `0ca19aa`, `7d3264e`, and `e6b0dd4`; Phase 5 closes the redesign suffix.
+- Automated gates: lint passed; Astro check reported 0 errors and 11 existing deprecation hints; unit tests passed 83/83; 21 static pages built; E2E passed 93 with 20 production-only skips and 0 failures.
+- Browser review: representative inner routes passed all 30 combinations of 320/768/1280px and light/dark without overflow; the article measure rendered at exactly 680px.
+- Interaction review: keyboard skip/focus flow, persisted dark mode, reduced motion, search, filters, newsletter, TOC links, reading progress, and cross-browser shell behavior passed.
+- Content boundary: the three existing demo posts remain unchanged; no post, content schema, backend, SEO builder, deployment, or OG contract was added or modified.
+- Final code review: all four findings were remediated and re-reviewed with no remaining blocker.
 
 ## Unresolved Questions
 

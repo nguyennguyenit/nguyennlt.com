@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Design foundation and theme"
-status: todo
+status: complete
 priority: P1
 effort: "6h"
 dependencies: [1]
@@ -74,12 +74,12 @@ Read-only assets: `src/assets/fonts/BeVietnamPro-Regular.ttf`, `BeVietnamPro-Bol
 
 ## Function and Interface Checklist
 
-- [ ] `ThemeBootstrap` is used by BaseLayout and preview before body content.
-- [ ] Unused `getInitialTheme`, `applyTheme`, and `toggleTheme` helper exports have no callers before deletion.
-- [ ] `window.__themeToggleInit` singleton guard remains.
-- [ ] `[data-theme-toggle]`, `aria-pressed`, and localStorage `theme` remain.
-- [ ] `.dark` remains Tailwind-compatible.
-- [ ] `BaseLayout` slots/props and SEO order remain unchanged.
+- [x] `ThemeBootstrap` is used by BaseLayout and preview before body content.
+- [x] Unused `getInitialTheme`, `applyTheme`, and `toggleTheme` helper exports have no callers before deletion.
+- [x] `window.__themeToggleInit` singleton guard remains.
+- [x] `[data-theme-toggle]`, `aria-pressed`, and localStorage `theme` remain.
+- [x] `.dark` remains Tailwind-compatible.
+- [x] `BaseLayout` slots/props and SEO order remain unchanged.
 
 ## Dependency Map
 
@@ -113,20 +113,20 @@ Implement the smallest coherent foundation across tokens, typography, shared boo
 
 ## Todo
 
-- [ ] Add failing foundation tests.
-- [ ] Complete light and dark token sets.
-- [ ] Make light first visit, denied storage, and dark persistence deterministic.
-- [ ] Self-host font and eliminate serif body/UI.
-- [ ] Pass focused and broad gates.
-- [ ] Commit and push foundation checkpoint.
+- [x] Add failing foundation tests.
+- [x] Complete light and dark token sets.
+- [x] Make light first visit, denied storage, and dark persistence deterministic.
+- [x] Self-host font and eliminate serif body/UI.
+- [x] Pass focused and broad gates.
+- [x] Commit and push foundation checkpoint.
 
 ## Success Criteria
 
-- [ ] Exact reference color roles compute in both modes.
-- [ ] First visit light and stored dark are proven by root defaults plus a shared head script ordered before body markup.
-- [ ] Both theme toggle specs pass after reload.
-- [ ] No external font request or serif body rule remains.
-- [ ] Focus and reduced-motion contracts pass.
+- [x] Exact reference color roles compute in both modes.
+- [x] First visit light and stored dark are proven by root defaults plus a shared head script ordered before body markup.
+- [x] Both theme toggle specs pass after reload.
+- [x] No external font request or serif body rule remains.
+- [x] Focus and reduced-motion contracts pass.
 
 ## Regression Gate
 

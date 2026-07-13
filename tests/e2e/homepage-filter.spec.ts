@@ -27,9 +27,9 @@ test('filters cards with one pressed button and a live count', async ({ page }) 
   await expect(page.locator('[data-post-card]:visible h3 a')).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(aiButton).toBeFocused();
-  expect(
-    await aiButton.evaluate((element) => getComputedStyle(element).outlineStyle),
-  ).toBe('solid');
+  expect(await aiButton.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe(
+    'solid',
+  );
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-post-card]:visible h3 a')).toBeFocused();
 
@@ -41,6 +41,19 @@ test('filters cards with one pressed button and a live count', async ({ page }) 
   await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-post-card]:visible')).toHaveCount(1);
   await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 1 bài viết.');
+
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect
+    .poll(() =>
+      group.locator('[aria-pressed="true"]').evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { background: style.backgroundColor, text: style.color };
+      }),
+    )
+    .toEqual({
+      background: 'rgb(76, 141, 255)',
+      text: 'rgb(14, 14, 16)',
+    });
 });
 
 test('all demo cards remain visible and navigable without JavaScript', async ({ browser }) => {
