@@ -25,7 +25,7 @@ Context: [approved brainstorm](../260713-1932-namethatui-site-redesign-brainstor
 |---|------|----------|
 | 1 | Encode complete semantic light/dark tokens and local sans typography | P1 |
 | 2 | Rebuild shared shell/search/control language while preserving behavior | P1 |
-| 3 | Deliver real-content homepage hero, filters, cards, and newsletter order | P1 |
+| 3 | Deliver demo-backed homepage hero, filters, cards, and newsletter order | P1 |
 | 4 | Align inner surfaces and prove responsive/a11y/business regressions absent | P1 |
 
 ## Phases
@@ -146,7 +146,7 @@ Rejected after threat/scope verification:
 ### Final Implementation Verification — 2026-07-13
 
 - Phase checkpoints: `1ff318c`, `0ca19aa`, `7d3264e`, and `e6b0dd4`; Phase 5 closes the redesign suffix.
-- Automated gates: lint passed; Astro check reported 0 errors and 11 existing deprecation hints; unit tests passed 83/83; 21 static pages built; E2E passed 93 with 20 production-only skips and 0 failures.
+- Automated gates: lint passed; Astro check reported 0 errors and 11 existing deprecation hints; unit tests passed 83/83; 21 static pages built; E2E passed 94 with 20 production-only skips and 0 failures.
 - Browser review: representative inner routes passed all 30 combinations of 320/768/1280px and light/dark without overflow; the article measure rendered at exactly 680px.
 - Interaction review: keyboard skip/focus flow, persisted dark mode, reduced motion, search, filters, newsletter, TOC links, reading progress, and cross-browser shell behavior passed.
 - Content boundary: the three existing demo posts remain unchanged; no post, content schema, backend, SEO builder, deployment, or OG contract was added or modified.

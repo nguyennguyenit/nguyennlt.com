@@ -128,3 +128,17 @@ test('preview exercises nested TOC links with standalone touch targets', async (
   await tagsLink.click();
   await expect(page).toHaveURL(/#tags$/);
 });
+
+test('newsletter fields and submit action meet the standalone touch target contract', async ({
+  page,
+}) => {
+  await page.goto('/newsletter');
+  const form = page.locator('[data-newsletter-form]');
+  const inputBox = await form.getByRole('textbox', { name: 'Email' }).boundingBox();
+  const buttonBox = await form.getByRole('button', { name: 'Đăng ký' }).boundingBox();
+
+  expect(inputBox).not.toBeNull();
+  expect(buttonBox).not.toBeNull();
+  expect(inputBox!.height).toBeGreaterThanOrEqual(44);
+  expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
+});
