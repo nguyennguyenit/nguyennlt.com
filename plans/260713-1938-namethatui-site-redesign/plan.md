@@ -145,12 +145,12 @@ Rejected after threat/scope verification:
 
 ### Final Implementation Verification — 2026-07-13
 
-- Phase checkpoints: `1ff318c`, `0ca19aa`, `7d3264e`, and `e6b0dd4`; Phase 5 closes the redesign suffix.
-- Automated gates: lint passed; Astro check reported 0 errors and 11 existing deprecation hints; unit tests passed 83/83; 21 static pages built; E2E passed 94 with 20 production-only skips and 0 failures.
+- Phase checkpoints: `1ff318c`, `0ca19aa`, `7d3264e`, `e6b0dd4`, `68290ca`, and final review remediation `8b93be7`.
+- Automated gates: lint passed; Astro check reported 0 errors and 11 existing deprecation hints; unit tests passed 83/83; 21 static pages built; Chromium E2E passed 93 with 20 production-only skips, and the focused WebKit shell run passed 1/1.
 - Browser review: representative inner routes passed all 30 combinations of 320/768/1280px and light/dark without overflow; the article measure rendered at exactly 680px.
 - Interaction review: keyboard skip/focus flow, persisted dark mode, reduced motion, search, filters, newsletter, TOC links, reading progress, and cross-browser shell behavior passed.
 - Content boundary: the three existing demo posts remain unchanged; no post, content schema, backend, SEO builder, deployment, or OG contract was added or modified.
-- Final code review: all four findings were remediated and re-reviewed with no remaining blocker.
+- Final code review: all findings, including newsletter touch targets and stale wording, were remediated and re-reviewed with no remaining blocker.
 
 ## Unresolved Questions
 
