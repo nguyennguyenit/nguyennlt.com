@@ -62,13 +62,13 @@ Data flow: user source PNG → deterministic WebP optimization → `public/image
 
 ## Function and Interface Checklist
 
-- [ ] `MediaReference` and `mediaSchema`: root-relative source, useful alt, positive integer dimensions.
-- [ ] `Author`: known author has complete profile/media data; `AuthorCard` consumes `.src/.width/.height` and retains fallback behavior.
-- [ ] `getAuthor()`: current fallback behavior stays unchanged.
-- [ ] Author/social parsing rejects malformed or non-HTTPS social destinations before build.
-- [ ] `projectSchema`: requires media metadata and an HTTPS URL.
-- [ ] `loadProjects()`: legacy route/data unchanged until Phase 4.
-- [ ] `loadFeaturedProjects()`: approved YAML sequence is display order; no sort/featured flag.
+- [x] `MediaReference` and `mediaSchema`: root-relative source, useful alt, positive integer dimensions.
+- [x] `Author`: known author has complete profile/media data; `AuthorCard` consumes `.src/.width/.height` and retains fallback behavior.
+- [x] `getAuthor()`: current fallback behavior stays unchanged.
+- [x] Author/social parsing rejects malformed or non-HTTPS social destinations before build.
+- [x] `featuredProjectSchema`: requires media metadata and an HTTPS URL while `projectSchema` remains compatible with the live legacy route.
+- [x] `loadProjects()`: legacy route/data unchanged until Phase 4.
+- [x] `loadFeaturedProjects()`: approved YAML sequence is display order; no sort/featured flag.
 
 ## Test Scenario Matrix
 
@@ -113,17 +113,17 @@ Data flow: user source PNG → deterministic WebP optimization → `public/image
 
 ## Todo
 
-- [ ] Write failing typed author/project/media tests.
-- [ ] Add optimized avatar and four project screenshots.
-- [ ] Implement typed authoritative records.
-- [ ] Pass focused unit and Astro check gates.
-- [ ] Commit and push Phase 1 only.
+- [x] Write failing typed author/project/media tests.
+- [x] Add optimized avatar and four project screenshots.
+- [x] Implement typed authoritative records.
+- [x] Pass focused unit and Astro check gates.
+- [x] Commit and push Phase 1 only.
 
 ## Success Criteria
 
-- [ ] All approved content/assets exist through typed source-of-truth records.
-- [ ] No placeholder/fabricated field enters the data model.
-- [ ] Unit and type gates pass with existing consumers intact.
+- [x] All approved content/assets exist through typed source-of-truth records.
+- [x] No placeholder/fabricated field enters the data model.
+- [x] Unit and type gates pass with existing consumers intact.
 
 ## Dependency Map
 

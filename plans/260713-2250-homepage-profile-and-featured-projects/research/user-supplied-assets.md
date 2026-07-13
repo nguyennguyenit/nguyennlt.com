@@ -33,6 +33,9 @@ Authoritative implementation inputs supplied and approved in the conversation. S
 ## Verification Notes
 
 - Source hashes and dimensions were measured locally before plan creation.
+- Outputs were encoded with libwebp using `cwebp -q 82` for the 720×720 portrait and `cwebp -q 84 -sharp_yuv` for screenshots; media wider than the 1200px delivery target was resized proportionally and all metadata was discarded with `-metadata none`.
+- Output SHA-256 values: portrait `346293ec6b471bd8e0939f9b714edd513e489ca6886583431a7d645ffd1321e1`; GoClaw `8b87cf22932335ac63dbfe18a2b1d28ff9390f46ba2ccd0c61ac6921ea105108`; MultiClaude `ff5f1debc508c217195beb0091f290e6b6939adc4b09d59b7e8aefedb0043bf2`; Sapo MCP `f6debfa71b58c2995b7b42b63d0d9ad404e07beaf36f2e60c515fedb6181420c`; Pancake MCP `e5183b90f187e23cee016f747284b57ef116c4f9b6d54f99ca265981652913d4`.
+- Encoded files total 194,392 bytes; the portrait is 34,912 bytes and every screenshot is below 65 KiB.
 - Avatar already contains the visible Vietnam flag graphic; do not add a second badge.
 - Screenshots have mixed aspect ratios; use contained rendering and preserve all meaningful text/UI.
 - No GoClaw overview URL was supplied; the explicitly approved repository URL is authoritative.

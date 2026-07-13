@@ -1,0 +1,39 @@
+- name: GoClaw
+  url: https://github.com/nextlevelbuilder/goclaw
+  description: Multi-tenant AI agent gateway viết bằng Go. WebSocket RPC + HTTP API, 8-stage agent pipeline, pgvector memory, 11+ LLM providers và MCP bridge.
+  tags: [Go, PostgreSQL, pgvector, WebSocket]
+  image:
+    src: /images/projects/goclaw.webp
+    alt: Sơ đồ pipeline tám giai đoạn của GoClaw v3
+    width: 1200
+    height: 655
+
+- name: MultiClaude
+  url: https://github.com/nguyennguyenit/MultiClaude
+  description: Chạy nhiều Claude instance song song cho các workflow automation — quản lý session, phân phối task và tổng hợp kết quả.
+  tags: [TypeScript, Node.js, Claude API]
+  image:
+    src: /images/projects/multiclaude.webp
+    alt: Giao diện trình quản lý terminal MultiClaude
+    width: 1200
+    height: 637
+
+- name: Sapo MCP
+  url: https://sapo-mcp-overview.pages.dev/
+  description: MCP server cho nền tảng Sapo — cho phép AI agents đọc và thao tác dữ liệu bán hàng, tồn kho qua giao thức MCP.
+  tags: [TypeScript, MCP, Sapo API]
+  image:
+    src: /images/projects/sapo-mcp.webp
+    alt: Trang tổng quan Sapo MCP với thông tin 105 công cụ và 4 chế độ
+    width: 646
+    height: 349
+
+- name: Pancake MCP
+  url: https://pancake-pos-mcp-overview.pages.dev/
+  description: MCP server kết nối Pancake POS với AI agents — truy vấn đơn hàng, sản phẩm và khách hàng trực tiếp từ Claude.
+  tags: [TypeScript, MCP, Pancake API]
+  image:
+    src: /images/projects/pancake-mcp.webp
+    alt: Trang tổng quan Pancake POS MCP với quy mô bộ công cụ
+    width: 1200
+    height: 734

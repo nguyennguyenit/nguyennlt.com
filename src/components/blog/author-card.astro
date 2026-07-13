@@ -16,7 +16,15 @@ const a = getAuthor(author);
   <div class="flex items-start gap-4">
     {
       a.avatar ? (
-        <img src={a.avatar} alt="" class="h-12 w-12 rounded-full" />
+        <img
+          src={a.avatar.src}
+          alt={a.avatar.alt}
+          width={a.avatar.width}
+          height={a.avatar.height}
+          loading="lazy"
+          decoding="async"
+          class="h-12 w-12 rounded-full object-cover"
+        />
       ) : (
         <div
           class="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-accent)] font-sans font-bold text-[var(--color-bg)]"
