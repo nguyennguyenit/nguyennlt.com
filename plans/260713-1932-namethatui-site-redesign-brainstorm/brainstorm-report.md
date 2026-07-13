@@ -12,7 +12,7 @@ next: "/ak:plan --deep --tdd"
 
 Restyle all `nguyennlt.com` surfaces using the supplied NameThatUI reference. Homepage follows its search-led card-grid composition. Inner pages adopt the same tokens, typography, shell, controls, and card language while preserving readable article width and existing product contracts.
 
-Approved direction: blue accent, sans/mono typography, light-first, complete dark mode, responsive and accessible production behavior, real content only, newsletter retained below homepage grid.
+Approved direction: blue accent, sans/mono typography, light-first, complete dark mode, responsive and accessible production behavior, newsletter retained below homepage grid. Existing sample posts are demo-only inputs for redesign rendering/tests; create no fabricated replacements.
 
 ## Requirements
 
@@ -30,7 +30,7 @@ Approved direction: blue accent, sans/mono typography, light-first, complete dar
 - Be Vietnam Pro/sans for body and display; mono for paths, metadata, badges, and keyboard hints; no serif UI/body styling.
 - Desktop shell targets 1240px; homepage grid responds 1/2/3 columns without horizontal overflow at 320px.
 - Both search affordances open the existing Pagefind dialog; `Cmd/Ctrl+K` remains functional.
-- Tabs expose accessible selected state and filter real posts by existing category.
+- Filters expose accessible selected state and operate on the existing demo entries by category.
 - All cards are semantic links/articles and use existing routes and content entries.
 - Newsletter remains present on homepage and its submit behavior is unchanged.
 - Theme toggle, focus visibility, reduced motion, keyboard navigation, SEO/schema, routes, and existing business behavior do not regress.
@@ -41,7 +41,7 @@ Approved direction: blue accent, sans/mono typography, light-first, complete dar
 Out of scope:
 
 - Route or information-architecture changes.
-- New posts, fake content, CMS, sidebar system, content-schema changes.
+- New/fabricated posts, demo-content edits, CMS, sidebar system, content-schema changes.
 - Newsletter backend, Pagefind indexing, SEO schema, OG generation, deployment architecture changes.
 - Literal reproduction of inaccessible or non-responsive markup from the design-concept file.
 
@@ -167,7 +167,7 @@ Pros: smallest diff. Cons: misses search-led layout, tabs, thumbnail language, g
 
 - Visual hierarchy and desktop geometry clearly match the supplied reference.
 - Both themes render coherent card, control, chip, border, shadow, and text states.
-- Homepage works with real content and graceful JavaScript failure.
+- Homepage works with current demo entries and graceful JavaScript failure; real content replacement remains a launch prerequisite.
 - Mobile layout remains usable from 320px through desktop.
 - No regressions in content, SEO, search, newsletter, or theme behavior.
 - Automated verification passes with no hidden baseline failures.
