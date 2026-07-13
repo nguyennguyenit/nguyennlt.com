@@ -10,9 +10,16 @@
   aria-label="Toggle theme"
   aria-pressed="false"
   data-theme-toggle
-  class="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+  class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] transition-colors duration-[var(--duration-control)] hover:border-[var(--color-accent)] active:scale-[0.98]"
 >
-  <svg class="h-4 w-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <svg
+    class="h-4 w-4 hidden dark:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
     <circle cx="12" cy="12" r="5"></circle>
     <line x1="12" y1="1" x2="12" y2="3"></line>
     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -23,7 +30,14 @@
     <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
   </svg>
-  <svg class="h-4 w-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <svg
+    class="h-4 w-4 block dark:hidden"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
 </button>
@@ -41,18 +55,22 @@
         .forEach((el) => el.setAttribute('aria-pressed', String(isDark)));
     };
     syncAll();
+    document.addEventListener('DOMContentLoaded', syncAll, { once: true });
 
     document.addEventListener('click', (e) => {
       const target = e.target;
       if (!(target instanceof Element)) return;
       const btn = target.closest('[data-theme-toggle]');
       if (!btn) return;
-      const next = document.documentElement.classList.contains('dark')
-        ? 'light'
-        : 'dark';
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
       document.documentElement.classList.toggle('dark', next === 'dark');
-      localStorage.setItem(KEY, next);
-      syncAll();
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        // Theme state remains usable when storage is denied or unavailable.
+      } finally {
+        syncAll();
+      }
     });
   })();
 </script>

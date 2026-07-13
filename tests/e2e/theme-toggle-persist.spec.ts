@@ -1,19 +1,26 @@
 import { test, expect } from '@playwright/test';
 
-test('theme toggle persists after reload', async ({ page }) => {
+test('stored dark applies on navigation and persists after reload', async ({ page }) => {
   await page.goto('/');
-  const before = await page.evaluate(() =>
-    document.documentElement.classList.contains('dark'),
-  );
-  await page.getByLabel('Toggle theme').first().click();
-  const after = await page.evaluate(() =>
-    document.documentElement.classList.contains('dark'),
-  );
-  expect(after).toBe(!before);
+  await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+  await page.reload();
+
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  const toggles = page.getByLabel('Toggle theme');
+  await expect(toggles).toHaveCount(2);
+  for (const toggle of await toggles.all()) {
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  await toggles.first().click();
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+  for (const toggle of await toggles.all()) {
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  }
 
   await page.reload();
-  const reloaded = await page.evaluate(() =>
-    document.documentElement.classList.contains('dark'),
-  );
-  expect(reloaded).toBe(after);
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+  for (const toggle of await page.getByLabel('Toggle theme').all()) {
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  }
 });
