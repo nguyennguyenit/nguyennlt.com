@@ -1,0 +1,29 @@
+---
+import type { FeaturedProject } from '../../lib/projects';
+import ProjectCard from './project-card.astro';
+
+interface Props {
+  projects: FeaturedProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section
+  data-featured-projects
+  aria-labelledby="featured-projects-heading"
+  class="mx-auto max-w-[var(--container-shell)] px-4 pt-[4.5rem] sm:px-6"
+>
+  <h2 id="featured-projects-heading" class="text-2xl tracking-[-0.01em] sm:text-3xl">
+    Dự án nổi bật<span class="text-[var(--color-accent)]">.</span>
+  </h2>
+  <ul data-project-grid class="mt-6 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
+    {
+      projects.map((project) => (
+        <li class="min-w-0">
+          <ProjectCard project={project} />
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -18,6 +18,41 @@ for (const [width, columns] of [
   });
 }
 
+for (const [width, profileColumns, projectColumns] of [
+  [320, 1, 1],
+  [768, 1, 1],
+  [1280, 2, 2],
+] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`homepage profile/projects use ${profileColumns}/${projectColumns} columns at ${width}px in ${theme}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript((storedTheme) => localStorage.setItem('theme', storedTheme), theme);
+      await page.goto('/');
+
+      const profile = page.locator('[data-profile-layout]');
+      const projects = page.locator('[data-project-grid]');
+      const countColumns = async (locator: typeof profile) =>
+        locator.evaluate(
+          (element) => getComputedStyle(element).gridTemplateColumns.split(' ').length,
+        );
+
+      expect(await countColumns(profile)).toBe(profileColumns);
+      expect(await countColumns(projects)).toBe(projectColumns);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
+
+      for (const image of await page.locator('[data-project-card] img').all()) {
+        await expect(image).toHaveCSS('object-fit', 'contain');
+        expect(
+          await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
+        ).toBeGreaterThan(0);
+      }
+    });
+  }
+}
+
 for (const route of ['/ai/sample-ai-trends-2026', '/ai', '/projects', '/about', '/privacy']) {
   for (const width of [320, 768, 1280]) {
     for (const theme of ['light', 'dark'] as const) {

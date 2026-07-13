@@ -26,20 +26,32 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
 
 test('blog post emits JSON-LD BlogPosting + BreadcrumbList', async ({ page }) => {
   await page.goto('/ai/sample-ai-trends-2026');
-  const scripts = await page
-    .locator('script[type="application/ld+json"]')
-    .allTextContents();
+  const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
   const all = scripts.join('\n');
   expect(all).toContain('"BlogPosting"');
   expect(all).toContain('"BreadcrumbList"');
 });
 
-test('homepage emits JSON-LD WebSite + Organization', async ({ page }) => {
+test('homepage emits one canonical Person, WebSite, and Organization', async ({ page }) => {
   await page.goto('/');
-  const scripts = await page
-    .locator('script[type="application/ld+json"]')
-    .allTextContents();
-  const all = scripts.join('\n');
-  expect(all).toContain('"WebSite"');
-  expect(all).toContain('"Organization"');
+  const entities = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.flatMap((script) => {
+      const parsed = JSON.parse(script.textContent ?? '{}');
+      return Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+    }),
+  );
+
+  expect(entities.map((entity) => entity['@type'])).toEqual(['WebSite', 'Organization', 'Person']);
+
+  const people = entities.filter((entity) => entity['@type'] === 'Person');
+  expect(people).toHaveLength(1);
+  expect(people[0]).toMatchObject({
+    name: 'Nguyễn Lê Thái Nguyên',
+    alternateName: 'Nguyễn NLT',
+    url: 'https://nguyennlt.com/',
+    image: 'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+    sameAs: ['https://github.com/nguyennguyenit', 'https://linkedin.com/in/nguyennlt'],
+  });
+  expect(JSON.stringify(people[0])).not.toContain('/about');
+  expect(people[0]).not.toHaveProperty('jobTitle');
 });

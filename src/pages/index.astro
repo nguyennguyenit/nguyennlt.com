@@ -2,16 +2,21 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/base-layout.astro';
 import HomePostGrid from '../components/home/home-post-grid.astro';
-import SearchTrigger from '../components/search/search-trigger.astro';
+import ProfileDashboard from '../components/home/profile-dashboard.astro';
+import FeaturedProjectGrid from '../components/projects/featured-project-grid.astro';
 import Schema from '../components/seo/schema.astro';
-import { buildWebsiteSchema, buildOrganizationSchema } from '../lib/seo/schemas';
+import { buildWebsiteSchema, buildOrganizationSchema, buildPersonSchema } from '../lib/seo/schemas';
 import { filterNonDraft, sortByDateDesc } from '../lib/posts';
 import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
+import { getAuthor } from '../lib/authors';
+import { loadFeaturedProjects } from '../lib/projects';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const siteName = 'nguyennlt.com';
 const description = 'AI, SEO và Digital Marketing cho thị trường Việt Nam.';
 const posts = sortByDateDesc(filterNonDraft(await getCollection('blog')));
+const author = getAuthor('Nguyễn NLT');
+const projects = loadFeaturedProjects();
 const websiteSchema = buildWebsiteSchema({
   name: siteName,
   url: `${site}/`,
@@ -21,7 +26,15 @@ const websiteSchema = buildWebsiteSchema({
 const orgSchema = buildOrganizationSchema({
   name: siteName,
   url: `${site}/`,
-  sameAs: ['https://github.com/nguyennguyenit', 'https://linkedin.com/in/nguyennlt'],
+  sameAs: author.social.map((social) => social.href),
+});
+const personSchema = buildPersonSchema({
+  name: author.fullName,
+  alternateName: author.name,
+  url: `${site}/`,
+  description: author.bio,
+  image: author.avatar ? `${site}${author.avatar.src}` : undefined,
+  sameAs: author.social.map((social) => social.href),
 });
 const seo = { title: siteName, description, url: `${site}/` };
 ---
@@ -30,24 +43,14 @@ const seo = { title: siteName, description, url: `${site}/` };
   <Fragment slot="schema">
     <Schema data={websiteSchema} />
     <Schema data={orgSchema} />
+    <Schema data={personSchema} />
   </Fragment>
 
-  <section class="mx-auto max-w-[var(--container-shell)] px-4 py-16 sm:px-6 sm:py-24">
-    <div class="mx-auto max-w-[var(--container-hero)] text-center">
-      <h1 class="text-[clamp(2.75rem,7vw,3.5rem)] leading-[1.1] tracking-[-0.03em]">
-        Hôm nay đọc gì<span class="text-[var(--color-accent)]">?</span>
-      </h1>
-      <p class="mx-auto mt-5 max-w-[46ch] text-[17px] leading-[1.65] text-[var(--color-muted)]">
-        AI, SEO và Digital Marketing cho thị trường Việt Nam. Tôi viết về những gì tôi triển
-        khai thật — tập trung ROI, không hype.
-      </p>
-      <div class="mx-auto mt-9 max-w-[var(--container-search)] text-left">
-        <SearchTrigger variant="hero" />
-      </div>
-    </div>
-  </section>
+  <ProfileDashboard author={author} />
 
-  <div class="mx-auto max-w-[var(--container-shell)] px-4 pb-16 sm:px-6 sm:pb-24">
+  <FeaturedProjectGrid projects={projects} />
+
+  <div class="mx-auto max-w-[var(--container-shell)] px-4 py-[4.5rem] sm:px-6">
     <HomePostGrid posts={posts} />
   </div>
 

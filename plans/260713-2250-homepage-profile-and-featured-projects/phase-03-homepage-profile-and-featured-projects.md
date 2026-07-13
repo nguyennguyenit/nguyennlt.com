@@ -61,12 +61,12 @@ Schema flow: `getAuthor()` → shared social/image data → Person and Organizat
 
 ## Function and Interface Checklist
 
-- [ ] `ProfileDashboard` props accept typed Author only; no duplicated literals.
-- [ ] `FeaturedProjectGrid` props accept typed Project array; YAML order preserved.
-- [ ] `ProjectCard` retains `ref=nguyennlt.com`, `target="_blank"`, and `rel="noopener"`.
-- [ ] Existing `data-home-grid`, `data-post-card`, `data-newsletter-slot`, filter hooks remain stable.
-- [ ] Homepage removes old hero SearchTrigger; shared header search remains functional and singleton.
-- [ ] JSON-LD parsing finds exact top-level/graph entity types and no `/about` Person URL.
+- [x] `ProfileDashboard` props accept typed Author only; no duplicated literals.
+- [x] `FeaturedProjectGrid` props accept typed Project array; YAML order preserved.
+- [x] `ProjectCard` retains `ref=nguyennlt.com`, `target="_blank"`, and `rel="noopener"`.
+- [x] Existing `data-home-grid`, `data-post-card`, `data-newsletter-slot`, filter hooks remain stable.
+- [x] Homepage removes old hero SearchTrigger; shared header search remains functional and singleton.
+- [x] JSON-LD parsing finds exact top-level/graph entity types and no `/about` Person URL.
 
 ## Test Scenario Matrix
 
@@ -115,17 +115,17 @@ Schema flow: `getAuthor()` → shared social/image data → Person and Organizat
 
 ## Todo
 
-- [ ] Write failing homepage profile/project/schema tests.
-- [ ] Write failing responsive/media tests.
-- [ ] Implement components and homepage composition.
-- [ ] Pass focused Chromium/WebKit and broad gates.
-- [ ] Commit and push Phase 3 only.
+- [x] Write failing homepage profile/project/schema tests.
+- [x] Write failing responsive/media tests.
+- [x] Implement components and homepage composition.
+- [x] Pass focused Chromium/WebKit and broad gates.
+- [x] Commit and push Phase 3 only.
 
 ## Success Criteria
 
-- [ ] Approved hierarchy and four real project cards render accessibly in both themes.
-- [ ] Homepage authority/schema is correct and non-duplicated.
-- [ ] Posts, filters, search, newsletter, and no-JS behavior remain green.
+- [x] Approved hierarchy and four real project cards render accessibly in both themes.
+- [x] Homepage authority/schema is correct and non-duplicated.
+- [x] Posts, filters, search, newsletter, and no-JS behavior remain green.
 
 ## Dependency Map
 

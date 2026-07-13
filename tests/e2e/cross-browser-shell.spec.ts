@@ -21,4 +21,16 @@ test('dialog, disclosure, theme, and overflow shell contract', async ({ page }) 
   await page.keyboard.press('Escape');
   await expect(details).not.toHaveAttribute('open', '');
   await expect(details.locator('summary')).toBeFocused();
+
+  const projects = page.locator('[data-featured-projects] [data-project-card]');
+  await expect(projects).toHaveCount(4);
+  await expect(projects.locator('img')).toHaveCount(4);
+  for (const image of await projects.locator('img').all()) {
+    await expect(image).toHaveCSS('object-fit', 'contain');
+  }
+  await expect(projects.locator('h3 a').first()).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/nextlevelbuilder\/goclaw\?ref=nguyennlt\.com$/,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

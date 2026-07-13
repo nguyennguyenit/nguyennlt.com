@@ -1,0 +1,130 @@
+---
+import type { Author } from '../../lib/authors';
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+---
+
+<section
+  data-profile-dashboard
+  aria-labelledby="profile-heading"
+  class="mx-auto max-w-[var(--container-shell)] px-4 pt-16 sm:px-6 sm:pt-[4.5rem]"
+>
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted)]">
+      {author.expertise.join(' · ')}
+    </p>
+    <h1
+      id="profile-heading"
+      class="mt-4 text-[clamp(2.5rem,6vw,3.25rem)] leading-[1.12] tracking-[-0.03em]"
+    >
+      {author.bio}
+    </h1>
+  </div>
+
+  <div
+    data-profile-layout
+    class="mt-10 grid min-w-0 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)]"
+  >
+    <article
+      class="flex min-w-0 flex-col rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 shadow-[var(--shadow-search)]"
+    >
+      {
+        author.avatar && (
+          <img
+            src={author.avatar.src}
+            alt={author.avatar.alt}
+            width={author.avatar.width}
+            height={author.avatar.height}
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="aspect-square w-full rounded-[var(--radius-xl)] object-cover"
+          />
+        )
+      }
+      <h2 class="mt-5 text-2xl tracking-[-0.01em]">{author.fullName}</h2>
+      <p class="mt-1 font-mono text-xs text-[var(--color-accent)]">{author.name}</p>
+
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {
+          author.social.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener me"
+                class="inline-flex min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-4 text-sm text-[var(--color-muted)] transition-colors duration-[var(--duration-control)] hover:border-[var(--color-hover-border)] hover:text-[var(--color-ink)]"
+              >
+                {social.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href="/contact"
+        class="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-lg)] bg-[var(--color-accent)] px-5 font-semibold text-[var(--color-bg)] transition-opacity duration-[var(--duration-control)] hover:opacity-90"
+      >
+        Liên hệ
+      </a>
+    </article>
+
+    <div class="grid min-w-0 gap-6 lg:grid-rows-[auto_1fr]">
+      <section
+        aria-labelledby="introduction-heading"
+        class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
+      >
+        <h2 id="introduction-heading" class="flex items-center gap-3 text-xl tracking-[-0.01em]">
+          <span class="h-5 w-1 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+          Giới thiệu
+        </h2>
+        <p class="mt-4 max-w-[68ch] text-base leading-7 text-[var(--color-muted)]">
+          {author.introduction}
+        </p>
+      </section>
+
+      <div class="grid min-w-0 gap-6 md:grid-cols-2">
+        <section
+          aria-labelledby="expertise-heading"
+          class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
+        >
+          <h2 id="expertise-heading" class="text-lg tracking-[-0.01em]">Chuyên môn</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {
+              author.expertise.map((item) => (
+                <li class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 font-mono text-xs text-[var(--color-ink)] shadow-[var(--shadow-chip)]">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section
+          aria-labelledby="topics-heading"
+          class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
+        >
+          <h2 id="topics-heading" class="text-lg tracking-[-0.01em]">Chủ đề chính</h2>
+          <ul class="mt-4 space-y-3 text-sm leading-6 text-[var(--color-muted)]">
+            {
+              author.topics.map((topic) => (
+                <li class="flex items-start gap-3">
+                  <span
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{topic}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

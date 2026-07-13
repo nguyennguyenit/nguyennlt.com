@@ -75,7 +75,7 @@ test('pillar, project, and legal surfaces use the shared sans and card system', 
     .evaluate((element) => getComputedStyle(element).fontFamily);
   await expect(page.locator('[data-pillar-hero] p').first()).toHaveCSS('font-family', bodyFont);
 
-  await page.goto('/projects');
+  await page.goto('/');
   const project = page.locator('[data-project-card]').first();
   await expect(project).toHaveCSS('background-color', await resolveColor(page, '--color-card'));
   await expect(project.locator('p')).toHaveCSS('font-family', bodyFont);
@@ -85,7 +85,7 @@ test('pillar, project, and legal surfaces use the shared sans and card system', 
 });
 
 test('representative inner cards remain legible in settled dark mode', async ({ page }) => {
-  await page.goto('/projects');
+  await page.goto('/');
   await page.getByLabel('Toggle theme').filter({ visible: true }).click();
   const project = page.locator('[data-project-card]').first();
   await expect
