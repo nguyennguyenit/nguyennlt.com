@@ -31,6 +31,22 @@ test.describe('Pagefind search', () => {
     );
   });
 
+  test('does not expose removed profile or legacy-project pages', async ({ page }) => {
+    await page.goto('/');
+    await getHeaderTrigger(page).click();
+    await page.locator('#search-input').fill('guvadental.com');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'empty');
+    await expect(page.locator('#search-results a')).toHaveCount(0);
+
+    await page.locator('#search-input').fill('Nguyễn Lê Thái Nguyên');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    const hrefs = await page
+      .locator('#search-results a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs).not.toContain('/about/');
+    expect(hrefs).not.toContain('/projects/');
+  });
+
   test('renders hostile fields as text and rejects cross-origin URLs', async ({ page }) => {
     await page.route('**/pagefind/pagefind.js', (route) =>
       route.fulfill({

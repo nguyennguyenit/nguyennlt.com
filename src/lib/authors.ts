@@ -17,6 +17,7 @@ export const authorSchema = z.object({
   introduction: z.string().trim().min(1),
   expertise: z.array(z.string().trim().min(1)).min(1),
   topics: z.array(z.string().trim().min(1)).min(1),
+  highlights: z.array(z.string().trim().min(1)).min(1),
   avatar: mediaSchema.optional(),
   social: z.array(socialLinkSchema),
 });
@@ -33,6 +34,10 @@ const AUTHORS: Record<string, Author> = {
       'Tôi viết về giao điểm giữa AI, SEO và Digital Marketing — tập trung vào ROI thực tế cho team nhỏ và freelancer Việt Nam.',
     expertise: ['AI', 'SEO', 'Digital Marketing'],
     topics: ['AI cho marketing', 'Technical SEO', 'Digital marketing cho SME'],
+    highlights: [
+      'Tư vấn và triển khai SEO cho website nha khoa, giáo dục và du lịch.',
+      'Xây dựng hệ thống nội dung và quy trình Obsidian để duy trì 1–2 bài mỗi tuần.',
+    ],
     avatar: {
       src: '/images/profile/nguyen-nlt.webp',
       alt: 'Chân dung Nguyễn Lê Thái Nguyên',

@@ -8,14 +8,12 @@ const httpsUrlSchema = z.url().refine((url) => new URL(url).protocol === 'https:
   message: 'Project URLs must use HTTPS',
 });
 
-export const projectSchema = z.object({
+const projectSchema = z.object({
   name: z.string().trim().min(1),
   url: httpsUrlSchema,
   description: z.string().trim().min(1),
   tags: z.array(z.string().trim().min(1)).default([]),
 });
-
-export type Project = z.infer<typeof projectSchema>;
 
 export const featuredProjectSchema = projectSchema.extend({
   tags: z.array(z.string().trim().min(1)).min(1),
@@ -29,12 +27,6 @@ function loadYamlList(filePath: string): unknown[] {
   const parsed = yaml.load(raw);
   if (!Array.isArray(parsed)) throw new Error(`${path.basename(filePath)} must be a list`);
   return parsed;
-}
-
-export function loadProjects(
-  filePath = path.resolve(process.cwd(), 'src/content/pages/projects.yaml'),
-): Project[] {
-  return loadYamlList(filePath).map((project) => projectSchema.parse(project));
 }
 
 export function loadFeaturedProjects(

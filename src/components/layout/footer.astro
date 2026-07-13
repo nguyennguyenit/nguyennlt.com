@@ -1,17 +1,16 @@
 ---
+import { getAuthor } from '../../lib/authors';
+
 const year = new Date().getFullYear();
+const author = getAuthor('Nguyễn NLT');
 const footerLinks = [
   { href: '/rss.xml', label: 'RSS' },
-  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
   { href: '/disclosure', label: 'Disclosure' },
 ];
-const socials = [
-  { href: 'https://github.com/nguyennguyenit', label: 'GitHub' },
-  { href: 'https://linkedin.com/in/nguyennlt', label: 'LinkedIn' },
-];
+const socials = author.social;
 ---
 
 <footer class="border-t border-[var(--color-border)] bg-[var(--color-bg)]">

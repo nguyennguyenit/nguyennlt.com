@@ -45,15 +45,16 @@ for (const [width, profileColumns, projectColumns] of [
 
       for (const image of await page.locator('[data-project-card] img').all()) {
         await expect(image).toHaveCSS('object-fit', 'contain');
-        expect(
-          await image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-        ).toBeGreaterThan(0);
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+          .toBeGreaterThan(0);
       }
     });
   }
 }
 
-for (const route of ['/ai/sample-ai-trends-2026', '/ai', '/projects', '/about', '/privacy']) {
+for (const route of ['/ai/sample-ai-trends-2026', '/ai', '/contact', '/privacy']) {
   for (const width of [320, 768, 1280]) {
     for (const theme of ['light', 'dark'] as const) {
       test(`${route} has no horizontal overflow at ${width}px in ${theme}`, async ({ page }) => {

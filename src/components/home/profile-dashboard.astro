@@ -86,6 +86,15 @@ const { author } = Astro.props;
         <p class="mt-4 max-w-[68ch] text-base leading-7 text-[var(--color-muted)]">
           {author.introduction}
         </p>
+        <ul class="mt-5 grid gap-3 text-sm leading-6 text-[var(--color-muted)] sm:grid-cols-2">
+          {
+            author.highlights.map((highlight) => (
+              <li class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                {highlight}
+              </li>
+            ))
+          }
+        </ul>
       </section>
 
       <div class="grid min-w-0 gap-6 md:grid-cols-2">

@@ -32,7 +32,9 @@ Core palette:
 ## Geometry and composition
 
 - Shared shell: `--container-shell`, 1240px.
-- Homepage hero: `--container-hero`, 720px; search: `--container-search`, 560px.
+- Homepage profile: one column through 768px, then a 360px portrait card plus a flexible dashboard from 1024px.
+- Featured projects: one column through 768px and two columns from 1024px; project media uses a contained 240px frame.
+- New profile/project panels use `--radius-panel`; tile, search, and chip depth use their semantic shadow tokens in both themes.
 - Header: `--header-height`, 56px, sticky and translucent.
 - Homepage grid: one column at 320px, two from 768px, three from 1280px.
 - Article headings reserve space for the sticky header. Reading progress sits at the header's lower edge; sticky article navigation uses the same height contract.
@@ -50,7 +52,9 @@ Core palette:
 
 ## Content and integration boundaries
 
-- Do not change routes, content schema, SEO/schema builders, Pagefind indexing, newsletter backend, deployment, or OG generation as part of styling work.
+- The homepage is the canonical profile and portfolio surface. `/about` and `/projects` are retired Astro routes with permanent Cloudflare Pages redirects to `/`.
+- Profile/project components consume typed author and featured-project records. Do not duplicate identity, social URLs, project URLs, or media metadata in markup.
+- Keep Pagefind indexing, newsletter backend, deployment, and OG generation unchanged unless a scoped feature explicitly updates their contracts.
 - Newsletter field names, `data-*` hooks, live status, Turnstile, and worker request behavior are public integration contracts.
 - The current three blog posts are demo fixtures. Do not fabricate more posts to fill the visual grid; real editorial content is a separate launch prerequisite.
 
@@ -66,4 +70,4 @@ pnpm build
 pnpm test:e2e
 ```
 
-Also inspect representative home, pillar, article, project, about, and legal surfaces at 320px, 768px, and 1280px in light and dark. Verify keyboard flow, visible focus, no horizontal overflow, article measure, sticky-header offsets, and reduced-motion behavior.
+Also inspect representative home, pillar, article, contact, and legal surfaces at 320px, 768px, and 1280px in light and dark. Verify keyboard flow, visible focus, no horizontal overflow, contained project media, article measure, sticky-header offsets, and reduced-motion behavior.

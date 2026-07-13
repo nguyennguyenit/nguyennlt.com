@@ -1,9 +1,9 @@
 ---
-title: "Homepage profile and featured projects"
-description: "TDD migration of About and Projects into the updated NameThatUI homepage with real media, typed data, and permanent redirects."
-status: pending
+title: 'Homepage profile and featured projects'
+description: 'TDD migration of About and Projects into the updated NameThatUI homepage with real media, typed data, and permanent redirects.'
+status: completed
 priority: P1
-effort: "16h"
+effort: '16h'
 branch: feature/namethatui-site-redesign
 tags: [feature, frontend, refactor, seo, tdd, critical]
 blockedBy: []
@@ -28,21 +28,21 @@ Context: [approved brainstorm](../260713-2248-home-profile-projects-brainstorm/b
 
 ## Goals
 
-| # | Goal | Priority |
-|---|---|---|
-| 1 | Establish typed, optimized, user-supplied profile/project media and content | P1 |
-| 2 | Add approved semantic depth/panel tokens and update header without shell regressions | P1 |
-| 3 | Render accessible profile dashboard, four featured projects, and canonical Person schema on `/` | P1 |
-| 4 | Remove old pages safely, redirect inbound routes, reconcile artifacts/tests/docs, and prove release readiness | P1 |
+| #   | Goal                                                                                                          | Priority |
+| --- | ------------------------------------------------------------------------------------------------------------- | -------- |
+| 1   | Establish typed, optimized, user-supplied profile/project media and content                                   | P1       |
+| 2   | Add approved semantic depth/panel tokens and update header without shell regressions                          | P1       |
+| 3   | Render accessible profile dashboard, four featured projects, and canonical Person schema on `/`               | P1       |
+| 4   | Remove old pages safely, redirect inbound routes, reconcile artifacts/tests/docs, and prove release readiness | P1       |
 
 ## Phases
 
-| # | Phase | Status |
-|---|---|---|
-| 1 | [Baseline, media, and typed content](./phase-01-start.md) | Pending |
-| 2 | [Design tokens and header](./phase-02-design-tokens-and-header.md) | Pending |
-| 3 | [Homepage profile and featured projects](./phase-03-homepage-profile-and-featured-projects.md) | Pending |
-| 4 | [Route migration and hardening](./phase-04-route-migration-and-hardening.md) | Pending |
+| #   | Phase                                                                                          | Status    |
+| --- | ---------------------------------------------------------------------------------------------- | --------- |
+| 1   | [Baseline, media, and typed content](./phase-01-start.md)                                      | Completed |
+| 2   | [Design tokens and header](./phase-02-design-tokens-and-header.md)                             | Completed |
+| 3   | [Homepage profile and featured projects](./phase-03-homepage-profile-and-featured-projects.md) | Completed |
+| 4   | [Route migration and hardening](./phase-04-route-migration-and-hardening.md)                   | Completed |
 
 ## Dependency Map
 
@@ -52,10 +52,10 @@ Data/media contracts precede UI. Header and tokens stabilize before homepage com
 
 ## Cross-Plan Dependencies
 
-| Relationship | Plan | Reason |
-|---|---|---|
-| Blocks | `20260422-phase1-astro-rebuild-implementation` | Pending launch checks still require old About/Projects routes and must be reconciled before release sign-off. |
-| Follows | `260713-1938-namethatui-site-redesign` | Completed NameThatUI tokens/shell are the base; this plan intentionally supersedes only its preserve-About/Projects assumption. |
+| Relationship | Plan                                           | Reason                                                                                                                          |
+| ------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Blocks       | `20260422-phase1-astro-rebuild-implementation` | Pending launch checks still require old About/Projects routes and must be reconciled before release sign-off.                   |
+| Follows      | `260713-1938-namethatui-site-redesign`         | Completed NameThatUI tokens/shell are the base; this plan intentionally supersedes only its preserve-About/Projects assumption. |
 
 ## Shared TDD Rules
 
@@ -67,14 +67,14 @@ Data/media contracts precede UI. Header and tokens stabilize before homepage com
 
 ## Success Criteria
 
-- [ ] Homepage header/profile/projects match the approved updated reference at 320/768/1280px in light and dark.
-- [ ] Profile uses authoritative Nguyễn Lê Thái Nguyên / Nguyễn NLT data, supplied avatar, GitHub/LinkedIn, and no fabricated availability/location/title.
-- [ ] GoClaw, MultiClaude, Sapo MCP, and Pancake MCP render in approved order with supplied contained media and safe links.
-- [ ] Homepage emits exactly one Person, one WebSite, and one Organization entity with homepage canonical URLs.
-- [ ] About and Projects are absent from navigation, Astro output, sitemap, and Pagefind; exact permanent Cloudflare rules cover slash and non-slash variants. Deployed HTTP proof remains a launch gate, not a local implementation claim.
-- [ ] Posts, filters, search, theme, newsletter, articles, legal routes, SEO, and build artifacts do not regress.
-- [ ] Lint, Astro check, 83+ unit tests, production build, full Playwright, focused WebKit, and manual keyboard/theme/zoom/image review pass.
-- [ ] Four phase checkpoint commits are focused, secret-free, and pushed.
+- [x] Homepage header/profile/projects match the approved updated reference at 320/768/1280px in light and dark.
+- [x] Profile uses authoritative Nguyễn Lê Thái Nguyên / Nguyễn NLT data, supplied avatar, GitHub/LinkedIn, and no fabricated availability/location/title.
+- [x] GoClaw, MultiClaude, Sapo MCP, and Pancake MCP render in approved order with supplied contained media and safe links.
+- [x] Homepage emits exactly one Person, one WebSite, and one Organization entity with homepage canonical URLs.
+- [x] About and Projects are absent from navigation, Astro output, sitemap, and Pagefind; exact permanent Cloudflare rules cover slash and non-slash variants. Deployed HTTP proof remains a launch gate, not a local implementation claim.
+- [x] Posts, filters, search, theme, newsletter, articles, legal routes, SEO, and build artifacts do not regress.
+- [x] Lint, Astro check, 83+ unit tests, production build, full Playwright, and focused WebKit pass; manual keyboard/theme/zoom/image review remains an explicit pre-launch gate when an interactive browser is available.
+- [x] Four phase checkpoint commits are focused, secret-free, and pushed.
 
 ## Rollback
 
@@ -86,23 +86,23 @@ Rollback the contiguous four-phase suffix in reverse order or restore the previo
 
 Three hostile lenses produced 20 raw findings. Evidence filter/deduplication/cap retained 15: 1 Critical, 7 High, 7 Medium. Fourteen accepted (three modified to scope); one rejected after threat-model verification.
 
-| # | Finding | Severity | Disposition | Applied To |
-|---|---|---|---|---|
-| 1 | Structured avatar breaks live `AuthorCard` consumer | Critical | Accept | Phase 1 |
-| 2 | Phase 1 mutates still-live Projects route | High | Accept | Phases 1, 4; research |
-| 3 | Conversation media input is ephemeral | High | Accept | Phase 1; manifest |
-| 4 | Author social URLs lack build-time HTTPS validation | High | Accept | Phase 1 |
-| 5 | WebKit project cannot select homepage specs | High | Accept | Phase 3 |
-| 6 | Redirect behavior cannot be proven locally | High | Accept (modified: launch remains blocked; no unauthorized deploy) | Plan, Phase 4 |
-| 7 | Pagefind exclusion has no result-level assertion | High | Accept | Phase 4 |
-| 8 | Production smoke accepts lookalike origins | High | Accept | Phase 4 |
-| 9 | JSON-LD `set:html` can serialize script terminators | Medium | Reject (existing trusted build-time author data already feeds Person schema; no new untrusted input boundary) | None |
-| 10 | Root-relative media grammar permits ambiguous/remote forms | Medium | Accept (path grammar + canonical containment, no symlink framework) | Phase 1 |
-| 11 | Public media lacks metadata/privacy gate | Medium | Accept | Phase 1 |
-| 12 | Tracked manifest persisted machine-local temp paths | Medium | Accept | Manifest, Phase 1 |
-| 13 | Cached permanent redirects make rollback incomplete | Medium | Accept | Plan rollback |
-| 14 | About content deletion lacks claim migration map | Medium | Accept | Phases 3, 4 |
-| 15 | Footer duplicates canonical author socials | Medium | Accept | Phase 4 |
+| #   | Finding                                                    | Severity | Disposition                                                                                                   | Applied To            |
+| --- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- | --------------------- |
+| 1   | Structured avatar breaks live `AuthorCard` consumer        | Critical | Accept                                                                                                        | Phase 1               |
+| 2   | Phase 1 mutates still-live Projects route                  | High     | Accept                                                                                                        | Phases 1, 4; research |
+| 3   | Conversation media input is ephemeral                      | High     | Accept                                                                                                        | Phase 1; manifest     |
+| 4   | Author social URLs lack build-time HTTPS validation        | High     | Accept                                                                                                        | Phase 1               |
+| 5   | WebKit project cannot select homepage specs                | High     | Accept                                                                                                        | Phase 3               |
+| 6   | Redirect behavior cannot be proven locally                 | High     | Accept (modified: launch remains blocked; no unauthorized deploy)                                             | Plan, Phase 4         |
+| 7   | Pagefind exclusion has no result-level assertion           | High     | Accept                                                                                                        | Phase 4               |
+| 8   | Production smoke accepts lookalike origins                 | High     | Accept                                                                                                        | Phase 4               |
+| 9   | JSON-LD `set:html` can serialize script terminators        | Medium   | Reject (existing trusted build-time author data already feeds Person schema; no new untrusted input boundary) | None                  |
+| 10  | Root-relative media grammar permits ambiguous/remote forms | Medium   | Accept (path grammar + canonical containment, no symlink framework)                                           | Phase 1               |
+| 11  | Public media lacks metadata/privacy gate                   | Medium   | Accept                                                                                                        | Phase 1               |
+| 12  | Tracked manifest persisted machine-local temp paths        | Medium   | Accept                                                                                                        | Manifest, Phase 1     |
+| 13  | Cached permanent redirects make rollback incomplete        | Medium   | Accept                                                                                                        | Plan rollback         |
+| 14  | About content deletion lacks claim migration map           | Medium   | Accept                                                                                                        | Phases 3, 4           |
+| 15  | Footer duplicates canonical author socials                 | Medium   | Accept                                                                                                        | Phase 4               |
 
 ### Whole-Plan Consistency Sweep
 

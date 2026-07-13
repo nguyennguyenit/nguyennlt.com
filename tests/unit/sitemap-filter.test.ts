@@ -29,7 +29,7 @@ describe('sitemapSerialize', () => {
   });
 
   it('assigns 0.6 to other pages', () => {
-    const out = sitemapSerialize({ url: 'https://x/about' });
+    const out = sitemapSerialize({ url: 'https://x/contact' });
     expect(out.priority).toBe(0.6);
     expect(out.changefreq).toBe('yearly');
   });

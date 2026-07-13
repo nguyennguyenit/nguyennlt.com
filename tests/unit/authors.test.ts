@@ -11,6 +11,10 @@ describe('author profile', () => {
     expect(author.introduction).toBeTruthy();
     expect(author.expertise).toEqual(['AI', 'SEO', 'Digital Marketing']);
     expect(author.topics.length).toBeGreaterThan(0);
+    expect(author.highlights).toEqual([
+      'Tư vấn và triển khai SEO cho website nha khoa, giáo dục và du lịch.',
+      'Xây dựng hệ thống nội dung và quy trình Obsidian để duy trì 1–2 bài mỗi tuần.',
+    ]);
   });
 
   it('uses the supplied portrait with intrinsic metadata', () => {
