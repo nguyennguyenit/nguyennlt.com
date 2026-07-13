@@ -7,7 +7,7 @@ effort: "~72h (10 phases, incl. 20% buffer)"
 branch: main
 tags: [astro, tailwind-v4, seo, cloudflare-pages, tdd, vietnamese]
 created: 2026-04-22
-blockedBy: [260713-1938-namethatui-site-redesign]
+blockedBy: [260713-1938-namethatui-site-redesign, 260713-2250-homepage-profile-and-featured-projects]
 blocks: []
 ---
 
@@ -20,6 +20,7 @@ Rebuild `nguyennlt.com` from WordPress (no posts) to Astro 5 static on Cloudflar
 - Brainstorm: `plans/20260422-brainstorm-nguyennlt-astro-rebuild/brainstorm-report.md`
 - Research: `plans/20260422-brainstorm-nguyennlt-astro-rebuild/research/{astro-tailwind-setup,seo-ai-search-setup,integrations-setup}.md`
 - Visual direction superseded by `plans/260713-1938-namethatui-site-redesign`: browser UI is light-first blue + sans/mono with complete dark mode. Phase 10 launch gates must run against that final build.
+- Profile/portfolio route contract is being superseded by `plans/260713-2250-homepage-profile-and-featured-projects`: homepage becomes canonical, while `/about` and `/projects` permanently redirect to `/`. Phase 8/10 route and QA claims must be reconciled before launch.
 - Current `sample-*` posts are demo-only. Replace or explicitly retire them before Phase 10 production deployment; redesign may use them for feature-branch rendering/tests.
 
 ## Conventions (must respect)
