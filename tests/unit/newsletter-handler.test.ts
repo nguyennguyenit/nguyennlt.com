@@ -20,9 +20,7 @@ describe('handleSubscribe', () => {
   it('OPTIONS returns 204 with CORS headers', async () => {
     const res = await handleSubscribe(mkRequest(null, 'OPTIONS'), baseDeps());
     expect(res.status).toBe(204);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe(
-      'https://nguyennlt.com',
-    );
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://nguyennlt.com');
     expect(res.headers.get('Access-Control-Allow-Methods')).toContain('POST');
   });
 
@@ -42,9 +40,20 @@ describe('handleSubscribe', () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);
-    expect(fetcher).toHaveBeenCalled();
-    const url = (fetcher as unknown as { mock: { calls: unknown[][] } }).mock.calls[0]![0];
-    expect(String(url)).toContain('/forms/51a076c173/subscribe');
+    expect(fetcher).toHaveBeenCalledOnce();
+    const [url, init] = (
+      fetcher as unknown as {
+        mock: { calls: Array<[string | URL | Request, RequestInit]> };
+      }
+    ).mock.calls[0]!;
+    expect(String(url)).toBe('https://api.kit.com/v4/subscribers');
+    expect(init.method).toBe('POST');
+    const headers = new Headers(init.headers);
+    expect(headers.get('Content-Type')).toBe('application/json');
+    expect(headers.get('X-Kit-Api-Key')).toBe('kit_test');
+    expect(JSON.parse(String(init.body))).toEqual({
+      email_address: 'test@example.com',
+    });
   });
 
   it('honeypot filled → silent success, kit NOT called', async () => {
@@ -60,10 +69,7 @@ describe('handleSubscribe', () => {
   });
 
   it('invalid email → 400', async () => {
-    const res = await handleSubscribe(
-      mkRequest({ email: 'not-an-email' }),
-      baseDeps(),
-    );
+    const res = await handleSubscribe(mkRequest({ email: 'not-an-email' }), baseDeps());
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.reason).toBe('invalid_email');
@@ -80,17 +86,15 @@ describe('handleSubscribe', () => {
   });
 
   it('prod mode + turnstile failure → 400', async () => {
-    const fetcher = vi.fn(
-      async (url: string | URL | Request) => {
-        if (String(url).includes('siteverify')) {
-          return new Response(JSON.stringify({ success: false }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
-        }
-        return new Response('{}', { status: 201 });
-      },
-    ) as unknown as typeof fetch;
+    const fetcher = vi.fn(async (url: string | URL | Request) => {
+      if (String(url).includes('siteverify')) {
+        return new Response(JSON.stringify({ success: false }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      return new Response('{}', { status: 201 });
+    }) as unknown as typeof fetch;
     const res = await handleSubscribe(
       mkRequest({ email: 'a@b.com', token: 'bad' }),
       baseDeps({ skipTurnstile: false, fetcher }),
@@ -132,8 +136,6 @@ describe('handleSubscribe', () => {
       mkRequest({ email: 'a@b.com' }),
       baseDeps({ fetcher: fetcher as unknown as typeof fetch }),
     );
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe(
-      'https://nguyennlt.com',
-    );
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://nguyennlt.com');
   });
 });
