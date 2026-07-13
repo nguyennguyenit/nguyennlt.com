@@ -17,8 +17,7 @@ const workerUrl = import.meta.env.PUBLIC_NEWSLETTER_WORKER_URL ?? '';
 const isDev = import.meta.env.DEV;
 
 const wrapperClass = {
-  hero:
-    'rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6',
+  hero: '-mx-4 rounded-none border-y border-[var(--color-border)] bg-[var(--color-surface)] p-2 sm:mx-0 sm:rounded-[var(--radius-md)] sm:border sm:p-6',
   sidebar:
     'rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4',
   footer: 'py-2',
@@ -30,7 +29,7 @@ const wrapperClass = {
   <p class="mt-1 font-serif text-sm text-[var(--color-muted)]">{description}</p>
 
   <form
-    class="mt-4 flex flex-col gap-3"
+    class="mt-4 flex min-w-0 flex-col gap-3"
     data-newsletter-form
     data-worker-url={workerUrl}
     data-skip-turnstile={isDev ? 'true' : 'false'}
@@ -70,7 +69,8 @@ const wrapperClass = {
       data-newsletter-status
       class="font-mono text-xs text-[var(--color-muted)]"
       aria-live="polite"
-    ></p>
+    >
+    </p>
   </form>
 </div>
 
@@ -100,8 +100,7 @@ const wrapperClass = {
       }
 
       if (!workerUrl) {
-        status.textContent =
-          'Dev mode: chưa cấu hình PUBLIC_NEWSLETTER_WORKER_URL.';
+        status.textContent = 'Dev mode: chưa cấu hình PUBLIC_NEWSLETTER_WORKER_URL.';
         return;
       }
 

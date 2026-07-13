@@ -7,7 +7,7 @@ interface Props {
 const { href, class: cls = '' } = Astro.props;
 
 const base =
-  'block rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]';
+  'block rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 transition-colors duration-[var(--duration-control)] hover:border-[var(--color-hover-border)]';
 const classes = `${base} ${cls}`.trim();
 ---
 

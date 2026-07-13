@@ -10,7 +10,7 @@ interface Props {
 const { variant = 'primary', size = 'md', href, type = 'button', class: cls = '' } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center rounded-[var(--radius-sm)] font-medium transition-colors focus-visible:outline-2';
+  'inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] font-medium transition-colors duration-[var(--duration-control)] active:scale-[0.98]';
 const sizes = {
   sm: 'px-3 py-1.5 text-sm',
   md: 'px-4 py-2 text-base',

@@ -1,29 +1,114 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Pagefind Vietnamese tokenization', () => {
-  test('query with diacritics returns AI post', async ({ page }) => {
+test.describe('Pagefind search', () => {
+  test('opens idempotently and restores focus to the actual opener', async ({ page }) => {
     await page.goto('/');
-    await page.getByLabel('Tìm kiếm').first().click();
-    await page.getByPlaceholder(/Tìm kiếm/i).fill('Xu hướng');
-    await page.waitForTimeout(500);
-    const results = page.locator('#search-results a');
-    await expect(results.first()).toBeVisible();
-    await expect(results.first()).toHaveAttribute('href', /sample-ai-trends-2026/);
+    const trigger = page.locator('[data-search-trigger]:visible');
+    await trigger.click();
+    await expect(page.locator('#search-input')).toBeFocused();
+    await trigger.evaluate((element) => (element as HTMLButtonElement).click());
+    await page.keyboard.press('ControlOrMeta+k');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(page.locator('#search-input')).toBeFocused();
   });
 
-  test('query with partial match returns result', async ({ page }) => {
+  test('queries Vietnamese content without fixed waits', async ({ page }) => {
     await page.goto('/');
-    await page.getByLabel('Tìm kiếm').first().click();
-    await page.getByPlaceholder(/Tìm kiếm/i).fill('Technical');
-    await page.waitForTimeout(500);
-    const results = page.locator('#search-results a');
-    await expect(results.first()).toBeVisible();
+    await page.locator('[data-search-trigger]:visible').click();
+    await page.locator('#search-input').fill('Xu hướng');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    await expect(page.locator('#search-results a').first()).toHaveAttribute(
+      'href',
+      /sample-ai-trends-2026/,
+    );
   });
 
-  test('empty query shows placeholder', async ({ page }) => {
+  test('renders hostile fields as text and rejects cross-origin URLs', async ({ page }) => {
+    await page.route('**/pagefind/pagefind.js', (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        body: `
+          export async function options() {}
+          export async function search() {
+            return { results: [
+              { data: async () => ({
+                url: '/safe',
+                meta: { title: '<img src=x onerror=alert(1)>' },
+                excerpt: '<script>globalThis.pwned=true</script>'
+              }) },
+              { data: async () => ({
+                url: 'https://evil.example/x',
+                meta: { title: 'cross origin' },
+                excerpt: 'must be rejected'
+              }) },
+              { data: async () => ({
+                meta: { title: 'missing URL' },
+                excerpt: 'must be rejected'
+              }) }
+            ] };
+          }
+        `,
+      }),
+    );
     await page.goto('/');
-    await page.getByLabel('Tìm kiếm').first().click();
+    await page.locator('[data-search-trigger]:visible').click();
+    await page.locator('#search-input').fill('hostile');
     const results = page.locator('#search-results');
-    await expect(results).toContainText(/Gõ để tìm/);
+    await expect(results).toHaveAttribute('data-search-state', 'ready');
+    await expect(results.locator('a')).toHaveCount(1);
+    await expect(results.locator('a')).toHaveAttribute('href', '/safe');
+    await expect(results).toContainText('<img src=x onerror=alert(1)>');
+    await expect(results).toContainText('<script>globalThis.pwned=true</script>');
+    await expect(results.locator('img, script')).toHaveCount(0);
+    await expect(results).not.toContainText('cross origin');
+    await expect(results).not.toContainText('missing URL');
+    expect(await page.evaluate(() => (globalThis as { pwned?: boolean }).pwned)).not.toBe(true);
+  });
+
+  test('reports load errors and resets state when closed', async ({ page }) => {
+    await page.route('**/pagefind/pagefind.js', (route) => route.abort('failed'));
+    await page.goto('/');
+    const trigger = page.locator('[data-search-trigger]:visible');
+    await trigger.click();
+    await page.locator('#search-input').fill('failure');
+    const results = page.locator('#search-results');
+    await expect(results).toHaveAttribute('data-search-state', 'error');
+    await expect(results).toContainText('Không tải được');
+    await page.getByLabel('Đóng tìm kiếm').click();
+    await expect(page.locator('#search-dialog')).not.toHaveAttribute('open', '');
+    await trigger.click();
+    await expect(results).toHaveAttribute('data-search-state', 'idle');
+  });
+
+  test('prevents a stale query from replacing the latest result', async ({ page }) => {
+    await page.route('**/pagefind/pagefind.js', (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        body: `
+          export async function options() {}
+          const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+          export async function search(query) {
+            if (query === 'slow') await wait(400);
+            return { results: [{ data: async () => ({
+              url: '/' + query,
+              meta: { title: query },
+              excerpt: query
+            }) }] };
+          }
+        `,
+      }),
+    );
+    await page.goto('/');
+    await page.locator('[data-search-trigger]:visible').click();
+    const input = page.locator('#search-input');
+    await input.fill('slow');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'loading');
+    await input.fill('fast');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    await expect(page.locator('#search-results')).toContainText('fast');
+    await expect(page.locator('#search-results')).not.toContainText('slow');
   });
 });

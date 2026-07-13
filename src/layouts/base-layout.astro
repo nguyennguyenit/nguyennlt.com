@@ -31,8 +31,14 @@ const { seo, lang = 'vi' } = Astro.props;
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col bg-[var(--color-bg)] text-[var(--color-ink)]">
+    <a
+      href="#main-content"
+      class="fixed left-3 top-3 z-50 -translate-y-20 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-3 font-sans text-sm font-bold text-white transition-transform focus:translate-y-0"
+    >
+      Bỏ qua điều hướng
+    </a>
     <Header />
-    <main class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
     <Footer />

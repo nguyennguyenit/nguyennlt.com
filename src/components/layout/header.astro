@@ -13,51 +13,97 @@ const nav = [
 ];
 ---
 
-<header class="border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-  <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
-    <a href="/" class="font-sans text-lg font-semibold tracking-tight text-[var(--color-ink)]">
-      nguyennlt
+<header
+  class="sticky top-0 z-30 h-[var(--header-height)] border-b border-[var(--color-border)] bg-[var(--color-header)] backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full max-w-[var(--container-shell)] items-center gap-2 px-3 sm:px-6">
+    <a
+      href="/"
+      class="mr-auto inline-flex min-h-11 items-center gap-2 font-sans font-bold tracking-tight text-[var(--color-ink)]"
+    >
+      <span>nguyennlt</span>
+      <span
+        class="rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2 py-0.5 font-mono text-[10px] font-normal uppercase tracking-[0.08em] text-[var(--color-muted)]"
+      >
+        blog
+      </span>
     </a>
 
-    <details class="relative md:hidden">
-      <summary class="cursor-pointer list-none rounded border border-[var(--color-border)] px-3 py-1 text-sm">
-        Menu
-      </summary>
-      <nav class="absolute right-0 mt-2 w-48 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-lg">
-        <ul class="space-y-1">
-          {nav.map(({ href, label }) => (
+    <nav aria-label="Điều hướng chính" class="hidden items-center gap-3 lg:flex">
+      <ul class="flex items-center gap-1 font-sans text-sm text-[var(--color-muted)]">
+        {
+          nav.map(({ href, label }) => (
             <li>
-              <a href={href} class="block rounded px-2 py-1 text-sm hover:bg-[var(--color-bg)]">
+              <a
+                href={href}
+                class="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3 transition-colors hover:bg-[var(--color-kbd)] hover:text-[var(--color-ink)]"
+              >
                 {label}
               </a>
             </li>
-          ))}
-        </ul>
-      </nav>
-    </details>
-
-    <nav class="hidden items-center gap-6 md:flex">
-      <ul class="flex items-center gap-5 font-sans text-sm text-[var(--color-muted)]">
-        {nav.map(({ href, label }) => (
-          <li>
-            <a
-              href={href}
-              class="transition-colors hover:text-[var(--color-ink)]"
-            >
-              {label}
-            </a>
-          </li>
-        ))}
+          ))
+        }
       </ul>
       <SearchTrigger />
       <ThemeToggle />
     </nav>
 
-    <div class="flex items-center gap-2 md:hidden">
+    <div class="flex items-center gap-1 lg:hidden">
       <SearchTrigger />
       <ThemeToggle />
+      <details data-mobile-menu class="relative">
+        <summary
+          class="inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-2 text-sm text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+        >
+          Menu
+        </summary>
+        <nav
+          aria-label="Điều hướng di động"
+          class="absolute right-0 top-[calc(100%+0.5rem)] w-56 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-2 shadow-[var(--shadow-dialog)]"
+        >
+          <ul>
+            {
+              nav.map(({ href, label }) => (
+                <li>
+                  <a
+                    href={href}
+                    class="flex min-h-11 items-center rounded-[var(--radius-sm)] px-3 text-sm text-[var(--color-muted)] transition-colors hover:bg-[var(--color-kbd)] hover:text-[var(--color-ink)]"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
 
 <SearchDialog />
+
+<script is:inline>
+  (() => {
+    if (window.__mobileMenuInit) return;
+    window.__mobileMenuInit = true;
+    const menu = document.querySelector('[data-mobile-menu]');
+    if (!(menu instanceof HTMLDetailsElement)) return;
+    const summary = menu.querySelector('summary');
+    const close = () => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (summary instanceof HTMLElement) summary.focus();
+    };
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a')) close();
+    });
+  })();
+</script>

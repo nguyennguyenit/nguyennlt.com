@@ -8,7 +8,7 @@ interface Props {
 const { href, external = false, class: cls = '' } = Astro.props;
 
 const base =
-  'text-[var(--color-accent)] underline decoration-[var(--color-accent)]/40 underline-offset-2 transition-colors hover:decoration-[var(--color-accent)]';
+  'rounded-[var(--radius-xs)] text-[var(--color-accent)] underline decoration-current/40 underline-offset-4 transition-colors duration-[var(--duration-control)] hover:decoration-current active:opacity-75';
 const classes = `${base} ${cls}`.trim();
 
 const rel = external ? 'noopener noreferrer' : undefined;

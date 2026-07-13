@@ -1,6 +1,5 @@
 ---
 const year = new Date().getFullYear();
-
 const footerLinks = [
   { href: '/rss.xml', label: 'RSS' },
   { href: '/about', label: 'About' },
@@ -9,7 +8,6 @@ const footerLinks = [
   { href: '/terms', label: 'Terms' },
   { href: '/disclosure', label: 'Disclosure' },
 ];
-
 const socials = [
   { href: 'https://github.com/nguyennguyenit', label: 'GitHub' },
   { href: 'https://linkedin.com/in/nguyennlt', label: 'LinkedIn' },
@@ -17,32 +15,41 @@ const socials = [
 ---
 
 <footer class="border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-  <div class="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 text-sm text-[var(--color-muted)] md:flex-row md:items-center md:justify-between">
-    <p class="font-mono">
-      © {year} nguyennlt.com
-    </p>
-    <ul class="flex flex-wrap gap-4">
-      {footerLinks.map(({ href, label }) => (
-        <li>
-          <a href={href} class="transition-colors hover:text-[var(--color-ink)]">
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
+  <div
+    class="mx-auto grid max-w-[var(--container-shell)] gap-6 px-4 py-10 text-sm text-[var(--color-muted)] sm:px-6 lg:grid-cols-[1fr_auto_auto] lg:items-center"
+  >
+    <p class="font-mono">© {year} nguyennlt.com</p>
+    <nav aria-label="Liên kết chân trang">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+        {
+          footerLinks.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="inline-flex min-h-11 items-center transition-colors hover:text-[var(--color-ink)]"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
     <ul class="flex gap-4">
-      {socials.map(({ href, label }) => (
-        <li>
-          <a
-            href={href}
-            rel="noopener me"
-            target="_blank"
-            class="transition-colors hover:text-[var(--color-ink)]"
-          >
-            {label}
-          </a>
-        </li>
-      ))}
+      {
+        socials.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              rel="noopener me"
+              target="_blank"
+              class="inline-flex min-h-11 items-center transition-colors hover:text-[var(--color-accent)]"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </footer>
