@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Pagefind search', () => {
+  const getHeaderTrigger = (page: import('@playwright/test').Page) =>
+    page
+      .getByRole('navigation', { name: 'Điều hướng chính' })
+      .locator('[data-search-trigger-variant="compact"]');
+
   test('opens idempotently and restores focus to the actual opener', async ({ page }) => {
     await page.goto('/');
-    const trigger = page.locator('[data-search-trigger]:visible');
+    const trigger = getHeaderTrigger(page);
     await trigger.click();
     await expect(page.locator('#search-input')).toBeFocused();
     await trigger.evaluate((element) => (element as HTMLButtonElement).click());
@@ -17,7 +22,7 @@ test.describe('Pagefind search', () => {
 
   test('queries Vietnamese content without fixed waits', async ({ page }) => {
     await page.goto('/');
-    await page.locator('[data-search-trigger]:visible').click();
+    await getHeaderTrigger(page).click();
     await page.locator('#search-input').fill('Xu hướng');
     await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
     await expect(page.locator('#search-results a').first()).toHaveAttribute(
@@ -54,7 +59,7 @@ test.describe('Pagefind search', () => {
       }),
     );
     await page.goto('/');
-    await page.locator('[data-search-trigger]:visible').click();
+    await getHeaderTrigger(page).click();
     await page.locator('#search-input').fill('hostile');
     const results = page.locator('#search-results');
     await expect(results).toHaveAttribute('data-search-state', 'ready');
@@ -71,7 +76,7 @@ test.describe('Pagefind search', () => {
   test('reports load errors and resets state when closed', async ({ page }) => {
     await page.route('**/pagefind/pagefind.js', (route) => route.abort('failed'));
     await page.goto('/');
-    const trigger = page.locator('[data-search-trigger]:visible');
+    const trigger = getHeaderTrigger(page);
     await trigger.click();
     await page.locator('#search-input').fill('failure');
     const results = page.locator('#search-results');
@@ -102,7 +107,7 @@ test.describe('Pagefind search', () => {
       }),
     );
     await page.goto('/');
-    await page.locator('[data-search-trigger]:visible').click();
+    await getHeaderTrigger(page).click();
     const input = page.locator('#search-input');
     await input.fill('slow');
     await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'loading');

@@ -6,9 +6,10 @@ import { postSlug } from '../../lib/posts';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
+  variant?: 'list' | 'tile';
 }
 
-const { entry } = Astro.props;
+const { entry, variant = 'list' } = Astro.props;
 const { title, description, pubDatetime, category, tags } = entry.data;
 const slug = postSlug(entry.id);
 const href = postUrl(category, slug);
@@ -17,29 +18,74 @@ const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
   month: 'short',
   day: 'numeric',
 });
+const categoryLabels = {
+  AI: 'AI',
+  SEO: 'SEO',
+  DigitalMarketing: 'Digital Marketing',
+} as const;
+const categoryLabel = categoryLabels[category];
+const gradients = {
+  AI: 'from-[var(--gradient-ai-from)] to-[var(--gradient-ai-to)]',
+  SEO: 'from-[var(--gradient-seo-from)] to-[var(--gradient-seo-to)]',
+  DigitalMarketing: 'from-[var(--gradient-marketing-from)] to-[var(--gradient-marketing-to)]',
+} as const;
 ---
 
-<article class="group rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]">
-  <div class="mb-3 flex items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
-    <a href={categoryUrl(category)} class="hover:text-[var(--color-ink)]">
-      {category}
-    </a>
-    <span>·</span>
-    <time datetime={pubDatetime.toISOString()}>{pubDisplay}</time>
-  </div>
-  <h3 class="font-sans text-xl font-semibold tracking-tight">
-    <a href={href} class="transition-colors group-hover:text-[var(--color-accent)]">
-      {title}
-    </a>
-  </h3>
-  <p class="mt-2 font-serif text-base text-[var(--color-muted)]">{description}</p>
-  {tags.length > 0 && (
-    <ul class="mt-4 flex flex-wrap gap-2">
-      {tags.slice(0, 3).map((t) => (
-        <li>
-          <Tag>#{t}</Tag>
-        </li>
-      ))}
-    </ul>
-  )}
-</article>
+{
+  variant === 'tile' ? (
+    <article
+      data-post-card
+      data-category={category}
+      class="group min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] transition-colors duration-[var(--duration-control)] hover:border-[var(--color-hover-border)]"
+    >
+      <div
+        aria-hidden="true"
+        class:list={[
+          'h-[var(--tile-height)] border-b border-[var(--color-border)] bg-gradient-to-br',
+          gradients[category],
+        ]}
+        style="background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 0), linear-gradient(135deg, var(--tw-gradient-from), var(--tw-gradient-to)); background-size: 16px 16px, auto;"
+      />
+      <div class="p-5">
+        <span class="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-muted)]">
+          {categoryLabel}
+        </span>
+        <h3 class="mt-4 text-xl tracking-tight">
+          <a
+            href={href}
+            class="rounded-[var(--radius-xs)] transition-colors group-hover:text-[var(--color-accent)]"
+          >
+            {title}
+          </a>
+        </h3>
+        <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{description}</p>
+        <p class="mt-4 font-mono text-xs text-[var(--color-muted)]">{href}</p>
+      </div>
+    </article>
+  ) : (
+    <article class="group rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 transition-colors hover:border-[var(--color-hover-border)]">
+      <div class="mb-3 flex items-center gap-3 font-mono text-xs text-[var(--color-muted)]">
+        <a href={categoryUrl(category)} class="hover:text-[var(--color-ink)]">
+          {categoryLabel}
+        </a>
+        <span>·</span>
+        <time datetime={pubDatetime.toISOString()}>{pubDisplay}</time>
+      </div>
+      <h3 class="text-xl tracking-tight">
+        <a href={href} class="transition-colors group-hover:text-[var(--color-accent)]">
+          {title}
+        </a>
+      </h3>
+      <p class="mt-2 text-base text-[var(--color-muted)]">{description}</p>
+      {tags.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {tags.slice(0, 3).map((tag) => (
+            <li>
+              <Tag>#{tag}</Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  )
+}

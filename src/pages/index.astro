@@ -1,43 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/base-layout.astro';
-import PostList from '../components/blog/post-list.astro';
+import HomePostGrid from '../components/home/home-post-grid.astro';
+import SearchTrigger from '../components/search/search-trigger.astro';
 import Schema from '../components/seo/schema.astro';
-import {
-  buildWebsiteSchema,
-  buildOrganizationSchema,
-} from '../lib/seo/schemas';
+import { buildWebsiteSchema, buildOrganizationSchema } from '../lib/seo/schemas';
 import { filterNonDraft, sortByDateDesc } from '../lib/posts';
 import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const siteName = 'nguyennlt.com';
 const description = 'AI, SEO và Digital Marketing cho thị trường Việt Nam.';
-
-const all = await getCollection('blog');
-const latest = sortByDateDesc(filterNonDraft(all)).slice(0, 5);
-
+const posts = sortByDateDesc(filterNonDraft(await getCollection('blog')));
 const websiteSchema = buildWebsiteSchema({
   name: siteName,
   url: `${site}/`,
   description,
   locale: 'vi-VN',
 });
-
 const orgSchema = buildOrganizationSchema({
   name: siteName,
   url: `${site}/`,
-  sameAs: [
-    'https://github.com/nguyennguyenit',
-    'https://linkedin.com/in/nguyennlt',
-  ],
+  sameAs: ['https://github.com/nguyennguyenit', 'https://linkedin.com/in/nguyennlt'],
 });
-
-const seo = {
-  title: siteName,
-  description,
-  url: `${site}/`,
-};
+const seo = { title: siteName, description, url: `${site}/` };
 ---
 
 <BaseLayout seo={seo}>
@@ -46,21 +32,30 @@ const seo = {
     <Schema data={orgSchema} />
   </Fragment>
 
-  <section class="mx-auto max-w-4xl px-4 py-16">
-    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
-      {siteName}
-    </h1>
-    <p class="mt-4 max-w-prose font-serif text-lg text-[var(--color-muted)]">
-      {description} Editorial minimal — content-first.
-    </p>
-
-    <div class="mt-8 max-w-lg" data-newsletter-slot>
-      <NewsletterSignup variant="hero" />
+  <section class="mx-auto max-w-[var(--container-shell)] px-4 py-16 sm:px-6 sm:py-24">
+    <div class="mx-auto max-w-[var(--container-hero)] text-center">
+      <h1 class="text-[clamp(2.75rem,7vw,3.5rem)] leading-[1.1] tracking-[-0.03em]">
+        Hôm nay đọc gì<span class="text-[var(--color-accent)]">?</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-[46ch] text-[17px] leading-[1.65] text-[var(--color-muted)]">
+        AI, SEO và Digital Marketing cho thị trường Việt Nam. Tôi viết về những gì tôi triển
+        khai thật — tập trung ROI, không hype.
+      </p>
+      <div class="mx-auto mt-9 max-w-[var(--container-search)] text-left">
+        <SearchTrigger variant="hero" />
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-4 py-8">
-    <h2 class="mb-6 font-sans text-2xl font-semibold">Bài mới nhất</h2>
-    <PostList posts={latest} empty="Chưa có bài nào." />
+  <div class="mx-auto max-w-[var(--container-shell)] px-4 pb-16 sm:px-6 sm:pb-24">
+    <HomePostGrid posts={posts} />
+  </div>
+
+  <section class="border-t border-[var(--color-border)]">
+    <div class="mx-auto max-w-[var(--container-shell)] px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-xl" data-newsletter-slot>
+        <NewsletterSignup variant="hero" />
+      </div>
+    </div>
   </section>
 </BaseLayout>

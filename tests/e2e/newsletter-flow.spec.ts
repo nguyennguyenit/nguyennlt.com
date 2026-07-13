@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('newsletter signup', () => {
   test('happy path: valid email → success message', async ({ page }) => {
-    await page.route('**/newsletter/subscribe', (route) =>
+    await page.route(/\/subscribe$/, (route) =>
       route.fulfill({
         status: 200,
         headers: {
@@ -25,7 +25,7 @@ test.describe('newsletter signup', () => {
   test('honeypot: fills hidden field → still shows success (silent bot handling)', async ({
     page,
   }) => {
-    await page.route('**/newsletter/subscribe', (route) =>
+    await page.route(/\/subscribe$/, (route) =>
       route.fulfill({
         status: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -47,7 +47,7 @@ test.describe('newsletter signup', () => {
   });
 
   test('network error → user-facing error message', async ({ page }) => {
-    await page.route('**/newsletter/subscribe', (route) => route.abort('failed'));
+    await page.route(/\/subscribe$/, (route) => route.abort('failed'));
     await page.goto('/newsletter');
     await page.getByPlaceholder(/email@/).fill('test@example.com');
     await page.getByRole('button', { name: /Đăng ký/ }).click();
