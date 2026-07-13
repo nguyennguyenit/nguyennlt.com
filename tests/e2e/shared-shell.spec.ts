@@ -1,18 +1,38 @@
 import { test, expect } from '@playwright/test';
 
-const navRoutes = ['/ai', '/seo', '/digital-marketing', '/projects', '/about', '/contact'];
+const navRoutes = ['/ai', '/seo', '/digital-marketing', '/contact'];
+
+const routeSequence = (page: import('@playwright/test').Page, label: string) =>
+  page
+    .locator(`nav[aria-label="${label}"] a`)
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
 
 test.describe('shared NameThatUI shell', () => {
   test('provides a sticky 56px header, routes, skip link, and footer contracts', async ({
     page,
   }) => {
     await page.goto('/');
-    const header = page.locator('header');
+    const header = page.getByRole('banner');
     await expect(header).toHaveCSS('position', 'sticky');
     expect(Math.round((await header.boundingBox())!.height)).toBe(56);
 
-    for (const href of navRoutes) {
-      await expect(header.locator(`a[href="${href}"]`).first()).toBeAttached();
+    expect(await routeSequence(page, 'Điều hướng chính')).toEqual(navRoutes);
+    expect(await routeSequence(page, 'Điều hướng di động')).toEqual(navRoutes);
+    await expect(header.locator('a[href="/about"], a[href="/projects"]')).toHaveCount(0);
+    await expect(header.getByRole('link', { name: 'nguyen nlt blog', exact: true })).toBeAttached();
+    const searchShadow = await header
+      .locator('[data-search-trigger-variant="compact"]:visible')
+      .evaluate((element) => getComputedStyle(element).boxShadow);
+    expect(searchShadow).toContain('rgba(0, 0, 0, 0.05) 0px 1px 3px 0px');
+    expect(searchShadow).toContain('rgba(0, 0, 0, 0.04) 0px 8px 24px 0px');
+
+    for (const link of await page
+      .getByRole('navigation', { name: 'Điều hướng chính' })
+      .getByRole('link')
+      .all()) {
+      const box = await link.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
     }
 
     await page.keyboard.press('Tab');
@@ -45,6 +65,15 @@ test.describe('shared NameThatUI shell', () => {
     const summary = disclosure.locator('summary');
     await summary.click();
     await expect(disclosure).toHaveAttribute('open', '');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    for (const link of await page
+      .getByRole('navigation', { name: 'Điều hướng di động' })
+      .getByRole('link')
+      .all()) {
+      const box = await link.boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
     await page.keyboard.press('Escape');
     await expect(disclosure).not.toHaveAttribute('open', '');
     await expect(summary).toBeFocused();

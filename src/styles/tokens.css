@@ -48,6 +48,7 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 14px;
+  --radius-panel: 20px;
   --radius-pill: 999px;
 
   --container-shell: 77.5rem;
@@ -61,6 +62,9 @@
   --duration-control: 120ms;
   --duration-theme: 200ms;
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --shadow-tile: 0 6px 20px rgb(0 0 0 / 6%);
+  --shadow-search: 0 1px 3px rgb(0 0 0 / 5%), 0 8px 24px rgb(0 0 0 / 4%);
+  --shadow-chip: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 12px rgb(0 0 0 / 5%);
   --shadow-dialog: 0 24px 64px rgb(17 17 17 / 16%);
 
   --breakpoint-sm: 40rem;
@@ -92,5 +96,8 @@ html.dark {
   --gradient-seo-to: #10211e;
   --gradient-marketing-from: #3b172b;
   --gradient-marketing-to: #25151d;
+  --shadow-tile: 0 6px 20px rgb(0 0 0 / 35%);
+  --shadow-search: 0 1px 3px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+  --shadow-chip: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
   --shadow-dialog: 0 24px 64px rgb(0 0 0 / 48%);
 }

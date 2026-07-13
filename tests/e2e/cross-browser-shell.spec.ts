@@ -20,4 +20,5 @@ test('dialog, disclosure, theme, and overflow shell contract', async ({ page }) 
   await details.locator('summary').click();
   await page.keyboard.press('Escape');
   await expect(details).not.toHaveAttribute('open', '');
+  await expect(details.locator('summary')).toBeFocused();
 });

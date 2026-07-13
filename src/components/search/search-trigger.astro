@@ -5,7 +5,7 @@ interface Props {
 
 const { variant = 'compact' } = Astro.props;
 const compact =
-  'min-h-11 min-w-11 gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 text-sm text-[var(--color-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-ink)]';
+  'min-h-11 min-w-11 gap-2 rounded-[var(--radius-pill)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 text-sm text-[var(--color-muted)] shadow-[var(--shadow-search)] hover:border-[var(--color-accent)] hover:text-[var(--color-ink)] lg:w-[13.125rem] lg:justify-between';
 const hero =
   'min-h-14 w-full justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 text-base text-[var(--color-muted)] hover:border-[var(--color-accent)]';
 ---
@@ -35,7 +35,7 @@ const hero =
       <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
     </svg>
     <span class:list={[variant === 'compact' && 'hidden sm:inline']}>
-      {variant === 'hero' ? 'Tìm trong thư viện bài viết' : 'Tìm'}
+      {variant === 'hero' ? 'Tìm trong thư viện bài viết' : 'Tìm bài viết…'}
     </span>
   </span>
   <kbd

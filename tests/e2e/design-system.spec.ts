@@ -127,13 +127,34 @@ test.describe('NameThatUI design foundation', () => {
     const tokens = await page.evaluate(() => {
       const style = getComputedStyle(document.documentElement);
       const read = (name: string) => style.getPropertyValue(name).trim();
+      const resolveShadow = (name: string) => {
+        const probe = document.createElement('span');
+        probe.style.boxShadow = `var(${name})`;
+        document.body.append(probe);
+        const value = getComputedStyle(probe).boxShadow;
+        probe.remove();
+        return value;
+      };
+      const resolveTransition = (
+        property: 'transitionDuration' | 'transitionTimingFunction',
+        name: string,
+      ) => {
+        const probe = document.createElement('span');
+        probe.style[property] = `var(${name})`;
+        document.body.append(probe);
+        const value = getComputedStyle(probe)[property];
+        probe.remove();
+        return value;
+      };
       return {
-        controlDuration: read('--duration-control'),
-        dialogShadow: read('--shadow-dialog'),
-        easing: read('--ease-out-quart'),
+        chipShadow: resolveShadow('--shadow-chip'),
+        controlDuration: resolveTransition('transitionDuration', '--duration-control'),
+        dialogShadow: resolveShadow('--shadow-dialog'),
+        easing: resolveTransition('transitionTimingFunction', '--ease-out-quart'),
         gridGap: read('--grid-gap'),
         headerHeight: read('--header-height'),
         heroWidth: read('--container-hero'),
+        panelRadius: read('--radius-panel'),
         pill: read('--radius-pill'),
         proseWidth: read('--container-prose'),
         radiusLarge: read('--radius-lg'),
@@ -142,20 +163,24 @@ test.describe('NameThatUI design foundation', () => {
         radiusExtraLarge: read('--radius-xl'),
         radiusExtraSmall: read('--radius-xs'),
         searchWidth: read('--container-search'),
+        searchShadow: resolveShadow('--shadow-search'),
         shellWidth: read('--container-shell'),
         spacingLarge: read('--spacing-24'),
-        themeDuration: read('--duration-theme'),
+        themeDuration: resolveTransition('transitionDuration', '--duration-theme'),
         tileHeight: read('--tile-height'),
+        tileShadow: resolveShadow('--shadow-tile'),
       };
     });
 
     expect(tokens).toEqual({
-      controlDuration: '.12s',
-      dialogShadow: '0 24px 64px #11111129',
-      easing: 'cubic-bezier(.25, 1, .5, 1)',
+      chipShadow: 'rgba(0, 0, 0, 0.06) 0px 1px 2px 0px, rgba(0, 0, 0, 0.05) 0px 4px 12px 0px',
+      controlDuration: '0.12s',
+      dialogShadow: 'rgba(17, 17, 17, 0.16) 0px 24px 64px 0px',
+      easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
       gridGap: '1.75rem',
       headerHeight: '3.5rem',
       heroWidth: '45rem',
+      panelRadius: '20px',
       pill: '999px',
       proseWidth: '42.5rem',
       radiusLarge: '12px',
@@ -164,18 +189,38 @@ test.describe('NameThatUI design foundation', () => {
       radiusExtraLarge: '14px',
       radiusExtraSmall: '5px',
       searchWidth: '35rem',
+      searchShadow: 'rgba(0, 0, 0, 0.05) 0px 1px 3px 0px, rgba(0, 0, 0, 0.04) 0px 8px 24px 0px',
       shellWidth: '77.5rem',
       spacingLarge: '6rem',
-      themeDuration: '.2s',
+      themeDuration: '0.2s',
       tileHeight: '11.875rem',
+      tileShadow: 'rgba(0, 0, 0, 0.06) 0px 6px 20px 0px',
     });
 
     await page.getByLabel('Toggle theme').click();
     expect(
-      await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--shadow-dialog').trim(),
-      ),
-    ).toBe('0 24px 64px #0000007a');
+      await page.evaluate(() => {
+        const probe = document.createElement('span');
+        document.body.append(probe);
+        const resolve = (name: string) => {
+          probe.style.boxShadow = `var(${name})`;
+          return getComputedStyle(probe).boxShadow;
+        };
+        const result = {
+          chip: resolve('--shadow-chip'),
+          dialog: resolve('--shadow-dialog'),
+          search: resolve('--shadow-search'),
+          tile: resolve('--shadow-tile'),
+        };
+        probe.remove();
+        return result;
+      }),
+    ).toEqual({
+      chip: 'rgba(0, 0, 0, 0.4) 0px 1px 2px 0px, rgba(0, 0, 0, 0.3) 0px 4px 12px 0px',
+      dialog: 'rgba(0, 0, 0, 0.48) 0px 24px 64px 0px',
+      search: 'rgba(0, 0, 0, 0.4) 0px 1px 3px 0px, rgba(0, 0, 0, 0.3) 0px 8px 24px 0px',
+      tile: 'rgba(0, 0, 0, 0.35) 0px 6px 20px 0px',
+    });
   });
 
   test('uses deterministic local typography and accessible controls', async ({ page }) => {
@@ -209,10 +254,15 @@ test.describe('NameThatUI design foundation', () => {
 
   test('collapses nonessential motion for reduced-motion users', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/preview');
-    const duration = await page
-      .getByLabel('Toggle theme')
-      .evaluate((element) => parseFloat(getComputedStyle(element).transitionDuration));
-    expect(duration).toBeLessThanOrEqual(0.00001);
+    await page.goto('/');
+    for (const control of [
+      page.locator('[data-theme-toggle]:visible'),
+      page.locator('[data-search-trigger-variant="compact"]:visible'),
+    ]) {
+      const duration = await control.evaluate((element) =>
+        parseFloat(getComputedStyle(element).transitionDuration),
+      );
+      expect(duration).toBeLessThanOrEqual(0.00001);
+    }
   });
 });

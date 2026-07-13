@@ -7,8 +7,6 @@ const nav = [
   { href: '/ai', label: 'AI' },
   { href: '/seo', label: 'SEO' },
   { href: '/digital-marketing', label: 'Digital Marketing' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 ---
@@ -19,11 +17,12 @@ const nav = [
   <div class="mx-auto flex h-full max-w-[var(--container-shell)] items-center gap-2 px-3 sm:px-6">
     <a
       href="/"
-      class="mr-auto inline-flex min-h-11 items-center gap-2 font-sans font-bold tracking-tight text-[var(--color-ink)]"
+      aria-label="nguyen nlt blog"
+      class="mr-auto inline-flex min-h-11 items-start gap-1.5 pt-3 font-sans text-base font-bold tracking-[-0.01em] text-[var(--color-ink)]"
     >
-      <span>nguyennlt</span>
+      <span>nguyen <span class="font-semibold text-[var(--color-accent)]">nlt</span></span>
       <span
-        class="rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2 py-0.5 font-mono text-[10px] font-normal uppercase tracking-[0.08em] text-[var(--color-muted)]"
+        class="-mt-0.5 rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-1.5 py-0.5 font-mono text-[9px] font-normal leading-none text-[var(--color-muted)] shadow-[var(--shadow-chip)]"
       >
         blog
       </span>
@@ -36,7 +35,7 @@ const nav = [
             <li>
               <a
                 href={href}
-                class="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3 transition-colors hover:bg-[var(--color-kbd)] hover:text-[var(--color-ink)]"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-3 transition-colors hover:bg-[var(--color-kbd)] hover:text-[var(--color-ink)]"
               >
                 {label}
               </a>

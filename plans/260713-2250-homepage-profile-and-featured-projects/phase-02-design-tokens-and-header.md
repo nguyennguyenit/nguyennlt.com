@@ -52,11 +52,11 @@ Extend `tokens.css` with `--radius-panel`, `--shadow-tile`, `--shadow-search`, a
 
 ## Function and Interface Checklist
 
-- [ ] `nav` array: four approved routes, shared by both navigation regions.
-- [ ] `[data-search-trigger]`: repeatable trigger, singleton dialog IDs unchanged.
-- [ ] `window.__mobileMenuInit`: init-once behavior retained.
-- [ ] Theme toggle storage key and `aria-pressed` contract unchanged.
-- [ ] New custom properties serialize consistently in light and dark.
+- [x] `nav` array: four approved routes, shared by both navigation regions.
+- [x] `[data-search-trigger]`: repeatable trigger, singleton dialog IDs unchanged.
+- [x] `window.__mobileMenuInit`: init-once behavior retained.
+- [x] Theme toggle storage key and `aria-pressed` contract unchanged.
+- [x] New custom properties serialize consistently in light and dark.
 
 ## Test Scenario Matrix
 
@@ -100,17 +100,17 @@ Extend `tokens.css` with `--radius-panel`, `--shadow-tile`, `--shadow-search`, a
 
 ## Todo
 
-- [ ] Write failing token/theme assertions.
-- [ ] Write failing approved-navigation assertions.
-- [ ] Implement tokens and header adaptation.
-- [ ] Pass shell/search/theme regression suites.
-- [ ] Commit and push Phase 2 only.
+- [x] Write failing token/theme assertions.
+- [x] Write failing approved-navigation assertions.
+- [x] Implement tokens and header adaptation.
+- [x] Pass shell/search/theme regression suites.
+- [x] Commit and push Phase 2 only.
 
 ## Success Criteria
 
-- [ ] Approved token values resolve in both themes.
-- [ ] Header matches approved information architecture and preserves every shell interaction contract.
-- [ ] Focused WebKit shell pass remains green.
+- [x] Approved token values resolve in both themes.
+- [x] Header matches approved information architecture and preserves every shell interaction contract.
+- [x] Focused WebKit shell pass remains green.
 
 ## Dependency Map
 
