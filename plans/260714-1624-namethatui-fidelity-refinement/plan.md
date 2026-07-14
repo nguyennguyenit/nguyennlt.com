@@ -1,7 +1,7 @@
 ---
 title: "NameThatUI fidelity refinement"
 description: "Deep-TDD refinement of the implemented homepage to match the supplied NameThatUI composition while preserving verified content and production contracts."
-status: pending
+status: in-progress
 priority: P1
 effort: "14h"
 branch: feature/namethatui-site-redesign
@@ -38,7 +38,7 @@ Context: [approved brainstorm](../260714-1619-namethatui-fidelity-brainstorm/bra
 
 | # | Phase | Status | Effort | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | [Design and data contract start](./phase-01-start.md) | Pending | 3h | — |
+| 1 | [Design and data contract start](./phase-01-start.md) | Complete | 3h | — |
 | 2 | [Header, profile, and featured post](./phase-02-header-profile-and-featured-post.md) | Pending | 5h | Phase 1 |
 | 3 | [Projects, responsive hardening, and release gates](./phase-03-projects-responsive-hardening-and-release-gates.md) | Pending | 6h | Phase 2 |
 

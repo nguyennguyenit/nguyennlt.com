@@ -72,4 +72,3 @@ Murphy wins in six places. The plan can produce green phase checkpoints while em
 ## Disposition
 
 Findings 1–4 and 6 block execution or launch. Finding 5 requires an explicit compensating rollback path before the three-checkpoint strategy can be called reversible.
-

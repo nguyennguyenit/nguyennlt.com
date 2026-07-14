@@ -168,4 +168,3 @@ Final manual review: the six homepage captures plus representative article, pill
 - Do not force demo project order over repository-authoritative order.
 - Do not add tokens for one-off values merely to make tests easier. Component-local values are appropriate for header-only chrome or a single inset.
 - Do not use absolute full-page heights/coordinates as acceptance criteria. Content is verified and can differ from demo copy; assert relative spacing, column proportions, component bounds, and stable role geometry.
-

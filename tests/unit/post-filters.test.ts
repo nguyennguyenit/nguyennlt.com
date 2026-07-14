@@ -7,6 +7,7 @@ import {
   paginate,
   uniqueTags,
   postSlug,
+  selectFeaturedPost,
 } from '@/lib/posts';
 
 type TestEntry = {
@@ -14,6 +15,7 @@ type TestEntry = {
   data: {
     title: string;
     draft?: boolean;
+    featured?: boolean;
     pubDatetime: Date;
     category: 'AI' | 'SEO' | 'DigitalMarketing';
     tags: string[];
@@ -48,6 +50,57 @@ describe('sortByDateDesc', () => {
       make({ title: 'new', pubDatetime: new Date('2026-04-01') }),
     ]);
     expect(out[0]!.data.title).toBe('new');
+  });
+});
+
+describe('selectFeaturedPost', () => {
+  it('returns undefined for empty and all-draft collections', () => {
+    expect(selectFeaturedPost([])).toBeUndefined();
+    expect(
+      selectFeaturedPost([make({ title: 'draft', draft: true, featured: true })]),
+    ).toBeUndefined();
+  });
+
+  it('falls back to the newest non-draft post', () => {
+    const selected = selectFeaturedPost([
+      make({ title: 'old', pubDatetime: new Date('2026-01-01') }),
+      make({ title: 'new', pubDatetime: new Date('2026-04-01') }),
+    ]);
+
+    expect(selected?.data.title).toBe('new');
+  });
+
+  it('prefers the newest featured non-draft post over newer unfeatured posts', () => {
+    const selected = selectFeaturedPost([
+      make({ title: 'new unfeatured', pubDatetime: new Date('2026-05-01') }),
+      make({
+        title: 'old featured',
+        featured: true,
+        pubDatetime: new Date('2026-01-01'),
+      }),
+      make({
+        title: 'new featured',
+        featured: true,
+        pubDatetime: new Date('2026-04-01'),
+      }),
+      make({
+        title: 'draft featured',
+        draft: true,
+        featured: true,
+        pubDatetime: new Date('2026-06-01'),
+      }),
+    ]);
+
+    expect(selected?.data.title).toBe('new featured');
+  });
+
+  it('preserves input order for equal dates and does not mutate the input', () => {
+    const first = make({ title: 'first', featured: true });
+    const second = make({ title: 'second', featured: true });
+    const input = [first, second] as const;
+
+    expect(selectFeaturedPost(input)).toBe(first);
+    expect(input).toEqual([first, second]);
   });
 });
 

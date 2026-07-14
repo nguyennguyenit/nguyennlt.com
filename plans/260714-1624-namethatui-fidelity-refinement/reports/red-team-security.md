@@ -18,7 +18,7 @@ subject: "../plan.md"
 
 ### 1. Pushed checkpoints have neither enforced CI-before-deploy nor mechanical secret gates
 
-**Severity:** High  
+**Severity:** High
 **Location:** `plan.md` — Dependency Map / Success Criteria, lines 49 and 75–76; `phase-03-projects-responsive-hardening-and-release-gates.md` — Regression Gate / Todo, lines 117–143
 
 **Flaw:** The plan requires local gates, manual staged-diff/secret inspection, and pushed checkpoints, but never requires a PR, protected branch, required status check, or automated secret scan. In this repository, CI and production deploy are independent `main`-push workflows. Deploy only builds before publishing and does not wait for CI. Package scripts and CI contain no secret scanner.
@@ -38,7 +38,7 @@ subject: "../plan.md"
 
 ### 2. “Preserve schema” preserves a raw JSON-LD script-injection sink
 
-**Severity:** High  
+**Severity:** High
 **Location:** `phase-02-header-profile-and-featured-post.md` — Interface Checklist / Security Considerations, lines 66 and 153–155; `phase-03-projects-responsive-hardening-and-release-gates.md` — Requirements, line 30
 
 **Flaw:** The plan treats compile-time content as trusted and promises schema preservation, but the current schema component injects plain `JSON.stringify(data)` via `set:html`. JSON stringification does not escape `<`; a value containing `</script><script>…` terminates the JSON-LD element in the HTML parser. No hostile-schema test is planned.
@@ -57,7 +57,7 @@ subject: "../plan.md"
 
 ### 3. “HTTPS” validation permits deceptive credential-bearing project URLs
 
-**Severity:** Medium  
+**Severity:** Medium
 **Location:** `phase-01-start.md` — Requirements / Security Considerations, lines 31 and 139–141; `phase-03-projects-responsive-hardening-and-release-gates.md` — Requirements, lines 27–28
 
 **Flaw:** The plan equates the existing HTTPS check with outbound-link safety. The schema checks only protocol. A URL such as `https://trusted.example@evil.example/path` includes userinfo, passes validation, and visually disguises the actual host. The card serializes it directly into a new-tab CTA.
@@ -74,7 +74,7 @@ subject: "../plan.md"
 
 ### 4. Empty-preview behavior is claimed without a component-boundary test
 
-**Severity:** Medium  
+**Severity:** Medium
 **Location:** `phase-02-header-profile-and-featured-post.md` — Requirements / Tests After, lines 32 and 105
 
 **Flaw:** The plan says the whole preview panel disappears for an empty selection, then declares selector unit proof sufficient. A selector test can prove `undefined`; it cannot prove `ProfileDashboard` avoids dereferencing it or emitting an empty anchor/panel. Current homepage E2E always sees three published fixtures.
@@ -92,7 +92,7 @@ subject: "../plan.md"
 
 ### 5. Shared focus/click controls are pushed before meaningful WebKit proof
 
-**Severity:** Medium  
+**Severity:** Medium
 **Location:** `phase-02-header-profile-and-featured-post.md` — File Inventory / Regression Gate, lines 48–59 and 126–132; `phase-03-projects-responsive-hardening-and-release-gates.md` — Regression Gate, line 129
 
 **Flaw:** Phase 2 rewrites shared search/theme control markup, then pushes after Chromium-only gates. WebKit is deferred to Phase 3, and its configured scope is one 320px shell test that does not assert 34/44 chrome, outer-edge activation, root-anchor behavior, or desktop focus state.

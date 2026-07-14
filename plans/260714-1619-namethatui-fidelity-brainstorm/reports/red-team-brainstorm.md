@@ -70,4 +70,3 @@ Patch all accepted/modified findings, then use both reports as input to `$ak:pla
 ## Unresolved Questions
 
 None. Project ordering follows the user's selected content-authority rule; current fixture promotion is explicitly non-production and remains a launch prerequisite.
-

@@ -55,9 +55,12 @@
   --container-hero: 45rem;
   --container-search: 35rem;
   --container-prose: 42.5rem;
+  --profile-column: 22.5rem;
   --header-height: 3.5rem;
   --tile-height: 11.875rem;
   --grid-gap: 1.75rem;
+  --panel-gap: 1.5rem;
+  --section-space: 4.5rem;
 
   --duration-control: 120ms;
   --duration-theme: 200ms;

@@ -7,7 +7,13 @@ describe('author profile', () => {
   it('keeps the approved identity and profile copy', () => {
     expect(author.name).toBe('Nguyễn NLT');
     expect(author.fullName).toBe('Nguyễn Lê Thái Nguyên');
-    expect(author.bio).toBeTruthy();
+    expect(author.bio).toBe(
+      'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
+    );
+    expect(author.homepagePositioning).toEqual({
+      lead: 'AI + SEO + Digital Marketing.',
+      emphasis: 'Viết về tech và growth cho thị trường Việt Nam.',
+    });
     expect(author.introduction).toBeTruthy();
     expect(author.expertise).toEqual(['AI', 'SEO', 'Digital Marketing']);
     expect(author.topics.length).toBeGreaterThan(0);

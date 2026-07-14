@@ -14,6 +14,10 @@ export const authorSchema = z.object({
   name: z.string().trim().min(1),
   fullName: z.string().trim().min(1),
   bio: z.string().trim().min(1),
+  homepagePositioning: z.object({
+    lead: z.string().trim().min(1),
+    emphasis: z.string().trim().min(1),
+  }),
   introduction: z.string().trim().min(1),
   expertise: z.array(z.string().trim().min(1)).min(1),
   topics: z.array(z.string().trim().min(1)).min(1),
@@ -30,6 +34,10 @@ const AUTHORS: Record<string, Author> = {
     name: 'Nguyễn NLT',
     fullName: 'Nguyễn Lê Thái Nguyên',
     bio: 'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
+    homepagePositioning: {
+      lead: 'AI + SEO + Digital Marketing.',
+      emphasis: 'Viết về tech và growth cho thị trường Việt Nam.',
+    },
     introduction:
       'Tôi viết về giao điểm giữa AI, SEO và Digital Marketing — tập trung vào ROI thực tế cho team nhỏ và freelancer Việt Nam.',
     expertise: ['AI', 'SEO', 'Digital Marketing'],

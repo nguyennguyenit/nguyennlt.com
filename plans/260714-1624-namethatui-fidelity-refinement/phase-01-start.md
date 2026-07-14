@@ -1,7 +1,7 @@
 ---
 phase: 1
 title: "Design and data contract start"
-status: todo
+status: completed
 priority: P1
 effort: "3h"
 dependencies: []
@@ -54,11 +54,11 @@ The selector returns the newest explicitly featured non-draft entry; if none, ne
 
 ## Interface Checklist
 
-- [ ] `Author` remains inferred/exported; `SocialLink` unchanged; all six runtime consumers parse without changes.
-- [ ] `getAuthor()` fallback behavior and scalar `bio` remain exact.
-- [ ] `selectFeaturedPost<T>()` accepts real `BlogEntry` and lightweight synthetic unit values without casts.
-- [ ] `filterNonDraft()` and `sortByDateDesc()` signatures/behavior remain unchanged for category/tag pages.
-- [ ] `src/content.config.ts` and `blogSchema` remain untouched.
+- [x] `Author` remains inferred/exported; `SocialLink` unchanged; all six runtime consumers parse without changes.
+- [x] `getAuthor()` fallback behavior and scalar `bio` remain exact.
+- [x] `selectFeaturedPost<T>()` accepts real `BlogEntry` and lightweight synthetic unit values without casts.
+- [x] `filterNonDraft()` and `sortByDateDesc()` signatures/behavior remain unchanged for category/tag pages.
+- [x] `src/content.config.ts` and `blogSchema` remain untouched.
 
 ## Tests Before
 
@@ -111,16 +111,16 @@ pnpm exec playwright test tests/e2e/design-system.spec.ts --project=chromium
 
 ## Todo
 
-- [ ] Observe and record focused red tests.
-- [ ] Implement author/post/shared-token contracts.
-- [ ] Pass focused and regression gates.
-- [ ] Review diff for data reorder, fabricated claims, schema drift, and secrets.
+- [x] Observe and record focused red tests.
+- [x] Implement author/post/shared-token contracts.
+- [x] Pass focused and regression gates.
+- [x] Review diff for data reorder, fabricated claims, schema drift, and secrets.
 - [ ] `$ak:git cp` checkpoint: `feat(design): add homepage data and layout contracts`.
 
 ## Success Criteria
 
-- [ ] Every new contract is exact, typed, tested, additive, and consumed only in later phases.
-- [ ] Existing content/schema/route consumers remain green; input/order preservation is proven.
+- [x] Every new contract is exact, typed, tested, additive, and consumed only in later phases.
+- [x] Existing content/schema/route consumers remain green; input/order preservation is proven.
 - [ ] Phase checkpoint is focused, secret-free, pushed, and Phase 2 is unblocked.
 
 ## Risk Assessment and Rollback
