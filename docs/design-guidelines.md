@@ -34,23 +34,26 @@ Core palette:
 - Shared shell: `--container-shell`, 1240px.
 - Homepage profile: a structured 720px positioning hero precedes the dashboard; the portrait card is full-width at 320px, centered at a maximum 360px through the one-column tablet state, then becomes a 360px column beside the flexible dashboard from 1024px.
 - The dashboard keeps verified introduction/highlight copy, combines expertise and topics, and conditionally renders one collection-backed featured-post preview. An empty selection omits the whole preview panel.
-- Featured projects: one column through 768px and two columns from 1024px. Each card stacks below 768px, then uses a 44/56 media/content split with a contained 240px media frame.
+- Featured projects: one column through 768px and two columns from 1024px. Each card stacks below 768px, then uses a 44/56 media/content split with an 18px inset around a cropped, rounded 240px media frame. Technology labels are compact, non-interactive monospace chips rather than shared 44px controls.
 - New profile/project panels use `--radius-panel`; tile, search, and chip depth use their semantic shadow tokens in both themes.
 - Header: `--header-height`, 56px, sticky and translucent. Compact search/theme controls keep 34px visible chrome inside at least 44px semantic hit targets.
 - Homepage grid: one column at 320px, two from 768px, three from 1280px.
+- Homepage newsletter: the `footer` variant uses the 1240px shell, a 48px-gap two-column desktop grid, and a single-column mobile stack. Its 54px form shell and 40px visual submit chrome consume `--newsletter-form-height` and `--newsletter-button-height`; the submit target remains at least 44px.
 - Article headings reserve space for the sticky header. Reading progress sits at the header's lower edge; sticky article navigation uses the same height contract.
 - Reuse radius, spacing, shadow, motion, and category-gradient tokens from `tokens.css`.
 
 ## Components and interaction
 
 - Controls and primary links must have a minimum 44px touch target where they are used as standalone controls.
+- Homepage profile destinations use 44px icon-only links; each link must retain an accessible name and matching tooltip while keeping the SVG decorative.
 - All interactive elements require the shared visible `:focus-visible` outline.
 - Respect `prefers-reduced-motion`; nonessential motion collapses to near-zero duration and reading progress is hidden.
 - Search triggers are repeatable, but the Pagefind dialog and its IDs are singletons.
 - Homepage filters are progressive enhancement: every post is server-rendered and visible without JavaScript. Buttons use mutually exclusive `aria-pressed` state and update a polite live result count.
 - Cards use semantic articles and real links. Category colors are decorative; content and routes come from existing entries and helpers.
-- Featured project cards expose the closed `AI/ML` or `MCP` category, preserve GoClaw → MultiClaude → Sapo MCP → Pancake MCP order, and provide exactly one descriptive external CTA.
+- Featured project cards expose the closed `AI/ML` or `MCP` category, preserve GoClaw → MultiClaude → Sapo MCP → Pancake MCP order, and provide exactly one descriptive external CTA. GitHub destinations use “View Code” with the GitHub mark; other HTTPS destinations use “View Project” with the external-link mark. The compact visual CTA retains at least a 44px effective hit area.
 - External social and project links preserve their current `target` and `rel` contracts.
+- The shared footer keeps the reference primary hierarchy while retaining privacy, terms, and disclosure as a subordinate legal group.
 
 ## Content and integration boundaries
 
