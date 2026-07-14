@@ -29,7 +29,7 @@
 - PR branch push → CF Pages preview URL auto-deployed (non-prod).
 - `main` branch push → GH Actions → build + tests → `wrangler pages deploy dist` → prod smoke e2e → mark success.
 - `workers/newsletter/` deployed via separate wrangler job BEFORE DNS cutover.
-- `_redirects` file covers obvious WP paths (`/wp-admin`, `/wp-login.php`, `/wp-json/*` → 410; `/?p=*` → `/blog`; `/feed` → `/rss.xml` 301).
+- `_redirects` file covers obvious WP paths (`/wp-admin`, `/wp-login.php`, `/wp-json/*` → 410; `/?p=*` → `/`; `/feed` → `/rss.xml` 301).
 - Custom domain `nguyennlt.com` + `api.nguyennlt.com` attached (Pages + Worker respectively) with SSL.
 - Post-deploy IndexNow `curl` pings `api.indexnow.org`.
 
@@ -37,6 +37,7 @@
 
 - Lighthouse (mobile): Performance ≥90, Accessibility ≥95, SEO ≥95, Best-Practices ≥90 on `/`, `/ai`, one post, and `/contact`.
 - CI green on `main` + PR branches.
+- Launch content gate fails while any non-draft `sample-*` entry or `Không dùng khi deploy` marker remains. Replace with reviewed editorial content or explicitly retire it before preview approval, DNS, or production deploy.
 
 ## Architecture
 
@@ -51,6 +52,7 @@ public/_redirects
 public/indexnow-key.txt            (from Phase 6)
 astro.config.mjs                    (output:'static' — NO adapter)
 scripts/new-post.ts                (pnpm new:post <slug> scaffolds a draft)
+scripts/check-launch-content.ts    (fails on live sample/fixture content)
 docs/deployment-guide.md
 tests/e2e/production-smoke.spec.ts  (runs against PLAYWRIGHT_BASE_URL)
 lighthouserc.json
@@ -58,8 +60,8 @@ lighthouserc.json
 
 ## Related Code Files
 
-**Create:** workflows, `_redirects`, `lighthouserc.json`, `docs/deployment-guide.md`, `scripts/new-post.ts`, `tests/e2e/production-smoke.spec.ts`.
-**Modify:** none in `astro.config.mjs` (stays static per Phase 9 lock-in — no adapter switch here).
+**Create:** workflows, `_redirects`, `lighthouserc.json`, `docs/deployment-guide.md`, `scripts/new-post.ts`, `scripts/check-launch-content.ts`, `tests/e2e/production-smoke.spec.ts`.
+**Modify:** `package.json`, CI/deploy workflows, and tests. No change in `astro.config.mjs` (stays static per Phase 9 lock-in — no adapter switch here).
 **Delete:** none. (No `src/pages/api/newsletter/subscribe.ts` ever existed — Phase 9 was Worker-first.)
 
 ## Implementation Steps (TDD)
@@ -89,7 +91,8 @@ lighthouserc.json
    ```
    NOTE (V7): greenfield — no WP posts were ever indexed, so no `/blog/*` legacy redirects needed. If Search Console later surfaces legacy `/blog/*` references from external links, add entries then.
 4. **Test first — `tests/e2e/production-smoke.spec.ts`** (gated by exact `PLAYWRIGHT_BASE_URL=https://nguyennlt.com`). Live pages and generated endpoints assert 200; `/about`, `/about/`, `/projects`, and `/projects/` assert no-follow 301 to the same-origin homepage and followed 200; `/blog` asserts 404. The newsletter Worker CORS/reachability checks remain required.
-5. **GH Actions `ci.yml`**
+5. **Launch-content gate first:** add `scripts/check-launch-content.ts` and `pnpm launch:content-check`. Parse the blog frontmatter rather than filename-only grep; fail when a non-draft entry has a `sample-*` ID/filename or body marker `Không dùng khi deploy`. Add focused unit coverage for draft allowance, reviewed real entry, sample non-draft rejection, and marker rejection. Run this command before every preview approval and in both CI/deploy workflows before `pnpm build`.
+6. **GH Actions `ci.yml`**
    ```yaml
    on: [pull_request, push]
    jobs:
@@ -101,6 +104,7 @@ lighthouserc.json
            with: { node-version:'22.12.0', cache:'pnpm' }
          - uses: pnpm/action-setup@v4
          - run: pnpm install --frozen-lockfile
+         - run: pnpm launch:content-check
          - run: pnpm check
          - run: pnpm lint
          - run: pnpm test
@@ -110,17 +114,17 @@ lighthouserc.json
          - run: pnpm exec playwright install chromium
          - run: pnpm test:e2e
    ```
-6. **GH Actions `deploy-pages.yml`** — only on `main`:
-   - `pnpm build` → `cloudflare/wrangler-action@v3` `pages deploy dist --project-name=nguyennlt-com`
+7. **GH Actions `deploy-pages.yml`** — only on `main`:
+   - `pnpm launch:content-check` → `pnpm build` → `cloudflare/wrangler-action@v3` `pages deploy dist --project-name=nguyennlt-com`
    - RUN `PLAYWRIGHT_BASE_URL=https://nguyennlt.com pnpm exec playwright test production-smoke` → if fail, log + alert (manual rollback via previous Pages deployment in dashboard)
    - Call `post-deploy-indexnow.yml` on smoke pass.
-7. **`deploy-newsletter-worker.yml`** — on changes to `workers/newsletter/**`; `wrangler deploy` (secrets previously set via `wrangler secret put`).
-8. **`post-deploy-indexnow.yml`** — fetch `https://nguyennlt.com/sitemap-index.xml`, parse URLs, `curl -X POST https://api.indexnow.org/indexnow` with key + urlList.
-9. **CF Pages project creation (manual one-off)**
+8. **`deploy-newsletter-worker.yml`** — on changes to `workers/newsletter/**`; `wrangler deploy` (secrets previously set via `wrangler secret put`).
+9. **`post-deploy-indexnow.yml`** — fetch `https://nguyennlt.com/sitemap-index.xml`, parse URLs, `curl -X POST https://api.indexnow.org/indexnow` with key + urlList.
+10. **CF Pages project creation (manual one-off)**
    - Dashboard → Pages → Connect GitHub → build command `pnpm build`, output `dist/`, Node 22.
    - Env vars: all `PUBLIC_*` + worker URL. Secrets (`MAILERLITE_API_KEY` etc) go to workers, NOT Pages.
    - Enable Web Analytics under Metrics.
-10. **DNS cutover sequence (ordered timeline)**
+11. **DNS cutover sequence (ordered timeline)**
     - **T-48h**: Lower existing WP DNS A/CNAME TTL to **300s** (shrinks switch window).
     - **T-1h**: Deploy newsletter Worker + set secrets; verify `curl https://api.nguyennlt.com/newsletter/subscribe` returns 400 (reachable, rejects empty body).
     - **T-0**: Pages project → Custom domains → add `nguyennlt.com` + `www.nguyennlt.com`. In Cloudflare DNS: set `CNAME @ nguyennlt-com.pages.dev proxied`. WP server STAYS RUNNING (unrouted — do NOT shut down).
@@ -128,12 +132,12 @@ lighthouserc.json
     - **T+24h**: Raise TTL back to default (3600s or 86400s).
     - **T+0 through T+72h**: WP server remains RUNNING (unrouted) as a rollback target. If CF Pages shows >2% 5xx, revert DNS to WP CNAME.
     - **T+72h**: After 72h green (no 5xx spike, GSC reporting normal, no rollback triggered), decommission WP (delete DB + files).
-11. **GSC + Bing WMT DNS TXT verification** — add TXT records, verify both, submit `https://nguyennlt.com/sitemap-index.xml`.
-12. **Lighthouse CI**
+12. **GSC + Bing WMT DNS TXT verification** — add TXT records, verify both, submit `https://nguyennlt.com/sitemap-index.xml`.
+13. **Lighthouse CI**
     - `lighthouserc.json` asserts: `performance ≥0.90` (mobile), `accessibility ≥0.95`, `seo ≥0.95`, `best-practices ≥0.90`.
     - GH Action `lhci` runs against prod URL post-deploy.
-13. **Final manual QA** — Rich Results test on one blog post plus the homepage Person entity; verify all four retired-route redirect variants; OG image preview via opengraph.xyz; MailerLite double-opt-in email round-trip; Giscus post a test comment.
-14. **Publishing ergonomics** (M7 + V3 + V5):
+14. **Final manual QA** — Rich Results test on one reviewed non-fixture blog post plus the homepage Person entity; verify all four retired-route redirect variants; OG image preview via opengraph.xyz; MailerLite double-opt-in email round-trip; Giscus post a test comment.
+15. **Publishing ergonomics** (M7 + V3 + V5):
     - Create `scripts/new-post.ts` — `pnpm new:post <slug>` generates `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` with frontmatter template (pubDatetime=now, draft=true). Date prefix matches Phase 3 V6 convention. Prompts interactively for category.
     - Create `docs/deployment-guide.md` with sections below:
 
@@ -184,11 +188,12 @@ lighthouserc.json
     **Section: Publishing ergonomics (unchanged)**
     Obsidian vault symlink to `src/content/blog/`, GitHub mobile app workflow (commit drafts on the go), CF Pages preview URL bookmark, post-deploy verification checklist.
 
-15. **Kill WP** (T+72h) — delete WP database + files from old host.
+16. **Kill WP** (T+72h) — delete WP database + files from old host.
 
 ## Todo List
 
 - [ ] `output:'static'` confirmed (no adapter — static)
+- [ ] `pnpm launch:content-check` green: zero live `sample-*` entries and zero `Không dùng khi deploy` markers; reviewed replacement or explicit retirement recorded
 - [ ] `_redirects` for common WP paths (incl. `/wp-json/*` → 410)
 - [ ] `ci.yml`, `deploy-pages.yml`, `deploy-newsletter-worker.yml`, `post-deploy-indexnow.yml`
 - [ ] CF Pages project created + env vars + custom domain
@@ -210,6 +215,7 @@ lighthouserc.json
 
 - `https://nguyennlt.com` serves Astro build over HTTPS with valid cert.
 - All live Phase 1 routes and `/rss.xml`, `/sitemap-index.xml`, `/llms.txt`, `/llms-full.txt`, `/og/<slug>.png` return 200. Retired `/about`, `/about/`, `/projects`, and `/projects/` variants return exact 301 redirects to `/`, and followed requests return the homepage with 200.
+- `pnpm launch:content-check` passes locally and in CI/deploy before build; homepage featured preview resolves to reviewed non-fixture editorial content or is absent after explicit retirement.
 - Lighthouse: Perf ≥90 mobile, A11y ≥95, SEO ≥95, BP ≥90 on 5 target pages.
 - GSC + Bing reports "Sitemap read successfully."
 - Newsletter double-opt-in works end-to-end on production — prod smoke `curl` returns 200/400 (not CORS error).
@@ -227,6 +233,7 @@ lighthouserc.json
 | WP still live after migration (SEO confusion)              | M   | M   | WP unrouted at T+0, kept RUNNING as rollback target, decommissioned at T+72h |
 | DNS propagation stalls legit signups                       | M   | M   | T-48h TTL lowered to 300s; raise back T+24h                                  |
 | Worker deploys AFTER DNS cutover → newsletter 500s         | L   | H   | Deploy order locked in timeline — Worker at T-1h BEFORE DNS at T-0           |
+| Demo fixtures ship as editorial content                    | M   | H   | Typed predeploy content gate blocks preview approval/build until replaced or retired |
 
 ## Security Considerations
 
