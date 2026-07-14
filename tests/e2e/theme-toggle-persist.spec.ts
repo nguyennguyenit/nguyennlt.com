@@ -6,7 +6,7 @@ test('stored dark applies on navigation and persists after reload', async ({ pag
   await page.reload();
 
   await expect(page.locator('html')).toHaveClass(/dark/);
-  const toggles = page.getByLabel('Toggle theme');
+  const toggles = page.getByLabel('Đổi giao diện sáng/tối');
   await expect(toggles).toHaveCount(2);
   for (const toggle of await toggles.all()) {
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -20,7 +20,7 @@ test('stored dark applies on navigation and persists after reload', async ({ pag
 
   await page.reload();
   await expect(page.locator('html')).not.toHaveClass(/dark/);
-  for (const toggle of await page.getByLabel('Toggle theme').all()) {
+  for (const toggle of await page.getByLabel('Đổi giao diện sáng/tối').all()) {
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   }
 });

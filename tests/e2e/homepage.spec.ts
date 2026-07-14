@@ -11,14 +11,22 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 }) => {
   await page.goto('/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { level: 1 })).toHaveText(
-    'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
+  await expect(main.locator('[data-profile-lead]')).toHaveText('AI + SEO + Digital Marketing.');
+  await expect(main.locator('[data-profile-emphasis]')).toHaveText(
+    'Viết về tech và growth cho thị trường Việt Nam.',
   );
 
   const profile = page.locator('[data-profile-dashboard]');
+  await expect(profile).toHaveAttribute('id', 'gioi-thieu');
   await expect(profile.getByRole('heading', { name: 'Nguyễn Lê Thái Nguyên' })).toBeVisible();
   await expect(profile).toContainText('Nguyễn NLT');
   await expect(profile).toContainText('ROI thực tế cho team nhỏ và freelancer Việt Nam');
+  await expect(profile).toContainText(
+    'Tư vấn và triển khai SEO cho website nha khoa, giáo dục và du lịch.',
+  );
+  await expect(profile).toContainText(
+    'Xây dựng hệ thống nội dung và quy trình Obsidian để duy trì 1–2 bài mỗi tuần.',
+  );
   await expect(profile.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/nguyennguyenit',
@@ -33,6 +41,19 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   for (const prohibited of ['Sẵn sàng nhận dự án', 'Việt Nam ·', 'Facebook', 'Substack']) {
     await expect(profile).not.toContainText(prohibited);
   }
+
+  const expertiseTopics = profile.locator('[data-expertise-topics]');
+  await expect(expertiseTopics.getByRole('heading', { name: 'Chuyên môn & chủ đề' })).toBeVisible();
+  await expect(expertiseTopics).toContainText('Technical SEO');
+
+  const preview = profile.locator('[data-featured-post-preview]');
+  await expect(preview.getByRole('heading', { name: 'Bài viết nổi bật' })).toBeVisible();
+  await expect(preview).toContainText('Funnel marketing 101 cho SME Việt Nam');
+  await expect(preview).toContainText('Digital Marketing');
+  const previewLinks = preview.getByRole('link');
+  await expect(previewLinks).toHaveCount(1);
+  await expect(previewLinks).toHaveAttribute('href', '/digital-marketing/sample-funnel-basics');
+  await expect(preview).not.toContainText(/phút|read time|“|”/i);
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);

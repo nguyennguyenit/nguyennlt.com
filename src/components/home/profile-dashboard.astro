@@ -1,36 +1,42 @@
 ---
 import type { Author } from '../../lib/authors';
+import type { BlogEntry } from '../../lib/posts';
+import FeaturedPostPreview from './featured-post-preview.astro';
 
 interface Props {
   author: Author;
+  featuredPost?: BlogEntry;
 }
 
-const { author } = Astro.props;
+const { author, featuredPost } = Astro.props;
 ---
 
 <section
+  id="gioi-thieu"
   data-profile-dashboard
   aria-labelledby="profile-heading"
-  class="mx-auto max-w-[var(--container-shell)] px-4 pt-16 sm:px-6 sm:pt-[4.5rem]"
+  class="mx-auto max-w-[var(--container-shell)] scroll-mt-[calc(var(--header-height)+1rem)] px-4 pt-[var(--section-space)] sm:px-6"
 >
-  <div class="mx-auto max-w-4xl text-center">
-    <p class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted)]">
-      {author.expertise.join(' · ')}
+  <div class="mx-auto max-w-[var(--container-hero)] text-center">
+    <p data-profile-lead class="font-mono text-xs tracking-[0.08em] text-[var(--color-muted)]">
+      {author.homepagePositioning.lead}
     </p>
     <h1
       id="profile-heading"
+      data-profile-emphasis
       class="mt-4 text-[clamp(2.5rem,6vw,3.25rem)] leading-[1.12] tracking-[-0.03em]"
     >
-      {author.bio}
+      {author.homepagePositioning.emphasis}
     </h1>
   </div>
 
   <div
     data-profile-layout
-    class="mt-10 grid min-w-0 gap-6 lg:mt-12 lg:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)]"
+    class="mt-10 grid min-w-0 gap-[var(--panel-gap)] lg:mt-12 lg:grid-cols-[var(--profile-column)_minmax(0,1fr)]"
   >
     <article
-      class="flex min-w-0 flex-col rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 shadow-[var(--shadow-search)]"
+      data-profile-card
+      class="flex w-full min-w-0 max-w-[var(--profile-column)] justify-self-center flex-col rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 shadow-[var(--shadow-search)] lg:justify-self-stretch"
     >
       {
         author.avatar && (
@@ -74,7 +80,7 @@ const { author } = Astro.props;
       </a>
     </article>
 
-    <div class="grid min-w-0 gap-6 lg:grid-rows-[auto_1fr]">
+    <div class="grid min-w-0 gap-[var(--panel-gap)] lg:grid-rows-[auto_1fr]">
       <section
         aria-labelledby="introduction-heading"
         class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
@@ -86,23 +92,35 @@ const { author } = Astro.props;
         <p class="mt-4 max-w-[68ch] text-base leading-7 text-[var(--color-muted)]">
           {author.introduction}
         </p>
-        <ul class="mt-5 grid gap-3 text-sm leading-6 text-[var(--color-muted)] sm:grid-cols-2">
+        <ul class="mt-5 space-y-3 text-sm leading-6 text-[var(--color-muted)]">
           {
             author.highlights.map((highlight) => (
-              <li class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
-                {highlight}
+              <li class="flex items-start gap-3">
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
+                  aria-hidden="true"
+                />
+                <span>{highlight}</span>
               </li>
             ))
           }
         </ul>
       </section>
 
-      <div class="grid min-w-0 gap-6 md:grid-cols-2">
+      <div data-profile-lower class="grid min-w-0 gap-[var(--panel-gap)] md:grid-cols-2">
         <section
-          aria-labelledby="expertise-heading"
+          data-expertise-topics
+          aria-labelledby="expertise-topics-heading"
           class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
         >
-          <h2 id="expertise-heading" class="text-lg tracking-[-0.01em]">Chuyên môn</h2>
+          <h2 id="expertise-topics-heading" class="text-lg tracking-[-0.01em]">
+            Chuyên môn & chủ đề
+          </h2>
+          <h3
+            class="mt-5 font-mono text-xs font-normal uppercase tracking-[0.08em] text-[var(--color-muted)]"
+          >
+            Chuyên môn
+          </h3>
           <ul class="mt-4 flex flex-wrap gap-2">
             {
               author.expertise.map((item) => (
@@ -112,13 +130,11 @@ const { author } = Astro.props;
               ))
             }
           </ul>
-        </section>
-
-        <section
-          aria-labelledby="topics-heading"
-          class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
-        >
-          <h2 id="topics-heading" class="text-lg tracking-[-0.01em]">Chủ đề chính</h2>
+          <h3
+            class="mt-6 font-mono text-xs font-normal uppercase tracking-[0.08em] text-[var(--color-muted)]"
+          >
+            Chủ đề chính
+          </h3>
           <ul class="mt-4 space-y-3 text-sm leading-6 text-[var(--color-muted)]">
             {
               author.topics.map((topic) => (
@@ -133,6 +149,8 @@ const { author } = Astro.props;
             }
           </ul>
         </section>
+
+        {featuredPost && <FeaturedPostPreview entry={featuredPost} />}
       </div>
     </div>
   </div>

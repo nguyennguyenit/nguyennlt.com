@@ -115,13 +115,13 @@ pnpm exec playwright test tests/e2e/design-system.spec.ts --project=chromium
 - [x] Implement author/post/shared-token contracts.
 - [x] Pass focused and regression gates.
 - [x] Review diff for data reorder, fabricated claims, schema drift, and secrets.
-- [ ] `$ak:git cp` checkpoint: `feat(design): add homepage data and layout contracts`.
+- [x] `$ak:git cp` checkpoint: `feat(design): add homepage data and layout contracts`.
 
 ## Success Criteria
 
 - [x] Every new contract is exact, typed, tested, additive, and consumed only in later phases.
 - [x] Existing content/schema/route consumers remain green; input/order preservation is proven.
-- [ ] Phase checkpoint is focused, secret-free, pushed, and Phase 2 is unblocked.
+- [x] Phase checkpoint is focused, secret-free, pushed, and Phase 2 is unblocked.
 
 ## Risk Assessment and Rollback
 

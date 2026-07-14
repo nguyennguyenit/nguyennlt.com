@@ -32,6 +32,8 @@ for (const [width, profileColumns, projectColumns] of [
       await page.goto('/');
 
       const profile = page.locator('[data-profile-layout]');
+      const profileCard = page.locator('[data-profile-card]');
+      const lowerDashboard = page.locator('[data-profile-lower]');
       const projects = page.locator('[data-project-grid]');
       const countColumns = async (locator: typeof profile) =>
         locator.evaluate(
@@ -39,9 +41,18 @@ for (const [width, profileColumns, projectColumns] of [
         );
 
       expect(await countColumns(profile)).toBe(profileColumns);
+      expect(await countColumns(lowerDashboard)).toBe(width >= 768 ? 2 : 1);
       expect(await countColumns(projects)).toBe(projectColumns);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
+
+      const cardBox = (await profileCard.boundingBox())!;
+      expect(cardBox.x).toBeGreaterThanOrEqual(-1);
+      expect(cardBox.x + cardBox.width).toBeLessThanOrEqual(width + 1);
+      if (width === 768) {
+        expect(cardBox.width).toBeLessThanOrEqual(360);
+        expect(Math.abs(cardBox.x - (width - cardBox.width) / 2)).toBeLessThanOrEqual(1);
+      }
 
       for (const image of await page.locator('[data-project-card] img').all()) {
         await expect(image).toHaveCSS('object-fit', 'contain');

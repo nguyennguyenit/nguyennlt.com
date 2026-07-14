@@ -7,7 +7,7 @@ const nav = [
   { href: '/ai', label: 'AI' },
   { href: '/seo', label: 'SEO' },
   { href: '/digital-marketing', label: 'Digital Marketing' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#gioi-thieu', label: 'Giới thiệu' },
 ];
 ---
 
@@ -28,14 +28,15 @@ const nav = [
       </span>
     </a>
 
-    <nav aria-label="Điều hướng chính" class="hidden items-center gap-3 lg:flex">
-      <ul class="flex items-center gap-1 font-sans text-sm text-[var(--color-muted)]">
+    <nav aria-label="Điều hướng chính" class="hidden items-center gap-[10px] lg:flex">
+      <ul class="flex items-center gap-[22px] font-sans text-[13px] text-[var(--color-muted)]">
         {
           nav.map(({ href, label }) => (
             <li>
               <a
                 href={href}
-                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-3 transition-colors hover:bg-[var(--color-kbd)] hover:text-[var(--color-ink)]"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-sm)] transition-colors hover:text-[var(--color-ink)]"
+                style="font-weight: 500;"
               >
                 {label}
               </a>

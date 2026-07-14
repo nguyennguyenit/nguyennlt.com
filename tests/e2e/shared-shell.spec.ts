@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const navRoutes = ['/ai', '/seo', '/digital-marketing', '/contact'];
+const navRoutes = ['/ai', '/seo', '/digital-marketing', '/#gioi-thieu'];
 
 const routeSequence = (page: import('@playwright/test').Page, label: string) =>
   page
@@ -18,13 +18,30 @@ test.describe('shared NameThatUI shell', () => {
 
     expect(await routeSequence(page, 'Điều hướng chính')).toEqual(navRoutes);
     expect(await routeSequence(page, 'Điều hướng di động')).toEqual(navRoutes);
+    await expect(
+      page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link').last(),
+    ).toHaveText('Giới thiệu');
     await expect(header.locator('a[href="/about"], a[href="/projects"]')).toHaveCount(0);
     await expect(header.getByRole('link', { name: 'nguyen nlt blog', exact: true })).toBeAttached();
-    const searchShadow = await header
-      .locator('[data-search-trigger-variant="compact"]:visible')
-      .evaluate((element) => getComputedStyle(element).boxShadow);
-    expect(searchShadow).toContain('rgba(0, 0, 0, 0.05) 0px 1px 3px 0px');
-    expect(searchShadow).toContain('rgba(0, 0, 0, 0.04) 0px 8px 24px 0px');
+    const navList = page.getByRole('navigation', { name: 'Điều hướng chính' }).locator('ul');
+    await expect(navList).toHaveCSS('column-gap', '22px');
+    const navLink = navList.getByRole('link').first();
+    await expect(navLink).toHaveCSS('font-size', '13px');
+    await expect(navLink).toHaveCSS('font-weight', '500');
+
+    const search = header.locator('[data-search-trigger-variant="compact"]:visible');
+    const searchChrome = search.locator('[data-control-chrome="search"]');
+    const theme = header.getByLabel('Đổi giao diện sáng/tối').filter({ visible: true });
+    const themeChrome = theme.locator('[data-control-chrome="theme"]');
+    expect(Math.round((await search.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+    expect(Math.round((await searchChrome.boundingBox())!.width)).toBe(210);
+    expect(Math.round((await searchChrome.boundingBox())!.height)).toBe(34);
+    await expect(searchChrome).toHaveCSS('box-shadow', 'rgba(0, 0, 0, 0.03) 0px 1px 2px 0px');
+    expect(Math.round((await theme.boundingBox())!.height)).toBeGreaterThanOrEqual(44);
+    expect(Math.round((await themeChrome.boundingBox())!.width)).toBe(34);
+    expect(Math.round((await themeChrome.boundingBox())!.height)).toBe(34);
+    await expect(themeChrome).toHaveCSS('border-radius', '8px');
+    expect(Math.round((await themeChrome.locator('svg:visible').boundingBox())!.width)).toBe(14);
 
     for (const link of await page
       .getByRole('navigation', { name: 'Điều hướng chính' })
@@ -42,10 +59,35 @@ test.describe('shared NameThatUI shell', () => {
     await skipLink.press('Enter');
     await expect(page.locator('main#main-content')).toBeFocused();
 
+    await search.click({ position: { x: 2, y: 2 } });
+    await expect(page.locator('#search-dialog')).toHaveJSProperty('open', true);
+    await page.keyboard.press('Escape');
+    await theme.click({ position: { x: 2, y: 2 } });
+    await expect(page.locator('html')).toHaveClass(/dark/);
+
     for (const href of ['/rss.xml', '/privacy', '/terms', '/disclosure']) {
       await expect(page.locator(`footer a[href="${href}"]`)).toBeAttached();
     }
     await expect(page.locator('footer a[target="_blank"]')).toHaveCount(2);
+  });
+
+  test('root introduction anchor works from home and an article route', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: 'Điều hướng chính' })
+      .getByRole('link', {
+        name: 'Giới thiệu',
+      })
+      .click();
+    await expect(page).toHaveURL(/\/#gioi-thieu$/);
+    expect((await page.locator('#gioi-thieu').boundingBox())!.y).toBeGreaterThanOrEqual(56);
+
+    await page.goto('/ai/sample-ai-trends-2026');
+    await expect(
+      page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', {
+        name: 'Giới thiệu',
+      }),
+    ).toHaveAttribute('href', '/#gioi-thieu');
   });
 
   test('fits and operates the mobile shell at 320px', async ({ page }) => {

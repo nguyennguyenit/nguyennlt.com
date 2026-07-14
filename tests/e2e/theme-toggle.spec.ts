@@ -5,7 +5,7 @@ test.describe('theme toggle', () => {
     await page.goto('/preview');
 
     const root = page.locator('html');
-    const toggle = page.getByLabel('Toggle theme');
+    const toggle = page.getByLabel('Đổi giao diện sáng/tối');
     await expect(root).not.toHaveClass(/dark/);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
@@ -32,7 +32,7 @@ test.describe('theme toggle', () => {
     await page.goto('/preview');
 
     const root = page.locator('html');
-    const toggle = page.getByLabel('Toggle theme');
+    const toggle = page.getByLabel('Đổi giao diện sáng/tối');
     await expect(root).not.toHaveClass(/dark/);
     await toggle.click();
     await expect(root).toHaveClass(/dark/);

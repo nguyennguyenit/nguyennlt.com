@@ -5,7 +5,7 @@ interface Props {
 
 const { variant = 'compact' } = Astro.props;
 const compact =
-  'min-h-11 min-w-11 gap-2 rounded-[var(--radius-pill)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 text-sm text-[var(--color-muted)] shadow-[var(--shadow-search)] hover:border-[var(--color-accent)] hover:text-[var(--color-ink)] lg:w-[13.125rem] lg:justify-between';
+  'group min-h-11 min-w-11 justify-center text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] lg:w-[13.125rem]';
 const hero =
   'min-h-14 w-full justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 text-base text-[var(--color-muted)] hover:border-[var(--color-accent)]';
 ---
@@ -22,26 +22,37 @@ const hero =
     variant === 'hero' ? hero : compact,
   ]}
 >
-  <span class="inline-flex items-center gap-2">
-    <svg
-      class="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-    <span class:list={[variant === 'compact' && 'hidden sm:inline']}>
-      {variant === 'hero' ? 'Tìm trong thư viện bài viết' : 'Tìm bài viết…'}
-    </span>
-  </span>
-  <kbd
+  <span
+    data-control-chrome={variant === 'compact' ? 'search' : undefined}
+    style={variant === 'compact' ? 'box-shadow: 0 1px 2px rgb(0 0 0 / 3%);' : undefined}
     class:list={[
-      'rounded-[var(--radius-xs)] border border-[var(--color-chip-border)] bg-[var(--color-kbd)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-muted)]',
-      variant === 'compact' && 'hidden md:inline',
-    ]}>⌘K</kbd
+      'inline-flex items-center',
+      variant === 'compact'
+        ? 'h-[34px] w-[34px] justify-center rounded-[var(--radius-pill)] border border-[var(--color-border-strong)] bg-[var(--color-card)] transition-colors group-hover:border-[var(--color-accent)] lg:w-[13.125rem] lg:justify-between lg:px-3'
+        : 'w-full justify-between',
+    ]}
   >
+    <span class="inline-flex items-center gap-2">
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span class:list={[variant === 'compact' && 'hidden lg:inline']}>
+        {variant === 'hero' ? 'Tìm trong thư viện bài viết' : 'Tìm bài viết…'}
+      </span>
+    </span>
+    <kbd
+      class:list={[
+        'rounded-[var(--radius-xs)] border border-[var(--color-chip-border)] bg-[var(--color-kbd)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-muted)]',
+        variant === 'compact' && 'hidden lg:inline',
+      ]}>⌘K</kbd
+    >
+  </span>
 </button>

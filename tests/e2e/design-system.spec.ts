@@ -42,7 +42,10 @@ test.describe('NameThatUI design foundation', () => {
     await page.goto('/preview');
 
     await expect(page.locator('html')).not.toHaveClass(/dark/);
-    await expect(page.getByLabel('Toggle theme')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByLabel('Đổi giao diện sáng/tối')).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 
   test('stored light and invalid storage stay light under a dark OS', async ({ page }) => {
@@ -95,7 +98,7 @@ test.describe('NameThatUI design foundation', () => {
       aiTo: 'rgb(239, 246, 255)',
     });
 
-    await page.getByLabel('Toggle theme').click();
+    await page.getByLabel('Đổi giao diện sáng/tối').click();
     expect(await themeTokens(page)).toEqual({
       accent: 'rgb(76, 141, 255)',
       background: 'rgb(14, 14, 16)',
@@ -203,7 +206,7 @@ test.describe('NameThatUI design foundation', () => {
       tileShadow: 'rgba(0, 0, 0, 0.06) 0px 6px 20px 0px',
     });
 
-    await page.getByLabel('Toggle theme').click();
+    await page.getByLabel('Đổi giao diện sáng/tối').click();
     expect(
       await page.evaluate(() => {
         const probe = document.createElement('span');
@@ -241,7 +244,7 @@ test.describe('NameThatUI design foundation', () => {
     const heading = page.getByRole('heading', { level: 1 });
     const sectionHeading = page.getByRole('heading', { name: 'Buttons' });
     const primaryButton = page.getByRole('button', { name: 'Primary' });
-    const toggle = page.getByLabel('Toggle theme');
+    const toggle = page.getByLabel('Đổi giao diện sáng/tối');
 
     await expect(body).toHaveCSS('font-family', /Be Vietnam Pro/);
     await expect(body).toHaveCSS('font-weight', '400');

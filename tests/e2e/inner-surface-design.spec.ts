@@ -86,7 +86,7 @@ test('pillar, project, and legal surfaces use the shared sans and card system', 
 
 test('representative inner cards remain legible in settled dark mode', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Toggle theme').filter({ visible: true }).click();
+  await page.getByLabel('Đổi giao diện sáng/tối').filter({ visible: true }).click();
   const project = page.locator('[data-project-card]').first();
   await expect
     .poll(() => project.evaluate((element) => getComputedStyle(element).backgroundColor))

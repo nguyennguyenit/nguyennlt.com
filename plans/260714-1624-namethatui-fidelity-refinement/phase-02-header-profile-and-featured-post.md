@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Header, profile, and featured post"
-status: todo
+status: completed
 priority: P1
 effort: "5h"
 dependencies: [1]
@@ -67,12 +67,12 @@ Header button (44px focus/click box)
 
 ## Interface Checklist
 
-- [ ] `ProfileDashboard` accepts `{ author: Author; featuredPost?: BlogEntry }`; no caller besides homepage is missed.
-- [ ] New preview reuses `postSlug`, `postUrl`, and `categoryLabel`; no route formatter duplication.
-- [ ] Homepage performs one `getCollection('blog')`; grid still receives all sorted non-drafts.
-- [ ] `bio` still feeds Person JSON-LD and author cards unchanged; homepage retains exactly three JSON-LD blocks.
-- [ ] Existing `data-search-trigger`, `data-theme-toggle`, mobile-menu guard, storage key `theme`, and dialog IDs remain stable.
-- [ ] Hidden desktop/mobile control variants never add unintended tab stops.
+- [x] `ProfileDashboard` accepts `{ author: Author; featuredPost?: BlogEntry }`; no caller besides homepage is missed.
+- [x] New preview reuses `postSlug`, `postUrl`, and `categoryLabel`; no route formatter duplication.
+- [x] Homepage performs one `getCollection('blog')`; grid still receives all sorted non-drafts.
+- [x] `bio` still feeds Person JSON-LD and author cards unchanged; homepage retains exactly three JSON-LD blocks.
+- [x] Existing `data-search-trigger`, `data-theme-toggle`, mobile-menu guard, storage key `theme`, and dialog IDs remain stable.
+- [x] Hidden desktop/mobile control variants never add unintended tab stops.
 
 ## Tests Before
 
@@ -143,18 +143,18 @@ pnpm check
 
 ## Todo
 
-- [ ] Observe and record Phase 2 red tests.
-- [ ] Implement header control/nav changes.
-- [ ] Implement hero/dashboard/preview integration.
-- [ ] Verify empty-preview conditional in code review; no dereference/empty panel/placeholder.
-- [ ] Pass focused/regression gates and controlled light/dark comparison.
-- [ ] Review diff for fabricated copy, duplicate collection fetch/routes, hidden tab stops, and secrets.
+- [x] Observe and record Phase 2 red tests.
+- [x] Implement header control/nav changes.
+- [x] Implement hero/dashboard/preview integration.
+- [x] Verify empty-preview conditional in code review; no dereference/empty panel/placeholder.
+- [x] Pass focused/regression gates and controlled light/dark comparison.
+- [x] Review diff for fabricated copy, duplicate collection fetch/routes, hidden tab stops, and secrets.
 - [ ] `$ak:git cp` checkpoint: `feat(home): align header and profile composition`.
 
 ## Success Criteria
 
-- [ ] Reference header/profile hierarchy is materially matched with verified content and measurable geometry.
-- [ ] All shared behavior and factual/schema contracts remain green.
+- [x] Reference header/profile hierarchy is materially matched with verified content and measurable geometry.
+- [x] All shared behavior and factual/schema contracts remain green.
 - [ ] Phase checkpoint is focused, secret-free, pushed, and Phase 3 is unblocked.
 
 ## Risk Assessment and Rollback
