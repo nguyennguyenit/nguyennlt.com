@@ -1,7 +1,7 @@
 ---
 title: "NameThatUI fidelity refinement"
 description: "Deep-TDD refinement of the implemented homepage to match the supplied NameThatUI composition while preserving verified content and production contracts."
-status: in-progress
+status: completed
 priority: P1
 effort: "14h"
 branch: feature/namethatui-site-redesign
@@ -66,14 +66,14 @@ Each phase observes focused red before implementation, ends green, then uses `$a
 
 ## Success Criteria
 
-- [ ] Exact reference semantic colors/depth plus stable 72px section, 360px profile, 24px panel, and 240px media roles are encoded without broad literal duplication.
-- [ ] Verified author copy renders in controlled lead/accent hierarchy; `bio`, schema, identity, social, and experience claims remain intact; demo-only claims stay absent.
-- [ ] Header exposes `Giới thiệu` root anchor, real search/theme behavior, 34px visible chrome inside at least 44px activation boxes, and Contact through profile/footer.
-- [ ] Combined expertise/topics and one collection-backed featured preview reproduce reference hierarchy; empty selection fabricates nothing.
-- [ ] Four projects keep repository order and safe URLs, with explicit category, contained media, technology chips, and exactly one external CTA each.
-- [ ] 320/768/1280 light/dark bounds, anchor offset, keyboard/focus, theme, search, filters, schema, newsletter, Pagefind, redirects, and inner surfaces do not regress.
-- [ ] `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build`, full Playwright, configured WebKit, and manual visual/reflow review pass.
-- [ ] One reviewed planning checkpoint plus three focused implementation checkpoints are secret-free and pushed.
+- [x] Exact reference semantic colors/depth plus stable 72px section, 360px profile, 24px panel, and 240px media roles are encoded without broad literal duplication.
+- [x] Verified author copy renders in controlled lead/accent hierarchy; `bio`, schema, identity, social, and experience claims remain intact; demo-only claims stay absent.
+- [x] Header exposes `Giới thiệu` root anchor, real search/theme behavior, 34px visible chrome inside at least 44px activation boxes, and Contact through profile/footer.
+- [x] Combined expertise/topics and one collection-backed featured preview reproduce reference hierarchy; empty selection fabricates nothing.
+- [x] Four projects keep repository order and safe URLs, with explicit category, contained media, technology chips, and exactly one external CTA each.
+- [x] 320/768/1280 light/dark bounds, anchor offset, keyboard/focus, theme, search, filters, schema, newsletter, Pagefind, redirects, and inner surfaces do not regress.
+- [x] `pnpm lint`, `pnpm check`, `pnpm test`, `pnpm build`, full Playwright, configured WebKit, and manual visual/reflow review pass.
+- [x] One reviewed planning checkpoint plus three focused implementation checkpoints are secret-free and pushed.
 
 ## Rollback
 

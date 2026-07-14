@@ -158,13 +158,13 @@ Do not claim automated WCAG conformance: no axe dependency is in scope. Record m
 - [x] Update design guidelines from actual behavior.
 - [x] Run full release gates and inspect generated/build artifacts.
 - [x] Review diff for regressions, stale selectors, fabricated content, secrets, and plan/doc claim accuracy.
-- [ ] `$ak:git cp` checkpoint: `feat(projects): align cards and harden responsive fidelity`.
+- [x] `$ak:git cp` checkpoint: `feat(projects): align cards and harden responsive fidelity`.
 
 ## Success Criteria
 
 - [x] Project hierarchy materially matches the demo while content/order/links remain authoritative.
 - [x] Six viewport/theme cells and shared behavior are proven by semantics, computed geometry, and reviewed visual evidence.
-- [ ] Full release gates pass; manual gaps are documented honestly; checkpoint is focused, secret-free, and pushed.
+- [x] Full release gates pass; manual gaps are documented honestly; checkpoint is focused, secret-free, and pushed.
 
 ## Risk Assessment and Rollback
 
