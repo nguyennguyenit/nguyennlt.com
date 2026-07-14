@@ -47,10 +47,14 @@ test('homepage emits one canonical Person, WebSite, and Organization', async ({ 
   expect(people).toHaveLength(1);
   expect(people[0]).toMatchObject({
     name: 'Nguyễn Lê Thái Nguyên',
-    alternateName: 'Nguyễn NLT',
+    alternateName: 'nguyennlt',
     url: 'https://nguyennlt.com/',
     image: 'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
-    sameAs: ['https://github.com/nguyennguyenit', 'https://linkedin.com/in/nguyennlt'],
+    sameAs: [
+      'https://facebook.com/nguyennguyen.uit',
+      'https://substack.com/@nguyennlt',
+      'https://github.com/nguyennguyenit',
+    ],
   });
   expect(JSON.stringify(people[0])).not.toContain('/about');
   expect(people[0]).not.toHaveProperty('jobTitle');

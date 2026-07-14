@@ -27,7 +27,7 @@ describe('buildLlmsTxt', () => {
   const out = buildLlmsTxt(posts, { siteUrl: 'https://x.com/' });
 
   it('emits header', () => {
-    expect(out).toMatch(/^# Nguyễn NLT/);
+    expect(out).toMatch(/^# nguyennlt/);
   });
 
   it('lists all categories with absolute URLs', () => {

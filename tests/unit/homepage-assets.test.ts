@@ -6,7 +6,7 @@ import { mediaSchema } from '@/lib/media';
 import { loadFeaturedProjects } from '@/lib/projects';
 
 const publicRoot = path.resolve(process.cwd(), 'public');
-const author = getAuthor('Nguyễn NLT');
+const author = getAuthor('nguyennlt');
 const projects = loadFeaturedProjects();
 const media = [author.avatar!, ...projects.map(({ image }) => image)];
 

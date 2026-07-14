@@ -68,7 +68,23 @@ test.describe('shared NameThatUI shell', () => {
     for (const href of ['/rss.xml', '/privacy', '/terms', '/disclosure']) {
       await expect(page.locator(`footer a[href="${href}"]`)).toBeAttached();
     }
-    await expect(page.locator('footer a[target="_blank"]')).toHaveCount(2);
+    expect(await routeSequence(page, 'Điều hướng chân trang')).toEqual([
+      '/rss.xml',
+      '/#gioi-thieu',
+      '/contact',
+      'https://facebook.com/nguyennguyen.uit',
+      'https://substack.com/@nguyennlt',
+      'https://github.com/nguyennguyenit',
+    ]);
+    expect(await routeSequence(page, 'Liên kết pháp lý')).toEqual([
+      '/privacy',
+      '/terms',
+      '/disclosure',
+    ]);
+    await expect(page.locator('footer a[target="_blank"]')).toHaveCount(3);
+    const footerRow = page.locator('[data-footer-primary]');
+    await expect(footerRow).toHaveCSS('display', 'flex');
+    expect(Math.round((await footerRow.boundingBox())!.height)).toBeGreaterThanOrEqual(64);
   });
 
   test('root introduction anchor works from home and an article route', async ({ page }) => {
@@ -95,6 +111,9 @@ test.describe('shared NameThatUI shell', () => {
     await page.goto('/');
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(
+      (await page.locator('[data-newsletter-layout]').boundingBox())!.width,
+    ).toBeLessThanOrEqual(288);
     for (const control of await page
       .locator('header button:visible, header summary:visible')
       .all()) {

@@ -14,21 +14,19 @@ const { projects } = Astro.props;
   aria-labelledby="featured-projects-heading"
   class="mx-auto max-w-[var(--container-shell)] px-4 pt-[var(--section-space)] sm:px-6"
 >
-  <h2
-    id="featured-projects-heading"
-    class="flex items-center gap-3 text-2xl tracking-[-0.01em] sm:text-3xl"
-  >
+  <h2 id="featured-projects-heading" class="flex items-center gap-2.5 text-2xl tracking-[-0.01em]">
     <svg
-      class="h-6 w-6 text-[var(--color-accent)]"
+      data-projects-heading-icon
+      class="h-[18px] w-[18px] text-[var(--color-accent)]"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       stroke-width="1.8"
       aria-hidden="true"
     >
-      <path d="M8 9l-3 3 3 3"></path>
-      <path d="M16 9l3 3-3 3"></path>
-      <path d="M14 5l-4 14"></path>
+      <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+      <rect x="9" y="9" width="6" height="6"></rect>
+      <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
     </svg>
     Dự án nổi bật
   </h2>

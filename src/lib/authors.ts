@@ -13,15 +13,16 @@ export const socialLinkSchema = z.object({
 export const authorSchema = z.object({
   name: z.string().trim().min(1),
   fullName: z.string().trim().min(1),
+  email: z.email(),
   bio: z.string().trim().min(1),
   homepagePositioning: z.object({
     lead: z.string().trim().min(1),
     emphasis: z.string().trim().min(1),
+    emphasisAccent: z.string().trim().min(1),
   }),
-  introduction: z.string().trim().min(1),
+  introduction: z.array(z.string().trim().min(1)).min(1),
   expertise: z.array(z.string().trim().min(1)).min(1),
   topics: z.array(z.string().trim().min(1)).min(1),
-  highlights: z.array(z.string().trim().min(1)).min(1),
   avatar: mediaSchema.optional(),
   social: z.array(socialLinkSchema),
 });
@@ -30,22 +31,30 @@ export type Author = z.infer<typeof authorSchema>;
 export type SocialLink = z.infer<typeof socialLinkSchema>;
 
 const AUTHORS: Record<string, Author> = {
-  'Nguyễn NLT': authorSchema.parse({
-    name: 'Nguyễn NLT',
+  nguyennlt: authorSchema.parse({
+    name: 'nguyennlt',
     fullName: 'Nguyễn Lê Thái Nguyên',
+    email: 'nguyennlt.ncc@gmail.com',
     bio: 'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
     homepagePositioning: {
       lead: 'AI + SEO + Digital Marketing.',
-      emphasis: 'Viết về tech và growth cho thị trường Việt Nam.',
+      emphasis: 'Viết về ứng dụng AI trong Digital Marketing',
+      emphasisAccent: 'Digital Marketing',
     },
-    introduction:
-      'Tôi viết về giao điểm giữa AI, SEO và Digital Marketing — tập trung vào ROI thực tế cho team nhỏ và freelancer Việt Nam.',
-    expertise: ['AI', 'SEO', 'Digital Marketing'],
-    topics: ['AI cho marketing', 'Technical SEO', 'Digital marketing cho SME'],
-    highlights: [
-      'Tư vấn và triển khai SEO cho website nha khoa, giáo dục và du lịch.',
-      'Xây dựng hệ thống nội dung và quy trình Obsidian để duy trì 1–2 bài mỗi tuần.',
+    introduction: [
+      'Chào, mình là Nguyên. Một Digital Marketer thuần chủng rồi tự nhiên rẽ sang Vibe Coder lúc nào không hay.',
+      'Giờ mình đang lọ mọ ứng dụng AI vào Digital Marketing và Ecommerce. Bạn có cùng đam mê thì vô chém chung.',
+      'Không slogan truyền cảm hứng. Chỉ kể chuyện nghề thôi. Bạn học được gì thì học, không học được gì thì too bad, nhá!',
     ],
+    expertise: [
+      'Facebook Ads',
+      'Google Ads',
+      'Tiktok Ads',
+      'SEO',
+      'AI & Automation',
+      'Vibe Coding',
+    ],
+    topics: ['AI cho marketing', 'Technical SEO', 'Digital marketing cho SME'],
     avatar: {
       src: '/images/profile/nguyen-nlt.webp',
       alt: 'Chân dung Nguyễn Lê Thái Nguyên',
@@ -53,12 +62,13 @@ const AUTHORS: Record<string, Author> = {
       height: 720,
     },
     social: [
+      { label: 'Facebook', href: 'https://facebook.com/nguyennguyen.uit' },
+      { label: 'Substack', href: 'https://substack.com/@nguyennlt' },
       { label: 'GitHub', href: 'https://github.com/nguyennguyenit' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/nguyennlt' },
     ],
   }),
 };
 
 export function getAuthor(name: string): Author {
-  return AUTHORS[name] ?? AUTHORS['Nguyễn NLT']!;
+  return AUTHORS[name] ?? AUTHORS.nguyennlt!;
 }

@@ -17,7 +17,7 @@ const description = 'AI, SEO và Digital Marketing cho thị trường Việt Na
 const blogEntries = await getCollection('blog');
 const posts = sortByDateDesc(filterNonDraft(blogEntries));
 const featuredPost = selectFeaturedPost(posts);
-const author = getAuthor('Nguyễn NLT');
+const author = getAuthor('nguyennlt');
 const projects = loadFeaturedProjects();
 const websiteSchema = buildWebsiteSchema({
   name: siteName,
@@ -56,10 +56,10 @@ const seo = { title: siteName, description, url: `${site}/` };
     <HomePostGrid posts={posts} />
   </div>
 
-  <section class="border-t border-[var(--color-border)]">
-    <div class="mx-auto max-w-[var(--container-shell)] px-4 py-16 sm:px-6 sm:py-24">
-      <div class="max-w-xl" data-newsletter-slot>
-        <NewsletterSignup variant="hero" />
+  <section data-newsletter-band class="border-t border-[var(--color-border)]">
+    <div class="mx-auto max-w-[var(--container-shell)] px-4 py-16 sm:px-6">
+      <div data-newsletter-slot>
+        <NewsletterSignup variant="footer" />
       </div>
     </div>
   </section>

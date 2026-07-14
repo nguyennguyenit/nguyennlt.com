@@ -26,9 +26,9 @@ test('dialog, disclosure, theme, and overflow shell contract', async ({ page }) 
   await expect(projects).toHaveCount(4);
   await expect(projects.locator('img')).toHaveCount(4);
   for (const image of await projects.locator('img').all()) {
-    await expect(image).toHaveCSS('object-fit', 'contain');
+    await expect(image).toHaveCSS('object-fit', 'cover');
   }
-  await expect(projects.getByRole('link', { name: 'Xem dự án GoClaw' })).toHaveAttribute(
+  await expect(projects.getByRole('link', { name: 'View Code: GoClaw' })).toHaveAttribute(
     'href',
     /^https:\/\/github\.com\/nextlevelbuilder\/goclaw\?ref=nguyennlt\.com$/,
   );

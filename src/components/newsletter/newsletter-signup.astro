@@ -10,7 +10,7 @@ interface Props {
 const {
   variant = 'hero',
   heading = 'Đăng ký nhận bản tin',
-  description = 'Bài viết mới về AI, SEO và Digital Marketing. 1-2 email mỗi tuần, không spam.',
+  description = 'Bài viết mới về AI, SEO và Digital Marketing. 1–2 email mỗi tuần, không spam — hủy bất cứ lúc nào.',
 } = Astro.props;
 
 const workerUrl = import.meta.env.PUBLIC_NEWSLETTER_WORKER_URL ?? '';
@@ -20,58 +20,151 @@ const wrapperClass = {
   hero: '-mx-4 rounded-none border-y border-[var(--color-border-strong)] bg-[var(--color-card)] p-2 sm:mx-0 sm:rounded-[var(--radius-lg)] sm:border sm:p-6',
   sidebar:
     'rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-4',
-  footer: 'py-2',
+  footer: '',
 }[variant];
 ---
 
 <div class={wrapperClass} data-newsletter-variant={variant}>
-  <h3 class="font-sans text-lg font-semibold tracking-tight">{heading}</h3>
-  <p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{description}</p>
-
-  <form
-    class="mt-4 flex min-w-0 flex-col gap-3"
-    data-newsletter-form
-    data-worker-url={workerUrl}
-    data-skip-turnstile={isDev ? 'true' : 'false'}
-    novalidate
+  <div
+    data-newsletter-layout
+    class:list={[
+      variant === 'footer' &&
+        'grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center',
+    ]}
   >
-    <label class="sr-only" for={`newsletter-email-${variant}`}>Email</label>
-    <input
-      id={`newsletter-email-${variant}`}
-      type="email"
-      name="email"
-      placeholder="email@cua-ban.com"
-      required
-      autocomplete="email"
-      class="min-h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 font-sans text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
-    />
+    <div>
+      <h3
+        class:list={[
+          'font-sans font-semibold tracking-tight',
+          variant === 'footer' ? 'text-[1.75rem] tracking-[-0.02em]' : 'text-lg',
+        ]}
+      >
+        {heading}{variant === 'footer' && <span class="text-[var(--color-accent)]">.</span>}
+      </h3>
+      <p
+        class:list={[
+          'text-[var(--color-muted)]',
+          variant === 'footer' ? 'mt-2 text-[15px] leading-[1.65]' : 'mt-1 text-sm leading-6',
+        ]}
+      >
+        {description}
+      </p>
+    </div>
 
-    <!-- Honeypot: hidden from humans, tempting to bots -->
-    <input
-      type="text"
-      name="website"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
-      style="position:absolute;left:-10000px;height:0;width:0;opacity:0;pointer-events:none"
-    />
-
-    {!isDev && <TurnstileWidget />}
-
-    <button
-      type="submit"
-      class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 font-sans text-sm font-medium text-[var(--color-bg)] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+    <form
+      class:list={['min-w-0', variant === 'footer' ? '' : 'mt-4 flex flex-col gap-3']}
+      data-newsletter-form
+      data-worker-url={workerUrl}
+      data-skip-turnstile={isDev ? 'true' : 'false'}
+      novalidate
     >
-      Đăng ký
-    </button>
+      <label class="sr-only" for={`newsletter-email-${variant}`}>Email</label>
+      {
+        variant === 'footer' ? (
+          <div
+            data-newsletter-form-shell
+            class="flex h-[var(--newsletter-form-height)] min-w-0 items-center gap-2 rounded-[var(--radius-xl)] border border-[var(--color-border-strong)] bg-[var(--color-card)] py-0 pl-[1.125rem] pr-2 shadow-[var(--shadow-search)]"
+          >
+            <svg
+              class="h-[15px] w-[15px] shrink-0 text-[var(--color-faint)]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+            <input
+              id={`newsletter-email-${variant}`}
+              type="email"
+              name="email"
+              placeholder="email@cua-ban.com"
+              required
+              autocomplete="email"
+              class="h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-sans text-base text-[var(--color-ink)] placeholder:text-[var(--color-faint)] focus:outline-none sm:text-[15px]"
+            />
+            <button
+              type="submit"
+              class="group inline-flex h-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] font-sans text-sm font-semibold text-[var(--color-bg)] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span
+                data-newsletter-button-chrome
+                class="inline-flex h-[var(--newsletter-button-height)] items-center justify-center rounded-[var(--radius-control)] bg-[var(--color-accent)] px-[1.375rem] transition-[filter] duration-[var(--duration-control)] group-hover:brightness-110 group-active:brightness-95"
+              >
+                Đăng ký
+              </span>
+            </button>
+          </div>
+        ) : (
+          <input
+            id={`newsletter-email-${variant}`}
+            type="email"
+            name="email"
+            placeholder="email@cua-ban.com"
+            required
+            autocomplete="email"
+            class="min-h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 font-sans text-base text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
+          />
+        )
+      }
 
-    <p
-      data-newsletter-status
-      class="font-mono text-xs text-[var(--color-muted)]"
-      aria-live="polite"
-    >
-    </p>
-  </form>
+      <!-- Honeypot: hidden from humans, tempting to bots -->
+      <input
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        style="position:absolute;left:-10000px;height:0;width:0;opacity:0;pointer-events:none"
+      />
+
+      {!isDev && <TurnstileWidget />}
+
+      {
+        variant !== 'footer' && (
+          <button
+            type="submit"
+            class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 py-2 font-sans text-sm font-medium text-[var(--color-bg)] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Đăng ký
+          </button>
+        )
+      }
+
+      {
+        variant === 'footer' && (
+          <p
+            data-newsletter-assurance
+            class="ml-1 mt-2 flex items-center gap-2 font-mono text-[11.5px] text-[var(--color-faint)]"
+          >
+            <svg
+              class="h-3 w-3 shrink-0 text-[var(--color-success)]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Không spam · Hủy đăng ký 1 click
+          </p>
+        )
+      }
+
+      <p
+        data-newsletter-status
+        class:list={[
+          'font-mono text-xs text-[var(--color-muted)]',
+          variant === 'footer' && 'ml-1 mt-2',
+        ]}
+        aria-live="polite"
+      >
+      </p>
+    </form>
+  </div>
 </div>
 
 <script is:inline>

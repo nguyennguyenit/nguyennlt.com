@@ -14,6 +14,7 @@
   --color-border: #ececea;
   --color-border-strong: #e5e5e3;
   --color-accent: #2563eb;
+  --color-success: #22c55e;
   --color-kbd: #f4f4f2;
   --color-chip: #ffffff;
   --color-chip-border: #e5e5e3;
@@ -62,6 +63,9 @@
   --grid-gap: 1.75rem;
   --panel-gap: 1.5rem;
   --section-space: 4.5rem;
+  --newsletter-form-height: 3.375rem;
+  --newsletter-button-height: 2.5rem;
+  --radius-control: 10px;
 
   --duration-control: 120ms;
   --duration-theme: 200ms;
@@ -87,6 +91,7 @@ html.dark {
   --color-border: #222226;
   --color-border-strong: #2a2a2e;
   --color-accent: #4c8dff;
+  --color-success: #4ade80;
   --color-kbd: #232327;
   --color-chip: #232327;
   --color-chip-border: #333338;

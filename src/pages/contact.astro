@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/base-layout.astro';
 import SocialLinks from '../components/about/social-links.astro';
 import { getAuthor } from '../lib/authors';
 
-const author = getAuthor('Nguyễn NLT');
+const author = getAuthor('nguyennlt');
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
-const email = 'nguyennlt.ncc@gmail.com';
+const email = author.email;
 
 const seo = {
   title: 'Liên hệ — nguyennlt.com',

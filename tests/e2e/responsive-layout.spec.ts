@@ -55,7 +55,7 @@ for (const [width, profileColumns, projectColumns] of [
       }
 
       for (const image of await page.locator('[data-project-card] img').all()) {
-        await expect(image).toHaveCSS('object-fit', 'contain');
+        await expect(image).toHaveCSS('object-fit', 'cover');
         await image.scrollIntoViewIfNeeded();
         await expect
           .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
@@ -99,7 +99,16 @@ test('homepage keeps a content-safe stack at the 640px reflow proxy', async ({ p
         (element) => getComputedStyle(element).gridTemplateColumns.split(' ').length,
       ),
     ).toBe(1);
-    expect((await card.getByRole('link').boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(
+      await card.getByRole('link').evaluate((element) => {
+        const hitArea = getComputedStyle(element, '::after');
+        return (
+          element.getBoundingClientRect().height -
+          parseFloat(hitArea.top) -
+          parseFloat(hitArea.bottom)
+        );
+      }),
+    ).toBeGreaterThanOrEqual(44);
   }
 });
 

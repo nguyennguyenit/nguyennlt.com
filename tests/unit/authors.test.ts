@@ -2,25 +2,35 @@ import { describe, expect, it } from 'vitest';
 import { getAuthor, socialLinkSchema } from '@/lib/authors';
 
 describe('author profile', () => {
-  const author = getAuthor('Nguyễn NLT');
+  const author = getAuthor('nguyennlt');
 
   it('keeps the approved identity and profile copy', () => {
-    expect(author.name).toBe('Nguyễn NLT');
+    expect(author.name).toBe('nguyennlt');
     expect(author.fullName).toBe('Nguyễn Lê Thái Nguyên');
+    expect(author.email).toBe('nguyennlt.ncc@gmail.com');
     expect(author.bio).toBe(
       'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
     );
     expect(author.homepagePositioning).toEqual({
       lead: 'AI + SEO + Digital Marketing.',
-      emphasis: 'Viết về tech và growth cho thị trường Việt Nam.',
+      emphasis: 'Viết về ứng dụng AI trong Digital Marketing',
+      emphasisAccent: 'Digital Marketing',
     });
-    expect(author.introduction).toBeTruthy();
-    expect(author.expertise).toEqual(['AI', 'SEO', 'Digital Marketing']);
-    expect(author.topics.length).toBeGreaterThan(0);
-    expect(author.highlights).toEqual([
-      'Tư vấn và triển khai SEO cho website nha khoa, giáo dục và du lịch.',
-      'Xây dựng hệ thống nội dung và quy trình Obsidian để duy trì 1–2 bài mỗi tuần.',
+    expect(author.introduction).toEqual([
+      'Chào, mình là Nguyên. Một Digital Marketer thuần chủng rồi tự nhiên rẽ sang Vibe Coder lúc nào không hay.',
+      'Giờ mình đang lọ mọ ứng dụng AI vào Digital Marketing và Ecommerce. Bạn có cùng đam mê thì vô chém chung.',
+      'Không slogan truyền cảm hứng. Chỉ kể chuyện nghề thôi. Bạn học được gì thì học, không học được gì thì too bad, nhá!',
     ]);
+    expect(author.expertise).toEqual([
+      'Facebook Ads',
+      'Google Ads',
+      'Tiktok Ads',
+      'SEO',
+      'AI & Automation',
+      'Vibe Coding',
+    ]);
+    expect(author.topics.length).toBeGreaterThan(0);
+    expect('highlights' in author).toBe(false);
   });
 
   it('uses the supplied portrait with intrinsic metadata', () => {
@@ -34,10 +44,11 @@ describe('author profile', () => {
 
   it('publishes only the approved HTTPS social profiles', () => {
     expect(author.social).toEqual([
+      { label: 'Facebook', href: 'https://facebook.com/nguyennguyen.uit' },
+      { label: 'Substack', href: 'https://substack.com/@nguyennlt' },
       { label: 'GitHub', href: 'https://github.com/nguyennguyenit' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/nguyennlt' },
     ]);
-    expect(author.social.map(({ label }) => label)).not.toContain('Facebook');
+    expect(author.social.map(({ label }) => label)).not.toContain('LinkedIn');
   });
 
   it.each(['http://example.com', 'mailto:test@example.com', '//example.com'])(

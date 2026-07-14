@@ -1,6 +1,7 @@
 ---
 import type { Author } from '../../lib/authors';
 import type { BlogEntry } from '../../lib/posts';
+import ProfileIconLink from '../about/profile-icon-link.astro';
 import FeaturedPostPreview from './featured-post-preview.astro';
 
 interface Props {
@@ -9,6 +10,13 @@ interface Props {
 }
 
 const { author, featuredPost } = Astro.props;
+const profileLinks = [
+  ...author.social.slice(0, 1),
+  { label: 'Email', href: `mailto:${author.email}` },
+  ...author.social.slice(1),
+];
+const { emphasis, emphasisAccent } = author.homepagePositioning;
+const [emphasisPrefix, emphasisSuffix = ''] = emphasis.split(emphasisAccent);
 ---
 
 <section
@@ -26,7 +34,9 @@ const { author, featuredPost } = Astro.props;
       data-profile-emphasis
       class="mt-4 text-[clamp(2.5rem,6vw,3.25rem)] leading-[1.12] tracking-[-0.03em]"
     >
-      {author.homepagePositioning.emphasis}
+      {emphasisPrefix}<span data-profile-emphasis-accent class="text-[var(--color-accent)]"
+        >{emphasisAccent}</span
+      >{emphasisSuffix}
     </h1>
   </div>
 
@@ -57,16 +67,9 @@ const { author, featuredPost } = Astro.props;
 
       <ul class="mt-5 flex flex-wrap gap-2">
         {
-          author.social.map((social) => (
+          profileLinks.map((link) => (
             <li>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener me"
-                class="inline-flex min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-4 text-sm text-[var(--color-muted)] transition-colors duration-[var(--duration-control)] hover:border-[var(--color-hover-border)] hover:text-[var(--color-ink)]"
-              >
-                {social.label}
-              </a>
+              <ProfileIconLink label={link.label} href={link.href} />
             </li>
           ))
         }
@@ -82,6 +85,7 @@ const { author, featuredPost } = Astro.props;
 
     <div class="grid min-w-0 gap-[var(--panel-gap)] lg:grid-rows-[auto_1fr]">
       <section
+        data-profile-introduction
         aria-labelledby="introduction-heading"
         class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
       >
@@ -89,22 +93,9 @@ const { author, featuredPost } = Astro.props;
           <span class="h-5 w-1 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
           Giới thiệu
         </h2>
-        <p class="mt-4 max-w-[68ch] text-base leading-7 text-[var(--color-muted)]">
-          {author.introduction}
-        </p>
-        <ul class="mt-5 space-y-3 text-sm leading-6 text-[var(--color-muted)]">
-          {
-            author.highlights.map((highlight) => (
-              <li class="flex items-start gap-3">
-                <span
-                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"
-                  aria-hidden="true"
-                />
-                <span>{highlight}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="mt-4 max-w-[68ch] space-y-4 text-base leading-7 text-[var(--color-muted)]">
+          {author.introduction.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </section>
 
       <div data-profile-lower class="grid min-w-0 gap-[var(--panel-gap)] md:grid-cols-2">
@@ -113,18 +104,33 @@ const { author, featuredPost } = Astro.props;
           aria-labelledby="expertise-topics-heading"
           class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
         >
-          <h2 id="expertise-topics-heading" class="text-lg tracking-[-0.01em]">
-            Chuyên môn & chủ đề
-          </h2>
-          <h3
-            class="mt-5 font-mono text-xs font-normal uppercase tracking-[0.08em] text-[var(--color-muted)]"
+          <h2
+            id="expertise-topics-heading"
+            class="flex items-center gap-2 text-lg tracking-[-0.01em]"
           >
+            <svg
+              data-expertise-icon
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="none"
+              class="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+            >
+              <path
+                d="m7 5-5 5 5 5m6-10 5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
             Chuyên môn
-          </h3>
-          <ul class="mt-4 flex flex-wrap gap-2">
+          </h2>
+          <ul data-expertise-list class="mt-4 flex flex-wrap gap-2">
             {
               author.expertise.map((item) => (
-                <li class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 font-mono text-xs text-[var(--color-ink)] shadow-[var(--shadow-chip)]">
+                <li
+                  data-expertise-chip
+                  class="rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-1 font-mono text-xs text-[var(--color-ink)] shadow-[var(--shadow-chip)]"
+                >
                   {item}
                 </li>
               ))
