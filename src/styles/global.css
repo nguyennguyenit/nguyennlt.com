@@ -1,22 +1,19 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
-@import "./tokens.css";
-@import "./typography.css";
+@import './tokens.css';
+@import './typography.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  html.dark {
-    color-scheme: dark;
+  html {
+    color-scheme: light;
+    background: var(--color-bg);
   }
 
-  html:not(.dark) {
-    color-scheme: light;
-    --color-bg: #FAFAF8;
-    --color-surface: #FFFFFF;
-    --color-ink: #111111;
-    --color-muted: #6B6B70;
-    --color-border: #E5E5E3;
-    --color-accent: #8A5E0A;
+  html.dark {
+    color-scheme: dark;
   }
 
   :focus-visible {
@@ -25,11 +22,25 @@
     border-radius: var(--radius-sm);
   }
 
+  [data-prose] :is(h2, h3, h4) {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer utilities {
+  .font-medium,
+  .font-semibold {
+    font-weight: 700;
   }
 }

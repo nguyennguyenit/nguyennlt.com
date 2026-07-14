@@ -19,12 +19,12 @@ GitHub (main branch)
 
 Repo Settings → Secrets and variables → Actions → New repository secret:
 
-| Name | Source |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | https://dash.cloudflare.com/profile/api-tokens → Create (template: "Edit Cloudflare Workers") |
-| `CLOUDFLARE_ACCOUNT_ID` | Any CF dashboard page → right sidebar "Account ID" |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (already in local `.env`) |
-| `INDEXNOW_KEY` | Content of `public/indexnow-key.txt` |
+| Name                        | Source                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`      | https://dash.cloudflare.com/profile/api-tokens → Create (template: "Edit Cloudflare Workers") |
+| `CLOUDFLARE_ACCOUNT_ID`     | Any CF dashboard page → right sidebar "Account ID"                                            |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (already in local `.env`)                                                  |
+| `INDEXNOW_KEY`              | Content of `public/indexnow-key.txt`                                                          |
 
 ### 2. Cloudflare Pages project
 
@@ -37,16 +37,19 @@ Dashboard → **Workers & Pages → Create application → Pages → Connect to 
 - Node version (env var `NODE_VERSION`): `22.12.0`
 
 Env vars (Settings → Environment variables → Production):
+
 ```
 PUBLIC_SITE_URL=https://nguyennlt.com
 PUBLIC_NEWSLETTER_WORKER_URL=https://api.nguyennlt.com/newsletter
 PUBLIC_TURNSTILE_SITE_KEY=<site key>
 ```
+
 Do NOT add `KIT_*` or `TURNSTILE_SECRET_KEY` here — those are worker-only.
 
 ### 3. Newsletter Worker
 
 Local machine (one-time):
+
 ```bash
 cd workers/newsletter
 npx wrangler login
@@ -57,6 +60,7 @@ npx wrangler deploy
 ```
 
 Verify route:
+
 ```bash
 curl -i -X OPTIONS https://api.nguyennlt.com/newsletter/subscribe \
   -H "Origin: https://nguyennlt.com"
@@ -70,10 +74,12 @@ If `api.nguyennlt.com` doesn't resolve: DNS step below.
 **Pages → Custom domains** → add `nguyennlt.com` + `www.nguyennlt.com`. CF auto-creates CNAME.
 
 **Worker route** — Workers & Pages → `nguyennlt-newsletter` → Triggers → Add route:
+
 - Route: `api.nguyennlt.com/newsletter/*`
 - Zone: `nguyennlt.com`
 
 **DNS** — Cloudflare DNS tab:
+
 - `CNAME @ nguyennlt.pages.dev` (proxied)
 - `CNAME www nguyennlt.pages.dev` (proxied)
 - `CNAME api nguyennlt.com` (proxied) ← for worker route
@@ -138,9 +144,10 @@ Automated axe rules are covered by Playwright. Before first launch, manually tab
 - `/` (homepage)
 - `/ai` (pillar listing)
 - `/ai/sample-ai-trends-2026` (post page)
-- `/about`
+- `/contact`
 
 Per page:
+
 - [ ] Tab through entire page without mouse — focus ring visible at every stop
 - [ ] Logical tab order (left→right, top→bottom; no focus traps)
 - [ ] Esc closes search dialog
@@ -162,13 +169,14 @@ Restore: `git clone nguyennlt-YYYYMM.bundle <new-dir>`.
 
 ## Security rotations
 
-| Secret | When to rotate |
-|---|---|
-| `KIT_API_KEY` | **Before first production deploy** (the one currently in `.env` was posted in a Claude session — potentially logged) |
-| `TURNSTILE_SECRET_KEY` | If suspected leak, or annually |
-| `CLOUDFLARE_API_TOKEN` | Annually, or if team member leaves |
+| Secret                 | When to rotate                                                                                                       |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `KIT_API_KEY`          | **Before first production deploy** (the one currently in `.env` was posted in a Claude session — potentially logged) |
+| `TURNSTILE_SECRET_KEY` | If suspected leak, or annually                                                                                       |
+| `CLOUDFLARE_API_TOKEN` | Annually, or if team member leaves                                                                                   |
 
 Rotation flow for Kit:
+
 ```
 1. Kit dashboard → Settings → Advanced → API → Generate new key
 2. wrangler secret put KIT_API_KEY   # paste new key
@@ -178,11 +186,11 @@ Rotation flow for Kit:
 
 ## Rollback
 
-| Symptom | Action |
-|---|---|
-| 5xx rate > 2% after cutover | Cloudflare Pages → Deployments → "Rollback" to previous green deploy |
-| Newsletter signups 500 | Worker bug — redeploy worker with `wrangler deploy` from last green commit |
-| Full outage | DNS revert: swap nameservers back to WP host, TTL 300s means <5 min effective |
+| Symptom                     | Action                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| 5xx rate > 2% after cutover | Cloudflare Pages → Deployments → "Rollback" to previous green deploy          |
+| Newsletter signups 500      | Worker bug — redeploy worker with `wrangler deploy` from last green commit    |
+| Full outage                 | DNS revert: swap nameservers back to WP host, TTL 300s means <5 min effective |
 
 ## Unresolved / deferred
 

@@ -8,38 +8,37 @@ interface Props {
 const { nodes } = Astro.props;
 ---
 
-{
-  nodes.length > 0 && (
-    <nav aria-label="Mục lục" class="text-sm text-[var(--color-muted)]">
-      <p class="mb-2 font-sans font-semibold uppercase tracking-wide text-[var(--color-ink)]">
-        Mục lục
-      </p>
-      <ol class="space-y-1">
-        {nodes.map((n) => (
-          <li>
-            <a
-              href={`#${n.slug}`}
-              class="block transition-colors hover:text-[var(--color-ink)]"
-            >
-              {n.text}
-            </a>
-            {n.children.length > 0 && (
-              <ol class="ml-4 mt-1 space-y-1">
-                {n.children.map((c) => (
-                  <li>
-                    <a
-                      href={`#${c.slug}`}
-                      class="block transition-colors hover:text-[var(--color-ink)]"
-                    >
-                      {c.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )
-}
+<nav
+  aria-label="Mục lục"
+  class="rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-4 text-sm text-[var(--color-muted)]"
+>
+  <p class="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-ink)]">Mục lục</p>
+  <ol class="space-y-1">
+    {
+      nodes.map((n) => (
+        <li>
+          <a
+            href={`#${n.slug}`}
+            class="flex min-h-11 items-center rounded-[var(--radius-xs)] py-1 transition-colors hover:text-[var(--color-ink)]"
+          >
+            {n.text}
+          </a>
+          {n.children.length > 0 && (
+            <ol class="ml-4 mt-1 space-y-1">
+              {n.children.map((c) => (
+                <li>
+                  <a
+                    href={`#${c.slug}`}
+                    class="flex min-h-11 items-center rounded-[var(--radius-xs)] py-1 transition-colors hover:text-[var(--color-ink)]"
+                  >
+                    {c.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

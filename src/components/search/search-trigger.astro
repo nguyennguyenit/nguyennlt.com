@@ -1,20 +1,58 @@
 ---
-/**
- * Button that opens the search dialog. Zero JS on its own;
- * `search-dialog.astro` attaches the delegated click handler.
- */
+interface Props {
+  variant?: 'compact' | 'hero';
+}
+
+const { variant = 'compact' } = Astro.props;
+const compact =
+  'group min-h-11 min-w-11 justify-center text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)] lg:w-[13.125rem]';
+const hero =
+  'min-h-14 w-full justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 text-base text-[var(--color-muted)] hover:border-[var(--color-accent)]';
 ---
 
 <button
   type="button"
   aria-label="Tìm kiếm"
+  aria-controls="search-dialog"
+  aria-haspopup="dialog"
   data-search-trigger
-  class="inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 font-sans text-xs text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)]"
+  data-search-trigger-variant={variant}
+  class:list={[
+    'inline-flex items-center font-sans transition-colors duration-[var(--duration-control)] active:scale-[0.98]',
+    variant === 'hero' ? hero : compact,
+  ]}
 >
-  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-    <circle cx="11" cy="11" r="7"></circle>
-    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-  </svg>
-  <span class="hidden md:inline">Tìm</span>
-  <kbd class="hidden rounded border border-[var(--color-border)] px-1 font-mono text-[10px] md:inline">⌘K</kbd>
+  <span
+    data-control-chrome={variant === 'compact' ? 'search' : undefined}
+    style={variant === 'compact' ? 'box-shadow: 0 1px 2px rgb(0 0 0 / 3%);' : undefined}
+    class:list={[
+      'inline-flex items-center',
+      variant === 'compact'
+        ? 'h-[34px] w-[34px] justify-center rounded-[var(--radius-pill)] border border-[var(--color-border-strong)] bg-[var(--color-card)] transition-colors group-hover:border-[var(--color-accent)] lg:w-[13.125rem] lg:justify-between lg:px-3'
+        : 'w-full justify-between',
+    ]}
+  >
+    <span class="inline-flex items-center gap-2">
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span class:list={[variant === 'compact' && 'hidden lg:inline']}>
+        {variant === 'hero' ? 'Tìm trong thư viện bài viết' : 'Tìm bài viết…'}
+      </span>
+    </span>
+    <kbd
+      class:list={[
+        'rounded-[var(--radius-xs)] border border-[var(--color-chip-border)] bg-[var(--color-kbd)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--color-muted)]',
+        variant === 'compact' && 'hidden lg:inline',
+      ]}>⌘K</kbd
+    >
+  </span>
 </button>

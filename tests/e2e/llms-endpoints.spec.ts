@@ -4,7 +4,7 @@ test('/llms.txt is served and lists posts', async ({ request }) => {
   const res = await request.get('/llms.txt');
   expect(res.status()).toBe(200);
   const body = await res.text();
-  expect(body).toContain('# Nguyễn NLT');
+  expect(body).toContain('# nguyennlt');
   expect(body).toContain('## Categories');
   expect(body).toContain('## Posts');
   expect(body).toContain('/ai/sample-ai-trends-2026');

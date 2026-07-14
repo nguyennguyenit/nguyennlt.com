@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostCard from '../blog/post-card.astro';
+import { categoryLabel } from '../../lib/category';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+const categories = [...new Set(posts.map((post) => post.data.category))];
+const filters = [
+  { value: 'all', label: 'Tất cả', count: posts.length },
+  ...categories.map((category) => ({
+    value: category,
+    label: categoryLabel(category),
+    count: posts.filter((post) => post.data.category === category).length,
+  })),
+];
+---
+
+<section data-home-grid>
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-2xl sm:text-3xl">Bài viết mới</h2>
+      <p class="mt-2 text-sm text-[var(--color-muted)]">Ba bài demo dùng để kiểm tra giao diện.</p>
+    </div>
+    <div
+      role="group"
+      aria-label="Lọc bài viết theo chủ đề"
+      class="flex flex-wrap gap-2"
+      data-filter-group
+    >
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            aria-controls="home-post-grid"
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            data-filter={filter.value}
+            class="inline-flex min-h-11 items-center rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-4 font-mono text-xs text-[var(--color-muted)] transition-colors hover:border-[var(--color-hover-border)] aria-pressed:border-[var(--color-accent)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-[var(--color-bg)]"
+          >
+            {filter.label} <span class="ml-1">{filter.count}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <p data-filter-status aria-live="polite" class="sr-only">
+    Đang hiển thị {posts.length} bài viết.
+  </p>
+  <div
+    id="home-post-grid"
+    data-post-grid
+    class="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2 xl:grid-cols-3"
+  >
+    {posts.map((post) => <PostCard entry={post} variant="tile" />)}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    if (window.__homeFilterInit) return;
+    window.__homeFilterInit = true;
+    const group = document.querySelector('[data-filter-group]');
+    const status = document.querySelector('[data-filter-status]');
+    if (!group || !status) return;
+    const buttons = [...group.querySelectorAll('[data-filter]')];
+    const cards = [...document.querySelectorAll('[data-post-card]')];
+
+    group.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest('[data-filter]');
+      if (!(button instanceof HTMLButtonElement)) return;
+      const filter = button.dataset.filter;
+      let visible = 0;
+      for (const candidate of buttons) {
+        candidate.setAttribute('aria-pressed', String(candidate === button));
+      }
+      for (const card of cards) {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      status.textContent = `Đang hiển thị ${visible} bài viết.`;
+    });
+  })();
+</script>

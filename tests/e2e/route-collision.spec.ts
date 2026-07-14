@@ -23,3 +23,10 @@ test('/blog/ai/sample-ai-trends-2026 returns 404', async ({ request }) => {
   });
   expect([404, 301, 302]).toContain(res.status());
 });
+
+for (const path of ['/about', '/about/', '/projects', '/projects/']) {
+  test(`${path} is absent from the local Astro preview`, async ({ request }) => {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect(res.status()).toBe(404);
+  });
+}

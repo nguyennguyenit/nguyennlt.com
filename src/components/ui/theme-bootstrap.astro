@@ -1,0 +1,11 @@
+<script is:inline>
+  (() => {
+    let theme = 'light';
+    try {
+      if (localStorage.getItem('theme') === 'dark') theme = 'dark';
+    } catch {
+      theme = 'light';
+    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  })();
+</script>

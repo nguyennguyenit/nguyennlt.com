@@ -1,37 +1,101 @@
 ---
-import type { Project } from '../../lib/projects';
-import Tag from '../ui/tag.astro';
+import type { FeaturedProject } from '../../lib/projects';
 
 interface Props {
-  project: Project;
+  project: FeaturedProject;
 }
 
 const { project } = Astro.props;
+const { image } = project;
 const refUrl = new URL(project.url);
 refUrl.searchParams.set('ref', 'nguyennlt.com');
+const isCodeRepository = ['github.com', 'www.github.com'].includes(refUrl.hostname.toLowerCase());
+const ctaLabel = isCodeRepository ? 'View Code' : 'View Project';
 ---
 
-<article class="group rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]">
-  <h3 class="font-sans text-xl font-semibold tracking-tight">
-    <a
-      href={refUrl.toString()}
-      rel="noopener"
-      target="_blank"
-      class="transition-colors group-hover:text-[var(--color-accent)]"
+<article
+  data-project-card
+  class="group h-full min-w-0 overflow-hidden rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] transition-[border-color,box-shadow] duration-[var(--duration-control)] hover:border-[var(--color-hover-border)] hover:shadow-[var(--shadow-tile)] md:grid md:grid-cols-[minmax(0,44%)_minmax(0,56%)]"
+>
+  <div
+    data-project-media-shell
+    class="min-w-0 overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)] p-[18px] md:border-r md:border-b-0"
+  >
+    <div data-project-media class="relative h-[var(--project-media)] w-full">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full rounded-[var(--radius-control)] object-cover shadow-[var(--shadow-chip)]"
+      />
+    </div>
+  </div>
+  <div data-project-content class="flex min-w-0 flex-col items-start px-[26px] py-6">
+    <span
+      data-project-category
+      class="inline-flex w-fit rounded-[var(--radius-pill)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-[11px] py-1 font-mono text-[11px] font-medium leading-[1.35] text-[var(--color-accent)]"
     >
+      {project.category}
+    </span>
+    <h3 class="mt-[14px] font-sans text-[19px] font-bold tracking-[-0.01em]">
       {project.name}
-    </a>
-  </h3>
-  <p class="mt-2 font-serif text-base text-[var(--color-muted)]">
-    {project.description}
-  </p>
-  {project.tags.length > 0 && (
-    <ul class="mt-4 flex flex-wrap gap-2">
-      {project.tags.map((t) => (
-        <li>
-          <Tag>{t}</Tag>
-        </li>
-      ))}
-    </ul>
-  )}
+    </h3>
+    <p class="mt-2 text-[13.5px] leading-[1.65] text-[var(--color-muted)]">
+      {project.description}
+    </p>
+    {
+      project.tags.length > 0 && (
+        <ul class="mt-[14px] flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <li>
+              <span
+                data-project-tech
+                class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-[9px] py-[3px] font-mono text-[11px] leading-[1.35] text-[var(--color-ink)]"
+              >
+                {tag}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="mt-auto flex w-full justify-end border-t border-[var(--color-border)] pt-4">
+      <a
+        href={refUrl.toString()}
+        rel="noopener"
+        target="_blank"
+        aria-label={`${ctaLabel}: ${project.name}`}
+        class="relative inline-flex items-center gap-[7px] text-[13px] font-medium leading-5 text-[var(--color-muted)] transition-colors after:absolute after:-inset-x-2 after:-inset-y-[13px] after:content-[''] hover:text-[var(--color-ink)]"
+      >
+        {ctaLabel}
+        {
+          isCodeRepository ? (
+            <svg
+              data-project-cta-icon
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="h-[13px] w-[13px] fill-current"
+            >
+              <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
+            </svg>
+          ) : (
+            <svg
+              data-project-cta-icon
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              class="h-[13px] w-[13px]"
+            >
+              <path d="M7 17 17 7m-8 0h8v8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          )
+        }
+      </a>
+    </div>
+  </div>
 </article>

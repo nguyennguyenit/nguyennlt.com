@@ -6,7 +6,7 @@ describe('renderOgPng', () => {
     const buf = await renderOgPng({
       title: 'phát triển công nghệ AI',
       category: 'AI',
-      author: 'Nguyễn NLT',
+      author: 'nguyennlt',
       date: '2026-04-22',
     });
     // PNG magic bytes: 89 50 4E 47

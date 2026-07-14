@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   categorySlug,
+  categoryLabel,
   categoryUrl,
   postUrl,
   CATEGORY_SLUGS_ARRAY,
@@ -11,6 +12,12 @@ describe('category helpers', () => {
     expect(categorySlug('AI')).toBe('ai');
     expect(categorySlug('SEO')).toBe('seo');
     expect(categorySlug('DigitalMarketing')).toBe('digital-marketing');
+  });
+
+  it('maps enum to a human label', () => {
+    expect(categoryLabel('AI')).toBe('AI');
+    expect(categoryLabel('SEO')).toBe('SEO');
+    expect(categoryLabel('DigitalMarketing')).toBe('Digital Marketing');
   });
 
   it('builds category URL (no /blog/ prefix)', () => {

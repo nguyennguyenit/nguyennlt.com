@@ -14,7 +14,7 @@ export const blogSchema = z.object({
   ogImage: z.string().optional().describe('Override OG image URL'),
   draft: z.boolean().default(false).describe('Exclude from build listings'),
   featured: z.boolean().default(false).describe('Promote on homepage'),
-  author: z.string().default('Nguyễn NLT').describe('Author name'),
+  author: z.string().default('nguyennlt').describe('Author name'),
   lang: z.enum(['vi', 'en']).default('vi').describe('Content language'),
 });
 

@@ -1,25 +1,14 @@
 import { test, expect } from '@playwright/test';
 
-test('/about renders with Person JSON-LD', async ({ page }) => {
-  await page.goto('/about');
-  await expect(page.locator('h1')).toContainText('Giới thiệu');
-  const scripts = await page
-    .locator('script[type="application/ld+json"]')
-    .allTextContents();
-  const all = scripts.join('\n');
-  expect(all).toContain('"Person"');
-  expect(all).toContain('Nguyễn Lê Thái Nguyên');
-  expect(all).toMatch(/sameAs/);
-});
-
-test('/projects lists 3 projects with ref= query', async ({ page }) => {
-  await page.goto('/projects');
-  await expect(page.locator('h1')).toContainText('Projects');
-  const cards = page.locator('main article');
-  expect(await cards.count()).toBe(3);
-  const firstLink = cards.first().locator('a').first();
-  const href = await firstLink.getAttribute('href');
-  expect(href).toContain('ref=nguyennlt.com');
+test('homepage is the canonical profile and portfolio surface', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-profile-dashboard]')).toContainText('Nguyễn Lê Thái Nguyên');
+  await expect(page.locator('[data-featured-projects] [data-project-card]')).toHaveCount(4);
+  const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).join(
+    '\n',
+  );
+  expect(schemas).toContain('"Person"');
+  expect(schemas).toContain('"url":"https://nguyennlt.com/"');
 });
 
 test('/contact shows mailto link, no form', async ({ page }) => {

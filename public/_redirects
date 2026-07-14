@@ -1,3 +1,9 @@
+# Consolidated profile and portfolio routes
+/about            /            301
+/about/           /            301
+/projects         /            301
+/projects/        /            301
+
 # WordPress legacy paths → 410 Gone (signal deprecation)
 /wp-admin/*        /    410
 /wp-admin          /    410

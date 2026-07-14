@@ -6,17 +6,19 @@ interface Props {
 const { class: cls = '' } = Astro.props;
 
 const proseClasses = [
-  'prose max-w-none dark:prose-invert',
-  'prose-headings:font-sans prose-headings:tracking-tight',
-  'prose-p:font-serif prose-p:text-[var(--color-ink)]',
+  'prose max-w-none',
+  'prose-headings:font-sans prose-headings:tracking-tight prose-headings:text-[var(--color-ink)]',
+  'prose-p:font-sans prose-p:text-[var(--color-ink)]',
+  'prose-li:text-[var(--color-ink)] prose-strong:text-[var(--color-ink)]',
   'prose-a:text-[var(--color-accent)] prose-a:underline-offset-2',
   'prose-code:font-mono prose-code:text-[var(--color-accent)]',
-  'prose-pre:bg-[var(--color-surface)]',
-  'prose-blockquote:border-l-[var(--color-accent)]',
+  'prose-pre:border prose-pre:border-[var(--color-border-strong)] prose-pre:bg-[var(--color-card)]',
+  'prose-blockquote:border-l-[var(--color-accent)] prose-blockquote:text-[var(--color-muted)]',
+  'prose-hr:border-[var(--color-border-strong)] prose-li:marker:text-[var(--color-muted)]',
   cls,
 ].join(' ');
 ---
 
-<article class={proseClasses}>
+<article data-prose class={proseClasses}>
   <slot />
 </article>

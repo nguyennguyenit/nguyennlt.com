@@ -23,7 +23,7 @@ const CATEGORY_LABELS: Record<Category, string> = {
 };
 
 export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
-  const siteName = opts.siteName ?? 'Nguyễn NLT';
+  const siteName = opts.siteName ?? 'nguyennlt';
   const nowIso = new Date().toISOString().slice(0, 10);
   const origin = opts.siteUrl.replace(/\/+$/, '');
 
@@ -61,7 +61,7 @@ export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string 
 }
 
 export function buildLlmsFullTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
-  const siteName = opts.siteName ?? 'Nguyễn NLT';
+  const siteName = opts.siteName ?? 'nguyennlt';
   const nowIso = new Date().toISOString().slice(0, 10);
   const origin = opts.siteUrl.replace(/\/+$/, '');
 

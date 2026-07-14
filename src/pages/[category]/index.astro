@@ -49,12 +49,12 @@ const breadcrumb = buildBreadcrumbSchema([
     <Schema data={breadcrumb} />
   </Fragment>
 
-  <PillarHero pillar={pillar} body="">
+  <PillarHero pillar={pillar}>
     <Content />
   </PillarHero>
 
-  <section class="mx-auto max-w-4xl px-4 py-12">
-    <h2 class="mb-6 font-sans text-2xl font-semibold">Bài viết</h2>
+  <section class="mx-auto max-w-[var(--container-shell)] px-4 py-12 sm:px-6 sm:py-16">
+    <h2 class="mb-8 text-2xl tracking-tight sm:text-3xl">Bài viết</h2>
     <PostList posts={posts} empty="Chưa có bài trong chuyên mục này." />
   </section>
 </BaseLayout>

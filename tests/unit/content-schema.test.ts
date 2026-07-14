@@ -13,7 +13,7 @@ describe('blogSchema', () => {
     const parsed = blogSchema.parse(valid);
     expect(parsed.draft).toBe(false);
     expect(parsed.featured).toBe(false);
-    expect(parsed.author).toBe('Nguyễn NLT');
+    expect(parsed.author).toBe('nguyennlt');
     expect(parsed.lang).toBe('vi');
     expect(parsed.tags).toEqual([]);
   });

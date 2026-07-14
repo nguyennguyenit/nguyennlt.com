@@ -16,7 +16,7 @@ interface Options {
 
 export function llmsTxtIntegration(opts: Options = {}): AstroIntegration {
   const siteUrl = opts.siteUrl ?? 'https://nguyennlt.com';
-  const siteName = opts.siteName ?? 'Nguyễn NLT';
+  const siteName = opts.siteName ?? 'nguyennlt';
   const contentDir = opts.contentDir ?? 'src/content/blog';
 
   return {

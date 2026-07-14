@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { resolvePlaywrightBaseUrl } from './src/lib/testing/playwright-base-url';
+
+const baseURL = resolvePlaywrightBaseUrl(process.env.PLAYWRIGHT_BASE_URL);
+const targetsProduction = baseURL === 'https://nguyennlt.com';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -7,7 +11,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL,
     trace: 'on-first-retry',
   },
   projects: [
@@ -15,11 +19,20 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'webkit',
+      testMatch: /cross-browser-shell\.spec\.ts/,
+      use: { ...devices['Desktop Safari'] },
+    },
   ],
-  webServer: {
-    command: 'pnpm build && pnpm preview',
-    port: 4321,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  ...(targetsProduction
+    ? {}
+    : {
+        webServer: {
+          command: 'pnpm build && pnpm preview',
+          port: 4321,
+          reuseExistingServer: !process.env.CI,
+          timeout: 120_000,
+        },
+      }),
 });

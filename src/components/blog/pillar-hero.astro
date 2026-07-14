@@ -3,24 +3,21 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   pillar: CollectionEntry<'pillars'>;
-  body: string;
 }
 
-const { pillar, body } = Astro.props;
+const { pillar } = Astro.props;
 ---
 
-<header class="border-b border-[var(--color-border)] py-12">
-  <div class="mx-auto max-w-4xl px-4">
-    <h1 class="font-sans text-4xl font-bold tracking-tight md:text-5xl">
+<header data-pillar-hero class="border-b border-[var(--color-border)] py-12 sm:py-16">
+  <div class="mx-auto max-w-[var(--container-shell)] px-4 sm:px-6">
+    <h1 class="text-[clamp(2.5rem,6vw,4rem)] leading-[1.08] tracking-[-0.03em]">
       {pillar.data.title}
     </h1>
-    <p class="mt-4 max-w-prose font-serif text-lg text-[var(--color-muted)]">
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">
       {pillar.data.description}
     </p>
-    {body && (
-      <div class="mt-6 max-w-prose font-serif text-base text-[var(--color-ink)]">
-        {body}
-      </div>
-    )}
+    <div class="mt-6 max-w-2xl text-base leading-7 text-[var(--color-ink)]">
+      <slot />
+    </div>
   </div>
 </header>
