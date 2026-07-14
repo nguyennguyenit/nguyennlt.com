@@ -63,7 +63,13 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
     'Sapo MCP',
     'Pancake MCP',
   ]);
-  for (const card of await projects.all()) {
+  await expect(projects.locator('[data-project-category]')).toHaveText([
+    'AI/ML',
+    'AI/ML',
+    'MCP',
+    'MCP',
+  ]);
+  for (const [index, card] of (await projects.all()).entries()) {
     const image = card.locator('img');
     await expect(image).toHaveAttribute('src', /^\/images\/projects\/[a-z0-9-]+\.webp$/);
     await expect(image).toHaveAttribute('loading', 'lazy');
@@ -71,11 +77,29 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
     await expect(image).toHaveAttribute('width', /\d+/);
     await expect(image).toHaveAttribute('height', /\d+/);
 
-    const link = card.locator('h3 a');
+    const links = card.getByRole('link');
+    await expect(links).toHaveCount(1);
+    const link = links.first();
+    await expect(link).toHaveAccessibleName(
+      `Xem dự án ${['GoClaw', 'MultiClaude', 'Sapo MCP', 'Pancake MCP'][index]}`,
+    );
     await expect(link).toHaveAttribute('href', /^https:\/\/[^?]+\?ref=nguyennlt\.com$/);
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);
     expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(card.locator('h3')).toHaveCSS('font-size', '19px');
+    expect(Math.round((await card.locator('[data-project-media]').boundingBox())!.height)).toBe(
+      240,
+    );
+    expect(
+      Math.round(
+        parseFloat(
+          await card
+            .locator('[data-project-content]')
+            .evaluate((element) => getComputedStyle(element).paddingLeft),
+        ),
+      ),
+    ).toBe(26);
   }
 
   const cards = page.locator('[data-home-grid] [data-post-card]');

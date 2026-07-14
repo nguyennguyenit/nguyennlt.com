@@ -32,10 +32,11 @@ Core palette:
 ## Geometry and composition
 
 - Shared shell: `--container-shell`, 1240px.
-- Homepage profile: one column through 768px, then a 360px portrait card plus a flexible dashboard from 1024px.
-- Featured projects: one column through 768px and two columns from 1024px; project media uses a contained 240px frame.
+- Homepage profile: a structured 720px positioning hero precedes the dashboard; the portrait card is full-width at 320px, centered at a maximum 360px through the one-column tablet state, then becomes a 360px column beside the flexible dashboard from 1024px.
+- The dashboard keeps verified introduction/highlight copy, combines expertise and topics, and conditionally renders one collection-backed featured-post preview. An empty selection omits the whole preview panel.
+- Featured projects: one column through 768px and two columns from 1024px. Each card stacks below 768px, then uses a 44/56 media/content split with a contained 240px media frame.
 - New profile/project panels use `--radius-panel`; tile, search, and chip depth use their semantic shadow tokens in both themes.
-- Header: `--header-height`, 56px, sticky and translucent.
+- Header: `--header-height`, 56px, sticky and translucent. Compact search/theme controls keep 34px visible chrome inside at least 44px semantic hit targets.
 - Homepage grid: one column at 320px, two from 768px, three from 1280px.
 - Article headings reserve space for the sticky header. Reading progress sits at the header's lower edge; sticky article navigation uses the same height contract.
 - Reuse radius, spacing, shadow, motion, and category-gradient tokens from `tokens.css`.
@@ -48,6 +49,7 @@ Core palette:
 - Search triggers are repeatable, but the Pagefind dialog and its IDs are singletons.
 - Homepage filters are progressive enhancement: every post is server-rendered and visible without JavaScript. Buttons use mutually exclusive `aria-pressed` state and update a polite live result count.
 - Cards use semantic articles and real links. Category colors are decorative; content and routes come from existing entries and helpers.
+- Featured project cards expose the closed `AI/ML` or `MCP` category, preserve GoClaw → MultiClaude → Sapo MCP → Pancake MCP order, and provide exactly one descriptive external CTA.
 - External social and project links preserve their current `target` and `rel` contracts.
 
 ## Content and integration boundaries

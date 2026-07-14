@@ -11,6 +11,7 @@ describe('loadFeaturedProjects', () => {
       'Sapo MCP',
       'Pancake MCP',
     ]);
+    expect(projects.map(({ category }) => category)).toEqual(['AI/ML', 'AI/ML', 'MCP', 'MCP']);
   });
 
   it('uses the approved destinations', () => {
@@ -37,20 +38,41 @@ describe('loadFeaturedProjects', () => {
   it.each(['http://example.com', 'mailto:test@example.com', '//example.com'])(
     'rejects non-HTTPS destinations: %s',
     (url) => {
-      expect(() =>
-        featuredProjectSchema.parse({
-          name: 'Unsafe',
-          url,
-          description: 'Invalid URL test',
-          tags: ['Test'],
-          image: {
-            src: '/images/projects/example.webp',
-            alt: 'Example',
-            width: 100,
-            height: 100,
-          },
-        }),
-      ).toThrow();
+      const result = featuredProjectSchema.safeParse({
+        name: 'Unsafe',
+        category: 'MCP',
+        url,
+        description: 'Invalid URL test',
+        tags: ['Test'],
+        image: {
+          src: '/images/projects/example.webp',
+          alt: 'Example',
+          width: 100,
+          height: 100,
+        },
+      });
+
+      expect(result.success).toBe(false);
+      if (!result.success) expect(result.error.issues[0]?.path).toEqual(['url']);
     },
   );
+
+  it.each([undefined, 'Web3'])('rejects missing or invalid category: %s', (category) => {
+    const result = featuredProjectSchema.safeParse({
+      name: 'Category test',
+      category,
+      url: 'https://example.com/project',
+      description: 'Otherwise valid project',
+      tags: ['Test'],
+      image: {
+        src: '/images/projects/example.webp',
+        alt: 'Example',
+        width: 100,
+        height: 100,
+      },
+    });
+
+    expect(result.success).toBe(false);
+    if (!result.success) expect(result.error.issues[0]?.path).toEqual(['category']);
+  });
 });

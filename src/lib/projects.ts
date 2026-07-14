@@ -4,12 +4,22 @@ import yaml from 'js-yaml';
 import { z } from 'zod';
 import { mediaSchema } from './media';
 
-const httpsUrlSchema = z.url().refine((url) => new URL(url).protocol === 'https:', {
-  message: 'Project URLs must use HTTPS',
-});
+const httpsUrlSchema = z.url().refine(
+  (url) => {
+    try {
+      return new URL(url).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  },
+  {
+    message: 'Project URLs must use HTTPS',
+  },
+);
 
 const projectSchema = z.object({
   name: z.string().trim().min(1),
+  category: z.enum(['AI/ML', 'MCP']),
   url: httpsUrlSchema,
   description: z.string().trim().min(1),
   tags: z.array(z.string().trim().min(1)).default([]),

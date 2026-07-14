@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Projects, responsive hardening, and release gates"
-status: todo
+status: completed
 priority: P1
 effort: "6h"
 dependencies: [2]
@@ -68,13 +68,13 @@ Six-cell convergence: width {320,768,1280} × theme {light,dark}
 
 ## Interface Checklist
 
-- [ ] `FeaturedProject[]` order passes loader → grid → card unchanged.
-- [ ] Existing unsafe-URL fixtures include a valid category and assert Zod issue path `url`; category-negative fixtures keep all other fields valid.
-- [ ] Exactly one anchor per `data-project-card`; E2E consumers in homepage and WebKit are deliberately retargeted.
-- [ ] `ref` query is added once without overwriting original safe URL fields.
-- [ ] Media dimensions/alt/loading/decoding and `object-fit: contain` remain unchanged.
-- [ ] Design docs match actual token names/breakpoints/behavior; no future-state claims.
-- [ ] No test assumes every spec runs in WebKit; configured WebKit scope is explicit.
+- [x] `FeaturedProject[]` order passes loader → grid → card unchanged.
+- [x] Existing unsafe-URL fixtures include a valid category and assert Zod issue path `url`; category-negative fixtures keep all other fields valid.
+- [x] Exactly one anchor per `data-project-card`; E2E consumers in homepage and WebKit are deliberately retargeted.
+- [x] `ref` query is added once without overwriting original safe URL fields.
+- [x] Media dimensions/alt/loading/decoding and `object-fit: contain` remain unchanged.
+- [x] Design docs match actual token names/breakpoints/behavior; no future-state claims.
+- [x] No test assumes every spec runs in WebKit; configured WebKit scope is explicit.
 
 ## Tests Before
 
@@ -150,20 +150,20 @@ Do not claim automated WCAG conformance: no axe dependency is in scope. Record m
 
 ## Todo
 
-- [ ] Observe and record Phase 3 red tests.
-- [ ] Implement project category/media token atomically; preserve URL-test specificity and record order.
-- [ ] Implement project heading/card fidelity and one-CTA contract.
-- [ ] Pass focused unit/E2E and six-cell convergence.
-- [ ] Complete controlled visual, keyboard, anchor, and 200% reflow report.
-- [ ] Update design guidelines from actual behavior.
-- [ ] Run full release gates and inspect generated/build artifacts.
-- [ ] Review diff for regressions, stale selectors, fabricated content, secrets, and plan/doc claim accuracy.
+- [x] Observe and record Phase 3 red tests.
+- [x] Implement project category/media token atomically; preserve URL-test specificity and record order.
+- [x] Implement project heading/card fidelity and one-CTA contract.
+- [x] Pass focused unit/E2E and six-cell convergence.
+- [x] Complete controlled visual, keyboard, anchor, and 200% reflow report.
+- [x] Update design guidelines from actual behavior.
+- [x] Run full release gates and inspect generated/build artifacts.
+- [x] Review diff for regressions, stale selectors, fabricated content, secrets, and plan/doc claim accuracy.
 - [ ] `$ak:git cp` checkpoint: `feat(projects): align cards and harden responsive fidelity`.
 
 ## Success Criteria
 
-- [ ] Project hierarchy materially matches the demo while content/order/links remain authoritative.
-- [ ] Six viewport/theme cells and shared behavior are proven by semantics, computed geometry, and reviewed visual evidence.
+- [x] Project hierarchy materially matches the demo while content/order/links remain authoritative.
+- [x] Six viewport/theme cells and shared behavior are proven by semantics, computed geometry, and reviewed visual evidence.
 - [ ] Full release gates pass; manual gaps are documented honestly; checkpoint is focused, secret-free, and pushed.
 
 ## Risk Assessment and Rollback

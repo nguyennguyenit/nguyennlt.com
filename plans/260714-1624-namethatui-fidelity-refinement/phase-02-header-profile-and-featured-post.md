@@ -149,13 +149,13 @@ pnpm check
 - [x] Verify empty-preview conditional in code review; no dereference/empty panel/placeholder.
 - [x] Pass focused/regression gates and controlled light/dark comparison.
 - [x] Review diff for fabricated copy, duplicate collection fetch/routes, hidden tab stops, and secrets.
-- [ ] `$ak:git cp` checkpoint: `feat(home): align header and profile composition`.
+- [x] `$ak:git cp` checkpoint: `feat(home): align header and profile composition`.
 
 ## Success Criteria
 
 - [x] Reference header/profile hierarchy is materially matched with verified content and measurable geometry.
 - [x] All shared behavior and factual/schema contracts remain green.
-- [ ] Phase checkpoint is focused, secret-free, pushed, and Phase 3 is unblocked.
+- [x] Phase checkpoint is focused, secret-free, pushed, and Phase 3 is unblocked.
 
 ## Risk Assessment and Rollback
 

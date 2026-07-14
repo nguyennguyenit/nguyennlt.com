@@ -61,9 +61,47 @@ for (const [width, profileColumns, projectColumns] of [
           .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
           .toBeGreaterThan(0);
       }
+
+      for (const card of await page.locator('[data-project-card]').all()) {
+        const cardBox = (await card.boundingBox())!;
+        for (const child of await card
+          .locator('[data-project-media], [data-project-content], img, li, a')
+          .all()) {
+          const box = await child.boundingBox();
+          if (!box) continue;
+          expect(box.x).toBeGreaterThanOrEqual(cardBox.x - 1);
+          expect(box.x + box.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 1);
+          expect(box.width).toBeGreaterThan(0);
+        }
+
+        const columns = await card.evaluate(
+          (element) => getComputedStyle(element).gridTemplateColumns,
+        );
+        expect(columns.split(' ').length).toBe(width >= 768 ? 2 : 1);
+      }
     });
   }
 }
+
+test('homepage keeps a content-safe stack at the 640px reflow proxy', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 1000 });
+  await page.goto('/');
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(640);
+  expect(
+    await page
+      .locator('[data-project-grid]')
+      .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length),
+  ).toBe(1);
+  for (const card of await page.locator('[data-project-card]').all()) {
+    expect(
+      await card.evaluate(
+        (element) => getComputedStyle(element).gridTemplateColumns.split(' ').length,
+      ),
+    ).toBe(1);
+    expect((await card.getByRole('link').boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+});
 
 for (const route of ['/ai/sample-ai-trends-2026', '/ai', '/contact', '/privacy']) {
   for (const width of [320, 768, 1280]) {

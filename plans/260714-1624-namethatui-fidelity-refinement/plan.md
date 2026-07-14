@@ -40,7 +40,7 @@ Context: [approved brainstorm](../260714-1619-namethatui-fidelity-brainstorm/bra
 | --- | --- | --- | --- | --- |
 | 1 | [Design and data contract start](./phase-01-start.md) | Complete | 3h | — |
 | 2 | [Header, profile, and featured post](./phase-02-header-profile-and-featured-post.md) | Complete | 5h | Phase 1 |
-| 3 | [Projects, responsive hardening, and release gates](./phase-03-projects-responsive-hardening-and-release-gates.md) | Pending | 6h | Phase 2 |
+| 3 | [Projects, responsive hardening, and release gates](./phase-03-projects-responsive-hardening-and-release-gates.md) | Complete | 6h | Phase 2 |
 
 ## Dependency Map
 
