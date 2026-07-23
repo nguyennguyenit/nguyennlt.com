@@ -2,10 +2,7 @@ import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { z } from 'zod';
 import { blogSchema } from '@/lib/content-schema';
-import {
-  collectPosts,
-  HANDLED_FRONTMATTER_FIELDS,
-} from '@/lib/ai-search/collect-posts';
+import { collectPosts, HANDLED_FRONTMATTER_FIELDS } from '@/lib/ai-search/collect-posts';
 
 /**
  * Guard: when `blogSchema` grows a required field (no default, not optional),
@@ -24,8 +21,7 @@ describe('llms-integration schema drift guard', () => {
     const requiredNoDefault: string[] = [];
 
     for (const [key, zType] of Object.entries(shape)) {
-      const isOptional =
-        zType.isOptional?.() === true || zType instanceof z.ZodOptional;
+      const isOptional = zType.isOptional?.() === true || zType instanceof z.ZodOptional;
       const hasDefault = zType instanceof z.ZodDefault;
       if (!isOptional && !hasDefault) requiredNoDefault.push(key);
     }
@@ -38,16 +34,8 @@ describe('llms-integration schema drift guard', () => {
     }
   });
 
-  it('collectPosts returns non-empty for the real fixtures', async () => {
-    const posts = await collectPosts(
-      path.resolve(process.cwd(), 'src/content/blog'),
-    );
-    expect(posts.length).toBeGreaterThan(0);
-    for (const p of posts) {
-      expect(p.title).toBeTruthy();
-      expect(p.description).toBeTruthy();
-      expect(p.pubDatetime).toBeInstanceOf(Date);
-      expect(['AI', 'SEO', 'DigitalMarketing']).toContain(p.category);
-    }
+  it('collectPosts excludes the repository draft fixtures', async () => {
+    const posts = await collectPosts(path.resolve(process.cwd(), 'src/content/blog'));
+    expect(posts).toEqual([]);
   });
 });

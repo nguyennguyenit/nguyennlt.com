@@ -1,18 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-for (const { slug, label, fixture } of [
-  { slug: 'ai', label: 'AI', fixture: 'Xu hướng AI 2026' },
-  { slug: 'seo', label: 'SEO', fixture: 'Technical SEO checklist 2026' },
-  {
-    slug: 'digital-marketing',
-    label: 'Digital Marketing',
-    fixture: 'Funnel marketing 101',
-  },
+for (const { slug, label } of [
+  { slug: 'ai', label: 'AI' },
+  { slug: 'seo', label: 'SEO' },
+  { slug: 'digital-marketing', label: 'Digital Marketing' },
 ]) {
-  test(`pillar /${slug} renders hero + filtered posts`, async ({ page }) => {
+  test(`pillar /${slug} renders hero + an empty live-post state`, async ({ page }) => {
     await page.goto(`/${slug}`);
     await expect(page.locator('h1')).toContainText(label);
-    await expect(page.getByText(fixture)).toBeVisible();
+    await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toBeVisible();
+    await expect(page.locator('[data-post-card]')).toHaveCount(0);
   });
 }
 

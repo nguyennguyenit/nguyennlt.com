@@ -32,6 +32,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Check launch content
+        run: pnpm launch:content-check
+
       - name: Build
         env:
           PUBLIC_SITE_URL: https://nguyennlt.com

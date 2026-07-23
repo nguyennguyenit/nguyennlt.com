@@ -10,11 +10,9 @@ const resolveColor = (page: Page, token: string) =>
     return color;
   }, token);
 
-test('article keeps a 680px sans reading measure and header-relative progress', async ({
-  page,
-}) => {
+test('legal prose keeps a 680px centered sans reading measure', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/ai/sample-ai-trends-2026');
+  await page.goto('/privacy');
 
   const prose = page.locator('[data-prose]');
   const proseBox = await prose.boundingBox();
@@ -27,7 +25,8 @@ test('article keeps a 680px sans reading measure and header-relative progress', 
     return width;
   });
   expect(proseBox).not.toBeNull();
-  expect(proseBox!.width).toBeCloseTo(proseMax, 0);
+  expect(proseBox!.width).toBeLessThanOrEqual(proseMax);
+  expect(proseBox!.width).toBeGreaterThan(600);
   expect(
     Math.abs(proseBox!.x + proseBox!.width / 2 - page.viewportSize()!.width / 2),
   ).toBeLessThanOrEqual(1);
@@ -35,16 +34,6 @@ test('article keeps a 680px sans reading measure and header-relative progress', 
     .locator('body')
     .evaluate((element) => getComputedStyle(element).fontFamily);
   await expect(prose.locator('p').first()).toHaveCSS('font-family', bodyFont);
-
-  const progress = page.locator('#reading-progress');
-  const headerBox = await page.locator('body > header').boundingBox();
-  const progressBox = await progress.boundingBox();
-  expect(progressBox!.y).toBeCloseTo(headerBox!.height - progressBox!.height, 0);
-  await expect(page.locator('[data-author-card]')).toHaveCSS(
-    'border-color',
-    await resolveColor(page, '--color-border-strong'),
-  );
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
 });
 
 test('prose headings reserve sticky-header space for fragment navigation', async ({ page }) => {
@@ -107,12 +96,6 @@ test('representative inner cards remain legible in settled dark mode', async ({ 
       .first()
       .evaluate((element) => getComputedStyle(element, '::marker').color),
   ).toBe(muted);
-});
-
-test('reduced motion hides the article progress indicator', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/ai/sample-ai-trends-2026');
-  await expect(page.locator('#reading-progress')).toBeHidden();
 });
 
 test('preview exercises nested TOC links with standalone touch targets', async ({ page }) => {

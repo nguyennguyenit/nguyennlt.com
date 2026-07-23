@@ -87,7 +87,7 @@ test.describe('shared NameThatUI shell', () => {
     expect(Math.round((await footerRow.boundingBox())!.height)).toBeGreaterThanOrEqual(64);
   });
 
-  test('root introduction anchor works from home and an article route', async ({ page }) => {
+  test('root introduction anchor works from home and an inner route', async ({ page }) => {
     await page.goto('/');
     await page
       .getByRole('navigation', { name: 'Điều hướng chính' })
@@ -98,7 +98,7 @@ test.describe('shared NameThatUI shell', () => {
     await expect(page).toHaveURL(/\/#gioi-thieu$/);
     expect((await page.locator('#gioi-thieu').boundingBox())!.y).toBeGreaterThanOrEqual(56);
 
-    await page.goto('/ai/sample-ai-trends-2026');
+    await page.goto('/ai');
     await expect(
       page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', {
         name: 'Giới thiệu',

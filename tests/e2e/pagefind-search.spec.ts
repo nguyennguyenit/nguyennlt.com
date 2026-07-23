@@ -20,14 +20,17 @@ test.describe('Pagefind search', () => {
     await expect(page.locator('#search-input')).toBeFocused();
   });
 
-  test('queries Vietnamese content without fixed waits', async ({ page }) => {
+  test('does not index draft Vietnamese content', async ({ page }) => {
     await page.goto('/');
     await getHeaderTrigger(page).click();
     await page.locator('#search-input').fill('Xu hướng');
     await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
-    await expect(page.locator('#search-results a').first()).toHaveAttribute(
-      'href',
-      /sample-ai-trends-2026/,
+    const hrefs = await page
+      .locator('#search-results a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs).not.toContain('/ai/sample-ai-trends-2026/');
+    await expect(page.locator('#search-results')).not.toContainText(
+      'Xu hướng AI 2026 cho marketer',
     );
   });
 
