@@ -9,7 +9,7 @@
 ## Overview
 
 - **Priority:** P1
-- **Status:** pending
+- **Status:** 🟡 code ready (awaiting manual deploy and DNS cutover)
 - **Effort:** 7h
 - **Brief:** Create Cloudflare Pages project (static build), GitHub Actions CI (test + build + deploy), `_redirects`, env vars, DNS cutover from WP to CF Pages (with TTL prep), submit sitemap to GSC + Bing, deploy newsletter Worker (from Phase 9), post-deploy IndexNow ping via `curl`, prod smoke tests, Lighthouse audit.
 
@@ -45,8 +45,7 @@
 .github/workflows/
 ├── ci.yml                         (lint + typecheck + unit + build + e2e on PR)
 ├── deploy-pages.yml               (deploy dist on main, then prod smoke, then IndexNow ping)
-├── deploy-newsletter-worker.yml   (on workers/newsletter/** changes)
-└── post-deploy-indexnow.yml       (called from deploy-pages.yml on success)
+└── deploy-newsletter-worker.yml   (on workers/newsletter/** changes)
 workers/newsletter/                (from Phase 9 — already built)
 public/_redirects
 public/indexnow-key.txt            (from Phase 6)
@@ -117,13 +116,15 @@ lighthouserc.json
 7. **GH Actions `deploy-pages.yml`** — only on `main`:
    - `pnpm launch:content-check` → `pnpm build` → `cloudflare/wrangler-action@v3` `pages deploy dist --project-name=nguyennlt-com`
    - RUN `PLAYWRIGHT_BASE_URL=https://nguyennlt.com pnpm exec playwright test production-smoke` → if fail, log + alert (manual rollback via previous Pages deployment in dashboard)
-   - Call `post-deploy-indexnow.yml` on smoke pass.
+   - Run the IndexNow job inline on smoke pass.
 8. **`deploy-newsletter-worker.yml`** — on changes to `workers/newsletter/**`; `wrangler deploy` (secrets previously set via `wrangler secret put`).
-9. **`post-deploy-indexnow.yml`** — fetch `https://nguyennlt.com/sitemap-index.xml`, parse URLs, `curl -X POST https://api.indexnow.org/indexnow` with key + urlList.
+9. **Post-deploy IndexNow job** — in `deploy-pages.yml`, fetch the generated sitemap URLs and `curl -X POST https://api.indexnow.org/indexnow` with key + urlList.
 10. **CF Pages project creation (manual one-off)**
-   - Dashboard → Pages → Connect GitHub → build command `pnpm build`, output `dist/`, Node 22.
-   - Env vars: all `PUBLIC_*` + worker URL. Secrets (`MAILERLITE_API_KEY` etc) go to workers, NOT Pages.
-   - Enable Web Analytics under Metrics.
+
+- Dashboard → Pages → Connect GitHub → build command `pnpm build`, output `dist/`, Node 22.
+- Env vars: all `PUBLIC_*` + worker URL. Secrets (`MAILERLITE_API_KEY` etc) go to workers, NOT Pages.
+- Enable Web Analytics under Metrics.
+
 11. **DNS cutover sequence (ordered timeline)**
     - **T-48h**: Lower existing WP DNS A/CNAME TTL to **300s** (shrinks switch window).
     - **T-1h**: Deploy newsletter Worker + set secrets; verify `curl https://api.nguyennlt.com/newsletter/subscribe` returns 400 (reachable, rejects empty body).
@@ -192,10 +193,10 @@ lighthouserc.json
 
 ## Todo List
 
-- [ ] `output:'static'` confirmed (no adapter — static)
-- [ ] `pnpm launch:content-check` green: zero live `sample-*` entries and zero `Không dùng khi deploy` markers; reviewed replacement or explicit retirement recorded
-- [ ] `_redirects` for common WP paths (incl. `/wp-json/*` → 410)
-- [ ] `ci.yml`, `deploy-pages.yml`, `deploy-newsletter-worker.yml`, `post-deploy-indexnow.yml`
+- [x] Static output confirmed (Astro default; no adapter)
+- [x] `pnpm launch:content-check` green: demo fixtures explicitly retired as drafts; zero live `sample-*` entries and zero live `Không dùng khi deploy` markers
+- [x] `_redirects` for common WP paths (incl. `/wp-json/*` → 410)
+- [x] `ci.yml`, `deploy-pages.yml`, and `deploy-newsletter-worker.yml`; production smoke and IndexNow run inside `deploy-pages.yml`
 - [ ] CF Pages project created + env vars + custom domain
 - [ ] Newsletter Worker secrets set via `wrangler secret put` + deployed BEFORE DNS cutover
 - [ ] T-48h: WP DNS TTL lowered to 300s
@@ -205,8 +206,8 @@ lighthouserc.json
 - [ ] GSC + Bing DNS TXT verified + sitemap submitted
 - [ ] Lighthouse CI targets: Perf ≥90, A11y/SEO ≥95, BP ≥90
 - [ ] Production smoke e2e green (incl. `curl -X POST api.nguyennlt.com/newsletter/subscribe` CORS check)
-- [ ] `scripts/new-post.ts` scaffold (date-prefix filename — V6)
-- [ ] `docs/deployment-guide.md` with sections: PR-preview publishing workflow (V3), a11y pre-launch checklist (V4), monthly git-bundle backup (V5)
+- [x] `scripts/new-post.ts` scaffold (date-prefix filename — V6)
+- [x] `docs/deployment-guide.md` with sections: PR-preview publishing workflow (V3), a11y pre-launch checklist (V4), monthly git-bundle backup (V5)
 - [ ] Manual keyboard-only a11y QA on `/`, `/ai`, `/ai/[slug]`, `/contact` pre-launch
 - [ ] Manual Rich Results + Giscus + newsletter round-trip
 - [ ] T+72h: WP decommissioned
@@ -223,16 +224,16 @@ lighthouserc.json
 
 ## Risk Assessment
 
-| Risk                                                       | L   | I   | Mitigation                                                                   |
-| ---------------------------------------------------------- | --- | --- | ---------------------------------------------------------------------------- |
-| DNS cutover downtime                                       | M   | H   | Schedule off-peak; keep WP CNAME note for instant revert                     |
-| Lighthouse drops from hydration                            | L   | M   | `output:'static'` + no `client:*` on critical path                           |
-| Worker deploy fails after Pages deploy → broken newsletter | M   | M   | Deploy workers FIRST; only then cut DNS                                      |
-| IndexNow pings 4xx silently                                | L   | L   | Post-deploy action logs non-2xx + alerts                                     |
-| CF Pages build timeout on Satori fonts                     | L   | M   | Pre-commit `public/fonts/` files; no network during build                    |
-| WP still live after migration (SEO confusion)              | M   | M   | WP unrouted at T+0, kept RUNNING as rollback target, decommissioned at T+72h |
-| DNS propagation stalls legit signups                       | M   | M   | T-48h TTL lowered to 300s; raise back T+24h                                  |
-| Worker deploys AFTER DNS cutover → newsletter 500s         | L   | H   | Deploy order locked in timeline — Worker at T-1h BEFORE DNS at T-0           |
+| Risk                                                       | L   | I   | Mitigation                                                                           |
+| ---------------------------------------------------------- | --- | --- | ------------------------------------------------------------------------------------ |
+| DNS cutover downtime                                       | M   | H   | Schedule off-peak; keep WP CNAME note for instant revert                             |
+| Lighthouse drops from hydration                            | L   | M   | `output:'static'` + no `client:*` on critical path                                   |
+| Worker deploy fails after Pages deploy → broken newsletter | M   | M   | Deploy workers FIRST; only then cut DNS                                              |
+| IndexNow pings 4xx silently                                | L   | L   | Post-deploy action logs non-2xx + alerts                                             |
+| CF Pages build timeout on Satori fonts                     | L   | M   | Pre-commit `public/fonts/` files; no network during build                            |
+| WP still live after migration (SEO confusion)              | M   | M   | WP unrouted at T+0, kept RUNNING as rollback target, decommissioned at T+72h         |
+| DNS propagation stalls legit signups                       | M   | M   | T-48h TTL lowered to 300s; raise back T+24h                                          |
+| Worker deploys AFTER DNS cutover → newsletter 500s         | L   | H   | Deploy order locked in timeline — Worker at T-1h BEFORE DNS at T-0                   |
 | Demo fixtures ship as editorial content                    | M   | H   | Typed predeploy content gate blocks preview approval/build until replaced or retired |
 
 ## Security Considerations
