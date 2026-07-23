@@ -15,6 +15,12 @@ test('/blog returns 404 (URL restructure V7)', async ({ request }) => {
   expect([404, 301, 302]).toContain(res.status());
 });
 
+test('unknown routes render the custom not-found response', async ({ request }) => {
+  const res = await request.get('/missing-launch-route', { maxRedirects: 0 });
+  expect(res.status()).toBe(404);
+  expect(await res.text()).toContain('Không tìm thấy trang');
+});
+
 test('/blog/ai/sample-ai-trends-2026 returns 404', async ({ request }) => {
   const res = await request.get('/blog/ai/sample-ai-trends-2026', {
     maxRedirects: 0,
