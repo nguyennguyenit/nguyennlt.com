@@ -50,6 +50,7 @@ workers/newsletter/                (from Phase 9 — already built)
 public/_redirects
 public/indexnow-key.txt            (from Phase 6)
 astro.config.mjs                    (output:'static' — NO adapter)
+src/pages/404.astro                 (top-level 404.html disables Pages SPA fallback)
 scripts/new-post.ts                (pnpm new:post <slug> scaffolds a draft)
 scripts/check-launch-content.ts    (fails on live sample/fixture content)
 docs/deployment-guide.md
@@ -197,8 +198,9 @@ lighthouserc.json
 - [x] `pnpm launch:content-check` green: demo fixtures explicitly retired as drafts; zero live `sample-*` entries and zero live `Không dùng khi deploy` markers
 - [x] `_redirects` for common WP paths (incl. `/wp-json/*` → 410)
 - [x] `ci.yml`, `deploy-pages.yml`, and `deploy-newsletter-worker.yml`; production smoke and IndexNow run inside `deploy-pages.yml`
+- [x] Top-level `404.html` generated and branch-preview verified: unknown, `/blog`, and retired draft routes return 404 instead of the homepage
 - [ ] CF Pages project created + env vars + custom domain
-- [ ] Newsletter Worker secrets set via `wrangler secret put` + deployed BEFORE DNS cutover
+- [x] Newsletter Worker secrets set via `wrangler secret put` + deployed BEFORE DNS cutover
 - [ ] T-48h: WP DNS TTL lowered to 300s
 - [ ] T-0: DNS cutover (WP stays RUNNING, unrouted)
 - [ ] T+15min: Prod smoke green + DNSSEC + Web Analytics on
