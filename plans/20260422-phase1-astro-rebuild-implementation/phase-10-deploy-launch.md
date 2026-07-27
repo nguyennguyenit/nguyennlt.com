@@ -200,15 +200,15 @@ lighthouserc.json
 - [x] `ci.yml`, `deploy-pages.yml`, and `deploy-newsletter-worker.yml`; production smoke and IndexNow run inside `deploy-pages.yml`
 - [x] Top-level `404.html` generated and branch-preview verified: unknown, `/blog`, and retired draft routes return 404 instead of the homepage
 - [x] CF Pages project created; production alias deployed at commit `faa7ca4` and route probes green
-- [ ] Pages custom domains `nguyennlt.com` + `www.nguyennlt.com` attached
+- [x] Pages custom domains `nguyennlt.com` + `www.nguyennlt.com` attached and active
 - [x] Newsletter Worker secrets set; `api.nguyennlt.com` Custom Domain + exact production CORS verified BEFORE DNS cutover
 - [x] T-48h: WP DNS TTL lowered to 300s
-- [ ] T-0: DNS cutover (WP stays RUNNING, unrouted)
-- [ ] T+15min: Prod smoke green + DNSSEC + Web Analytics on
+- [x] T-0: DNS cutover completed (WP stays RUNNING, unrouted)
+- [ ] T+15min: DNSSEC + Web Analytics on
 - [ ] T+24h: TTL raised back to default
 - [ ] GSC + Bing DNS TXT verified + sitemap submitted
 - [ ] Lighthouse CI targets: Perf ≥90, A11y/SEO ≥95, BP ≥90
-- [ ] Production smoke e2e green (incl. `curl -X POST api.nguyennlt.com/newsletter/subscribe` CORS check)
+- [x] Production smoke e2e green: 22/22 passed, including newsletter CORS and rejection checks
 - [x] `scripts/new-post.ts` scaffold (date-prefix filename — V6)
 - [x] `docs/deployment-guide.md` with sections: PR-preview publishing workflow (V3), a11y pre-launch checklist (V4), monthly git-bundle backup (V5)
 - [ ] Manual keyboard-only a11y QA on `/`, `/ai`, `/ai/[slug]`, `/contact` pre-launch
