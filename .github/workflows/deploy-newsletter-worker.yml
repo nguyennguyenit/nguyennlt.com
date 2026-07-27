@@ -39,8 +39,11 @@ jobs:
         working-directory: .
 
       - name: Deploy worker
-        run: pnpm exec wrangler deploy --config workers/newsletter/wrangler.toml
+        run: |
+          pnpm exec wrangler versions upload --config workers/newsletter/wrangler.toml --tag "$VERSION_TAG" --message "GitHub Actions ${GITHUB_SHA}"
+          pnpm exec wrangler versions deploy --config workers/newsletter/wrangler.toml --version-tag "$VERSION_TAG" --yes
         working-directory: .
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_TAG: github-${{ github.run_id }}-${{ github.run_attempt }}
