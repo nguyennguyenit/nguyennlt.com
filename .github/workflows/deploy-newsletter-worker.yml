@@ -1,9 +1,13 @@
 name: Deploy Newsletter Worker
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/deploy-newsletter-worker.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - 'workers/newsletter/**'
       - 'src/lib/newsletter/**'
 
@@ -35,9 +39,7 @@ jobs:
         working-directory: .
 
       - name: Deploy worker
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: workers/newsletter
-          command: deploy
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
