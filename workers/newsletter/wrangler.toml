@@ -10,11 +10,8 @@ compatibility_date = "2026-04-01"
 #   wrangler secret put TURNSTILE_SECRET_KEY
 
 [vars]
-# Interim: wildcard until custom domain `nguyennlt.com` is live. Safe because
-# worker uses no cookies/credentials. Tighten to exact origin post-launch.
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://nguyennlt.com"
 
-# Route wired in Phase 10 via Cloudflare dashboard (requires api.nguyennlt.com DNS).
-# [[routes]]
-# pattern = "api.nguyennlt.com/newsletter/*"
-# zone_name = "nguyennlt.com"
+[[routes]]
+pattern = "api.nguyennlt.com"
+custom_domain = true
