@@ -1,11 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-const demoTitles = [
-  'Funnel marketing 101 cho SME Việt Nam',
-  'Technical SEO checklist 2026',
-  'Xu hướng AI 2026 cho marketer',
-];
-
 test('homepage renders the approved profile, projects, posts, and newsletter hierarchy', async ({
   page,
 }) => {
@@ -103,13 +97,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(expertiseTopics).toContainText('Technical SEO');
 
   const preview = profile.locator('[data-featured-post-preview]');
-  await expect(preview.getByRole('heading', { name: 'Bài viết nổi bật' })).toBeVisible();
-  await expect(preview).toContainText('Funnel marketing 101 cho SME Việt Nam');
-  await expect(preview).toContainText('Digital Marketing');
-  const previewLinks = preview.getByRole('link');
-  await expect(previewLinks).toHaveCount(1);
-  await expect(previewLinks).toHaveAttribute('href', '/digital-marketing/sample-funnel-basics');
-  await expect(preview).not.toContainText(/phút|read time|“|”/i);
+  await expect(preview).toHaveCount(0);
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -214,18 +202,17 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
       ),
     ).toBe(26);
   }
-  expect(Math.round((await projects.nth(1).boundingBox())!.height)).toBeLessThanOrEqual(320);
+  for (const card of await projects.all()) {
+    expect(await card.evaluate((element) => element.scrollHeight <= element.clientHeight + 1)).toBe(
+      true,
+    );
+  }
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(3);
-  await expect(cards.locator('h3')).toHaveText(demoTitles);
-  for (const card of await cards.all()) {
-    await expect(card.locator('a[href^="/"]').first()).toHaveAttribute(
-      'href',
-      /^\/(ai|seo|digital-marketing)\/sample-/,
-    );
-  }
+  await expect(cards).toHaveCount(0);
+  await expect(page.locator('[data-empty-posts]')).toHaveText('Chưa có bài viết được xuất bản.');
+  await expect(page.locator('[data-filter-group]')).toHaveCount(0);
 
   const order = await page.evaluate(() => {
     const profile = document.querySelector('[data-profile-dashboard]');

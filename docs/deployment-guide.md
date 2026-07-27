@@ -19,24 +19,25 @@ GitHub (main branch)
 
 Repo Settings → Secrets and variables → Actions → New repository secret:
 
-| Name                        | Source                                                                                        |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`      | https://dash.cloudflare.com/profile/api-tokens → Create (template: "Edit Cloudflare Workers") |
-| `CLOUDFLARE_ACCOUNT_ID`     | Any CF dashboard page → right sidebar "Account ID"                                            |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (already in local `.env`)                                                  |
-| `INDEXNOW_KEY`              | Content of `public/indexnow-key.txt`                                                          |
+| Name                        | Source                                                               |
+| --------------------------- | -------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`      | Custom token: Account → Cloudflare Pages Edit + Workers Scripts Edit |
+| `CLOUDFLARE_ACCOUNT_ID`     | Any CF dashboard page → right sidebar "Account ID"                   |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (already in local `.env`)                         |
+| `INDEXNOW_KEY`              | Content of `public/indexnow-key.txt`                                 |
 
-### 2. Cloudflare Pages project
+### 2. Cloudflare Pages Direct Upload project
 
-Dashboard → **Workers & Pages → Create application → Pages → Connect to Git** → select repo `nguyennguyenit/nguyennlt.com`.
+The existing `nguyennlt` project is deployed by GitHub Actions through Wrangler. Do not create a
+second Git-integrated Pages project.
 
 - Project name: `nguyennlt`
 - Production branch: `main`
-- Build command: `pnpm install --frozen-lockfile && pnpm build`
+- Build command: `pnpm build` in `.github/workflows/deploy-pages.yml`
 - Build output directory: `dist`
-- Node version (env var `NODE_VERSION`): `22.12.0`
+- Node version: `22.12.0`
 
-Env vars (Settings → Environment variables → Production):
+The workflow supplies public build variables:
 
 ```
 PUBLIC_SITE_URL=https://nguyennlt.com
@@ -44,7 +45,7 @@ PUBLIC_NEWSLETTER_WORKER_URL=https://api.nguyennlt.com/newsletter
 PUBLIC_TURNSTILE_SITE_KEY=<site key>
 ```
 
-Do NOT add `KIT_*` or `TURNSTILE_SECRET_KEY` here — those are worker-only.
+Do NOT add `KIT_*` or `TURNSTILE_SECRET_KEY` to Pages — those are Worker-only.
 
 ### 3. Newsletter Worker
 
@@ -67,22 +68,27 @@ curl -i -X OPTIONS https://api.nguyennlt.com/newsletter/subscribe \
 # Expect: 204 + Access-Control-Allow-Origin header
 ```
 
-If `api.nguyennlt.com` doesn't resolve: DNS step below.
+`workers/newsletter/wrangler.toml` owns the `api.nguyennlt.com` Custom Domain. Cloudflare creates
+its DNS record and certificate during `wrangler deploy`.
 
 ### 4. Custom domain + DNS
 
 **Pages → Custom domains** → add `nguyennlt.com` + `www.nguyennlt.com`. CF auto-creates CNAME.
 
-**Worker route** — Workers & Pages → `nguyennlt-newsletter` → Triggers → Add route:
+**Worker Custom Domain** — managed by `workers/newsletter/wrangler.toml`:
 
-- Route: `api.nguyennlt.com/newsletter/*`
-- Zone: `nguyennlt.com`
+```toml
+[[routes]]
+pattern = "api.nguyennlt.com"
+custom_domain = true
+```
 
 **DNS** — Cloudflare DNS tab:
 
 - `CNAME @ nguyennlt.pages.dev` (proxied)
 - `CNAME www nguyennlt.pages.dev` (proxied)
-- `CNAME api nguyennlt.com` (proxied) ← for worker route
+
+Do not add a manual `api` CNAME; the Worker Custom Domain owns that hostname.
 
 ### 5. Turnstile allowlist update
 

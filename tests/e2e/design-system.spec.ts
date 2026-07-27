@@ -36,6 +36,23 @@ const themeTokens = (page: Page) =>
     return result;
   });
 
+const contrastRatio = (foreground: string, background: string) => {
+  const luminance = (color: string) => {
+    const channels = color.match(/\d+/g)?.slice(0, 3).map(Number) ?? [];
+    const [red = 0, green = 0, blue = 0] = channels.map((channel) => {
+      const value = channel / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  };
+  const foregroundLuminance = luminance(foreground);
+  const backgroundLuminance = luminance(background);
+  return (
+    (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
+    (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)
+  );
+};
+
 test.describe('NameThatUI design foundation', () => {
   test('first visit stays light even when the OS prefers dark', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -82,7 +99,7 @@ test.describe('NameThatUI design foundation', () => {
       chip: 'rgb(255, 255, 255)',
       chipBorder: 'rgb(229, 229, 227)',
       dot: 'rgba(17, 17, 17, 0.07)',
-      faint: 'rgb(156, 160, 168)',
+      faint: 'rgb(110, 114, 121)',
       header: 'rgba(250, 250, 250, 0.9)',
       hoverBorder: 'rgb(213, 213, 211)',
       ink: 'rgb(17, 17, 17)',
@@ -108,7 +125,7 @@ test.describe('NameThatUI design foundation', () => {
       chip: 'rgb(35, 35, 39)',
       chipBorder: 'rgb(51, 51, 56)',
       dot: 'rgba(255, 255, 255, 0.06)',
-      faint: 'rgb(110, 110, 118)',
+      faint: 'rgb(126, 129, 136)',
       header: 'rgba(14, 14, 16, 0.9)',
       hoverBorder: 'rgb(58, 58, 64)',
       ink: 'rgb(242, 242, 243)',
@@ -123,6 +140,18 @@ test.describe('NameThatUI design foundation', () => {
       aiFrom: 'rgb(23, 37, 84)',
       aiTo: 'rgb(17, 24, 39)',
     });
+  });
+
+  test('keeps faint text at WCAG AA contrast in both themes', async ({ page }) => {
+    await page.goto('/preview');
+    let tokens = await themeTokens(page);
+    expect(contrastRatio(tokens.faint, tokens.background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(tokens.faint, tokens.card)).toBeGreaterThanOrEqual(4.5);
+
+    await page.getByLabel('Đổi giao diện sáng/tối').click();
+    tokens = await themeTokens(page);
+    expect(contrastRatio(tokens.faint, tokens.background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(tokens.faint, tokens.card)).toBeGreaterThanOrEqual(4.5);
   });
 
   test('exposes the approved geometry, motion, and depth tokens', async ({ page }) => {

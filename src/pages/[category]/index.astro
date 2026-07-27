@@ -7,6 +7,7 @@ import Schema from '../../components/seo/schema.astro';
 import { buildBreadcrumbSchema } from '../../lib/seo/schemas';
 import { CATEGORY_SLUGS_ARRAY, type Category } from '../../lib/category';
 import { filterNonDraft, sortByDateDesc, byCategory } from '../../lib/posts';
+import { canonicalUrl } from '../../lib/seo/canonical';
 
 export async function getStaticPaths() {
   return CATEGORY_SLUGS_ARRAY.map((slug) => ({ params: { category: slug } }));
@@ -30,7 +31,7 @@ const all = await getCollection('blog');
 const posts = sortByDateDesc(byCategory(filterNonDraft(all), enumKey));
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
-const pageUrl = `${site}/${slug}`;
+const pageUrl = canonicalUrl(`/${slug}`, site);
 
 const seo = {
   title: `${pillar.data.title} — nguyennlt.com`,

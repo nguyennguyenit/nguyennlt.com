@@ -23,40 +23,54 @@ const filters = [
   <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       <h2 class="text-2xl sm:text-3xl">Bài viết mới</h2>
-      <p class="mt-2 text-sm text-[var(--color-muted)]">Ba bài demo dùng để kiểm tra giao diện.</p>
+      <p class="mt-2 text-sm text-[var(--color-muted)]">
+        {posts.length === 0 ? 'Nội dung đang được chuẩn bị.' : 'Các chia sẻ mới nhất từ mình.'}
+      </p>
     </div>
-    <div
-      role="group"
-      aria-label="Lọc bài viết theo chủ đề"
-      class="flex flex-wrap gap-2"
-      data-filter-group
-    >
-      {
-        filters.map((filter, index) => (
-          <button
-            type="button"
-            aria-controls="home-post-grid"
-            aria-pressed={index === 0 ? 'true' : 'false'}
-            data-filter={filter.value}
-            class="inline-flex min-h-11 items-center rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-4 font-mono text-xs text-[var(--color-muted)] transition-colors hover:border-[var(--color-hover-border)] aria-pressed:border-[var(--color-accent)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-[var(--color-bg)]"
-          >
-            {filter.label} <span class="ml-1">{filter.count}</span>
-          </button>
-        ))
-      }
-    </div>
+    {
+      posts.length > 0 && (
+        <div
+          role="group"
+          aria-label="Lọc bài viết theo chủ đề"
+          class="flex flex-wrap gap-2"
+          data-filter-group
+        >
+          {filters.map((filter, index) => (
+            <button
+              type="button"
+              aria-controls="home-post-grid"
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              data-filter={filter.value}
+              class="inline-flex min-h-11 items-center rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-4 font-mono text-xs text-[var(--color-muted)] transition-colors hover:border-[var(--color-hover-border)] aria-pressed:border-[var(--color-accent)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-[var(--color-bg)]"
+            >
+              {filter.label} <span class="ml-1">{filter.count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
   </div>
 
   <p data-filter-status aria-live="polite" class="sr-only">
     Đang hiển thị {posts.length} bài viết.
   </p>
-  <div
-    id="home-post-grid"
-    data-post-grid
-    class="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2 xl:grid-cols-3"
-  >
-    {posts.map((post) => <PostCard entry={post} variant="tile" />)}
-  </div>
+  {
+    posts.length === 0 ? (
+      <p data-empty-posts class="text-sm text-[var(--color-muted)]">
+        Chưa có bài viết được xuất bản.
+      </p>
+    ) : (
+      <div
+        id="home-post-grid"
+        data-post-grid
+        class="grid grid-cols-1 gap-[var(--grid-gap)] md:grid-cols-2 xl:grid-cols-3"
+      >
+        {posts.map((post) => (
+          <PostCard entry={post} variant="tile" />
+        ))}
+      </div>
+    )
+  }
 </section>
 
 <script is:inline>

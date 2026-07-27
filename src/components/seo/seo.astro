@@ -1,13 +1,15 @@
 ---
 import { buildMetaTags, type SeoInput } from '../../lib/seo/meta';
+import { canonicalUrl } from '../../lib/seo/canonical';
 
 type Props = SeoInput;
 
 const props = Astro.props;
-const tags = buildMetaTags(props);
+const url = canonicalUrl(new URL(props.url).pathname, props.url);
+const tags = buildMetaTags({ ...props, url });
 ---
 
-<link rel="canonical" href={props.url} />
+<link rel="canonical" href={url} />
 {
   tags.map((t) =>
     t.name ? (

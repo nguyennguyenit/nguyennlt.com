@@ -12,6 +12,7 @@ import { buildToc } from '../lib/toc';
 import { categoryLabel, categoryUrl, postUrl } from '../lib/category';
 import { getAuthor } from '../lib/authors';
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../lib/seo/schemas';
+import { canonicalUrl } from '../lib/seo/canonical';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
@@ -35,7 +36,7 @@ const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const [catDir, ...rest] = entry.id.split('/');
 const slug = rest.join('/') || catDir!;
-const canonical = `${site}${postUrl(category, slug)}`;
+const canonical = canonicalUrl(postUrl(category, slug), site);
 const ogImageAbs = ogImage
   ? ogImage.startsWith('http')
     ? ogImage
@@ -67,7 +68,7 @@ const blogPostingSchema = buildBlogPostingSchema({
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Trang chủ', url: `${site}/` },
-  { name: category, url: `${site}${categoryUrl(category)}` },
+  { name: category, url: canonicalUrl(categoryUrl(category), site) },
   { name: title, url: canonical },
 ]);
 ---

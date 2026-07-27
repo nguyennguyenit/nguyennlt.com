@@ -24,12 +24,10 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
   expect(body).toContain('<channel>');
 });
 
-test('blog post emits JSON-LD BlogPosting + BreadcrumbList', async ({ page }) => {
-  await page.goto('/ai/sample-ai-trends-2026');
-  const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
-  const all = scripts.join('\n');
-  expect(all).toContain('"BlogPosting"');
-  expect(all).toContain('"BreadcrumbList"');
+test('draft blog fixtures emit no public page or structured data', async ({ page }) => {
+  const response = await page.goto('/ai/sample-ai-trends-2026');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
 });
 
 test('homepage emits one canonical Person, WebSite, and Organization', async ({ page }) => {
@@ -59,3 +57,15 @@ test('homepage emits one canonical Person, WebSite, and Organization', async ({ 
   expect(JSON.stringify(people[0])).not.toContain('/about');
   expect(people[0]).not.toHaveProperty('jobTitle');
 });
+
+for (const path of ['/ai/', '/contact/', '/newsletter/']) {
+  test(`${path} canonical and Open Graph URLs resolve directly`, async ({ page, request }) => {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+
+    await page.goto(path);
+    const expected = `https://nguyennlt.com${path}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', expected);
+  });
+}

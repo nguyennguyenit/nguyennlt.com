@@ -5,16 +5,20 @@ test('/ai resolves to pillar page (not 404)', async ({ request }) => {
   expect(res.status()).toBe(200);
 });
 
-test('/tags/ai resolves to tag listing (not [category])', async ({ request }) => {
+test('/tags/ai is absent when its only source post is draft', async ({ request }) => {
   const res = await request.get('/tags/ai');
-  expect(res.status()).toBe(200);
-  const body = await res.text();
-  expect(body).toContain('#ai');
+  expect(res.status()).toBe(404);
 });
 
 test('/blog returns 404 (URL restructure V7)', async ({ request }) => {
   const res = await request.get('/blog', { maxRedirects: 0 });
   expect([404, 301, 302]).toContain(res.status());
+});
+
+test('unknown routes render the custom not-found response', async ({ request }) => {
+  const res = await request.get('/missing-launch-route', { maxRedirects: 0 });
+  expect(res.status()).toBe(404);
+  expect(await res.text()).toContain('Không tìm thấy trang');
 });
 
 test('/blog/ai/sample-ai-trends-2026 returns 404', async ({ request }) => {
