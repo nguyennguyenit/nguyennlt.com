@@ -10,7 +10,7 @@
   --color-card: #ffffff;
   --color-ink: #111111;
   --color-muted: #6b6b70;
-  --color-faint: #9ca0a8;
+  --color-faint: #6e7279;
   --color-border: #ececea;
   --color-border-strong: #e5e5e3;
   --color-accent: #2563eb;
@@ -87,7 +87,7 @@ html.dark {
   --color-card: #17171a;
   --color-ink: #f2f2f3;
   --color-muted: #9a9a9e;
-  --color-faint: #6e6e76;
+  --color-faint: #7e8188;
   --color-border: #222226;
   --color-border-strong: #2a2a2e;
   --color-accent: #4c8dff;
