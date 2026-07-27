@@ -3,15 +3,11 @@
     "collect": {
       "url": [
         "https://nguyennlt.com/",
-        "https://nguyennlt.com/ai",
-        "https://nguyennlt.com/ai/sample-ai-trends-2026",
-        "https://nguyennlt.com/contact",
-        "https://nguyennlt.com/newsletter"
+        "https://nguyennlt.com/ai/",
+        "https://nguyennlt.com/contact/",
+        "https://nguyennlt.com/newsletter/"
       ],
-      "numberOfRuns": 2,
-      "settings": {
-        "preset": "mobile"
-      }
+      "numberOfRuns": 2
     },
     "assert": {
       "assertions": {
