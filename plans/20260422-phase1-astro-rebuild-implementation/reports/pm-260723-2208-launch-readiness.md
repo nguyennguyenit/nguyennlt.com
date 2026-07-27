@@ -18,23 +18,26 @@ plan: 20260422-phase1-astro-rebuild-implementation
 - [x] Opened PR #1; GitHub CI passed.
 - [x] Deployed and verified branch preview `8800d1a0.nguyennlt.pages.dev`.
 - [x] Added top-level `404.html`; unknown and retired routes now return 404 on Pages.
+- [x] Deployed commit `faa7ca4` to the `nguyennlt.pages.dev` production alias.
+- [x] Attached `api.nguyennlt.com` to the newsletter Worker; CORS and rejection probes passed.
 
 ### Launch Status
 
-| Surface                         | Status  | Evidence                                                        |
-| ------------------------------- | ------- | --------------------------------------------------------------- |
-| Code and local release gates    | Ready   | content check, lint, check, unit, build, E2E green              |
-| Branch preview                  | Ready   | live routes 200, unknown routes 404, retired routes 301         |
-| GitHub Actions credentials      | Partial | account ID, Turnstile, IndexNow set; scoped API token still due |
-| Newsletter Worker               | Partial | deployed with secrets; custom hostname still due                |
-| Production domain cutover       | Pending | `nguyennlt.com` still serves WordPress                          |
-| Production smoke and Lighthouse | Pending | requires live Astro domain and Worker route                     |
+| Surface                         | Status     | Evidence                                                              |
+| ------------------------------- | ---------- | --------------------------------------------------------------------- |
+| Code and local release gates    | Ready      | content check, lint, check, unit, build, E2E green                    |
+| Branch preview                  | Ready      | live routes 200, unknown routes 404, retired routes 301               |
+| GitHub Actions credentials      | Configured | all four names set; token permissions validate on next Actions deploy |
+| Pages production alias          | Ready      | `faa7ca4`; live/404/redirect route probes passed                      |
+| Newsletter Worker               | Ready      | custom hostname, TLS, secrets, exact-origin CORS verified             |
+| Production domain cutover       | Pending    | `nguyennlt.com` still serves WordPress                                |
+| Production smoke and Lighthouse | Pending    | requires live Astro domain and Worker route                           |
 
 ### Next Session
 
-1. Add a scoped `CLOUDFLARE_API_TOKEN` GitHub Actions secret.
-2. Configure and verify the Worker custom hostname.
-3. Execute the documented DNS cutover timeline only after preview approval.
+1. Attach the Pages custom domains only after explicit cutover approval.
+2. Run production smoke and Lighthouse against `https://nguyennlt.com`.
+3. Merge PR #1 after the live deployment path is verified.
 
 ### Unresolved Questions
 

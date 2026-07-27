@@ -199,9 +199,10 @@ lighthouserc.json
 - [x] `_redirects` for common WP paths (incl. `/wp-json/*` → 410)
 - [x] `ci.yml`, `deploy-pages.yml`, and `deploy-newsletter-worker.yml`; production smoke and IndexNow run inside `deploy-pages.yml`
 - [x] Top-level `404.html` generated and branch-preview verified: unknown, `/blog`, and retired draft routes return 404 instead of the homepage
-- [ ] CF Pages project created + env vars + custom domain
-- [x] Newsletter Worker secrets set via `wrangler secret put` + deployed BEFORE DNS cutover
-- [ ] T-48h: WP DNS TTL lowered to 300s
+- [x] CF Pages project created; production alias deployed at commit `faa7ca4` and route probes green
+- [ ] Pages custom domains `nguyennlt.com` + `www.nguyennlt.com` attached
+- [x] Newsletter Worker secrets set; `api.nguyennlt.com` Custom Domain + exact production CORS verified BEFORE DNS cutover
+- [x] T-48h: WP DNS TTL lowered to 300s
 - [ ] T-0: DNS cutover (WP stays RUNNING, unrouted)
 - [ ] T+15min: Prod smoke green + DNSSEC + Web Analytics on
 - [ ] T+24h: TTL raised back to default
