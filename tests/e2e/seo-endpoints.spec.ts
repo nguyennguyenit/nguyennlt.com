@@ -57,3 +57,15 @@ test('homepage emits one canonical Person, WebSite, and Organization', async ({ 
   expect(JSON.stringify(people[0])).not.toContain('/about');
   expect(people[0]).not.toHaveProperty('jobTitle');
 });
+
+for (const path of ['/ai/', '/contact/', '/newsletter/']) {
+  test(`${path} canonical and Open Graph URLs resolve directly`, async ({ page, request }) => {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+
+    await page.goto(path);
+    const expected = `https://nguyennlt.com${path}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', expected);
+  });
+}
