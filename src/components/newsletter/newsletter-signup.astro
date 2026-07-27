@@ -4,15 +4,18 @@ import TurnstileWidget from './turnstile-widget.astro';
 interface Props {
   variant?: 'hero' | 'sidebar' | 'footer';
   heading?: string;
+  headingLevel?: 2 | 3;
   description?: string;
 }
 
 const {
   variant = 'hero',
   heading = 'Đăng ký nhận bản tin',
+  headingLevel = 3,
   description = 'Bài viết mới về AI, SEO và Digital Marketing. 1–2 email mỗi tuần, không spam — hủy bất cứ lúc nào.',
 } = Astro.props;
 
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const workerUrl = import.meta.env.PUBLIC_NEWSLETTER_WORKER_URL ?? '';
 const isDev = import.meta.env.DEV;
 
@@ -33,14 +36,14 @@ const wrapperClass = {
     ]}
   >
     <div>
-      <h3
+      <Heading
         class:list={[
           'font-sans font-semibold tracking-tight',
           variant === 'footer' ? 'text-[1.75rem] tracking-[-0.02em]' : 'text-lg',
         ]}
       >
         {heading}{variant === 'footer' && <span class="text-[var(--color-accent)]">.</span>}
-      </h3>
+      </Heading>
       <p
         class:list={[
           'text-[var(--color-muted)]',
