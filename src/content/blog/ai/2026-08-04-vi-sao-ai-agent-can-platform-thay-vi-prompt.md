@@ -226,6 +226,8 @@ Chỉ nên tiến lên khi nhiều agent hoặc nhiều team đã lặp lại c�
 
 Google gọi đây là việc [đối xử với agent fleet bằng cùng mức kỷ luật như một tổ chức engineering](https://cloud.google.com/blog/topics/developers-practitioners/five-guides-to-building-and-scaling-production-ready-ai-agents): có runtime cho tác vụ dài, governance, evaluation và observability. Nhưng nếu bạn mới có một use case đơn giản, xây cả fleet platform trước sẽ tạo nhiều chi phí hơn giá trị.
 
+Trong thế giới mã nguồn mở, [GoClaw](https://github.com/nextlevelbuilder/goclaw) minh họa khá rõ cách phân lớp này: prompt chỉ là một stage trong agent pipeline, còn history, tool/action, memory, multi-agent orchestration và tracing được xử lý như các thành phần riêng. Đây nên được xem là một ví dụ kiến trúc để tham khảo, không phải lý do để team nhỏ bê nguyên cả stack.
+
 ## Platform tối thiểu cho một team nhỏ trông như thế nào?
 
 Bạn có thể bắt đầu bằng một kiến trúc khá gọn:
