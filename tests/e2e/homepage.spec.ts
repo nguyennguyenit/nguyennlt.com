@@ -97,7 +97,12 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(expertiseTopics).toContainText('Technical SEO');
 
   const preview = profile.locator('[data-featured-post-preview]');
-  await expect(preview).toHaveCount(0);
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(preview.getByRole('link')).toHaveAttribute(
+    'href',
+    '/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt',
+  );
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -210,9 +215,10 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(0);
-  await expect(page.locator('[data-empty-posts]')).toHaveText('Chưa có bài viết được xuất bản.');
-  await expect(page.locator('[data-filter-group]')).toHaveCount(0);
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
+  await expect(page.locator('[data-filter-group]')).toBeVisible();
 
   const order = await page.evaluate(() => {
     const profile = document.querySelector('[data-profile-dashboard]');
