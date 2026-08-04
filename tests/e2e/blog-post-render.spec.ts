@@ -1,8 +1,61 @@
 import { test, expect } from '@playwright/test';
 
+const publishedArticlePath = '/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt';
+
 test('draft blog fixtures are not rendered as public posts', async ({ request }) => {
   const response = await request.get('/ai/sample-ai-trends-2026', {
     maxRedirects: 0,
   });
   expect(response.status()).toBe(404);
 });
+
+test('published AI agent platform article renders its metadata and editorial image', async ({
+  page,
+}) => {
+  const response = await page.goto(publishedArticlePath);
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Vì sao AI Agent cần một platform, không chỉ một prompt?',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `https://nguyennlt.com${publishedArticlePath}/`,
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png',
+  );
+
+  const image = page.getByRole('img', {
+    name: /Prompt nằm trong agent harness/,
+  });
+  await expect(image).toBeVisible();
+  await expect
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+
+  const schemas = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent ?? '{}')));
+  expect(schemas.some((schema) => schema['@type'] === 'BlogPosting')).toBe(true);
+});
+
+for (const width of [375, 1280] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`published article fits at ${width}px in ${theme} mode`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript((storedTheme) => localStorage.setItem('theme', storedTheme), theme);
+      await page.goto(publishedArticlePath);
+
+      await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+      await expect(page.getByRole('img', { name: /Prompt nằm trong agent harness/ })).toBeVisible();
+    });
+  }
+}
