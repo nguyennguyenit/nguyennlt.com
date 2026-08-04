@@ -41,11 +41,6 @@
     text-wrap: balance;
   }
 
-  p,
-  li {
-    text-wrap: pretty;
-  }
-
   code,
   pre,
   kbd,

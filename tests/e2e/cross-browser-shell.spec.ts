@@ -34,3 +34,37 @@ test('dialog, disclosure, theme, and overflow shell contract', async ({ page }) 
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('article body copy uses the available mobile reading measure', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/privacy');
+  await page.evaluate(() => document.fonts.ready);
+
+  await page.locator('[data-prose]').evaluate((prose) => {
+    const paragraph = document.createElement('p');
+    paragraph.dataset.wrapProbe = 'paragraph';
+    paragraph.textContent =
+      'Tên sản phẩm có thể khác nhau, nhưng một platform cho agent thường phải giải quyết bảy nhóm năng lực dưới đây.';
+
+    const list = document.createElement('ul');
+    const item = document.createElement('li');
+    item.dataset.wrapProbe = 'list-item';
+    item.textContent = paragraph.textContent;
+    list.append(item);
+    prose.append(paragraph, list);
+  });
+
+  const paragraph = page.locator('[data-wrap-probe="paragraph"]');
+
+  await expect(paragraph).toHaveCSS('text-wrap', 'wrap');
+  await expect(page.locator('[data-wrap-probe="list-item"]')).toHaveCSS('text-wrap', 'wrap');
+  expect(
+    await paragraph.evaluate((element) => {
+      const measure = element.getBoundingClientRect().width;
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const widestLine = Math.max(...Array.from(range.getClientRects(), (rect) => rect.width));
+      return widestLine / measure;
+    }),
+  ).toBeGreaterThan(0.9);
+});
