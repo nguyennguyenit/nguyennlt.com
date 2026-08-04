@@ -34,8 +34,13 @@ describe('llms-integration schema drift guard', () => {
     }
   });
 
-  it('collectPosts excludes the repository draft fixtures', async () => {
+  it('collectPosts includes published posts and excludes the repository draft fixtures', async () => {
     const posts = await collectPosts(path.resolve(process.cwd(), 'src/content/blog'));
-    expect(posts).toEqual([]);
+    const slugs = posts.map(({ slug }) => slug);
+
+    expect(slugs).toContain('vi-sao-ai-agent-can-platform-thay-vi-prompt');
+    expect(slugs).not.toContain('sample-ai-trends-2026');
+    expect(slugs).not.toContain('sample-technical-seo');
+    expect(slugs).not.toContain('sample-funnel-basics');
   });
 });

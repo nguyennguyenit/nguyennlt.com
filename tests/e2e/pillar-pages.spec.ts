@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 
 for (const { slug, label } of [
-  { slug: 'ai', label: 'AI' },
   { slug: 'seo', label: 'SEO' },
   { slug: 'digital-marketing', label: 'Digital Marketing' },
 ]) {
@@ -13,8 +12,16 @@ for (const { slug, label } of [
   });
 }
 
-test('pillar /ai excludes non-AI posts', async ({ page }) => {
+test('pillar /ai renders the first live AI post and excludes non-AI drafts', async ({ page }) => {
   await page.goto('/ai');
+  await expect(page.locator('h1')).toContainText('AI');
+  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', {
+      name: 'Vì sao AI Agent cần một platform, không chỉ một prompt?',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt');
   await expect(page.getByText('Technical SEO checklist 2026')).toHaveCount(0);
   await expect(page.getByText('Funnel marketing 101')).toHaveCount(0);
 });
