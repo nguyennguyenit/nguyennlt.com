@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editorial Visuals NguyenNLT"
+  short_description: "Điều phối visual cho bài viết NguyenNLT"
+  default_prompt: "Use $nguyennlt-editorial-visuals to plan, route, create, inspect, and integrate purposeful visuals for this NguyenNLT article."

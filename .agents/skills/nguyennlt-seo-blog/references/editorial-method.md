@@ -86,7 +86,7 @@ Keep research-source records in the PR body even when not every analyzed competi
 
 ## Image quality gate
 
-Every image must have a job: explain a process, compare options, orient the reader, or provide a genuinely helpful visual summary. Require:
+Every image must have a job: orient, explain, compare, demonstrate, or summarize. The initial outline owns the reader need, section, evidence, and prohibited fabrications; `nguyennlt-editorial-visuals` owns necessity, route, style, production, inspection, accessibility, provenance, and the completed manifest. Require:
 
 - readable content at article width and on mobile;
 - accurate Vietnamese text, or no embedded text when generation quality is uncertain;
@@ -95,4 +95,4 @@ Every image must have a job: explain a process, compare options, orient the read
 - no fabricated UI, evidence, performance data, or personal scene;
 - concise alt text describing information, not visual decoration.
 
-If an image adds no editorial value, retain only the generated OG fallback and state why.
+There is no minimum image count, density, or style count. If a candidate adds no editorial value, record `no visual needed`, retain the site fallback, and state why. For complete illustrated-article requests, do not skip the visual decision or call a raster generator directly; pass the initial `VisualBrief` collection through the visual skill once, then pass its completed private manifest to the independent editorial audit.

@@ -226,12 +226,16 @@ Do not score the four dimensions or require all of them equally.
 
 - Validate every destination and reject links to draft, deleted, redirected, or
   irrelevant pages unless the redirect is intentional.
-- Verify images explain, compare, orient, or summarize; remove decorative quota
-  filler.
+- When visuals exist, require the private `VisualAssetManifest` and reproduce its validator result. Trace each initial brief to one completed asset, justified `no-visual` decision, or truthful unresolved `blocked` decision. A blocked decision stops publication readiness; never relabel it merely to make validation pass. Then trace each completed asset path to the actual file and rendered placement.
+- Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Never require a minimum image or style count.
 - Check factual accuracy, provenance, mobile readability, contrast, file size,
   dimensions, path, caption, and informative alt text.
 - Reject fabricated UI, people, logos, quotes, metrics, screenshots, or measured
   outcomes.
+- Require verified source/data evidence for charts, source/ownership and capture date for screenshots, and deterministic topology/labels for technical diagrams. Generated raster cannot serve as verified evidence.
+- Verify complex diagrams/charts have equivalent long-form text, not only short alt. Use empty alt only when a thumbnail is decorative or redundant with adjacent text.
+- Verify homepage/social suitability separately: aspect, focal point, safe area, crop at 320/768/1280, light/dark context, declared dimensions, loading, and fallback when `ogImage` is absent.
+- Compare the full private manifest with the sanitized review summary. Reject leaked prompts, secrets, private references, unpublished data, or absolute local paths in public artifacts.
 - Check keyboard navigation, landmarks, heading semantics, tables, code blocks,
   and link text in the rendered page where relevant.
 

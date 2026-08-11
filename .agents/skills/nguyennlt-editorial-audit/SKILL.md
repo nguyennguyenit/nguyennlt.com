@@ -39,6 +39,7 @@ Collect or infer:
 - candidate article or live URL;
 - brief, audience, primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
+- completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;
 - repository content schema, style rules, route, and validation commands;
 - topic risk and required human evidence;
@@ -60,6 +61,8 @@ Use the report as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, or unusually long paragraphs.
 
+When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
+
 For a live page, inspect rendered HTML and resolve the owning source file when
 available. Verify that the live page actually corresponds to the claimed
 version.
@@ -73,7 +76,7 @@ Follow the complete checks in `references/audit-method.md`:
 3. logic, completeness, and internal consistency;
 4. originality, voice, editorial clarity, and scanability;
 5. SEO, AEO, GEO, E-E-A-T, and Trust;
-6. links, media, accessibility, metadata, schema, and crawler controls;
+6. links, manifest-to-asset-to-render fidelity, media, accessibility, metadata, schema, and crawler controls;
 7. repository validation and rendered behavior;
 8. before/after regression analysis for revisions.
 
@@ -107,6 +110,8 @@ summary of what the article already does well.
 The absence of an observed featured snippet or AI citation is never by itself a
 failure. A crawler or preview control that contradicts an explicitly selected
 discovery goal can be a material technical finding.
+
+Do not trust a manifest's self-reported inspection status. Reproduce factual, provenance, crop, mobile, light/dark, equivalent-text, and generated-evidence checks against the actual asset and rendered page.
 
 ### 6. Fix and re-audit only when requested
 

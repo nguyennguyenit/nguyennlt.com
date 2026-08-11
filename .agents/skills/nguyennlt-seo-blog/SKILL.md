@@ -9,7 +9,7 @@ Produce a useful, original article whose structure follows reader intent rather 
 
 Split responsibilities strictly: the primary agent owns the brief, web research, source verification, outline, repository context, and final audit; Claude Opus 5 writes the complete article draft from the primary agent’s research packet.
 
-Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope.
+Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope. Use the installed `nguyennlt-editorial-visuals` skill whenever the request includes a complete illustrated article, visual planning/production, or visual revision.
 
 ## Operating rules
 
@@ -23,7 +23,7 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 - Preserve unrelated user changes. Do not commit secrets or modify site infrastructure unless separately authorized.
 - Keep the article `draft: true` during research and drafting. Change it to `draft: false` only when it is ready for a human preview.
 - Before drafting the article, use Claude CLI outside the sandbox with Opus 5. Do not substitute another model or have the primary agent write the initial full draft.
-- Before generating any editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Do not substitute another model or write the final prompt without this pass.
+- Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass.
 - Never merge a PR or deploy production. Nguyên NLT approves and merges. After merge, verify deployment and the live URL.
 
 ## Workflow
@@ -63,9 +63,11 @@ Show the synthesis and compact 10-page matrix to the user. Continue to the outli
 
 ### 3. Build the outline
 
-Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. Include only sections that help the reader complete the job. Add a proposed title, slug, meta description, category, tags, target internal links, evidence needed, and image brief. Plan approximately one editorial image for every 500–600 words and identify the section-level purpose of each image; an article of about 3,000 words should normally include about five images.
+Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. Include only sections that help the reader complete the job. Add a proposed title, slug, meta description, category, tags, target internal links, and evidence needed.
 
-Prepare a self-contained writing packet for Opus 5 containing the audience, intent, differentiator, approved metadata, target length, full outline, verified research synthesis, claim-to-source URL mapping, allowed internal links, image placements, live frontmatter requirements, Vietnamese editorial style, and every factual or first-hand constraint. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
+For each candidate visual, create an initial `VisualBrief` with a unique ID, article path/slug, owning section, reader need, role (`orient`, `explain`, `compare`, `demonstrate`, or `summarize`), ground-truth relationships, claim/source evidence, prohibited fabrications, placement, and optional format/style preference. A complete illustrated-article request requires an explicit visual decision, but not a minimum image count; `no visual needed` is valid when justified.
+
+Prepare a self-contained writing packet for Opus 5 containing the audience, intent, differentiator, approved metadata, target length, full outline, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, and every factual or first-hand constraint. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
 
 Add an E-E-A-T evidence map to the packet:
 
@@ -107,23 +109,17 @@ There is no mandatory link count. Report when the site lacks a genuinely relevan
 
 ### 6. Create editorial images
 
-Write a visual brief tied to a section’s explanatory need. Before calling the installed image-generation capability, invoke Claude CLI from an unsandboxed execution context with `claude -p --model opus --effort high --tools "" --no-session-persistence "<visual brief and constraints>"`. Require the `opus` alias to resolve to Opus 5 and ask it to return only a production-ready image prompt. Include the article topic, target section, explanatory goal, desired composition and style, aspect ratio, brand context, factual constraints, and prohibited fabrications in the request. Use the returned prompt as the input to image generation, then inspect the result. Prefer original diagrams or restrained conceptual visuals; avoid decorative filler.
+Invoke `nguyennlt-editorial-visuals` exactly once with the article, initial `VisualBrief` objects, evidence map, and repository design contract. Let that skill decide whether each visual is needed and select the accurate route before style or prompt work.
 
-- Maintain a target density of approximately one editorial image per 500–600 words across the article. For an article of about 3,000 words, create and place about five images, distributed near the sections they support rather than grouped together.
-- Ensure every final image prompt comes from the Opus 5 CLI pass. If the CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop image generation and report the blocker; do not fall back to another model or a self-authored final prompt.
-- Never fabricate screenshots, analytics, interfaces, people, logos, quotes, or measured results.
-- Store optimized assets under `public/images/blog/<slug>/` with descriptive kebab-case names.
-- Prefer WebP, appropriate dimensions, stripped metadata, and useful Vietnamese alt text.
-- Reference the image from Markdown. Set `ogImage` only when the asset is suitable for social sharing; otherwise retain the site’s generated OG fallback.
-- Record generation provenance and the final alt text in the PR body.
+Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise.
 
-If image generation is unavailable or unsuitable, stop that portion and request an asset or approval for a text/diagram alternative. Do not substitute a misleading stock-style image.
+Do not bypass the visual skill by sending every brief directly to image generation. Opus 5 is mandatory for the final prompt of an AI raster route, but deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass that prompt pass. If Opus 5 is unavailable, block only AI-raster work; continue an accurate deterministic route when suitable or record the limitation. Never substitute fabricated evidence or decorative quota filler.
 
 ### 7. Audit and prepare the preview
 
 Return control to the primary agent after Opus 5 finishes the draft. The primary agent must perform the final audit independently and must not delegate it back to Opus 5 or treat the draft’s citations as proof by themselves.
 
-Invoke the installed `nguyennlt-editorial-audit` skill as the publication quality gate. Give it the raw candidate, brief, research packet, source map, and prior/live version when revising an existing article. Do not prime it with the PR's claimed improvements or prior pass result. Keep `draft: true` until the audit returns `PASS`; apply `REVISE` findings and rerun the affected audit layers, and stop on `BLOCK` until the blocking evidence is resolved.
+Invoke the installed `nguyennlt-editorial-audit` skill as the publication quality gate. Give it the raw candidate, brief, research packet, source map, completed private `VisualAssetManifest` and assets when visuals exist, and prior/live version when revising an existing article. Do not prime it with the PR's claimed improvements or prior pass result. Keep `draft: true` until the audit returns `PASS`; apply `REVISE` findings and rerun the affected writing or visual layers, and stop on `BLOCK` until the blocking evidence is resolved.
 
 Audit content correctness before editorial or SEO polish:
 
@@ -136,7 +132,7 @@ Audit content correctness before editorial or SEO polish:
 
 Record a compact audit ledger with the claim or section, source, status (`verified`, `corrected`, `removed`, or `needs human evidence`), and action taken. Keep `draft: true` while any material claim remains unresolved.
 
-After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, link destinations, alt text, dates, image density, and accidental competitor imitation.
+After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, link destinations, visual purpose and accessibility, dates, and accidental competitor imitation.
 
 Confirm the AEO/GEO applicability decisions still fit the finished article. Audit the applicable actions from `references/answer-generative-discovery.md`, crawler and preview controls, structured-data fidelity, and measurement plan. Do not fail a useful page merely because an engine did not select it, and do not claim compliance with a universal AEO/GEO standard.
 
