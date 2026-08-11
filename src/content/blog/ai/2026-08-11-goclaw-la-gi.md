@@ -21,6 +21,8 @@ Bài viết này chấm điểm GoClaw theo một scorecard platform, chỉ rõ 
 
 _Lưu ý minh bạch: nội dung dưới đây được đối chiếu với tài liệu và mã nguồn công khai của GoClaw vào ngày 11/08/2026. Đây không phải benchmark production độc lập, cũng không phải báo cáo trải nghiệm vận hành thực tế. Những gì tài liệu khẳng định sẽ được ghi là "theo tài liệu"; những gì là suy luận kiến trúc sẽ được ghi rõ là phân tích._
 
+> **Trả lời nhanh:** GoClaw là một gateway kiêm runtime tự host để chạy AI Agent theo một pipeline chung, với multi-tenancy, tool, memory, tracing, quota và các control bảo mật cấu hình được. Dưới góc Platform Engineering, nó phù hợp nhất ở **execution plane**. Nó không thay thế toàn bộ Internal Developer Platform, vì identity của tổ chức, secret lifecycle, CI/CD, policy, SLO, eval trước release và quy trình vận hành vẫn cần platform team sở hữu.
+
 ![Sơ đồ tối giản: lõi execution gateway GoClaw màu xanh nhận các làn input và định tuyến tới node model, tool và data, bên trong một khung control plane lớn hơn của đội platform.](/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp)
 
 _GoClaw nên được nhìn như một execution gateway nằm trong hệ thống platform lớn hơn, không phải toàn bộ platform._
@@ -35,7 +37,7 @@ Tên "GoClaw" bị trùng giữa vài dự án không liên quan. Trước khi �
 
 Nghe nhỏ nhặt, nhưng trong thực tế đây là nguồn lỗi phổ biến: một kỹ sư copy lệnh cài đặt từ kết quả tìm kiếm của dự án khác rồi kết luận sai về khả năng của sản phẩm. Khi đánh giá, hãy chốt đúng URL repo và đúng nhánh trước khi làm bất cứ điều gì.
 
-Về độ mới, snapshot repo ngày 11/08/2026 cho thấy dự án được tạo tháng 02/2026, bản stable gần nhất là v3.14.0 (15/06/2026), trong khi nhánh phát triển đã ở v3.15.0-beta và commit gần nhất là 09/08/2026. Đây là một dự án còn trẻ và đang thay đổi nhanh — một dữ kiện có ảnh hưởng trực tiếp tới quyết định vận hành, sẽ nói kỹ ở phần rủi ro.
+Về độ mới, snapshot repo ngày 11/08/2026 cho thấy dự án được tạo tháng 02/2026; [stable tag gần nhất là v3.14.0](https://github.com/nextlevelbuilder/goclaw/releases/tag/v3.14.0), phát hành ngày 15/06/2026, trong khi dòng prerelease đã mang version v3.15.0-beta và commit mới nhất của repo là ngày 09/08/2026. Tuy nhiên, lịch sử `main` và `dev` đã diverge, nên không thể chỉ nhìn tên branch rồi mặc định một bên chứa toàn bộ thay đổi của bên kia. Khi đánh giá, hãy pin một tag hoặc commit SHA cụ thể.
 
 ## Vì sao nên nhìn GoClaw bằng lăng kính Platform Engineering?
 
@@ -55,7 +57,7 @@ Câu trả lời không nằm ở chỗ sản phẩm tự gọi mình là gì. N
 
 Điểm phân biệt quan trọng nhất: **GoClaw không phải một SDK bạn import vào code, mà là một service bạn triển khai và vận hành.** Bạn gọi nó qua API hoặc qua các kênh nhắn tin nó hỗ trợ, thay vì nhúng thư viện vào ứng dụng.
 
-Theo tài liệu [How GoClaw Works](https://github.com/nextlevelbuilder/goclaw-docs/blob/master/core-concepts/how-goclaw-works.md), luồng cơ bản là: gateway nhận request → định tuyến tới agent phù hợp → gọi LLM provider → thực thi tool nếu model yêu cầu → trả response. Bên trong là một pipeline nhiều giai đoạn, đại ý gồm dựng context, suy luận, cắt tỉa context, gọi tool, quan sát kết quả, kiểm tra điều kiện dừng rồi kết thúc.
+Theo tài liệu [How GoClaw Works](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/core-concepts/how-goclaw-works.md), luồng cơ bản là: gateway nhận request → định tuyến tới agent phù hợp → gọi LLM provider → thực thi tool nếu model yêu cầu → trả response. Bên trong là một pipeline nhiều giai đoạn, đại ý gồm dựng context, suy luận, cắt tỉa context, gọi tool, quan sát kết quả, kiểm tra điều kiện dừng rồi kết thúc.
 
 ![Sơ đồ không chữ: các kênh sản phẩm và API đi vào khối execution runtime GoClaw ở giữa, rồi rẽ nhánh tới model provider, tool/MCP và state cùng trace.](/images/blog/goclaw-la-gi/goclaw-agent-stack.webp)
 
@@ -99,17 +101,17 @@ GoClaw gom sẵn một tập lớn LLM provider, một tập tool tích hợp s�
 
 Đây chính là thứ tiết kiệm nhiều công sức: bạn không phải tự viết lớp trừu tượng provider, không phải tự thiết kế schema lưu hội thoại, không phải tự làm cơ chế cắt tỉa context.
 
-**Một lưu ý về con số:** số lượng provider và tool được ghi _khác nhau_ giữa các trang tài liệu chính thức. Tính đến 11/08/2026, [trang What Is GoClaw](https://github.com/nextlevelbuilder/goclaw-docs/blob/master/getting-started/what-is-goclaw.md) ghi một con số, README ghi con số khác, và trang How It Works ghi con số thứ ba. Vì vậy tốt nhất đừng coi bất kỳ con số cụ thể nào là sự thật ổn định — hãy đọc trực tiếp danh sách trong mã nguồn ở phiên bản bạn định dùng, và chỉ tính những provider/tool bạn thực sự cần.
+**Một lưu ý về con số:** số lượng provider và tool được ghi _khác nhau_ giữa các trang tài liệu chính thức. Tính đến 11/08/2026, [trang What Is GoClaw](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/getting-started/what-is-goclaw.md) ghi một con số, README ghi con số khác, và trang How It Works ghi con số thứ ba. Vì vậy tốt nhất đừng coi bất kỳ con số cụ thể nào là sự thật ổn định — hãy đọc trực tiếp danh sách trong mã nguồn ở phiên bản bạn định dùng, và chỉ tính những provider/tool bạn thực sự cần.
 
 **Giới hạn:** có sẵn tool không đồng nghĩa với có sẵn mô hình quản trị phù hợp với tổ chức của bạn. Ai được bật tool nào, tool nào được phép thay đổi dữ liệu ở production, hành động nào cần phê duyệt — đó vẫn là câu hỏi policy mà tổ chức bạn phải trả lời và cấu hình.
 
 ### Isolation theo tenant và các control bảo mật cấu hình được
 
-[Tài liệu multi-tenancy](https://github.com/nextlevelbuilder/goclaw-docs/blob/master/core-concepts/multi-tenancy.md) mô tả hai chế độ dùng chung một binary: Personal và SaaS. Ở chế độ SaaS, tenant được xác định từ API key gắn với tenant, và mọi truy vấn SQL đều gắn điều kiện lọc theo `tenant_id` ở tầng ứng dụng, với thiết kế fail-closed theo tài liệu.
+[Tài liệu multi-tenancy](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/core-concepts/multi-tenancy.md) mô tả hai chế độ dùng chung một binary: Personal và SaaS. Ở chế độ SaaS, tenant được xác định từ API key gắn với tenant, và mọi truy vấn SQL đều gắn điều kiện lọc theo `tenant_id` ở tầng ứng dụng, với thiết kế fail-closed theo tài liệu.
 
 Điểm cực kỳ quan trọng, và tài liệu nói thẳng: **ứng dụng của bạn vẫn sở hữu authentication, billing và UI.** Danh tính người dùng cuối được truyền vào qua header `X-GoClaw-User-Id`; GoClaw không tự xác thực end user. Nghĩa là ranh giới bảo mật đầu tiên vẫn nằm ở phía bạn — nếu ứng dụng của bạn truyền sai user id, GoClaw nhận chính identity đó làm ngữ cảnh.
 
-Về mặt bảo mật, [tài liệu security hardening](https://github.com/nextlevelbuilder/goclaw-docs/blob/master/deployment/security-hardening.md) mô tả năm lớp: transport, input, tools, output và isolation. Nhưng cần đọc kỹ giá trị mặc định:
+Về mặt bảo mật, [tài liệu security hardening](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/deployment/security-hardening.md) mô tả năm lớp: transport, input, tools, output và isolation. Nhưng cần đọc kỹ giá trị mặc định:
 
 - Hành động khi phát hiện prompt injection mặc định là _cảnh báo_, không chặn.
 - Gateway token để trống sẽ cấp quyền admin — tài liệu nói rõ đây chỉ dành cho phát triển local.
@@ -121,7 +123,7 @@ Cách đọc đúng: đây là một bộ _control có thể cấu hình_, khôn
 
 ### Trace và telemetry
 
-[Tài liệu observability](https://github.com/nextlevelbuilder/goclaw-docs/blob/master/deployment/observability.md) cho biết GoClaw có tracing tích hợp sẵn cho mỗi lượt chạy agent, với span riêng cho lời gọi LLM và tool, kèm thông tin token, thời lượng, trạng thái, và một dashboard đọc dữ liệu từ PostgreSQL. Có tùy chọn xuất OTLP nếu build với build tag `otel` — tức muốn đẩy trace sang hệ thống quan sát chung của công ty, bạn phải build đúng cách chứ không chỉ bật config.
+[Tài liệu observability](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/deployment/observability.md) cho biết GoClaw có tracing tích hợp sẵn cho mỗi lượt chạy agent, với span riêng cho lời gọi LLM và tool, kèm thông tin token, thời lượng, trạng thái, và một dashboard đọc dữ liệu từ PostgreSQL. Có tùy chọn xuất OTLP nếu build với build tag `otel` — tức muốn đẩy trace sang hệ thống quan sát chung của công ty, bạn phải build đúng cách chứ không chỉ bật config.
 
 Tài liệu cũng cảnh báo chế độ trace chi tiết có thể lưu toàn bộ input/output, và khuyến nghị chỉ dùng ở môi trường phát triển. Đây là một cảnh báo về quyền riêng tư dữ liệu cần được xử lý nghiêm túc trước khi bật ở production.
 
@@ -140,8 +142,8 @@ _GoClaw nằm trong execution plane; quyền sở hữu control plane vẫn thu�
 | Identity & auth       | Tenant-bound API key, RBAC, nhận user id     | Xác thực end user, IAM/SSO, ánh xạ vai trò      |
 | Secrets & tool policy | Mã hóa provider key, tool controls, approval | Vault, luân chuyển key, policy theo môi trường  |
 | Deploy & rollback     | Binary/container, lệnh cập nhật              | CI/CD, pin version, version cấu hình, rollback  |
-| Capacity & cost       | Token, duration và status trong trace        | Quota theo tenant, ngân sách, cảnh báo chi phí  |
-| Backup & DR           | State trên PostgreSQL                        | Backup, restore drill, vòng đời và xóa dữ liệu  |
+| Capacity & cost       | Usage analytics, quota, cost tracking, cap   | Bảng giá, ngân sách tổ chức, alert, chargeback  |
+| Backup & DR           | PostgreSQL, backup/restore và tenant backup  | Lịch chạy, off-site, RPO/RTO, restore drill     |
 | SLO & incident        | Trace, span, dashboard, OTLP tùy chọn        | Alert, on-call, runbook, postmortem             |
 | Eval & quality        | Hook, evaluate loop, quality gate trong run  | Regression suite và gate trước release          |
 | Developer experience  | Dashboard, API, docs                         | Template, hướng dẫn nội bộ, hỗ trợ, đo mức dùng |
@@ -150,7 +152,11 @@ Hai hàng đáng chú ý nhất là **eval** và **cost governance**.
 
 GoClaw có hook, evaluate loop và quality gate để kiểm soát output trong một lượt chạy. Tuy nhiên, tài liệu công khai chưa cho thấy một vòng đời regression evaluation hoàn chỉnh: tập test có phiên bản, chạy lại khi đổi model/prompt/tool, so sánh kết quả và chặn release. Với hệ thống dựa trên LLM, phần này không phải chuyện tùy chọn: thay một model, sửa một prompt, hoặc chính provider cập nhật model đều có thể làm chất lượng thay đổi mà không có lỗi kỹ thuật nào được ném ra.
 
-Cost governance cũng tương tự. Trace có số token, nhưng "có số liệu" khác với "có hạn mức, cảnh báo và cơ chế ngắt khi vượt ngưỡng". Với agent tự gọi tool nhiều vòng, chi phí có thể tăng mạnh từ một thay đổi nhỏ.
+Về cost governance, GoClaw đã đi xa hơn việc chỉ ghi token. [Usage & Quota](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/advanced/usage-quota.md) mô tả quota request theo user, group, channel và provider; request bị chặn trước khi agent chạy khi vượt hạn mức. [Cost Tracking](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/advanced/cost-tracking.md) mô tả cost analytics và ngân sách tháng theo agent, có thể chặn lượt chạy khi vượt ngưỡng.
+
+Nhưng những control này không xóa trách nhiệm của platform team. Cost chỉ chính xác khi bảng giá model được cấu hình và cập nhật đúng; tổ chức vẫn phải định nghĩa ngân sách dùng chung, cảnh báo cho người chịu trách nhiệm, chargeback/showback, ngoại lệ và quy trình xử lý khi cap bị chạm. Với agent tự gọi tool nhiều vòng, một thay đổi nhỏ vẫn có thể làm chi phí tăng mạnh trước khi policy phù hợp được thiết lập.
+
+Backup cũng không bắt đầu từ con số không: [CLI của GoClaw](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/reference/cli-commands.md) có lệnh backup/restore toàn hệ thống và theo tenant. Phần team phải sở hữu là biến các primitive đó thành chiến lược production: lịch chạy, mã hóa, lưu off-site, retention, RPO/RTO và restore drill định kỳ.
 
 ## Một reference architecture thực tế
 
@@ -212,7 +218,9 @@ _Mười bước tạo thành một vòng đánh giá: từ license gate tới o
 
 **Giấy phép là ràng buộc lớn nhất.** GoClaw dùng CC BY-NC 4.0 — yêu cầu ghi nhận tác giả và **không cấp phép sử dụng cho mục đích thương mại**. Vì vậy không nên mô tả nó bằng cụm "open source" một cách chung chung mà bỏ qua điều kiện này. Nếu bạn định dùng trong sản phẩm thương mại, hãy làm rõ với chủ dự án và bộ phận pháp lý của bạn trước khi đầu tư kỹ thuật. Đây không phải tư vấn pháp lý.
 
-**Dự án thay đổi nhanh và tài liệu chưa nhất quán.** Như đã nêu, số lượng provider và tool khác nhau giữa các trang chính thức tính đến 11/08/2026. Nhánh dev đi trước bản stable một phiên bản minor. Với hệ thống chạy production, điều này nghĩa là bạn cần pin phiên bản, đọc changelog cẩn thận và tự kiểm chứng thay vì tin vào con số trên trang giới thiệu.
+**Dự án thay đổi nhanh và tài liệu chưa nhất quán.** Như đã nêu, số lượng provider và tool khác nhau giữa các trang chính thức tính đến 11/08/2026. Dòng prerelease mang version minor cao hơn stable, nhưng lịch sử `main` và `dev` đã diverge. Với hệ thống chạy production, điều này nghĩa là bạn cần pin tag hoặc commit SHA, đọc changelog cẩn thận và tự kiểm chứng thay vì tin vào tên branch hay con số trên trang giới thiệu.
+
+**Đã có lỗ hổng công khai ở các bản cũ.** [CVE-2026-10218, được dự án theo dõi tại issue #1120](https://github.com/nextlevelbuilder/goclaw/issues/1120), ghi nhận lỗi phân quyền ảnh hưởng các bản 3.11.0–3.11.3; release v3.14.0 cũng liệt kê một nhóm security fixes. Điều này không tự động kết luận bản mới không an toàn, nhưng nó củng cố yêu cầu không triển khai từ branch trôi nổi: hãy pin bản đã chọn, rà advisory và changelog, rồi chạy threat model cùng security test của riêng bạn.
 
 **Bảo mật là kết quả của cấu hình, không phải mặc định.** Một số giá trị mặc định thiên về dễ khởi động và tương thích ngược. Toàn bộ phần hardening phải được coi là việc bắt buộc trước khi tiếp xúc dữ liệu thật, không phải việc để dành.
 
