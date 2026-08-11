@@ -59,7 +59,7 @@ Câu trả lời không nằm ở chỗ sản phẩm tự gọi mình là gì. N
 
 Theo tài liệu [How GoClaw Works](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/core-concepts/how-goclaw-works.md), luồng cơ bản là: gateway nhận request → định tuyến tới agent phù hợp → gọi LLM provider → thực thi tool nếu model yêu cầu → trả response. Bên trong là một pipeline nhiều giai đoạn, đại ý gồm dựng context, suy luận, cắt tỉa context, gọi tool, quan sát kết quả, kiểm tra điều kiện dừng rồi kết thúc.
 
-![Sơ đồ không chữ: các kênh sản phẩm và API đi vào khối execution runtime GoClaw ở giữa, rồi rẽ nhánh tới model provider, tool/MCP và state cùng trace.](/images/blog/goclaw-la-gi/goclaw-agent-stack.webp)
+![Infographic sketchnote: các kênh sản phẩm và API đi vào execution runtime GoClaw gồm pipeline, orchestration và state, rồi kết nối tới LLM provider, tool/MCP, database và trace.](/images/blog/goclaw-la-gi/goclaw-agent-stack.webp)
 
 _Trong agent stack, GoClaw chuẩn hóa đường thực thi từ input tới model, tool và state._
 
@@ -77,7 +77,7 @@ Nếu bạn chưa quen với cách phân tầng prompt / harness / runtime và v
 
 Phần này chấm theo từng năng lực platform. Mỗi mục nêu cả lợi ích lẫn giới hạn — vì giới hạn mới là thứ quyết định bạn còn phải làm gì.
 
-![Sơ đồ không chữ: năm thẻ năng lực nối vào lõi GoClaw ở giữa, mỗi thẻ có biểu tượng trừu tượng và chỉ báo hoàn thành một phần.](/images/blog/goclaw-la-gi/goclaw-platform-scorecard.webp)
+![Infographic sketchnote: năm thẻ năng lực self-service, runtime và orchestration, provider cùng tool và state, isolation và security, telemetry nối vào lõi GoClaw.](/images/blog/goclaw-la-gi/goclaw-platform-scorecard.webp)
 
 _Năm nhóm năng lực trong scorecard đều cần được đọc cùng giới hạn vận hành của chúng._
 
@@ -199,7 +199,7 @@ Kết luận kiến trúc: **GoClaw là một component của lớp 3, không ph
 
 Mục tiêu của checklist này là ra quyết định kiến trúc, **không phải triển khai production**. Toàn bộ nên chạy trong môi trường cô lập, với dữ liệu giả.
 
-![Lộ trình mười điểm kiểm tra đánh số 1 đến 10 theo đường uốn khép vòng, bắt đầu bằng cổng chặn giấy phép và kết thúc bằng bản đồ khoảng trống quyền sở hữu.](/images/blog/goclaw-la-gi/goclaw-one-day-pilot-checklist.webp)
+![Lộ trình sketchnote gồm mười điểm kiểm tra theo đường uốn từ trái sang phải, bắt đầu bằng giấy phép và kết thúc bằng khoảng trống quyền sở hữu.](/images/blog/goclaw-la-gi/goclaw-one-day-pilot-checklist.webp)
 
 _Mười bước tạo thành một vòng đánh giá: từ license gate tới ownership gap trước khi quyết định pilot._
 
