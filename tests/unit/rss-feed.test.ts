@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { rewriteRelativeUrls } from '@/lib/seo/rss-feed';
+import { imageMimeType, rewriteRelativeUrls } from '@/lib/seo/rss-feed';
 
 const origin = 'https://nguyennlt.com';
 
@@ -22,5 +22,21 @@ describe('rewriteRelativeUrls', () => {
   it('leaves protocol-relative untouched', () => {
     const html = '<img src="//cdn.example/a.png">';
     expect(rewriteRelativeUrls(html, origin)).toBe(html);
+  });
+});
+
+describe('imageMimeType', () => {
+  it.each([
+    ['/cover.webp', 'image/webp'],
+    ['/cover.png', 'image/png'],
+    ['/cover.jpg', 'image/jpeg'],
+    ['/cover.jpeg?version=2', 'image/jpeg'],
+  ])('maps %s to %s', (url, expected) => {
+    expect(imageMimeType(url)).toBe(expected);
+  });
+
+  it('uses a safe binary fallback for an unknown extension', () => {
+    expect(imageMimeType('/cover.unknown')).toBe('application/octet-stream');
+    expect(imageMimeType('http://[bad')).toBe('application/octet-stream');
   });
 });

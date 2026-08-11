@@ -63,7 +63,10 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
     }
   }
   await expect(profile.getByRole('link', { name: 'Liên hệ' })).toHaveAttribute('href', '/contact');
-  await expect(profile.locator('img')).toHaveAttribute('src', '/images/profile/nguyen-nlt.webp');
+  await expect(profile.locator('[data-profile-card] img')).toHaveAttribute(
+    'src',
+    '/images/profile/nguyen-nlt.webp',
+  );
 
   for (const prohibited of [
     'Sẵn sàng nhận dự án',
@@ -103,6 +106,17 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
     'href',
     '/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt',
   );
+  const previewCover = preview.locator('[data-post-cover="image"] img');
+  await expect(previewCover).toHaveAttribute(
+    'src',
+    '/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp',
+  );
+  await expect(previewCover).toHaveAttribute('alt', '');
+  await expect(previewCover).toHaveAttribute('loading', 'lazy');
+  await expect(previewCover).toHaveAttribute('decoding', 'async');
+  await expect(previewCover).toHaveAttribute('width', '1536');
+  await expect(previewCover).toHaveAttribute('height', '1024');
+  await expect(previewCover).toHaveCSS('object-fit', 'cover');
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -217,6 +231,15 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const cards = page.locator('[data-home-grid] [data-post-card]');
   await expect(cards).toHaveCount(1);
   await expect(cards).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  const cardCover = cards.locator('[data-post-cover="image"] img');
+  await expect(cardCover).toHaveAttribute(
+    'src',
+    '/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp',
+  );
+  await expect(cardCover).toHaveAttribute('alt', '');
+  await expect(cardCover).toHaveAttribute('loading', 'lazy');
+  await expect(cardCover).toHaveCSS('object-fit', 'contain');
+  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(0);
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   await expect(page.locator('[data-filter-group]')).toBeVisible();
 
@@ -267,4 +290,57 @@ test('header search remains the shared singleton dialog', async ({ page }) => {
   await page.locator('[data-search-trigger-variant="compact"]:visible').click();
   await expect(page.locator('#search-dialog')).toHaveJSProperty('open', true);
   await expect(page.locator('#search-input')).toBeFocused();
+});
+
+test('article covers remain contained across responsive light and dark layouts', async ({
+  page,
+}) => {
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const theme of ['light', 'dark'] as const) {
+      await page.goto('/');
+      await page.evaluate((value) => {
+        localStorage.setItem('theme', value);
+        document.documentElement.classList.toggle('dark', value === 'dark');
+      }, theme);
+
+      const layout = await page.evaluate(() => {
+        const featured = document.querySelector('[data-featured-post-preview]');
+        const featuredCover = featured?.querySelector('[data-post-cover="image"]');
+        const featuredImage = featuredCover?.querySelector('img');
+        const card = document.querySelector('[data-home-grid] [data-post-card]');
+        const cardCover = card?.querySelector('[data-post-cover="image"]');
+        const contained = (child: Element | null | undefined, parent: Element | null) => {
+          if (!child || !parent) return false;
+          const childBox = child.getBoundingClientRect();
+          const parentBox = parent.getBoundingClientRect();
+          return childBox.left >= parentBox.left && childBox.right <= parentBox.right;
+        };
+        return {
+          horizontalOverflow: document.body.scrollWidth > document.documentElement.clientWidth,
+          featuredContained: contained(featuredCover, featured),
+          cardContained: contained(cardCover, card),
+          featuredSafeAreaVisible:
+            featuredImage instanceof HTMLImageElement && featuredCover
+              ? (() => {
+                  const box = featuredCover.getBoundingClientRect();
+                  const containerAspect = box.width / box.height;
+                  const imageAspect = featuredImage.naturalWidth / featuredImage.naturalHeight;
+                  const verticalCrop = Math.max(0, (1 - imageAspect / containerAspect) / 2);
+                  return verticalCrop <= 0.08 && 1 - verticalCrop >= 0.92;
+                })()
+              : false,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+        };
+      });
+
+      expect(layout).toEqual({
+        horizontalOverflow: false,
+        featuredContained: true,
+        cardContained: true,
+        featuredSafeAreaVisible: true,
+        theme,
+      });
+    }
+  }
 });

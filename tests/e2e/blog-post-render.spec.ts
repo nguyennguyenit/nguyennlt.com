@@ -27,7 +27,7 @@ test('published AI agent platform article renders its metadata and editorial ima
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png',
+    'https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp',
   );
 
   const image = page.getByRole('img', {

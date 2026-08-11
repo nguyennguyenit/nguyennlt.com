@@ -19,9 +19,7 @@ describe('blogSchema', () => {
   });
 
   it('rejects description longer than 160 chars', () => {
-    expect(() =>
-      blogSchema.parse({ ...valid, description: 'a'.repeat(161) }),
-    ).toThrow();
+    expect(() => blogSchema.parse({ ...valid, description: 'a'.repeat(161) })).toThrow();
   });
 
   it('rejects unknown category', () => {
@@ -40,5 +38,9 @@ describe('blogSchema', () => {
   it('accepts lang=en', () => {
     const parsed = blogSchema.parse({ ...valid, lang: 'en' });
     expect(parsed.lang).toBe('en');
+  });
+
+  it.each(['', '   '])('rejects an empty ogImage override: %j', (ogImage) => {
+    expect(() => blogSchema.parse({ ...valid, ogImage })).toThrow();
   });
 });

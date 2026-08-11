@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { postUrl } from '../lib/category';
-import { rewriteRelativeUrls } from '../lib/seo/rss-feed';
+import { imageMimeType, rewriteRelativeUrls } from '../lib/seo/rss-feed';
 
 export async function GET(context: APIContext) {
   const site = context.site?.toString() ?? 'https://nguyennlt.com/';
@@ -19,7 +19,7 @@ export async function GET(context: APIContext) {
       const [catDir, ...rest] = post.id.split('/');
       const slug = rest.join('/') || catDir!;
       const link = postUrl(post.data.category, slug);
-      const ogImage = post.data.ogImage ?? `${origin}/og/${slug}.png`;
+      const ogImage = post.data.ogImage?.trim() || `${origin}/og/${slug}.png`;
       return {
         title: post.data.title,
         description: post.data.description,
@@ -28,7 +28,7 @@ export async function GET(context: APIContext) {
         author: post.data.author,
         categories: post.data.tags,
         content: rewriteRelativeUrls(post.body ?? '', origin),
-        enclosure: { url: ogImage, type: 'image/png', length: 0 },
+        enclosure: { url: ogImage, type: imageMimeType(ogImage), length: 0 },
       };
     }),
     customData: '<language>vi-VN</language>',

@@ -4,6 +4,7 @@ description: 'Prompt định hướng cách AI Agent suy nghĩ. Platform giúp a
 pubDatetime: 2026-08-04T04:44:08Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
+ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp
 draft: false
 featured: false
 author: nguyennlt
