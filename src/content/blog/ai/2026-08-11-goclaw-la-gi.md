@@ -39,6 +39,10 @@ Nghe nhỏ nhặt, nhưng trong thực tế đây là nguồn lỗi phổ biến
 
 Về độ mới, snapshot repo ngày 11/08/2026 cho thấy dự án được tạo tháng 02/2026; [stable tag gần nhất là v3.14.0](https://github.com/nextlevelbuilder/goclaw/releases/tag/v3.14.0), phát hành ngày 15/06/2026, trong khi dòng prerelease đã mang version v3.15.0-beta và commit mới nhất của repo là ngày 09/08/2026. Tuy nhiên, lịch sử `main` và `dev` đã diverge, nên không thể chỉ nhìn tên branch rồi mặc định một bên chứa toàn bộ thay đổi của bên kia. Khi đánh giá, hãy pin một tag hoặc commit SHA cụ thể.
 
+![Bảng chứng cứ kỹ thuật: chọn đúng repo, hai nhánh main và dev đã diverge, rồi pin tag v3.14.0 hoặc commit SHA để đánh giá tái lập được.](/images/blog/goclaw-la-gi/goclaw-version-pinning.webp)
+
+_Đánh giá một artifact bất biến — tag hoặc SHA — thay vì một branch tiếp tục thay đổi._
+
 ## Vì sao nên nhìn GoClaw bằng lăng kính Platform Engineering?
 
 Platform Engineering là kỷ luật thiết kế và vận hành các toolchain, workflow cho phép developer tự phục vụ (self-service), nhằm giảm cognitive load — tức lượng thứ một kỹ sư phải nhớ và tự lo để đưa được code lên production. Theo [định nghĩa của PlatformEngineering.org](https://platformengineering.org/blog/what-is-platform-engineering), điểm cốt lõi là _platform-as-a-product_: platform team đối xử với developer nội bộ như khách hàng, và cung cấp **paved road** (còn gọi là golden path) — con đường mặc định đã được lát sẵn, có sẵn best practice, để đi nhanh mà vẫn an toàn.
@@ -121,6 +125,10 @@ Về mặt bảo mật, [tài liệu security hardening](https://github.com/next
 
 Cách đọc đúng: đây là một bộ _control có thể cấu hình_, không phải một đảm bảo an toàn mặc định. Nếu bạn triển khai với cấu hình mặc định rồi coi như đã được bảo vệ, bạn đã hiểu sai tài liệu.
 
+![Sơ đồ cắt lớp năm control bảo mật từ transport tới isolation, chuyển từ trạng thái cảnh báo và mở mặc định sang cấu hình production đã harden.](/images/blog/goclaw-la-gi/goclaw-security-hardening.webp)
+
+_Control chỉ trở thành hàng rào production sau khi team chủ động cấu hình và kiểm chứng._
+
 ### Trace và telemetry
 
 [Tài liệu observability](https://github.com/nextlevelbuilder/goclaw-docs/blob/793758b5ed50df2b72459f58f8187576f869e32d/deployment/observability.md) cho biết GoClaw có tracing tích hợp sẵn cho mỗi lượt chạy agent, với span riêng cho lời gọi LLM và tool, kèm thông tin token, thời lượng, trạng thái, và một dashboard đọc dữ liệu từ PostgreSQL. Có tùy chọn xuất OTLP nếu build với build tag `otel` — tức muốn đẩy trace sang hệ thống quan sát chung của công ty, bạn phải build đúng cách chứ không chỉ bật config.
@@ -178,6 +186,10 @@ Kết luận kiến trúc: **GoClaw là một component của lớp 3, không ph
 
 ## Khi nào GoClaw là lựa chọn hợp lý?
 
+![Bản đồ quyết định hai nhánh cân bằng: pilot GoClaw cho multi-agent, multi-tenant và self-hosted; cân nhắc phương án khác cho agent đơn giản hoặc yêu cầu đặc thù.](/images/blog/goclaw-la-gi/goclaw-fit-decision-map.webp)
+
+_GoClaw phù hợp theo điều kiện vận hành, không phải là lựa chọn mặc định cho mọi agent._
+
 **Đáng cân nhắc pilot khi:**
 
 - Bạn cần chạy nhiều agent cho nhiều khách hàng hoặc nhiều nhóm, và ranh giới dữ liệu giữa họ là yêu cầu bắt buộc.
@@ -215,6 +227,10 @@ _Mười bước tạo thành một vòng đánh giá: từ license gate tới o
 10. **Viết ra danh sách ownership gap.** Dùng bảng ở phần trên làm khung: với mỗi hàng, ghi rõ ai trong tổ chức bạn sẽ sở hữu nó và bằng công cụ gì. Nếu có hàng nào không có tên người, đó là rủi ro chưa được nhận diện.
 
 ## Rủi ro cần đọc trước khi chọn
+
+![Hồ sơ rủi ro năm phần gồm giấy phép, biến động version và docs, CVE lịch sử, cấu hình bảo mật và khoảng trống benchmark độc lập.](/images/blog/goclaw-la-gi/goclaw-risk-dossier.webp)
+
+_Năm nhóm rủi ro cần due diligence trước khi đầu tư pilot hoặc production._
 
 **Giấy phép là ràng buộc lớn nhất.** GoClaw dùng CC BY-NC 4.0 — yêu cầu ghi nhận tác giả và **không cấp phép sử dụng cho mục đích thương mại**. Vì vậy không nên mô tả nó bằng cụm "open source" một cách chung chung mà bỏ qua điều kiện này. Nếu bạn định dùng trong sản phẩm thương mại, hãy làm rõ với chủ dự án và bộ phận pháp lý của bạn trước khi đầu tư kỹ thuật. Đây không phải tư vấn pháp lý.
 
