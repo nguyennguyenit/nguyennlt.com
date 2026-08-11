@@ -1,0 +1,308 @@
+# Evidence-based editorial audit method
+
+Use this checklist selectively but report every material finding. A checked box
+is not evidence; cite the artifact, line, rendered behavior, source, command, or
+comparison that supports the conclusion.
+
+## 1. Inputs and independence
+
+- Obtain the candidate, brief, research packet, source map, and prior/live
+  version when available.
+- Reconstruct missing recoverable context from the repository before asking.
+- Read repository instructions, content schema, templates, and owning render
+  code before evaluating technical compliance.
+- Do not accept PR prose such as “easier to read,” “verified,” or “SEO improved”
+  without reproducing the evidence.
+- Do not prime an independent reviewer with suspected defects or desired
+  verdicts. Supply raw artifacts and the accepted brief.
+
+## 2. Severity model
+
+Use `BLOCKER` for materially false or unsafe claims, fabricated experience or
+evidence, deceptive authorship, unsupported high-impact advice, source conflict,
+privacy/legal exposure, broken publication artifact, or a Trust failure that
+cannot responsibly ship.
+
+Use `MAJOR` for a missed primary intent, material omission, logical
+contradiction, misleading generalization, source-scope mismatch, substantial
+readability or hierarchy regression, inaccessible essential content, or a
+technical/discovery failure that defeats an accepted requirement.
+
+Use `MINOR` for localized wording, consistency, polish, or non-material metadata
+issues. Do not downgrade repeated minor defects when their cumulative impact is
+material.
+
+## 3. Brief and reader outcome
+
+- Does the opening satisfy the primary intent quickly?
+- Does the article deliver the title and description promise?
+- Is the audience level, vocabulary, depth, and assumed context correct?
+- Is the desired reader outcome observable: know, decide, execute, troubleshoot,
+  navigate, or transact?
+- Does every major section help that outcome or a necessary secondary intent?
+- Are non-goals preserved instead of expanded into generic coverage?
+- Would the intended reader still find the page useful without search traffic?
+
+For a revision, distinguish easier to understand, easier to scan, shorter, and
+faster to read. Never treat these as synonyms.
+
+## 4. Factual and source audit
+
+Inventory every material:
+
+- fact, number, date, quote, attribution, definition, and product capability;
+- version-sensitive technical statement;
+- causal claim, comparison premise, recommendation premise, and consensus claim;
+- command, configuration, code sample, calculation, unit, and threshold;
+- first-hand experience, test, benchmark, screenshot, or outcome.
+
+For each item:
+
+1. Open the cited source and confirm exact subject, wording, scope, conditions,
+   date, and version.
+2. Prefer official documentation, standards, original research, and original
+   datasets. Use competitor pages for intent, not borrowed authority.
+3. Confirm a secondary source has not strengthened or distorted the original.
+4. Distinguish verified fact, author analysis, estimate, recommendation, and
+   unresolved human evidence.
+5. Recalculate arithmetic and safely run technical instructions when practical.
+6. Correct, qualify, remove, or block unsupported material; never fill the gap
+   with plausible generated detail.
+
+Use a claim ledger with `verified`, `corrected`, `removed`, or
+`needs human evidence`. A relevant-looking URL alone is not `verified`.
+
+## 5. Logic and completeness
+
+- Do definitions remain stable throughout the article?
+- Does each conclusion follow from the stated evidence?
+- Are necessary conditions presented as sufficient conditions?
+- Are correlation, recommendation, and causal effect separated?
+- Do examples preserve the same actors, constraints, and failure conditions?
+- Do framework, checklist, FAQ, and conclusion agree with the body?
+- Are arbitrary thresholds or absolutes presented as universal rules?
+- Are meaningful alternatives, exceptions, limitations, and trade-offs present?
+- Does the article advocate minimal scope while silently calling every layer
+  mandatory, or contain similar internal tension?
+
+## 6. Editorial quality and originality
+
+- Lead with the answer or practical payoff when the intent supports it.
+- Keep one main idea per paragraph and explain necessary transitions.
+- Define specialist terms on first use and keep Vietnamese/English terminology
+  consistent.
+- Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
+  fake certainty, and padded conclusions.
+- Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
+- Preserve a coherent example only while it adds understanding.
+- Confirm the sequence is original and reader-led, not copied from a competitor.
+- Attribute every first-hand statement to real evidence from Nguyên NLT.
+- Compare target length with actual length and explain material deviation. Google
+  does not prescribe a preferred word count; length is an editorial decision.
+
+## 7. Structure and scanability
+
+- Use one H1 and a logical H2/H3 hierarchy without skipped levels.
+- Use semantic headings instead of bold-only pseudo-headings.
+- Keep each heading distinct and descriptive.
+- Review a flat structure with many H2 and no H3; require justification rather
+  than applying a universal numeric limit.
+- Ensure tables compare repeated fields and remain readable on mobile.
+- Use lists for genuinely parallel items, not as a substitute for explanation.
+- Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
+- Inspect the rendered table of contents for length, nesting, and useful labels.
+- Check long paragraphs and repeated headings reported by the analysis script.
+
+## 8. SEO baseline
+
+- Match primary and necessary secondary search intent without keyword stuffing.
+- Verify title, description, canonical URL, slug stability, publish/update dates,
+  author, language, and indexability.
+- Validate contextual internal links and authoritative external sources.
+- Ensure important information is present as text, not only in images.
+- Verify structured data is valid and matches visible content.
+- Confirm robots, CDN/WAF, canonical, sitemap, and snippet controls support the
+  accepted publication goal.
+- Do not add content or change dates solely to create an appearance of freshness.
+
+## 9. AEO audit
+
+Classify applicability as `HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE` and give
+the intent-based reason. AEO is usually high for definitions, explanations,
+comparisons, instructions, troubleshooting, and genuine FAQs; it may be low for
+narrative, portfolio, announcement, or opinion content.
+
+When applicable, verify:
+
+- each material reader question has one owning section;
+- a direct and qualified answer or decision rule appears near that section's
+  start, followed by evidence and nuance;
+- extracted answers retain subject, scope, conditions, date, and version;
+- entities and specialist terms are unambiguous;
+- steps, lists, and tables reflect the natural information structure;
+- the article remains coherent rather than becoming disconnected snippet bait;
+- FAQ content exists for readers, not to repeat keywords;
+- `nosnippet`, `data-nosnippet`, and `max-snippet` do not contradict the accepted
+  answer-surface goal.
+
+Do not require a special answer schema. Google chooses featured snippets
+algorithmically, and ordinary publishers should not expect FAQ rich results.
+
+## 10. GEO audit
+
+Classify applicability independently from AEO. GEO is usually high for
+evidence-led informational or decision content likely to be retrieved and cited;
+it may be low for personal, transactional, navigational, or intentionally
+non-indexed pages.
+
+Audit the pipeline as separate stages:
+
+### Discovery and indexing
+
+- Is the canonical page public, indexable, internally linked, and represented in
+  the sitemap with truthful freshness metadata?
+- Do `robots.txt`, CDN, and WAF controls allow the selected search crawlers?
+- If ChatGPT Search is a goal, verify `OAI-SearchBot`; do not confuse it with the
+  separate `GPTBot` training control.
+- If Perplexity is a goal, verify `PerplexityBot` and current official IP ranges
+  when WAF allowlisting is required.
+- Do not require `llms.txt`, an AI text file, or special AI schema for Google AI
+  features; Google explicitly says none is required.
+
+### Retrieval relevance
+
+- Does the page have clear topic focus, consistent entities, natural terminology,
+  and coverage of material query subtopics?
+- Is important content textually available and connected through useful internal
+  links?
+- Are dates and versions current without artificial freshness?
+
+### Use, citation, and fidelity
+
+- Are consequential claims precise enough to cite without losing essential
+  qualifiers?
+- Are primary or authoritative sources placed near supported claims?
+- Are fact, analysis, estimate, and recommendation visibly distinct?
+- Are quotations, statistics, and citations present because they help the
+  reader, not because an experiment or vendor claimed they improve visibility?
+- Are author identity, first-hand evidence, limitations, and uncertainty clear?
+- Would extraction materially misrepresent the author or recommendation?
+
+### Measurement and outcome
+
+- Separate discovery, retrieval, citation, accurate representation, click, and
+  conversion. Do not collapse them into “AI visibility.”
+- For manual tests, record platform, date, locale, query set, paraphrases,
+  repetitions, account/personalization state, and observed source links.
+- Use Search Console/analytics, ChatGPT referral UTMs, and Bing AI Performance
+  only within their documented coverage.
+- Treat citation counts as citations, not ranking, authority, placement, traffic,
+  or business value.
+- Do not infer causality from a single prompt or before/after observation.
+
+Evidence boundary: Google says its AI Search features need no special
+optimization beyond existing foundations. The KDD 2024 GEO experiments found
+domain-dependent effects in a controlled setting. A July 2026 preprint survey
+reports that already-retrieved content can affect citation/use, but no reviewed
+method shows a stable longitudinal cross-platform effect on organic discovery or
+downstream behavior. Report these scopes whenever recommending a GEO tactic.
+
+## 11. E-E-A-T and Trust
+
+- **Experience:** verify real first-hand artifacts; reject generated anecdotes,
+  tests, screenshots, results, or implied product use.
+- **Expertise:** check technical depth, correctness, alternatives, and caveats
+  against the audience promise.
+- **Authoritativeness:** verify byline, author/About information, and source
+  suitability without overstating credentials or consensus.
+- **Trustworthiness:** verify material claims, dates, disclosures, limitations,
+  corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
+- **Who/How/Why:** identify who is responsible, how evidence was produced when
+  material, and why the page exists for the reader.
+
+Do not score the four dimensions or require all of them equally.
+
+## 12. Links, media, and accessibility
+
+- Validate every destination and reject links to draft, deleted, redirected, or
+  irrelevant pages unless the redirect is intentional.
+- Verify images explain, compare, orient, or summarize; remove decorative quota
+  filler.
+- Check factual accuracy, provenance, mobile readability, contrast, file size,
+  dimensions, path, caption, and informative alt text.
+- Reject fabricated UI, people, logos, quotes, metrics, screenshots, or measured
+  outcomes.
+- Check keyboard navigation, landmarks, heading semantics, tables, code blocks,
+  and link text in the rendered page where relevant.
+
+## 13. Technical and publication validation
+
+- Validate frontmatter and content schema.
+- Run the narrow content check, then type, lint, test, build, and focused browser
+  checks when public or shared contracts changed.
+- Verify route generation, canonical, metadata, Open Graph, article schema,
+  sitemap, RSS, images, links, desktop/mobile, light/dark, and table of contents.
+- Verify live content corresponds to the reviewed commit or branch.
+- Do not equate a passing build, merge, or deployment with editorial approval.
+
+## 14. Revision regression audit
+
+Compare before and after:
+
+- word count, paragraph length, headings, hierarchy, tables, lists, images, and
+  links;
+- sections, claims, sources, examples, and reader actions added or removed;
+- useful nuance or caveats lost;
+- unsupported claims strengthened;
+- title/meta promise and intent alignment;
+- scanability, narrative coherence, and time-to-answer;
+- whether the added value justifies added reading and maintenance cost.
+
+Do not assume newer, longer, more illustrated, or generated by a stronger model
+means better.
+
+## 15. Output ledger
+
+Start with one verdict. List blockers and majors before strengths or minor
+polish. Include:
+
+```markdown
+Verdict: PASS | REVISE | BLOCK
+
+## Decision summary
+## Brief and applicability
+## Structural metrics and before/after delta
+## Findings ordered by severity
+## Claim audit ledger
+## AEO/GEO and discovery audit
+## Validation evidence
+## Human evidence required
+## Unresolved questions
+```
+
+Use `None` when the final three sections have no unresolved item.
+
+## Source basis checked 2026-08-12
+
+- Google AI features and website:
+  https://developers.google.com/search/docs/appearance/ai-features
+- Google featured snippets:
+  https://developers.google.com/search/docs/appearance/featured-snippets
+- Google people-first content:
+  https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google structured data:
+  https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- Google FAQ and HowTo changes:
+  https://developers.google.com/search/blog/2023/08/howto-faq-changes
+- OpenAI publisher guidance:
+  https://help.openai.com/en/articles/12627856-publishers-and-developers-faq
+- Perplexity crawler guidance:
+  https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+- Bing AI Performance:
+  https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- Bing sitemap and freshness guidance:
+  https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search
+- Aggarwal et al., GEO, KDD 2024:
+  https://doi.org/10.1145/3637528.3671900
+- Martinez, critical GEO survey, 2026 preprint:
+  https://arxiv.org/abs/2607.14035

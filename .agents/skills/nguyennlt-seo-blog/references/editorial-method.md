@@ -1,0 +1,98 @@
+# Editorial and SERP method
+
+Read [answer-generative-discovery.md](answer-generative-discovery.md) when the
+article may serve answer surfaces or generative search. Apply its evidence
+boundary and applicability decision before adding AEO or GEO actions.
+
+## Search-intent model
+
+Classify intent along several dimensions instead of choosing one label:
+
+- **Goal:** learn, compare, choose, execute, troubleshoot, navigate, or transact.
+- **Expected content:** guide, definition, list, comparison, tool, template, case study, news, or product page.
+- **Audience state:** beginner, practitioner, decision-maker; awareness, consideration, or action.
+- **Freshness:** evergreen, periodically updated, or time-sensitive.
+- **Success condition:** what the reader should know, decide, or complete after reading.
+
+Name one primary intent and only the secondary intents that materially affect the article.
+
+Also record AEO and GEO applicability with a reason. These are discovery
+targets, not scores or mandatory formats. Protect the human success condition
+when an extraction-oriented format would make the article worse.
+
+## Ten-result matrix
+
+Use a compact table with these columns:
+
+| # | Page | Intent/format | Coverage and evidence | Useful strength | Gap/opportunity |
+|---|------|---------------|-----------------------|-----------------|-----------------|
+
+Add the query and access date above the table. If personalization, localization, blocked pages, paywalls, or result mixing affect the sample, say so. Do not call the sample an objective universal ranking.
+
+Inspect each page sufficiently to support the entry. Search snippets alone are weak evidence. For inaccessible results, replace them with the next relevant organic page and note the replacement.
+
+## Evidence hierarchy
+
+Prefer sources in this order when appropriate:
+
+1. official documentation, standards, laws, specifications, or first-party announcements;
+2. original research, datasets, and peer-reviewed papers;
+3. reputable expert analysis with disclosed methods;
+4. high-quality secondary explanations;
+5. competitor/editorial pages for intent and structure only.
+
+Use current sources for volatile topics. Cross-check consequential claims. Avoid statistics whose original methodology cannot be found.
+
+## Originality and voice
+
+- Write for Vietnamese readers in plain, direct language.
+- Lead with the answer or practical payoff.
+- Prefer specific examples and decision criteria over generic motivation.
+- Do not mimic a competitor’s sequence merely because it ranks.
+- Do not manufacture Nguyên NLT’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based.
+- Remove AI clichés, repetitive summaries, inflated adjectives, fake certainty, and keyword stuffing.
+- Make limitations and uncertainty visible where they affect a decision.
+
+## Outline quality gate
+
+Accept an outline only when:
+
+- the opening satisfies the primary intent quickly;
+- each H2 answers a distinct reader question;
+- prerequisites precede advanced steps;
+- comparisons use explicit criteria;
+- evidence is mapped to claims;
+- the differentiator is visible in the structure;
+- no section exists solely to repeat the keyword;
+- the ending gives a useful next action rather than restating the article.
+
+When AEO is applicable, map each material question to one owning section and
+place a direct, qualified answer near its start. When GEO is applicable, map
+discovery, retrieval, claim-level evidence, fidelity, and the desired downstream
+reader outcome. Do not add FAQ, citations, statistics, or repeated entities only
+to imitate answer-engine or generative-engine signals.
+
+## Linking quality gate
+
+For each link, ask:
+
+- Does the destination substantiate a claim or help the reader continue?
+- Is it the most authoritative practical source available?
+- Does the anchor describe the destination without manipulation?
+- Is the destination live, canonical, and suitable for the intended audience?
+- Is the claim still accurate as of the final review?
+
+Keep research-source records in the PR body even when not every analyzed competitor becomes a public link.
+
+## Image quality gate
+
+Every image must have a job: explain a process, compare options, orient the reader, or provide a genuinely helpful visual summary. Require:
+
+- readable content at article width and on mobile;
+- accurate Vietnamese text, or no embedded text when generation quality is uncertain;
+- sufficient contrast in light and dark page contexts;
+- no trademark confusion or false implication of endorsement;
+- no fabricated UI, evidence, performance data, or personal scene;
+- concise alt text describing information, not visual decoration.
+
+If an image adds no editorial value, retain only the generated OG fallback and state why.
