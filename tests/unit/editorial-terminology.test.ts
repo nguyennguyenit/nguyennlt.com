@@ -58,4 +58,22 @@ Lần đầu: domain knowledge (kiến thức chuyên môn).
     const result = checkArticle(lexicon, markdown);
     expect(result.falseFriendGlosses).toEqual([]);
   });
+
+  it('expands abbreviations to English once', () => {
+    const saas = searchTerms(lexicon, 'SaaS')[0];
+    expect(saas?.expansion).toBe('Software as a Service');
+    expect(saas?.firstUse).toBe('SaaS (Software as a Service)');
+
+    const packet = packetForTerms(lexicon, ['SaaS']);
+    expect(packet.matched[0]?.expansion).toBe('Software as a Service');
+
+    const missing = checkArticle(lexicon, 'GoClaw có chế độ SaaS và Personal.');
+    expect(missing.missingExpansions.some((item) => item.id === 'saas')).toBe(true);
+
+    const expanded = checkArticle(
+      lexicon,
+      'GoClaw có chế độ SaaS (Software as a Service). Sau đó chỉ viết SaaS.',
+    );
+    expect(expanded.missingExpansions.some((item) => item.id === 'saas')).toBe(false);
+  });
 });

@@ -30,6 +30,27 @@ node scripts/terminology.mjs add --id rag --bucket keep-english --working-term R
 Parentheses are the licensed gloss mark. Do not use ngoặc kép, an em dash, or a
 spaced hyphen to introduce a term. See [vietnamese-punctuation.md](vietnamese-punctuation.md).
 
+## Abbreviations and initialisms
+
+Keep the short form as the working term. On first mention, expand the **English**
+meaning once in dấu ngoặc đơn, then repeat only the short form:
+
+> SaaS (Software as a Service)
+
+Then: `SaaS`.
+
+Look up the expansion in `data/editorial-terminology.json` (`expansion` /
+`firstUse`). Do not invent a Vietnamese calque of that expansion (`phần mềm như
+một dịch vụ` for SaaS) unless the lexicon’s working term is already Vietnamese.
+
+Licensed first-use shapes:
+
+- Short then English: `SaaS (Software as a Service)`
+- English then short, when the full name is the usual label: `Internal Developer Platform (IDP)`
+
+Do not put the expansion in the title. Do not repeat it. Product names that are
+not abbreviations (`GoClaw`, `PostgreSQL`, `Kubernetes`) stay unexpanded.
+
 ## Three buckets
 
 Assign every specialist concept to exactly one bucket. If the lexicon already
@@ -95,15 +116,17 @@ Then:
 | Q1 is yes and Q2 is no | Vietnamese working term. Optional English in parentheses once if readers also search the English. |
 | Otherwise | Keep English and gloss once. |
 
-Beginner briefs get more first-use glosses. Practitioner briefs keep more
-English working terms without a gloss. Do not gloss a keep-English initialism
-for a practitioner audience unless the brief says they are new to the field.
+Beginner briefs get more first-use Vietnamese glosses. Practitioner briefs keep
+more English working terms without a Vietnamese gloss. Abbreviations still
+expand their English meaning once (`SaaS (Software as a Service)`), even for a
+practitioner audience.
 
 ## First-use format
 
 Licensed:
 
 - Parenthetical gloss: `domain knowledge (kiến thức chuyên môn)`
+- English expansion of an abbreviation: `SaaS (Software as a Service)`
 - Short clause when a parenthesis would teach a false friend, or when the
   explanation needs a verb: `model, tức hệ thống đã được huấn luyện…`
 - One italic mention, or backticks for an identifier or command
@@ -165,7 +188,7 @@ Classify unmatched terms with the decision questions, add them to
 
 - Translate a keep-English term into an unused or misleading calque.
 - Gloss every English word for a practitioner audience.
-- Repeat the same parenthetical gloss after the first mention.
+- Repeat the same parenthetical gloss or abbreviation expansion after the first mention.
 - Mix English and Vietnamese as interchangeable labels for one concept.
 - Use ngoặc kép to mark a first-use term.
 - Put a false friend in parentheses beside the English working term.

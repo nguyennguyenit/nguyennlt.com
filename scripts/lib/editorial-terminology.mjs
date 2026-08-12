@@ -124,6 +124,12 @@ export function validateLexicon(lexicon) {
     if (term.notes != null && typeof term.notes !== "string") {
       errors.push(`${prefix}.notes must be a string or null`);
     }
+    if (term.expansion != null && typeof term.expansion !== "string") {
+      errors.push(`${prefix}.expansion must be a string or null`);
+    }
+    if (isNonEmptyString(term.expansion) && !isNonEmptyString(term.firstUse)) {
+      errors.push(`${prefix} terms with expansion need firstUse`);
+    }
     if (term.bucket === "keep-english-gloss-once" && !isNonEmptyString(term.gloss)) {
       errors.push(`${prefix} gloss-once terms need a Vietnamese gloss`);
     }
@@ -147,6 +153,7 @@ function haystack(term) {
     term.id,
     term.workingTerm,
     term.gloss,
+    term.expansion,
     term.firstUse,
     term.notes,
     ...(term.english ?? []),
@@ -276,7 +283,29 @@ export function checkArticle(lexicon, markdown) {
     }
   }
 
-  return { hits, falseFriendGlosses };
+  const missingExpansions = hits
+    .filter((term) => isNonEmptyString(term.expansion))
+    .filter((term) => !hasEnglishExpansion(body, term))
+    .map((term) => ({
+      id: term.id,
+      workingTerm: term.workingTerm,
+      expansion: term.expansion,
+      firstUse: term.firstUse ?? `${term.workingTerm} (${term.expansion})`,
+    }));
+
+  return { hits, falseFriendGlosses, missingExpansions };
+}
+
+export function hasEnglishExpansion(body, term) {
+  if (!isNonEmptyString(term.expansion)) return true;
+  const lower = body.toLocaleLowerCase("vi");
+  const shortThenLong = `${term.workingTerm} (${term.expansion})`.toLocaleLowerCase("vi");
+  const longThenShort = `${term.expansion} (${term.workingTerm})`.toLocaleLowerCase("vi");
+  if (lower.includes(shortThenLong) || lower.includes(longThenShort)) return true;
+  if (isNonEmptyString(term.firstUse) && lower.includes(term.firstUse.toLocaleLowerCase("vi"))) {
+    return true;
+  }
+  return false;
 }
 
 export function excerptAround(text, index, radius = 42) {
@@ -301,7 +330,10 @@ export function formatPacket({ matched, unmatched }) {
     for (const term of groups["keep-english"]) {
       const banned = term.falseFriends.length > 0 ? ` Do not write ${term.falseFriends.join(", ")}.` : "";
       const beginner = term.beginnerClause ? ` Beginner: ${term.workingTerm}, ${term.beginnerClause}` : "";
-      lines.push(`- ${term.workingTerm}.${banned}${beginner}`);
+      const expand = term.expansion
+        ? ` First use: ${term.firstUse ?? `${term.workingTerm} (${term.expansion})`}. Then only ${term.workingTerm}.`
+        : "";
+      lines.push(`- ${term.workingTerm}.${expand}${banned}${beginner}`);
     }
   }
 
@@ -336,14 +368,19 @@ export function formatSearch(terms) {
   return `${terms
     .map((term) => {
       const gloss = term.gloss ? ` | gloss: ${term.gloss}` : "";
+      const expansion = term.expansion ? ` | expand once: ${term.expansion}` : "";
       const friends =
         term.falseFriends.length > 0 ? ` | do not use: ${term.falseFriends.join(", ")}` : "";
-      return `${term.id}  [${term.bucket}]  ${term.workingTerm}${gloss}${friends}\n  domains: ${term.domains.join(", ")}${term.notes ? `\n  ${term.notes}` : ""}`;
+      return `${term.id}  [${term.bucket}]  ${term.workingTerm}${gloss}${expansion}${friends}\n  domains: ${term.domains.join(", ")}${term.notes ? `\n  ${term.notes}` : ""}`;
     })
     .join("\n\n")}\n`;
 }
 
 export function addTerm(lexicon, input) {
+  const expansion = input.expansion ?? null;
+  const firstUse =
+    input.firstUse ??
+    (expansion ? `${input.workingTerm.trim()} (${expansion})` : null);
   const term = {
     id: input.id.trim(),
     bucket: input.bucket,
@@ -352,8 +389,9 @@ export function addTerm(lexicon, input) {
     english: input.english ?? [],
     vietnamese: input.vietnamese ?? [],
     falseFriends: input.falseFriends ?? [],
+    expansion,
     gloss: input.gloss ?? null,
-    firstUse: input.firstUse ?? null,
+    firstUse,
     beginnerClause: input.beginnerClause ?? null,
     notes: input.notes ?? null,
   };

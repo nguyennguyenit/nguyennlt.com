@@ -98,11 +98,14 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Treat these as findings: translating a keep-English term throughout; putting a
   false friend in parentheses; mixing forms in one article; repeating the same
   gloss after first use; wrapping a first-use term in ngoặc kép; stuffing both
-  forms into the title. Missing a first-use gloss for a beginner audience is
-  usually `MINOR`. A repeated false-friend translation or mixed labels that
-  would confuse the concept is `MAJOR`. Keeping a keep-English term untranslated
-  is not a finding. Use analyzer and `terminology.mjs check` counts as evidence,
-  not as a verdict. One first-use gloss is not a finding.
+  forms into the title. Missing a first-use Vietnamese gloss for a beginner
+  audience is usually `MINOR`. Missing the English expansion of a lexicon
+  abbreviation (`SaaS` without `SaaS (Software as a Service)` once) is usually
+  `MINOR`. A repeated false-friend translation or mixed labels that would
+  confuse the concept is `MAJOR`. Keeping a keep-English term untranslated is
+  not a finding. Repeating an abbreviation expansion after first use is `MINOR`.
+  Use analyzer and `terminology.mjs check` counts as evidence, not as a verdict.
+  One first-use gloss or expansion is not a finding.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
 - Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in

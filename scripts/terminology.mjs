@@ -36,6 +36,7 @@ add options:
   --vietnamese <form>       (repeatable)
   --false-friend <form>     (repeatable)
   --gloss <text>
+  --expansion <English full form>
   --first-use <text>
   --beginner-clause <text>
   --domain ${DOMAINS.join("|")}  (repeatable)
@@ -56,6 +57,7 @@ function parseArgs(argv) {
     vietnamese: [],
     falseFriends: [],
     gloss: null,
+    expansion: null,
     firstUse: null,
     beginnerClause: null,
     domains: [],
@@ -94,6 +96,8 @@ function parseArgs(argv) {
       args.falseFriends.push(take());
     } else if (value === "--gloss") {
       args.gloss = take();
+    } else if (value === "--expansion") {
+      args.expansion = take();
     } else if (value === "--first-use") {
       args.firstUse = take();
     } else if (value === "--beginner-clause") {
@@ -119,8 +123,9 @@ function formatCheck(result) {
   if (result.hits.length === 0) lines.push("- (none)");
   else {
     for (const term of result.hits) {
-      const extra =
-        term.bucket === "keep-english-gloss-once"
+      const extra = term.expansion
+        ? ` first use: ${term.firstUse ?? `${term.workingTerm} (${term.expansion})`}`
+        : term.bucket === "keep-english-gloss-once"
           ? ` first use: ${term.firstUse}`
           : term.falseFriends.length > 0
             ? ` do not use: ${term.falseFriends.join(", ")}`
@@ -134,6 +139,15 @@ function formatCheck(result) {
   else {
     for (const item of result.falseFriendGlosses) {
       lines.push(`- ${item.label}: ${item.excerpt}`);
+    }
+  }
+
+  lines.push("", "## Missing English expansions", "");
+  if (!result.missingExpansions || result.missingExpansions.length === 0) {
+    lines.push("- (none)");
+  } else {
+    for (const item of result.missingExpansions) {
+      lines.push(`- ${item.workingTerm}: write ${item.firstUse} once, then only ${item.workingTerm}`);
     }
   }
 
@@ -199,6 +213,7 @@ if (args.command === "search") {
     vietnamese,
     falseFriends: args.falseFriends,
     gloss: args.gloss,
+    expansion: args.expansion,
     firstUse: args.firstUse,
     beginnerClause: args.beginnerClause,
     notes: args.notes,
