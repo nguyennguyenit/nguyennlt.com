@@ -93,6 +93,57 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   consistent.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
+- Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in
+  original Vietnamese title, description, headings, body, captions, or alt text
+  as a voice defect. Treat a single dash used as a dramatic pause, fake colon, or
+  comma substitute the same way, whether the glyph is `—`, `–`, or a spaced `-`.
+  Prefer a rewrite into a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or
+  dấu ngoặc đơn. Do not accept a glyph swap that leaves the English cadence.
+- Keep dấu gạch ngang (`–`, spaces on both sides) only for linked names, number
+  or time ranges, or a rare enclosed aside bound to a preceding phrase. Keep dấu
+  gạch nối (`-`, no spaces) for loanword transcription, compact dates such as
+  `20-11-2017`, and Markdown list markers. Do not flag those licensed uses.
+- Use analyzer dash counts as evidence, not as a verdict. One stray em dash is
+  usually `MINOR`. A repeated dash-pause pattern that makes the page sound
+  translated or generated is `MAJOR`. Zero em dashes is the expected default.
+- Licensed uses that are not findings: `Hà Nội – Đà Nẵng`; `1945 – 1975`;
+  `Ê-đi-xơn`; `20-11-2017`; Markdown `- item`; a rare pair `X – chú thích – Y`
+  bound to a preceding phrase. Unlicensed: `mệnh đề — giải thích`, `X - Y` with
+  a spaced hyphen, or converting `—` to `–` while keeping the English pause.
+- Use dấu ngoặc kép only as a matching pair. Licensed: verbatim speech or sourced
+  wording (usually after dấu hai chấm), a work title, a rare distanced/ironic
+  term. Unlicensed: quotes as emphasis, quotes around product names, keywords,
+  first-use specialist terms, paraphrases, or a run of short labels such as
+  `"platform"` / `"open source"`. Nested quotes need dấu nháy đơn inside ngoặc
+  kép. Do not mix `" "` and `“ ”` in one article.
+- Use analyzer quote counts as evidence, not as a verdict. An unpaired quote is
+  at least `MINOR`. A pattern of short quoted labels that makes the page sound
+  generated is `MAJOR`. A few attributed verbatim strings are not findings.
+- Write gạch đầu dòng as Markdown `- ` plus one space. Capitalize the first
+  letter of every item: `- Xin chào` is correct, `- xin chào` is a finding.
+  Flag `–` / `—` / `*` / `+` / `•` as list markers, mixed markers in one article,
+  and `- **Nhãn** — giải thích`. Licensed: parallel fragments with no end-mark, or
+  complete sentences that end with `.`; both start with a capital. Unlicensed:
+  mixing those types; administrative `;` on every item unless quoting an official
+  document; a one-item list; a list that replaces an explanation; a pasted `•`
+  list. Numbered `1. ` is for order or steps only.
+- Use dấu gạch chéo `/` for short alternatives (`nam/nữ`), combination
+  (`cha/mẹ`, `và/hoặc`), compact dates (`25/12/2026`), fractions (`3/4`), joined
+  verse lines with a space on both sides, and technical paths or set initialisms
+  such as `CI/CD`. Flag spaced slashes in ordinary prose (`SEO / GEO`) and a long
+  slash-stack of topics. Keep one date style per article. Do not flag `và/hoặc`
+  or unspaced pairs such as `đúng/sai`.
+- Use dấu chấm phẩy between parallel independent clauses or complex
+  comma-bearing items. Do not capitalize after `;` unless the next word is a
+  proper name. Do not treat `;` as a period or as this site's default list
+  end-mark.
+- Use dấu hỏi only on a genuine question, including a real FAQ heading. Flag
+  stacked `??`, mixed `?!`, and a run of rhetorical `Bạn đã bao giờ…?` hooks.
+- Keep dấu cảm rare in original prose. Flag hype `!` in title, meta, headings, or
+  body, and stacked `!!`. A quoted exclamation is not a finding.
+- Use dấu lửng as exactly three dots for unfinished enumeration or omitted
+  quoted matter. Flag `..`, `......`, a sentence that trails off with `…` instead
+  of a period, and `…` used as a dramatic pause.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -109,9 +160,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   than applying a universal numeric limit.
 - Ensure tables compare repeated fields and remain readable on mobile.
 - Use lists for genuinely parallel items, not as a substitute for explanation.
+  Check marker, parallelism, capitalization, and end-marks against the gạch đầu
+  dòng rules in section 6.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
-- Check long paragraphs and repeated headings reported by the analysis script.
+- Check long paragraphs, repeated headings, and dash/quote/list-punctuation
+  warnings reported by the analysis script.
 
 ## 8. SEO baseline
 
@@ -254,8 +308,9 @@ Do not score the four dimensions or require all of them equally.
 
 Compare before and after:
 
-- word count, paragraph length, headings, hierarchy, tables, lists, images, and
-  links;
+- word count, paragraph length, headings, hierarchy, tables, lists, images,
+  links, dash-punctuation counts, quote-punctuation counts, list-punctuation
+  counts, and sentence-punctuation counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
@@ -309,5 +364,17 @@ Use `None` when the final three sections have no unresolved item.
   https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search
 - Aggarwal et al., GEO, KDD 2024:
   https://doi.org/10.1145/3637528.3671900
-- Martinez, critical GEO survey, 2026 preprint:
-  https://arxiv.org/abs/2607.14035
+- *Ngữ pháp tiếng Việt*, Trung tâm KHXH&NV Quốc gia, Nxb Khoa học Xã hội, 2002,
+  dấu chấm / hỏi / cảm / lửng / phẩy / chấm phẩy / hai chấm / ngang / ngoặc đơn /
+  ngoặc kép:
+  https://ngonngu.net/cv_daucau_khxh_02/91
+  https://ngonngu.net/cv_daucau_khxh_03/92
+  https://ngonngu.net/cv_daucau_khxh_04/93
+- Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
+  gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:
+  https://giaoduc.edu.vn/phan-biet-dau-gach-ngang-va-gach-noi/
+- Quyết định 1989/QĐ-BGDĐT (2018), compact dates with dấu gạch nối or dấu gạch
+  xiên (`20-11-2017` or `20/11/2017`), one style per article.
+- Nghị định 30/2020/NĐ-CP, Phụ lục II: viết hoa đầu câu hoàn chỉnh khi xuống
+  dòng; official recipient lists use `-` with `;` then a final `.`. That
+  end-mark pattern is not the default for this site's articles.
