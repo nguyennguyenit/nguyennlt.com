@@ -93,6 +93,23 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   consistent.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
+- Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in
+  original Vietnamese title, description, headings, body, captions, or alt text
+  as a voice defect. Treat a single dash used as a dramatic pause, fake colon, or
+  comma substitute the same way, whether the glyph is `—`, `–`, or a spaced `-`.
+  Prefer a rewrite into a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or
+  dấu ngoặc đơn. Do not accept a glyph swap that leaves the English cadence.
+- Keep dấu gạch ngang (`–`, spaces on both sides) only for linked names, number
+  or time ranges, or a rare enclosed aside bound to a preceding phrase. Keep dấu
+  gạch nối (`-`, no spaces) for loanword transcription, compact dates such as
+  `20-11-2017`, and Markdown list markers. Do not flag those licensed uses.
+- Use analyzer dash counts as evidence, not as a verdict. One stray em dash is
+  usually `MINOR`. A repeated dash-pause pattern that makes the page sound
+  translated or generated is `MAJOR`. Zero em dashes is the expected default.
+- Licensed uses that are not findings: `Hà Nội – Đà Nẵng`; `1945 – 1975`;
+  `Ê-đi-xơn`; `20-11-2017`; Markdown `- item`; a rare pair `X – chú thích – Y`
+  bound to a preceding phrase. Unlicensed: `mệnh đề — giải thích`, `X - Y` with
+  a spaced hyphen, or converting `—` to `–` while keeping the English pause.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -111,7 +128,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Use lists for genuinely parallel items, not as a substitute for explanation.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
-- Check long paragraphs and repeated headings reported by the analysis script.
+- Check long paragraphs, repeated headings, and dash-punctuation warnings
+  reported by the analysis script.
 
 ## 8. SEO baseline
 
@@ -254,8 +272,8 @@ Do not score the four dimensions or require all of them equally.
 
 Compare before and after:
 
-- word count, paragraph length, headings, hierarchy, tables, lists, images, and
-  links;
+- word count, paragraph length, headings, hierarchy, tables, lists, images,
+  links, and dash-punctuation counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
@@ -309,5 +327,10 @@ Use `None` when the final three sections have no unresolved item.
   https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search
 - Aggarwal et al., GEO, KDD 2024:
   https://doi.org/10.1145/3637528.3671900
-- Martinez, critical GEO survey, 2026 preprint:
-  https://arxiv.org/abs/2607.14035
+- *Ngữ pháp tiếng Việt*, Trung tâm KHXH&NV Quốc gia, Nxb Khoa học Xã hội, 2002,
+  dấu hai chấm / dấu ngang / dấu ngoặc đơn:
+  https://ngonngu.net/cv_daucau_khxh_04/93
+- Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
+  gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:
+  https://giaoduc.edu.vn/phan-biet-dau-gach-ngang-va-gach-noi/
+- Quyết định 1989/QĐ-BGDĐT (2018), compact dates and transcription hyphens.

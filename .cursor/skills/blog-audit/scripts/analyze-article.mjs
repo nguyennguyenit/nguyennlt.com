@@ -71,6 +71,30 @@ function stripMarkdown(text) {
     .replace(/[`*_>#|~-]/g, " ");
 }
 
+function excerptAround(text, index, radius = 42) {
+  const start = Math.max(0, index - radius);
+  const end = Math.min(text.length, index + radius);
+  return text.slice(start, end).replace(/\s+/g, " ").trim();
+}
+
+function analyzeDashPunctuation(proseBody) {
+  const withoutUrls = proseBody.replace(/https?:\/\/[^\s)]+/gi, " ");
+  const withoutListMarkers = withoutUrls.replace(/^\s*[-*+]\s+/gm, "");
+  const emDashMatches = [...withoutListMarkers.matchAll(/—/g)];
+  const enDashMatches = [...withoutListMarkers.matchAll(/–/g)];
+  const spacedHyphenMatches = [...withoutListMarkers.matchAll(/(?<=\S) - (?=\S)/g)];
+
+  return {
+    emDashCount: emDashMatches.length,
+    enDashCount: enDashMatches.length,
+    spacedHyphenAsDashCount: spacedHyphenMatches.length,
+    emDashExcerpts: emDashMatches.slice(0, 5).map((match) => excerptAround(withoutListMarkers, match.index)),
+    spacedHyphenExcerpts: spacedHyphenMatches
+      .slice(0, 5)
+      .map((match) => excerptAround(withoutListMarkers, match.index)),
+  };
+}
+
 function analyze(file) {
   const { frontmatter, body } = splitFrontmatter(file.content);
   const proseBody = removeFencedCode(body);
@@ -122,6 +146,7 @@ function analyze(file) {
   const wordCount = words(prose).length;
   const tableRows = (proseBody.match(/^\|.*\|\s*$/gm) ?? []).length;
   const listItems = (proseBody.match(/^\s*(?:[-*+] |\d+\. )/gm) ?? []).length;
+  const dashPunctuation = analyzeDashPunctuation(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -132,6 +157,12 @@ function analyze(file) {
   if (duplicateHeadings.length > 0) warnings.push("Duplicate heading text detected");
   if (images.some((image) => image.alt.length === 0)) warnings.push("Image with empty alt text detected");
   if (longParagraphs.length > 0) warnings.push("Paragraph with at least 120 words detected");
+  if (dashPunctuation.emDashCount > 0) {
+    warnings.push(`Em dash (—) detected ${dashPunctuation.emDashCount} time(s) in Vietnamese prose`);
+  }
+  if (dashPunctuation.emDashCount + dashPunctuation.spacedHyphenAsDashCount >= 3) {
+    warnings.push("Repeated dash-as-pause punctuation detected");
+  }
 
   return {
     path: file.resolved,
@@ -160,6 +191,7 @@ function analyze(file) {
     externalLinks: externalLinks.length,
     tableRows,
     listItems,
+    dashPunctuation,
     warnings,
   };
 }
@@ -175,6 +207,7 @@ function delta(candidate, base) {
     "tableRows",
     "listItems",
   ];
+  const dashFields = ["emDashCount", "enDashCount", "spacedHyphenAsDashCount"];
   const result = {};
 
   for (const field of numericFields) {
@@ -184,6 +217,19 @@ function delta(candidate, base) {
       candidate: candidate[field],
       difference,
       percent: base[field] === 0 ? null : Number(((difference / base[field]) * 100).toFixed(1)),
+    };
+  }
+
+  result.dashPunctuation = {};
+  for (const field of dashFields) {
+    const baseValue = base.dashPunctuation[field];
+    const candidateValue = candidate.dashPunctuation[field];
+    const difference = candidateValue - baseValue;
+    result.dashPunctuation[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
     };
   }
 
@@ -217,6 +263,7 @@ function renderMarkdown(report) {
     `- Images: ${candidate.images} (missing alt: ${candidate.imagesMissingAlt})`,
     `- Links: internal=${candidate.internalLinks}, external=${candidate.externalLinks}`,
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
+    `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
@@ -236,6 +283,9 @@ function renderMarkdown(report) {
         .map(([level, change]) => `${level.toUpperCase()} ${change.base}->${change.candidate} (${change.difference >= 0 ? "+" : ""}${change.difference})`)
         .join(", ")}`,
     );
+    lines.push(
+      `- Dash punctuation: em ${formatChange(comparison.dashPunctuation.emDashCount)}; en ${formatChange(comparison.dashPunctuation.enDashCount)}; spaced hyphen-as-dash ${formatChange(comparison.dashPunctuation.spacedHyphenAsDashCount)}`,
+    );
   }
 
   lines.push("", "## Review signals", "");
@@ -248,8 +298,17 @@ function renderMarkdown(report) {
   if (candidate.longParagraphs.length > 0) {
     lines.push("", "## Long paragraphs", "");
     for (const paragraph of candidate.longParagraphs) {
-      lines.push(`- Paragraph ${paragraph.index}: ${paragraph.words} words — ${paragraph.preview}`);
+      lines.push(`- Paragraph ${paragraph.index}: ${paragraph.words} words. ${paragraph.preview}`);
     }
+  }
+
+  const dashExcerpts = [
+    ...candidate.dashPunctuation.emDashExcerpts.map((excerpt) => `em dash: ${excerpt}`),
+    ...candidate.dashPunctuation.spacedHyphenExcerpts.map((excerpt) => `spaced hyphen: ${excerpt}`),
+  ];
+  if (dashExcerpts.length > 0) {
+    lines.push("", "## Dash punctuation excerpts", "");
+    for (const excerpt of dashExcerpts) lines.push(`- ${excerpt}`);
   }
 
   return `${lines.join("\n")}\n`;
