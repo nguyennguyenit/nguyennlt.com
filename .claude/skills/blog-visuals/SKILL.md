@@ -1,0 +1,109 @@
+---
+name: blog-visuals
+description: Plan, route, create, inspect, and integrate purposeful visuals for blog articles. Use when an article needs a visual brief or manifest, explainer sketchnote, layout choice, AI raster, SVG/HTML/diagram/chart/screenshot routing, homepage-cover suitability, accessibility and provenance checks, or visual revisions before independent editorial audit. For terminology explainers, default to educational sketchnote and pick layout from the catalog; do not use paper-cut, clay, liquid glass, isometric, or cinematic families.
+---
+
+# Blog visuals
+
+Act as the visual director between article writing and independent editorial audit. Choose a reader job before a style, choose an accurate tool before a prompt, and return a completed manifest that the audit can reproduce.
+
+Canonical copy: `.agents/skills/blog-visuals/` (Codex). Claude Code and Cursor load mirrors at `.claude/skills/` and `.cursor/skills/`. Editing this skill still requires syncing **all three** skills (`blog-write`, `blog-audit`, `blog-visuals`):
+
+```bash
+bash scripts/sync-agent-skills.sh
+```
+
+Do not edit only one tool directory.
+
+Read [references/editorial-visual-system.md](references/editorial-visual-system.md) completely before planning or producing article visuals. For terminology/system explainers, also read [references/explainer-sketchnote.md](references/explainer-sketchnote.md) and pick a layout from [references/layout-catalog.md](references/layout-catalog.md).
+
+## Boundaries
+
+- Accept writing-owned `VisualBrief` objects and verified claim/source evidence.
+- Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
+- Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
+- Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
+- Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, quotes, code, or product behavior.
+
+## Input contract
+
+Require one `VisualBrief` per candidate visual:
+
+```json
+{
+  "id": "architecture-overview",
+  "articlePath": "src/content/blog/ai/2026-08-12-example.md",
+  "articleSlug": "example",
+  "section": "Kiến trúc tổng thể",
+  "readerNeed": "Understand how the layers exchange state",
+  "role": "explain",
+  "groundTruth": ["Gateway routes requests to agents", "PostgreSQL stores durable state"],
+  "evidence": ["https://official.example/architecture"],
+  "prohibited": ["invented dashboard", "unverified direction"],
+  "placement": "after the opening explanation",
+  "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
+}
+```
+
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. Treat format/style preferences as suggestions. Reject or return incomplete briefs when factual relationships lack evidence.
+
+## Workflow
+
+### 1. Decide whether a visual is useful
+
+State what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not enforce an image count, word-count ratio, or style quota.
+
+### 2. Route by accuracy requirement
+
+- Use `deterministic-svg`, `deterministic-html`, or `diagram` for exact topology, sequence, labels, tables, checklists, and comparisons.
+- Use `verified-chart` only from traceable data and `verified-screenshot` only from an owned/current source.
+- Use `imagegen` for conceptual illustration **and** for explainer sketchnote (short labels allowed; still not evidence).
+- Keep essential information in article text, captions, or equivalent descriptions—not only in pixels.
+
+### 3. Select a coherent visual language
+
+For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
+
+Keep NguyenNLT core constants across the article: live blue accent `#2563EB`, semantic contrast, technical-but-friendly tone. Do not create category identities without new evidence.
+
+### 4. Produce by route
+
+For deterministic routes, encode verified relationships, labels, and values directly in the chosen tool.
+
+For `imagegen`, write a constraint packet containing purpose, subject/relationship, medium, composition, lighting/color/material, brand constants, text policy, factual boundaries, aspect/safe area, and exclusions. Pass that packet through Claude CLI with Opus 5 as the mandatory final prompt reviewer/normalizer. Require only the production-ready prompt in its response. Then invoke image generation with that prompt and inspect the generated asset.
+
+Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes through Opus 5. If Opus 5 is unavailable, block only the AI-raster branch; continue accurate deterministic work and report the limitation. Never substitute another model or a self-authored final raster prompt.
+
+### 5. Inspect and integrate
+
+- Inspect factual fidelity, composition, small-screen legibility, light/dark contrast, brand fit, unwanted text/logos/UI, and crop safety.
+- Optimize production assets, strip unnecessary metadata, and use descriptive kebab-case paths under `public/images/blog/<slug>/`.
+- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument.
+- Require equivalent long-form text for complex diagrams/charts.
+- Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
+
+### 6. Validate and hand off
+
+Store the full manifest outside `public/`, preferably under the active plan's reports directory or an isolated temporary path. Run:
+
+```bash
+node .agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs <manifest.json>
+```
+
+Pass the candidate article, full private manifest, assets, source material, and limitations to `blog-audit`. A `REVISE` verdict reruns only affected layers. A `BLOCK` verdict stops preview readiness.
+
+Expose only the validator's sanitized summary in PR/review metadata: asset path, route, tool/model, source/license where applicable, alt/caption, and factual/accessibility status. Never publish full prompts, private references, local absolute paths, secrets, or unpublished data.
+
+## Output contract
+
+Return one top-level `VisualAssetManifest`:
+
+```json
+{
+  "version": 1,
+  "article": { "slug": "example", "path": "src/content/blog/ai/2026-08-12-example.md" },
+  "decisions": []
+}
+```
+
+Each decision is a justified `no-visual` record, a completed `asset` record, or a truthful `blocked` record naming its missing inputs. A blocked decision is a valid handoff shape but intentionally fails readiness validation until resolved. Report limitations explicitly; do not mislabel a required-but-missing visual as `no-visual`, and do not claim audit `PASS` yourself.
