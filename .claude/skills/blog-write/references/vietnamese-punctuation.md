@@ -301,36 +301,42 @@ Prefer:
 ## Dấu gạch chéo (`/`)
 
 Dấu gạch chéo, also called dấu gạch xiên, is **not** one of the 11 school
-punctuation marks. It is a compact separator. No space before or after when it
-is licensed.
+punctuation marks. In Vietnamese it marks substitution, combination, or a
+compact boundary.
 
 Licensed jobs:
 
-1. **Compact dates** in articles and references (Quyết định 1989/QĐ-BGDĐT Điều
-   10): `ngày 20/11/2017`. Pick **one** date style per article: either
-   `20/11/2017` or `20-11-2017`. If the same sentence already uses a dash for a
-   range, use the slash inside each date: `15/10/2017 – 20/11/2017`.
-2. **URLs, paths, MIME types, and code** (`https://…/slug`, `text/html`). Do not
-   rewrite those.
-3. **Established initialisms and units** written that way in the source:
-   `CI/CD`, `km/h`.
+1. **Lựa chọn (hoặc):** two short alternatives, no spaces: `nam/nữ`, `đúng/sai`.
+2. **Kết hợp (và/hoặc):** elements that may stand alone or together, no spaces:
+   `cha/mẹ`, `và/hoặc`.
+3. **Ngày/tháng/năm** (Quyết định 1989/QĐ-BGDĐT Điều 10): `25/12/2026`. Pick
+   **one** compact date style per article (`25/12/2026` or `25-12-2026`). If the
+   same sentence already uses a dash for a range, keep the slash inside each
+   date: `15/10/2017 – 20/11/2017`.
+4. **Phân số:** `3/4`.
+5. **Ranh giới dòng thơ** when verses are copied on one line, with a space on
+   both sides: `Quê hương anh nước mặn đồng chua / Làng tôi nghèo đất cày lên sỏi đá.`
+6. **Đường dẫn công nghệ:** URL, folder path, MIME type, code. Do not rewrite
+   those. Set initialisms such as `CI/CD` stay as written.
 
-Do not use `/` to mean "hoặc" or "và" in running Vietnamese. Write the word.
-Do not stack topics as `SEO/AEO/GEO`. Do not space a slash as `SEO / GEO`.
-Rewrite `và/hoặc` as `hoặc`, or as `và, nếu cần, cả hai`. Do not use `\` in
-prose.
+No space before or after `/` except in the verse-line case. Do not use `\` in
+prose. Do not use `/` as a sentence pause, a fake list, or a long topic stack
+(`SEO/AEO/GEO/schema`). Two or three short alternatives are enough; more items
+belong in a list or a sentence with `hoặc` / `và`.
 
 Avoid:
 
-> Kiểm tra SEO / AEO / GEO và/hoặc schema.
+> Kiểm tra SEO / AEO / GEO.
+> Runtime/state/policy/identity/secret.
 
 Prefer:
 
-> Kiểm tra SEO, AEO và GEO, hoặc schema nếu trang cần.
+> Kiểm tra nam/nữ trên form; ngày 25/12/2026; giấy phép và/hoặc điều khoản.
+> Kiểm tra SEO, AEO và GEO.
 
 Keep:
 
-> Snapshot ngày 11/08/2026; giấy phép CC BY-NC 4.0; pipeline CI/CD.
+> Snapshot ngày 11/08/2026; tỉ lệ 3/4; pipeline CI/CD.
 
 ## Dấu chấm tròn (`•`)
 
@@ -372,8 +378,10 @@ Prefer:
 - Unordered lists use `- ` only, never `•`. Capitalize the first letter of every
   item (`- Xin chào`, not `- xin chào`). Items in one list share grammar and
   end-marks. A bold label in a list takes dấu hai chấm, not `—`.
-- Dấu gạch chéo `/` is for compact dates, URLs, paths, and set initialisms such
-  as `CI/CD`. Do not use it as "hoặc" or as a spaced topic stack.
+- Dấu gạch chéo `/` marks short alternatives (`nam/nữ`), combination
+  (`cha/mẹ`, `và/hoặc`), compact dates, fractions, joined verse lines, and
+  technical paths. Do not space it in ordinary prose or use it as a long topic
+  stack.
 - Dấu chấm phẩy is for parallel clauses or complex comma-bearing items, not a
   period substitute and not this site's default list end-mark.
 - Dấu hỏi marks a real question. Dấu cảm is rare. Dấu lửng is three dots for

@@ -219,7 +219,7 @@ function analyzeSentencePunctuation(proseBody) {
     ellipsisExcerpts,
     exclamationExcerpts,
     spacedSlashCount: (withoutUrls.match(/ \//g) ?? []).length,
-    vaHoacCount: (withoutUrls.match(/và\/hoặc/gi) ?? []).length,
+    slashStackCount: (withoutUrls.match(/(?<![/\p{L}])\p{L}+(?:\/\p{L}+){3,}(?![/\p{L}])/gu) ?? []).length,
   };
 }
 
@@ -351,11 +351,13 @@ function analyze(file) {
   }
   if (sentencePunctuation.spacedSlashCount > 0) {
     warnings.push(
-      `Spaced slash detected (${sentencePunctuation.spacedSlashCount})`,
+      `Spaced slash detected (${sentencePunctuation.spacedSlashCount}); licensed only for joined verse lines`,
     );
   }
-  if (sentencePunctuation.vaHoacCount > 0) {
-    warnings.push("và/hoặc detected; prefer writing 'hoặc'");
+  if (sentencePunctuation.slashStackCount > 0) {
+    warnings.push(
+      `Long slash-stack of topics detected (${sentencePunctuation.slashStackCount})`,
+    );
   }
 
   return {
@@ -421,7 +423,7 @@ function delta(candidate, base) {
     "exclamationCount",
     "ellipsisCount",
     "spacedSlashCount",
-    "vaHoacCount",
+    "slashStackCount",
   ];
   const result = {};
 
@@ -520,7 +522,7 @@ function renderMarkdown(report) {
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
-    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, và/hoặc=${candidate.sentencePunctuation.vaHoacCount}`,
+    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

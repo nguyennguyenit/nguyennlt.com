@@ -127,10 +127,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   mixing those types; administrative `;` on every item unless quoting an official
   document; a one-item list; a list that replaces an explanation; a pasted `•`
   list. Numbered `1. ` is for order or steps only.
-- Use dấu gạch chéo `/` in compact dates (`20/11/2017`), URLs, paths, MIME types,
-  code, and set initialisms such as `CI/CD`. Flag spaced slashes (`SEO / GEO`),
-  `và/hoặc`, and `/` used as "hoặc" in running prose. Keep one date style per
-  article.
+- Use dấu gạch chéo `/` for short alternatives (`nam/nữ`), combination
+  (`cha/mẹ`, `và/hoặc`), compact dates (`25/12/2026`), fractions (`3/4`), joined
+  verse lines with a space on both sides, and technical paths or set initialisms
+  such as `CI/CD`. Flag spaced slashes in ordinary prose (`SEO / GEO`) and a long
+  slash-stack of topics. Keep one date style per article. Do not flag `và/hoặc`
+  or unspaced pairs such as `đúng/sai`.
 - Use dấu chấm phẩy between parallel independent clauses or complex
   comma-bearing items. Do not capitalize after `;` unless the next word is a
   proper name. Do not treat `;` as a period or as this site's default list
@@ -371,6 +373,8 @@ Use `None` when the final three sections have no unresolved item.
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
   gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:
   https://giaoduc.edu.vn/phan-biet-dau-gach-ngang-va-gach-noi/
+- Quyết định 1989/QĐ-BGDĐT (2018), compact dates with dấu gạch nối or dấu gạch
+  xiên (`20-11-2017` or `20/11/2017`), one style per article.
 - Nghị định 30/2020/NĐ-CP, Phụ lục II: viết hoa đầu câu hoàn chỉnh khi xuống
   dòng; official recipient lists use `-` with `;` then a final `.`. That
   end-mark pattern is not the default for this site's articles.

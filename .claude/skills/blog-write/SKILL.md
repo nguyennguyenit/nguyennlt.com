@@ -102,7 +102,7 @@ Instruct Opus 5 to write unordered lists as Markdown `- ` plus one space, never 
 
 Instruct Opus 5 to use dấu chấm phẩy between parallel independent clauses or complex items that already contain commas, with no capital after `;` unless the next word is a proper name. Use dấu hỏi only on genuine questions. Keep dấu cảm rare; no hype `!` in title, meta, or body. Use dấu lửng as exactly three dots for unfinished enumeration or omitted quoted matter, not as a trailing-off pause. Do not stack `??`, `!!`, `?!`, or `......`.
 
-Instruct Opus 5 to use dấu gạch chéo `/` only in compact dates, URLs, paths, MIME types, code, or set initialisms such as `CI/CD`. Do not use `/` for "hoặc", do not write `và/hoặc`, and do not space a slash as `SEO / GEO`. Never paste `•` as a list marker or inline separator.
+Instruct Opus 5 to use dấu gạch chéo `/` for short alternatives (`nam/nữ`), combination (`cha/mẹ`, `và/hoặc`), compact dates (`25/12/2026`), fractions (`3/4`), joined verse lines with a space on both sides, and technical paths or set initialisms such as `CI/CD`. Do not space `/` in ordinary prose (`SEO / GEO`), and do not stack a long topic path. Never paste `•` as a list marker or inline separator.
 
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
 
