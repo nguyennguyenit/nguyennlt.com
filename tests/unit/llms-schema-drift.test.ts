@@ -38,6 +38,7 @@ describe('llms-integration schema drift guard', () => {
     const posts = await collectPosts(path.resolve(process.cwd(), 'src/content/blog'));
     const slugs = posts.map(({ slug }) => slug);
 
+    expect(slugs).toContain('goclaw-la-gi');
     expect(slugs).toContain('vi-sao-ai-agent-can-platform-thay-vi-prompt');
     expect(slugs).not.toContain('sample-ai-trends-2026');
     expect(slugs).not.toContain('sample-technical-seo');

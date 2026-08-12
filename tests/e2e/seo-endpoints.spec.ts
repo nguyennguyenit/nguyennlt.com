@@ -23,6 +23,9 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
   expect(body).toMatch(/<rss[\s>]/);
   expect(body).toContain('<channel>');
   expect(body).toContain(
+    'url="https://nguyennlt.com/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp"',
+  );
+  expect(body).toContain(
     'url="https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp"',
   );
   expect(body).toContain('type="image/webp"');
