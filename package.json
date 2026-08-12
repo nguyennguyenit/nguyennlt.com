@@ -18,6 +18,8 @@
     "format": "prettier --write .",
     "launch:content-check": "node --experimental-strip-types scripts/check-launch-content.ts",
     "new:post": "node --experimental-strip-types scripts/new-post.ts",
+    "skills:sync": "bash scripts/sync-agent-skills.sh",
+    "skills:check": "bash scripts/sync-agent-skills.sh --check",
     "astro": "astro"
   },
   "dependencies": {
