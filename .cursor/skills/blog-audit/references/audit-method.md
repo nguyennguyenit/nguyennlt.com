@@ -110,6 +110,15 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   `Ê-đi-xơn`; `20-11-2017`; Markdown `- item`; a rare pair `X – chú thích – Y`
   bound to a preceding phrase. Unlicensed: `mệnh đề — giải thích`, `X - Y` with
   a spaced hyphen, or converting `—` to `–` while keeping the English pause.
+- Use dấu ngoặc kép only as a matching pair. Licensed: verbatim speech or sourced
+  wording (usually after dấu hai chấm), a work title, a rare distanced/ironic
+  term. Unlicensed: quotes as emphasis, quotes around product names, keywords,
+  first-use specialist terms, paraphrases, or a run of short labels such as
+  `"platform"` / `"open source"`. Nested quotes need dấu nháy đơn inside ngoặc
+  kép. Do not mix `" "` and `“ ”` in one article.
+- Use analyzer quote counts as evidence, not as a verdict. An unpaired quote is
+  at least `MINOR`. A pattern of short quoted labels that makes the page sound
+  generated is `MAJOR`. A few attributed verbatim strings are not findings.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -128,7 +137,7 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Use lists for genuinely parallel items, not as a substitute for explanation.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
-- Check long paragraphs, repeated headings, and dash-punctuation warnings
+- Check long paragraphs, repeated headings, and dash/quote-punctuation warnings
   reported by the analysis script.
 
 ## 8. SEO baseline
@@ -273,7 +282,7 @@ Do not score the four dimensions or require all of them equally.
 Compare before and after:
 
 - word count, paragraph length, headings, hierarchy, tables, lists, images,
-  links, and dash-punctuation counts;
+  links, dash-punctuation counts, and quote-punctuation counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
@@ -328,7 +337,7 @@ Use `None` when the final three sections have no unresolved item.
 - Aggarwal et al., GEO, KDD 2024:
   https://doi.org/10.1145/3637528.3671900
 - *Ngữ pháp tiếng Việt*, Trung tâm KHXH&NV Quốc gia, Nxb Khoa học Xã hội, 2002,
-  dấu hai chấm / dấu ngang / dấu ngoặc đơn:
+  dấu hai chấm / dấu ngang / dấu ngoặc đơn / dấu ngoặc kép:
   https://ngonngu.net/cv_daucau_khxh_04/93
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
   gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:

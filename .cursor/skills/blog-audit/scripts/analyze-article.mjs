@@ -95,6 +95,33 @@ function analyzeDashPunctuation(proseBody) {
   };
 }
 
+function analyzeQuotePunctuation(proseBody) {
+  const withoutCode = proseBody.replace(/`[^`]*`/g, " ");
+  const withoutLinkTargets = withoutCode.replace(/\]\([^)]*\)/g, "]");
+  const withoutUrls = withoutLinkTargets.replace(/https?:\/\/[^\s)]+/gi, " ");
+  const curlyOpen = [...withoutUrls.matchAll(/“/g)];
+  const curlyClose = [...withoutUrls.matchAll(/”/g)];
+  const straight = [...withoutUrls.matchAll(/"/g)];
+  const curlySpans = [...withoutUrls.matchAll(/“([^”]*)”/g)].map((match) => match[1].trim());
+  const straightSpans = [...withoutUrls.matchAll(/"([^"]*)"/g)].map((match) => match[1].trim());
+  const spans = [...curlySpans, ...straightSpans].filter(Boolean);
+  const shortQuotedTerms = spans.filter((span) => {
+    const spanWords = words(span);
+    return spanWords.length > 0 && spanWords.length <= 3;
+  });
+  const unpaired = curlyOpen.length !== curlyClose.length || straight.length % 2 !== 0;
+
+  return {
+    quotedSpanCount: spans.length,
+    shortQuotedTermCount: shortQuotedTerms.length,
+    curlyQuoteCount: curlyOpen.length + curlyClose.length,
+    straightQuoteCount: straight.length,
+    unpaired,
+    mixedStyles: curlyOpen.length + curlyClose.length > 0 && straight.length > 0,
+    shortQuotedExcerpts: shortQuotedTerms.slice(0, 5),
+  };
+}
+
 function analyze(file) {
   const { frontmatter, body } = splitFrontmatter(file.content);
   const proseBody = removeFencedCode(body);
@@ -147,6 +174,7 @@ function analyze(file) {
   const tableRows = (proseBody.match(/^\|.*\|\s*$/gm) ?? []).length;
   const listItems = (proseBody.match(/^\s*(?:[-*+] |\d+\. )/gm) ?? []).length;
   const dashPunctuation = analyzeDashPunctuation(proseBody);
+  const quotePunctuation = analyzeQuotePunctuation(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -162,6 +190,15 @@ function analyze(file) {
   }
   if (dashPunctuation.emDashCount + dashPunctuation.spacedHyphenAsDashCount >= 3) {
     warnings.push("Repeated dash-as-pause punctuation detected");
+  }
+  if (quotePunctuation.unpaired) warnings.push("Unpaired quotation marks detected");
+  if (quotePunctuation.mixedStyles) {
+    warnings.push("Mixed straight and curly quotation marks detected");
+  }
+  if (quotePunctuation.shortQuotedTermCount >= 5) {
+    warnings.push(
+      `Repeated short quoted labels detected (${quotePunctuation.shortQuotedTermCount})`,
+    );
   }
 
   return {
@@ -192,6 +229,7 @@ function analyze(file) {
     tableRows,
     listItems,
     dashPunctuation,
+    quotePunctuation,
     warnings,
   };
 }
@@ -208,6 +246,7 @@ function delta(candidate, base) {
     "listItems",
   ];
   const dashFields = ["emDashCount", "enDashCount", "spacedHyphenAsDashCount"];
+  const quoteFields = ["quotedSpanCount", "shortQuotedTermCount", "curlyQuoteCount", "straightQuoteCount"];
   const result = {};
 
   for (const field of numericFields) {
@@ -226,6 +265,19 @@ function delta(candidate, base) {
     const candidateValue = candidate.dashPunctuation[field];
     const difference = candidateValue - baseValue;
     result.dashPunctuation[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
+    };
+  }
+
+  result.quotePunctuation = {};
+  for (const field of quoteFields) {
+    const baseValue = base.quotePunctuation[field];
+    const candidateValue = candidate.quotePunctuation[field];
+    const difference = candidateValue - baseValue;
+    result.quotePunctuation[field] = {
       base: baseValue,
       candidate: candidateValue,
       difference,
@@ -264,6 +316,7 @@ function renderMarkdown(report) {
     `- Links: internal=${candidate.internalLinks}, external=${candidate.externalLinks}`,
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
+    `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
@@ -285,6 +338,9 @@ function renderMarkdown(report) {
     );
     lines.push(
       `- Dash punctuation: em ${formatChange(comparison.dashPunctuation.emDashCount)}; en ${formatChange(comparison.dashPunctuation.enDashCount)}; spaced hyphen-as-dash ${formatChange(comparison.dashPunctuation.spacedHyphenAsDashCount)}`,
+    );
+    lines.push(
+      `- Quote punctuation: spans ${formatChange(comparison.quotePunctuation.quotedSpanCount)}; short labels ${formatChange(comparison.quotePunctuation.shortQuotedTermCount)}`,
     );
   }
 
@@ -309,6 +365,13 @@ function renderMarkdown(report) {
   if (dashExcerpts.length > 0) {
     lines.push("", "## Dash punctuation excerpts", "");
     for (const excerpt of dashExcerpts) lines.push(`- ${excerpt}`);
+  }
+
+  if (candidate.quotePunctuation.shortQuotedExcerpts.length > 0) {
+    lines.push("", "## Short quoted labels", "");
+    for (const excerpt of candidate.quotePunctuation.shortQuotedExcerpts) {
+      lines.push(`- "${excerpt}"`);
+    }
   }
 
   return `${lines.join("\n")}\n`;
