@@ -33,5 +33,7 @@ coverage/
 
 # deferred automation artifacts
 internal-link-suggestions.md
-# Claude editor agent output
-.claude/
+# Claude editor agent output; project skills stay tracked
+.claude/*
+!.claude/skills/
+!.claude/skills/**

@@ -1,4 +1,0 @@
-interface:
-  display_name: "SEO/AEO/GEO Blog NguyenNLT"
-  short_description: "Nghiên cứu, viết và audit bài SEO/AEO/GEO"
-  default_prompt: "Use $nguyennlt-seo-blog to research, draft, audit, and prepare a Vietnamese SEO/AEO/GEO article for nguyennlt.com."

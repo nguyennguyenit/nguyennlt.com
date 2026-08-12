@@ -1,4 +1,0 @@
-interface:
-  display_name: "Editorial Audit NguyenNLT"
-  short_description: "Audit bài viết bằng bằng chứng và quality gate"
-  default_prompt: "Use $nguyennlt-editorial-audit to audit this article or revision and return an evidence-based PASS, REVISE, or BLOCK verdict."

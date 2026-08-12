@@ -1,0 +1,93 @@
+# nguyennlt.com project contract
+
+Read the live files before every run because the repository can change. Treat this reference as routing guidance, not a substitute for current source.
+
+## Brand identity
+
+- Brand name: `NguyenNLT`
+- Technical author ID and handle: `nguyennlt`
+- Short display name: `Nguyên NLT`
+- Do not use any other accent or spelling variant.
+
+## Repository and content
+
+- Repository: `/Users/plateau/Project/nguyennlt.com`
+- Package manager: pnpm
+- Blog root: `src/content/blog/`
+- Categories and routes:
+  - `AI` → `src/content/blog/ai/` → `/ai/<slug>`
+  - `SEO` → `src/content/blog/seo/` → `/seo/<slug>`
+  - `DigitalMarketing` → `src/content/blog/digital-marketing/` → `/digital-marketing/<slug>`
+- Filename: `YYYY-MM-DD-<slug>.md` or `.mdx`; the public slug strips the date prefix.
+- Editorial images: `public/images/blog/<slug>/`
+- Generated OG fallback: `/og/<slug>.png`
+
+Read these owners before editing:
+
+- `AGENTS.md`
+- `src/lib/content-schema.ts`
+- `src/content.config.ts`
+- `scripts/new-post.ts`
+- `src/pages/[category]/[slug].astro`
+- `docs/deployment-guide.md`
+- `.github/workflows/ci.yml`
+- `.github/workflows/deploy-pages.yml`
+- `docs/journals/260711-ai-agent-authoring-decision.md` when present
+
+## Current frontmatter shape
+
+Confirm against `src/lib/content-schema.ts`. The known fields are:
+
+```yaml
+---
+title: ''
+description: ''
+pubDatetime: 2026-08-04T00:00:00.000Z
+modDatetime: 2026-08-04T00:00:00.000Z # optional; updates only
+category: SEO # AI | SEO | DigitalMarketing
+tags: []
+ogImage: /images/blog/example/hero.webp # optional
+draft: true
+featured: false
+author: nguyennlt
+lang: vi
+---
+```
+
+Use a current ISO timestamp. Keep title at most 120 characters and description at most 160 characters. Do not add unsupported frontmatter fields.
+
+## Safe publication model
+
+The approved project decision is repository-native authoring with human-controlled publication:
+
+1. Draft on a `post/<slug>` branch with `draft: true`.
+2. Research, write, add links and images, and validate.
+3. Switch to `draft: false` for the publication candidate.
+4. Open a GitHub Draft PR and provide a verified preview when available.
+5. Nguyên NLT reviews and merges.
+6. A main-branch workflow deploys to Cloudflare Pages.
+7. Verify production; do not equate merge success with deploy success.
+
+Do not merge, push directly to `main`, or run a production deployment. Do not change that policy based on an ambiguous “publish” request.
+
+## Validation routing
+
+Discover current scripts from `package.json`. The known useful gates are:
+
+```bash
+pnpm launch:content-check
+pnpm check
+pnpm lint
+pnpm test
+pnpm build
+pnpm exec playwright test tests/e2e/blog-post-render.spec.ts tests/e2e/seo-endpoints.spec.ts tests/e2e/build-artifacts.spec.ts
+```
+
+Run focused checks first and broaden after shared or public contracts change. Do not weaken tests or conceal failures.
+
+## Pipeline caveats to verify
+
+- Draft posts are excluded from static routes, so a true rendered candidate requires `draft: false` on a non-main branch.
+- The repository may not have an explicit pull-request preview deployment. Inspect live workflows and Cloudflare state; never invent a preview URL.
+- A deploy workflow may ignore Markdown-only changes. Confirm that a merged article actually triggers deployment. If it does not, report the pipeline gap and request authorization for a separate fix rather than making an unrelated infrastructure change.
+- The custom domain or production DNS may differ from the documented intended state. Verify the actual live URL.
