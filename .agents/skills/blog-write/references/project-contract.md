@@ -28,6 +28,8 @@ Read these owners before editing:
 - `src/lib/content-schema.ts`
 - `src/content.config.ts`
 - `scripts/new-post.ts`
+- `data/editorial-terminology.json`
+- `scripts/terminology.mjs`
 - `src/pages/[category]/[slug].astro`
 - `docs/deployment-guide.md`
 - `.github/workflows/ci.yml`

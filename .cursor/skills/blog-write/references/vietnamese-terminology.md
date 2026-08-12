@@ -9,30 +9,45 @@ The job is not “translate every English word” and not “leave every English
 unexplained.” Pick one **working term** per concept, then help the reader once if
 they may not know it.
 
+**Do not grow word lists in this skill.** Decided terms live in
+`data/editorial-terminology.json`. Before outlining, drafting, or auditing, look
+them up:
+
+```bash
+node scripts/terminology.mjs search "model"
+node scripts/terminology.mjs search "kiến thức chuyên môn"
+node scripts/terminology.mjs packet model prompt "domain knowledge" "search engine"
+node scripts/terminology.mjs check src/content/blog/<category>/<file>.md
+```
+
+Pass only the lookup result (hits + unmatched) in the writing packet. After
+classifying an unmatched term, add it to the lexicon:
+
+```bash
+node scripts/terminology.mjs add --id rag --bucket keep-english --working-term RAG --domain AI
+```
+
 Parentheses are the licensed gloss mark. Do not use ngoặc kép, an em dash, or a
 spaced hyphen to introduce a term. See [vietnamese-punctuation.md](vietnamese-punctuation.md).
 
 ## Three buckets
 
-Assign every specialist concept to exactly one bucket before drafting.
+Assign every specialist concept to exactly one bucket. If the lexicon already
+has the term, use that bucket. If it does not, answer the decision questions
+below, then add the term.
 
 ### 1. Keep English as the working term
 
 Use the English word in running Vietnamese when a Vietnamese equivalent would be
 generic, misleading, or unused in this domain.
 
-Typical keep-English cases:
-
-- The Vietnamese calque means something else: `model` in AI/ML is not `mô hình`.
-- Vietnamese practitioners already say the English word: `prompt`, `token`,
-  `API`, `LLM`, `agent`, `runtime`, `pipeline`, `SEO`.
-- Product, protocol, or library names: `GoClaw`, `PostgreSQL`, `MCP`.
-- Set initialisms: `CI/CD`, `SLO`, `HTTP`.
-
-Do **not** write `model (mô hình)`. That teaches the false friend. If a beginner
-needs help, explain the job in a short clause and keep the English word:
+Do **not** put a false friend in parentheses. If a beginner needs help, explain
+the job in a short clause and keep the English word:
 
 > Model, tức hệ thống đã được huấn luyện để sinh văn bản hoặc quyết định, …
+
+Look up the current keep-English list with `search` / `packet`. Do not copy a
+catalog into this file.
 
 ### 2. Keep English, gloss Vietnamese once
 
@@ -45,10 +60,7 @@ mentions repeat only the English working term.
 Then: `domain knowledge`.
 
 Choose this bucket when the Vietnamese phrase is a useful explanation but is
-broader or less precise than the English term in this article. `Kiến thức chuyên
-môn` is ordinary professional knowledge; `domain knowledge` in an agent or RAG
-article is the specialist knowledge the system must use. Keep English; gloss
-once.
+broader or less precise than the English term in this article.
 
 ### 3. Vietnamese as the working term
 
@@ -60,12 +72,13 @@ search or hear that English. Later mentions repeat only Vietnamese.
 
 Then: `công cụ tìm kiếm`.
 
-Ordinary Vietnamese words that already do the job stay Vietnamese: `nội dung`,
-`trang web`, `từ khóa` when that is the intended meaning.
+Ordinary Vietnamese words that already do the job stay Vietnamese. Do not add
+them to the lexicon.
 
 ## Decision questions
 
-Answer in this order for each concept. Audience level comes from the brief.
+Answer in this order for each **unmatched** concept. Audience level comes from
+the brief.
 
 1. Do Vietnamese practitioners already use a stable Vietnamese word for **this
    exact** meaning?
@@ -83,9 +96,8 @@ Then:
 | Otherwise | Keep English and gloss once. |
 
 Beginner briefs get more first-use glosses. Practitioner briefs keep more
-English working terms without a gloss. Do not gloss `API`, `SEO`, `LLM`, or
-`model` for a practitioner audience unless the brief says they are new to the
-field.
+English working terms without a gloss. Do not gloss a keep-English initialism
+for a practitioner audience unless the brief says they are new to the field.
 
 ## First-use format
 
@@ -123,7 +135,7 @@ uppercase (`LLM`, `API`, `SEO`). Product names keep their official form
 Use the working term readers actually search. Do not stuff both forms into the
 title. Put the gloss in the body, usually near the first mention.
 
-- Keep-English concept: title may use `model`, `prompt`, `domain knowledge`.
+- Keep-English concept: title uses the English working term.
 - Vietnamese-working concept: title uses the Vietnamese term.
 - Meta description may include the gloss once if it helps a scanning reader;
   it must still read as a sentence, not a glossary dump.
@@ -138,42 +150,24 @@ Never invent a Vietnamese name for a product, protocol, model family, or library
 
 ## Writing-packet map
 
-Before instructing Opus 5, list the article’s terms in three groups. Pass that
-map in the writing packet.
+Look up candidate terms, then paste the command output into the packet. Do not
+hand-write a parallel glossary.
 
-```text
-Keep English (do not translate):
-- model
-- prompt
-- API
-
-Keep English, gloss once:
-- domain knowledge (kiến thức chuyên môn)
-
-Vietnamese working term:
-- công cụ tìm kiếm (search engine)
+```bash
+node scripts/terminology.mjs packet model prompt "domain knowledge" "search engine"
 ```
 
-Opus 5 must not add a fourth unofficial translation for any listed term.
-
-## Examples
-
-| Concept | Wrong | Right |
-|---------|-------|-------|
-| AI/ML model | `mô hình`; `model (mô hình)` | `model`; beginner: `model, tức hệ thống đã được huấn luyện…` |
-| Domain knowledge | `"Domain Knowledge"`; gloss every time | First: `domain knowledge (kiến thức chuyên môn)`. Then: `domain knowledge` |
-| Prompt | `lời nhắc` as the working term | `prompt` |
-| Search engine | `search engine` throughout a beginner SEO article with no Vietnamese | `công cụ tìm kiếm`, optional `(search engine)` once |
-| Product name | `Postgres` translated; quoted `"GoClaw"` | `PostgreSQL`, `GoClaw` |
-| Identifier | translating a flag inside a command | keep the command; explain beside it |
+Opus 5 must not add a fourth unofficial translation for any matched term.
+Classify unmatched terms with the decision questions, add them to
+`data/editorial-terminology.json`, and re-run `packet`.
 
 ## Do not
 
 - Translate a keep-English term into an unused or misleading calque.
-- Gloss every English word, including `model`, `API`, and `SEO`, for a
-  practitioner audience.
+- Gloss every English word for a practitioner audience.
 - Repeat the same parenthetical gloss after the first mention.
 - Mix English and Vietnamese as interchangeable labels for one concept.
 - Use ngoặc kép to mark a first-use term.
 - Put a false friend in parentheses beside the English working term.
 - Change the working term between title, headings, body, captions, and images.
+- Copy growing term catalogs into this skill, `SKILL.md`, or the audit method.

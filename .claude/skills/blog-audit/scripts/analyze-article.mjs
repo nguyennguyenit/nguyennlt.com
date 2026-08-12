@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -226,19 +227,58 @@ function analyzeSentencePunctuation(proseBody) {
 const VIETNAMESE_CHAR =
   /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ]/;
 
-const FALSE_FRIEND_GLOSSES = [
-  { pattern: /\bmodels?\s*\(\s*mô hình/gi, label: "model (mô hình)" },
-  { pattern: /\bprompts?\s*\(\s*lời nhắc/gi, label: "prompt (lời nhắc)" },
-  { pattern: /\btokens?\s*\(\s*mã thông báo/gi, label: "token (mã thông báo)" },
-  { pattern: /\bagents?\s*\(\s*đặc vụ/gi, label: "agent (đặc vụ)" },
-  { pattern: /\bagents?\s*\(\s*đại lý/gi, label: "agent (đại lý)" },
-];
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function loadFalseFriendMatchers() {
+  const starts = [process.cwd(), path.dirname(fileURLToPath(import.meta.url))];
+  for (const start of starts) {
+    let dir = path.resolve(start);
+    while (true) {
+      const file = path.join(dir, "data/editorial-terminology.json");
+      if (fs.existsSync(file)) {
+        try {
+          const lexicon = JSON.parse(fs.readFileSync(file, "utf8"));
+          return falseFriendMatchersFromLexicon(lexicon);
+        } catch {
+          return [];
+        }
+      }
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  return [];
+}
+
+function falseFriendMatchersFromLexicon(lexicon) {
+  const matchers = [];
+  for (const term of lexicon.terms ?? []) {
+    const englishForms = term.english?.length ? term.english : [term.workingTerm];
+    for (const english of englishForms ?? []) {
+      if (!english) continue;
+      const plural = /^[A-Za-z]+$/.test(english) ? "(?:s)?" : "";
+      for (const friend of term.falseFriends ?? []) {
+        matchers.push({
+          pattern: new RegExp(
+            `\\b${escapeRegExp(english)}${plural}\\s*\\(\\s*${escapeRegExp(friend)}`,
+            "gi",
+          ),
+          label: `${english} (${friend})`,
+        });
+      }
+    }
+  }
+  return matchers;
+}
 
 function analyzeTerminology(proseBody) {
   const withoutUrls = proseBody.replace(/https?:\/\/[^\s)]+/g, " ");
   const falseFriendExcerpts = [];
 
-  for (const item of FALSE_FRIEND_GLOSSES) {
+  for (const item of loadFalseFriendMatchers()) {
     for (const match of withoutUrls.matchAll(item.pattern)) {
       falseFriendExcerpts.push(`${item.label}: ${excerptAround(withoutUrls, match.index)}`);
     }
@@ -416,7 +456,7 @@ function analyze(file) {
   }
   if (terminology.falseFriendGlossCount > 0) {
     warnings.push(
-      `False-friend English gloss detected (${terminology.falseFriendGlossCount}); e.g. model (mô hình)`,
+      `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see data/editorial-terminology.json`,
     );
   }
   if (terminology.repeatedGlossPairCount > 0) {
