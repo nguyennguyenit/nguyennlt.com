@@ -7,6 +7,9 @@ import {
   validateLexicon,
 } from '../../scripts/lib/editorial-terminology.mjs';
 
+type TermRecord = { id: string; bucket?: string; expansion?: string | null; firstUse?: string | null };
+type GlossHit = { label: string };
+
 const lexicon = loadLexicon();
 
 describe('editorial terminology lexicon', () => {
@@ -30,7 +33,7 @@ describe('editorial terminology lexicon', () => {
 
   it('builds a packet with hits and unmatched terms', () => {
     const result = packetForTerms(lexicon, ['model', 'domain knowledge', 'công cụ tìm kiếm', 'xyzzy']);
-    expect(result.matched.map((term) => term.id)).toEqual([
+    expect(result.matched.map((term: TermRecord) => term.id)).toEqual([
       'model-ml',
       'domain-knowledge',
       'search-engine',
@@ -48,9 +51,9 @@ Giữ model, không viết model (mô hình).
 Lần đầu: domain knowledge (kiến thức chuyên môn).
 `;
     const result = checkArticle(lexicon, markdown);
-    expect(result.hits.some((term) => term.id === 'model-ml')).toBe(true);
-    expect(result.hits.some((term) => term.id === 'domain-knowledge')).toBe(true);
-    expect(result.falseFriendGlosses.some((item) => item.label.startsWith('model'))).toBe(true);
+    expect(result.hits.some((term: TermRecord) => term.id === 'model-ml')).toBe(true);
+    expect(result.hits.some((term: TermRecord) => term.id === 'domain-knowledge')).toBe(true);
+    expect(result.falseFriendGlosses.some((item: GlossHit) => item.label.startsWith('model'))).toBe(true);
   });
 
   it('does not treat a licensed first-use gloss as a false friend', () => {
@@ -68,12 +71,12 @@ Lần đầu: domain knowledge (kiến thức chuyên môn).
     expect(packet.matched[0]?.expansion).toBe('Software as a Service');
 
     const missing = checkArticle(lexicon, 'GoClaw có chế độ SaaS và Personal.');
-    expect(missing.missingExpansions.some((item) => item.id === 'saas')).toBe(true);
+    expect(missing.missingExpansions.some((item: TermRecord) => item.id === 'saas')).toBe(true);
 
     const expanded = checkArticle(
       lexicon,
       'GoClaw có chế độ SaaS (Software as a Service). Sau đó chỉ viết SaaS.',
     );
-    expect(expanded.missingExpansions.some((item) => item.id === 'saas')).toBe(false);
+    expect(expanded.missingExpansions.some((item: TermRecord) => item.id === 'saas')).toBe(false);
   });
 });
