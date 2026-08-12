@@ -9,6 +9,34 @@ test('draft blog fixtures are not rendered as public posts', async ({ request })
   expect(response.status()).toBe(404);
 });
 
+test('published GoClaw article renders its metadata and editorial images', async ({ page }) => {
+  const response = await page.goto('/ai/goclaw-la-gi');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/goclaw-la-gi/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp',
+  );
+
+  const hero = page.getByRole('img', { name: /GoClaw execution runtime/ });
+  await expect(hero).toBeVisible();
+  await expect
+    .poll(() => hero.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('img', { name: /version-pinning|ĐÚNG REPO/i })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {
@@ -27,7 +55,7 @@ test('published AI agent platform article renders its metadata and editorial ima
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png',
+    'https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp',
   );
 
   const image = page.getByRole('img', {

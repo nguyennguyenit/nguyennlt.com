@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "goclaw-la-gi",
+    "path": "src/content/blog/ai/2026-08-11-goclaw-la-gi.md"
+  },
+  "decisions": [
+    {
+      "id": "hero",
+      "section": "Mở bài / trả lời nhanh",
+      "role": "orient",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Sơ đồ trái sang phải: kênh Chat, API và Webhook đi vào khối xanh GoClaw execution runtime, rồi kết nối tới Model, Tool và PostgreSQL. Chú thích: not the whole platform.",
+        "caption": "GoClaw nên được nhìn như một execution gateway nằm trong hệ thống platform lớn hơn, không phải toàn bộ platform.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": true,
+        "focalPoint": { "x": 0.5, "y": 0.48 },
+        "safeArea": { "x": 0.08, "y": 0.08, "width": 0.84, "height": 0.84 }
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage cover uses object-fit cover within the recorded safe area."
+      ]
+    },
+    {
+      "id": "version-pinning",
+      "section": "Đang nói về GoClaw nào?",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "Nguyên removed this visual after review; the section text already covers repo identity, branch divergence, and pinning a tag or SHA."
+    },
+    {
+      "id": "agent-stack",
+      "section": "GoClaw nằm ở đâu trong agent stack?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-agent-stack.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba cột sketchnote: kênh và API bên trái, execution runtime GoClaw với pipeline, orchestration và state ở giữa, LLM provider, tools/MCP, database và traces bên phải.",
+        "caption": "Trong agent stack, GoClaw chuẩn hóa đường thực thi từ input tới model, tool và state.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "scorecard",
+      "section": "Platform scorecard",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-platform-scorecard.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Năm thẻ năng lực ngang nhau: Self-service, Runtime, Provider & state, Isolation & security, Telemetry — mỗi thẻ có bullet ngắn và một dòng Limit, không có điểm số.",
+        "caption": "Năm nhóm năng lực đều cần được đọc cùng giới hạn vận hành của chúng, không phải như một bảng điểm.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "security",
+      "section": "Isolation và security",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-security-hardening.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Phễu năm lớp Transport, Input, Tools, Output, Isolation tách thành nhánh xanh Production đã harden và nhánh đỏ mặc định dễ khởi động.",
+        "caption": "Control chỉ trở thành hàng rào production sau khi team chủ động cấu hình và kiểm chứng.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "ownership",
+      "section": "Platform team vẫn phải sở hữu những gì?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-ownership-boundary.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai dải ngang: platform control plane phía trên do platform team sở hữu; execution plane phía dưới với khối GoClaw chỉ chiếm một phần, kèm ô nét đứt cho thành phần khác.",
+        "caption": "GoClaw nằm trong execution plane; quyền sở hữu control plane vẫn thuộc về platform team.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "reference-architecture",
+      "section": "Một reference architecture thực tế",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-reference-architecture.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Bốn lớp xếp dọc: product interfaces, platform control plane, execution plane GoClaw, rồi providers/tools/data/telemetry. GoClaw chỉ nằm ở lớp 3.",
+        "caption": "Reference architecture đặt GoClaw đúng vào lớp execution, giữa control plane và các dependency hạ tầng.",
+        "longDescriptionRequired": true,
+        "longDescription": "The owning article section lists the four layers in prose: product interfaces, platform control plane, GoClaw execution plane, and providers/tools/data/telemetry."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "fit-decision",
+      "section": "Khi nào GoClaw là lựa chọn hợp lý?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-fit-decision-map.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai cột so sánh: nên pilot khi multi-agent, multi-tenant, self-hosted; cân nhắc phương án khác khi một agent đơn giản, control flow đặc thù, giấy phép hoặc SLA chưa rõ.",
+        "caption": "GoClaw phù hợp theo điều kiện vận hành, không phải là lựa chọn mặc định cho mọi agent.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "checklist",
+      "section": "Checklist đánh giá trong một ngày",
+      "role": "demonstrate",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-one-day-pilot-checklist.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Mười bước đánh giá trong một ngày theo đường uốn: giấy phép, repo, môi trường cô lập, agent tối giản, ranh giới tenant, tool ghi dữ liệu, trace, restart, backup, ownership gap.",
+        "caption": "Mười bước tạo thành một vòng đánh giá: từ license gate tới ownership gap trước khi quyết định pilot.",
+        "longDescriptionRequired": true,
+        "longDescription": "The numbered checklist in the owning article section is the equivalent long-form text for the ten evaluation steps."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    },
+    {
+      "id": "risk",
+      "section": "Rủi ro cần đọc trước khi chọn",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/goclaw-la-gi/goclaw-risk-dossier.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Năm ô rủi ro ngang hàng: giấy phép CC BY-NC, version và docs lệch, lịch sử lỗ hổng, cấu hình bảo mật mặc định, chưa có benchmark độc lập.",
+        "caption": "Năm nhóm rủi ro cần due diligence trước khi đầu tư pilot hoặc production.",
+        "longDescriptionRequired": false
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": []
+    }
+  ]
+}

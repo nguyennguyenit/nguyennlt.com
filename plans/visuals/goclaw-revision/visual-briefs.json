@@ -1,0 +1,155 @@
+{
+  "article": {
+    "slug": "goclaw-la-gi",
+    "path": "src/content/blog/ai/2026-08-11-goclaw-la-gi.md"
+  },
+  "briefs": [
+    {
+      "id": "hero",
+      "section": "Mở bài / trả lời nhanh",
+      "role": "orient",
+      "layout": "ltr-flow",
+      "readerNeed": "See GoClaw as an execution gateway, not the whole platform",
+      "groundTruth": [
+        "GoClaw is a gateway + runtime in the execution plane",
+        "Inputs: chat, API, webhook",
+        "Outputs/deps: model, tool, PostgreSQL/data",
+        "It is not the platform control plane (IAM, secrets, CI/CD, policy, SLO, eval)"
+      ],
+      "prohibited": ["GoClaw inside a control-plane frame", "fake dashboards", "vendor logos", "percentages"]
+    },
+    {
+      "id": "version-pinning",
+      "section": "Đang nói về GoClaw nào?",
+      "role": "explain",
+      "layout": "vertical-step-columns",
+      "readerNeed": "Evaluate an immutable artifact, not a moving branch",
+      "groundTruth": [
+        "Pick the correct repo: nextlevelbuilder/goclaw",
+        "main and dev have diverged",
+        "Pin tag v3.14.0 or a commit SHA (this diagram may show that tag)"
+      ],
+      "prohibited": ["wrong repo names as if official", "invented SHAs", "fake UI"]
+    },
+    {
+      "id": "agent-stack",
+      "section": "GoClaw nằm ở đâu trong agent stack?",
+      "role": "explain",
+      "layout": "ltr-flow",
+      "readerNeed": "See the execution path from channels through GoClaw to providers",
+      "groundTruth": [
+        "GoClaw is a deployed service, not an SDK",
+        "Left: product channels and API",
+        "Center: execution runtime with pipeline, orchestration, state",
+        "Right: LLM provider, tools/MCP, database, traces"
+      ],
+      "prohibited": ["invented metrics", "vendor logos", "GoClaw as control plane"]
+    },
+    {
+      "id": "scorecard",
+      "section": "Platform scorecard",
+      "role": "summarize",
+      "layout": "equal-cards",
+      "readerNeed": "See five capability groups with their operational limits, not scores",
+      "groundTruth": [
+        "Self-service: dashboard/API; limit: not a full IDP",
+        "Runtime & orchestration: pipeline, session queue, lanes; limit: opinionated model",
+        "Providers, tools, state: LLM, tools, MCP, memory, PostgreSQL Standard; limit: org policy still yours",
+        "Isolation & security: tenant, RBAC, five configurable controls; limit: defaults not hardened",
+        "Telemetry: spans, dashboard, optional OTLP; limit: not SLO/on-call"
+      ],
+      "prohibited": ["pie charts", "percentages", "progress rings", "medals", "pass/fail scores"]
+    },
+    {
+      "id": "security",
+      "section": "Isolation và security",
+      "role": "compare",
+      "layout": "funnel-branch",
+      "readerNeed": "Understand defaults are warn/open; production requires explicit hardening",
+      "groundTruth": [
+        "Five layers: transport, input, tools, output, isolation",
+        "Default prompt-injection action is warn, not block",
+        "Empty gateway token grants admin (local-dev only)",
+        "Empty CORS allows all origins",
+        "Rate limit can be off",
+        "Sandbox is optional"
+      ],
+      "prohibited": ["implying GoClaw is secure by default", "fake CVE numbers on this image", "3D stacked blocks"]
+    },
+    {
+      "id": "ownership",
+      "section": "Platform team vẫn phải sở hữu những gì?",
+      "role": "explain",
+      "layout": "two-band",
+      "readerNeed": "See the ownership boundary: control plane vs execution plane",
+      "groundTruth": [
+        "Upper band: platform control plane owned by platform team — IAM, secrets, CI/CD, policy, SLO, eval, cost, backup strategy",
+        "Lower band: execution plane — GoClaw occupies part of it (gateway, pipeline, tools, state, tenant sessions, traces)",
+        "Dashed ownership boundary between bands",
+        "GoClaw is not inside the control-plane band"
+      ],
+      "prohibited": ["GoClaw in control plane", "dollar signs as fake FinOps proof", "empty fake UI panels as evidence"]
+    },
+    {
+      "id": "reference-architecture",
+      "section": "Một reference architecture thực tế",
+      "role": "explain",
+      "layout": "four-stacked-bands",
+      "readerNeed": "Place GoClaw in layer 3 of a four-layer system",
+      "groundTruth": [
+        "Layer 1 Product teams & interfaces: web, mobile, chat, internal services",
+        "Layer 2 Platform control plane: CI/CD, IAM, secrets, policy, env, monitoring, budget — GoClaw does not occupy this layer",
+        "Layer 3 Execution plane: GoClaw — gateway, routing, pipeline, tools, state, tenant sessions, traces",
+        "Layer 4 Providers, tools, data, telemetry: LLM provider, MCP/tools, PostgreSQL, trace backend"
+      ],
+      "prohibited": ["GoClaw spanning control plane", "isometric cubes as 3D diorama", "invented extra layers"]
+    },
+    {
+      "id": "fit-decision",
+      "section": "Khi nào GoClaw là lựa chọn hợp lý?",
+      "role": "compare",
+      "layout": "two-column-compare",
+      "readerNeed": "Scan when to pilot vs when to consider another option",
+      "groundTruth": [
+        "Pilot when: multi-agent, multi-tenant, self-hosted, PostgreSQL ops, unify scattered agents, many chat channels, non-commercial or license clarified",
+        "Wrong fit when: single simple agent, very custom control flow, commercial use with unresolved license, no one to operate a stateful service, need commercial SLA"
+      ],
+      "prohibited": ["declaring GoClaw always best", "fake scores", "vendor logos"]
+    },
+    {
+      "id": "checklist",
+      "section": "Checklist đánh giá trong một ngày",
+      "role": "demonstrate",
+      "layout": "s-path",
+      "readerNeed": "Follow ten isolated evaluation steps in order",
+      "groundTruth": [
+        "1 Giấy phép — read LICENSE first",
+        "2 Đúng repo và nhánh — nextlevelbuilder/goclaw, stable branch",
+        "3 Môi trường cô lập — Go and PostgreSQL per docs, fake data, not production",
+        "4 Agent tối giản — one model, one read-only tool",
+        "5 Ranh giới tenant — two tenants, cross request, wrong user id",
+        "6 Tool ghi dữ liệu — approval, limits, sandbox",
+        "7 Trace + OTLP — diagnose a failed run",
+        "8 Lỗi + khởi động lại — interrupt mid-run, watch session and queue",
+        "9 Backup + rollback — time and manual steps",
+        "10 Ownership gap — who owns each row, with what tool"
+      ],
+      "prohibited": ["version tags like v1.2.3", "production deployment imagery", "cloned ribbon if another image already used it"]
+    },
+    {
+      "id": "risk",
+      "section": "Rủi ro cần đọc trước khi chọn",
+      "role": "summarize",
+      "layout": "taxonomy-grid",
+      "readerNeed": "See five due-diligence risk groups without fake severity scores",
+      "groundTruth": [
+        "License: CC BY-NC 4.0, not generic open source",
+        "Version & docs: numbers differ across official pages; main and dev diverged",
+        "CVE history: older versions had a public vuln; pin and review advisories — do not invent CVE text on the image",
+        "Security config: defaults favor easy start; hardening is required",
+        "No independent benchmark in checked results"
+      ],
+      "prohibited": ["dark hologram radar", "fake percentages", "invented CVE identifiers on the image", "progress rings"]
+    }
+  ]
+}

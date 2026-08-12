@@ -4,6 +4,7 @@ description: 'Prompt định hướng cách AI Agent suy nghĩ. Platform giúp a
 pubDatetime: 2026-08-04T04:44:08Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
+ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp
 draft: false
 featured: false
 author: nguyennlt
@@ -226,7 +227,7 @@ Chỉ nên tiến lên khi nhiều agent hoặc nhiều team đã lặp lại c�
 
 Google gọi đây là việc [đối xử với agent fleet bằng cùng mức kỷ luật như một tổ chức engineering](https://cloud.google.com/blog/topics/developers-practitioners/five-guides-to-building-and-scaling-production-ready-ai-agents): có runtime cho tác vụ dài, governance, evaluation và observability. Nhưng nếu bạn mới có một use case đơn giản, xây cả fleet platform trước sẽ tạo nhiều chi phí hơn giá trị.
 
-Trong thế giới mã nguồn mở, [GoClaw](https://github.com/nextlevelbuilder/goclaw) minh họa khá rõ cách phân lớp này: prompt chỉ là một stage trong agent pipeline, còn history, tool/action, memory, multi-agent orchestration và tracing được xử lý như các thành phần riêng. Đây nên được xem là một ví dụ kiến trúc để tham khảo, không phải lý do để team nhỏ bê nguyên cả stack.
+Trong thế giới mã nguồn mở, [GoClaw](/ai/goclaw-la-gi) minh họa khá rõ cách phân lớp này: prompt chỉ là một stage trong agent pipeline, còn history, tool/action, memory, multi-agent orchestration và tracing được xử lý như các thành phần riêng. Đây nên được xem là một ví dụ kiến trúc để tham khảo, không phải lý do để team nhỏ bê nguyên cả stack.
 
 ## Platform tối thiểu cho một team nhỏ trông như thế nào?
 

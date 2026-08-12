@@ -18,6 +18,12 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/goclaw-la-gi');
+  await expect(
+    page.getByRole('link', {
       name: 'Vì sao AI Agent cần một platform, không chỉ một prompt?',
       exact: true,
     }),

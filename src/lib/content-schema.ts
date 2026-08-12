@@ -11,7 +11,7 @@ export const blogSchema = z.object({
   modDatetime: z.coerce.date().optional().describe('Last modified datetime'),
   category: z.enum(['AI', 'SEO', 'DigitalMarketing']).describe('Pillar category'),
   tags: z.array(z.string()).default([]).describe('Free-form tags'),
-  ogImage: z.string().optional().describe('Override OG image URL'),
+  ogImage: z.string().trim().min(1).optional().describe('Non-empty override OG image URL'),
   draft: z.boolean().default(false).describe('Exclude from build listings'),
   featured: z.boolean().default(false).describe('Promote on homepage'),
   author: z.string().default('nguyennlt').describe('Author name'),

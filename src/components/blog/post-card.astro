@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Tag from '../ui/tag.astro';
 import { categoryLabel, postUrl, categoryUrl } from '../../lib/category';
+import { resolvePostCover } from '../../lib/post-cover';
 import { postSlug } from '../../lib/posts';
 
 interface Props {
@@ -10,9 +11,10 @@ interface Props {
 }
 
 const { entry, variant = 'list' } = Astro.props;
-const { title, description, pubDatetime, category, tags } = entry.data;
+const { title, description, pubDatetime, category, tags, ogImage } = entry.data;
 const slug = postSlug(entry.id);
 const href = postUrl(category, slug);
+const cover = resolvePostCover(ogImage);
 const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
   year: 'numeric',
   month: 'short',
@@ -33,14 +35,33 @@ const gradients = {
       data-category={category}
       class="group min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] transition-colors duration-[var(--duration-control)] hover:border-[var(--color-hover-border)]"
     >
-      <div
-        aria-hidden="true"
-        class:list={[
-          'h-[var(--tile-height)] border-b border-[var(--color-border)] bg-gradient-to-br',
-          gradients[category],
-        ]}
-        style="background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 0), linear-gradient(135deg, var(--tw-gradient-from), var(--tw-gradient-to)); background-size: 16px 16px, auto;"
-      />
+      {cover.kind === 'image' ? (
+        <div
+          data-post-cover="image"
+          aria-hidden="true"
+          class="h-[var(--tile-height)] overflow-hidden border-b border-[var(--color-border)]"
+        >
+          <img
+            src={cover.src}
+            alt=""
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-contain transition-transform duration-[var(--duration-control)] group-hover:scale-[1.015] motion-reduce:transform-none"
+          />
+        </div>
+      ) : (
+        <div
+          data-post-cover="fallback"
+          aria-hidden="true"
+          class:list={[
+            'h-[var(--tile-height)] border-b border-[var(--color-border)] bg-gradient-to-br',
+            gradients[category],
+          ]}
+          style="background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 0), linear-gradient(135deg, var(--tw-gradient-from), var(--tw-gradient-to)); background-size: 16px 16px, auto;"
+        />
+      )}
       <div class="p-5">
         <span class="inline-flex rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-muted)]">
           {displayCategory}

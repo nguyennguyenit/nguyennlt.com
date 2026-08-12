@@ -39,6 +39,7 @@ Core palette:
 - New profile/project panels use `--radius-panel`; tile, search, and chip depth use their semantic shadow tokens in both themes.
 - Header: `--header-height`, 56px, sticky and translucent. Compact search/theme controls keep 34px visible chrome inside at least 44px semantic hit targets.
 - Homepage grid: one column at 320px, two from 768px, three from 1280px.
+- Homepage article cards and the featured-post preview reuse a non-empty article `ogImage` as a decorative cover; tile cards preserve the full asset, the featured preview may crop within its audited safe area, and absent covers retain the category-gradient fallback.
 - Homepage newsletter: the `footer` variant uses the 1240px shell, a 48px-gap two-column desktop grid, and a single-column mobile stack. Its 54px form shell and 40px visual submit chrome consume `--newsletter-form-height` and `--newsletter-button-height`; the submit target remains at least 44px.
 - Article headings reserve space for the sticky header. Reading progress sits at the header's lower edge; sticky article navigation uses the same height contract.
 - Reuse radius, spacing, shadow, motion, and category-gradient tokens from `tokens.css`.
