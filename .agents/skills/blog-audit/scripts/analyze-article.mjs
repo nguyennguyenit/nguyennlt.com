@@ -122,6 +122,70 @@ function analyzeQuotePunctuation(proseBody) {
   };
 }
 
+function listItemStartLetter(itemText) {
+  let text = itemText.trim();
+  if (/^(`|https?:\/\/|#)/.test(text)) return null;
+  while (/^(\*\*|__|\*|_|~~)/.test(text)) {
+    text = text.replace(/^(\*\*|__|\*|_|~~)/, "");
+  }
+  const link = text.match(/^\[([^\]]+)\]\([^)]*\)/);
+  if (link) text = `${link[1]}${text.slice(link[0].length)}`;
+  text = text.replace(/^\[/, "").trim();
+  const letter = text.match(/^\p{L}/u);
+  return letter ? letter[0] : null;
+}
+
+function isLowercaseLetter(letter) {
+  return letter === letter.toLocaleLowerCase("vi") && letter !== letter.toLocaleUpperCase("vi");
+}
+
+function analyzeListPunctuation(proseBody) {
+  const hyphen = [...proseBody.matchAll(/^\s*- /gm)];
+  const asterisk = [...proseBody.matchAll(/^\s*\* /gm)];
+  const plus = [...proseBody.matchAll(/^\s*\+ /gm)];
+  const enDashMarker = [...proseBody.matchAll(/^\s*– /gm)];
+  const emDashMarker = [...proseBody.matchAll(/^\s*— /gm)];
+  const numbered = [...proseBody.matchAll(/^\s*\d+\. /gm)];
+  const unorderedMarkerTypes = [
+    hyphen.length > 0,
+    asterisk.length > 0,
+    plus.length > 0,
+    enDashMarker.length > 0,
+    emDashMarker.length > 0,
+  ].filter(Boolean).length;
+  const listItemLines = [
+    ...proseBody.matchAll(/^\s*(?:[-*+] |[–—] |\d+\. )(.*)$/gm),
+  ];
+  const itemsWithEmDash = listItemLines.filter((match) => match[1].includes("—"));
+  const boldLabelEmDash = [
+    ...proseBody.matchAll(/^\s*[-*+]\s+\*\*[^*]+\*\*\s*—/gm),
+  ];
+  const lowercaseItems = listItemLines.filter((match) => {
+    const letter = listItemStartLetter(match[1]);
+    return letter !== null && isLowercaseLetter(letter);
+  });
+
+  return {
+    hyphenMarkerCount: hyphen.length,
+    asteriskMarkerCount: asterisk.length,
+    plusMarkerCount: plus.length,
+    enDashMarkerCount: enDashMarker.length,
+    emDashMarkerCount: emDashMarker.length,
+    numberedCount: numbered.length,
+    mixedUnorderedMarkers: unorderedMarkerTypes > 1,
+    typographicListMarkers: enDashMarker.length + emDashMarker.length,
+    listItemsWithEmDashCount: itemsWithEmDash.length,
+    boldLabelEmDashCount: boldLabelEmDash.length,
+    lowercaseListItemCount: lowercaseItems.length,
+    boldLabelEmDashExcerpts: boldLabelEmDash
+      .slice(0, 5)
+      .map((match) => match[0].replace(/\s+/g, " ").trim()),
+    lowercaseListItemExcerpts: lowercaseItems
+      .slice(0, 5)
+      .map((match) => match[0].replace(/\s+/g, " ").trim()),
+  };
+}
+
 function analyze(file) {
   const { frontmatter, body } = splitFrontmatter(file.content);
   const proseBody = removeFencedCode(body);
@@ -175,6 +239,7 @@ function analyze(file) {
   const listItems = (proseBody.match(/^\s*(?:[-*+] |\d+\. )/gm) ?? []).length;
   const dashPunctuation = analyzeDashPunctuation(proseBody);
   const quotePunctuation = analyzeQuotePunctuation(proseBody);
+  const listPunctuation = analyzeListPunctuation(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -198,6 +263,25 @@ function analyze(file) {
   if (quotePunctuation.shortQuotedTermCount >= 5) {
     warnings.push(
       `Repeated short quoted labels detected (${quotePunctuation.shortQuotedTermCount})`,
+    );
+  }
+  if (listPunctuation.typographicListMarkers > 0) {
+    warnings.push("Typographic dash used as a list marker");
+  }
+  if (listPunctuation.mixedUnorderedMarkers) {
+    warnings.push("Mixed unordered list markers detected");
+  }
+  if (listPunctuation.listItemsWithEmDashCount > 0) {
+    warnings.push(
+      `Em dash inside list item(s) detected (${listPunctuation.listItemsWithEmDashCount})`,
+    );
+  }
+  if (listPunctuation.boldLabelEmDashCount > 0) {
+    warnings.push("Bold list label uses an em dash instead of a colon");
+  }
+  if (listPunctuation.lowercaseListItemCount > 0) {
+    warnings.push(
+      `List item(s) start with a lowercase letter (${listPunctuation.lowercaseListItemCount})`,
     );
   }
 
@@ -230,6 +314,7 @@ function analyze(file) {
     listItems,
     dashPunctuation,
     quotePunctuation,
+    listPunctuation,
     warnings,
   };
 }
@@ -247,6 +332,15 @@ function delta(candidate, base) {
   ];
   const dashFields = ["emDashCount", "enDashCount", "spacedHyphenAsDashCount"];
   const quoteFields = ["quotedSpanCount", "shortQuotedTermCount", "curlyQuoteCount", "straightQuoteCount"];
+  const listFields = [
+    "hyphenMarkerCount",
+    "asteriskMarkerCount",
+    "plusMarkerCount",
+    "typographicListMarkers",
+    "listItemsWithEmDashCount",
+    "boldLabelEmDashCount",
+    "lowercaseListItemCount",
+  ];
   const result = {};
 
   for (const field of numericFields) {
@@ -278,6 +372,19 @@ function delta(candidate, base) {
     const candidateValue = candidate.quotePunctuation[field];
     const difference = candidateValue - baseValue;
     result.quotePunctuation[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
+    };
+  }
+
+  result.listPunctuation = {};
+  for (const field of listFields) {
+    const baseValue = base.listPunctuation[field];
+    const candidateValue = candidate.listPunctuation[field];
+    const difference = candidateValue - baseValue;
+    result.listPunctuation[field] = {
       base: baseValue,
       candidate: candidateValue,
       difference,
@@ -317,6 +424,7 @@ function renderMarkdown(report) {
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
+    `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
@@ -341,6 +449,9 @@ function renderMarkdown(report) {
     );
     lines.push(
       `- Quote punctuation: spans ${formatChange(comparison.quotePunctuation.quotedSpanCount)}; short labels ${formatChange(comparison.quotePunctuation.shortQuotedTermCount)}`,
+    );
+    lines.push(
+      `- List punctuation: hyphen ${formatChange(comparison.listPunctuation.hyphenMarkerCount)}; em dash in items ${formatChange(comparison.listPunctuation.listItemsWithEmDashCount)}; bold-label em dash ${formatChange(comparison.listPunctuation.boldLabelEmDashCount)}; lowercase start ${formatChange(comparison.listPunctuation.lowercaseListItemCount)}`,
     );
   }
 
@@ -371,6 +482,20 @@ function renderMarkdown(report) {
     lines.push("", "## Short quoted labels", "");
     for (const excerpt of candidate.quotePunctuation.shortQuotedExcerpts) {
       lines.push(`- "${excerpt}"`);
+    }
+  }
+
+  if (candidate.listPunctuation.boldLabelEmDashExcerpts.length > 0) {
+    lines.push("", "## Bold list labels with em dash", "");
+    for (const excerpt of candidate.listPunctuation.boldLabelEmDashExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.listPunctuation.lowercaseListItemExcerpts.length > 0) {
+    lines.push("", "## List items starting lowercase", "");
+    for (const excerpt of candidate.listPunctuation.lowercaseListItemExcerpts) {
+      lines.push(`- ${excerpt}`);
     }
   }
 

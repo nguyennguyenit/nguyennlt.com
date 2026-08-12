@@ -1,8 +1,9 @@
 # Vietnamese punctuation for editorial prose
 
 Use this file when drafting or instructing Opus 5. It governs **Vietnamese article
-body, title, description, headings, captions, and alt text**. It does not rewrite
-English agent instructions, code, URLs, or Markdown list markers.
+body, title, description, headings, captions, alt text, and list-item wording**.
+It does not rewrite English agent instructions, code, or URLs. Markdown `- `
+is the list marker; the words after it follow the gạch đầu dòng rules below.
 
 Vietnamese punctuation marks grammatical boundaries and reading rhythm. It is not
 an English-blog emphasis device. The English em dash (`—`, U+2014) is **not** one
@@ -19,7 +20,7 @@ Vietnamese school and grammar references commonly inventory these marks:
 | `,` | dấu phẩy | Separate clauses, appositives, and items of the same function. |
 | `;` | dấu chấm phẩy | Separate parallel independent clauses or complex list items. |
 | `:` | dấu hai chấm | Signal that what follows explains, enumerates, or quotes what precedes. |
-| `–` | dấu gạch ngang | Linked names/ranges, a rare enclosed aside, or start-of-line dialogue. |
+| `–` | dấu gạch ngang | Linked names/ranges, a rare enclosed aside, or start-of-line dialogue. Article lists use Markdown `- `, not this mark. |
 | `()` | dấu ngoặc đơn | Secondary gloss, source note, expansion of an uncommon term. |
 | `“ ”` / `" "` | dấu ngoặc kép | Verbatim speech or source wording, a work title, or a rare distanced term. |
 | `?` `!` `…` `[]` | hỏi, cảm, lửng, móc vuông | Questions, exclamations, omission, editorial interpolation. |
@@ -51,8 +52,8 @@ Keep spaces on both sides. Typical licensed uses:
 - Number or time ranges: `1945 – 1975`, `18 – 25°C`.
 - An enclosed aside bound to the preceding phrase:
   `Chồng chị – anh Nguyễn Văn Dậu – đã học nghề làm ruộng mười bảy năm.`
-- Start-of-line dialogue in narrative. For article lists, prefer Markdown `- `
-  rather than a typographic dash.
+- Start-of-line dialogue in narrative. For article lists, use Markdown `- `
+  and the gạch đầu dòng rules below, not a typographic `–` or `—`.
 
 Do not use dấu gạch ngang to splice two full clauses that should be separate
 sentences.
@@ -64,10 +65,69 @@ The hyphen is a word-internal mark, written **without** spaces:
 - Syllables of a transcribed loanword: `Ê-đi-xơn`, `Pa-ri`.
 - Compact dates when `tháng` / `năm` are omitted: `20-11-2017`
   (Quyết định 1989/QĐ-BGDĐT).
-- Markdown list markers at the start of a line: `- item`.
 
 Do not space a hyphen to fake an em dash (`word - word`). Do not hyphenate
 ordinary Vietnamese names (`Triệu Thị Trinh`, not `Triệu-Thị-Trinh`).
+
+## Dấu gạch đầu dòng
+
+In Vietnamese grammar, dấu gạch ngang at the start of a line marks listed items
+or dialogue (*Ngữ pháp tiếng Việt*; chương trình Ngữ văn). On this site the
+visible bullet is a Markdown unordered list. Write it as hyphen plus one space:
+
+```markdown
+- Mục song song
+```
+
+Do not start a list item with `–`, `—`, `*`, or `+`. Do not omit the space
+(`-Mục`). Keep one marker style in the whole article: `- ` for unordered lists,
+`1. ` for genuine sequences. A heading may introduce a list; a lead-in sentence
+takes dấu hai chấm when the list enumerates or explains that sentence.
+
+After the marker, **always capitalize the first letter** (Nghị định 30/2020:
+viết hoa chữ cái đầu khi xuống dòng). `- xin chào` is wrong; `- Xin chào` is
+right. The same rule applies to numbered items: `1. Xin chào`.
+
+Pick **one** item type per list and keep every item parallel:
+
+1. **Cụm từ / vế cùng chức năng** (default). Capitalize the first letter. Do not
+   end items with `.` or `;`.
+2. **Câu hoàn chỉnh.** Capitalize the first letter. End every item with dấu chấm.
+
+Do not mix fragments and sentences in one list. Do not copy administrative
+style (semicolon after each item, period on the last) unless quoting an official
+document. Use a numbered list only when order, rank, or steps matter.
+
+A bold label plus explanation uses dấu hai chấm, not an em dash:
+
+```markdown
+- **Không phải** [goclaw.org]: runtime agent cá nhân khác; docs và lệnh không thay thế cho nhau.
+```
+
+Avoid:
+
+```markdown
+- xin chào
+- **Runtime** — pipeline chung, hàng đợi theo session
+* CORS để trống
+– Gateway token để trống sẽ cấp quyền admin.
+```
+
+Prefer:
+
+```markdown
+- Xin chào
+
+Vài giới hạn mặc định, theo tài liệu:
+
+- Hành động khi phát hiện prompt injection là cảnh báo, không chặn
+- Gateway token để trống cấp quyền admin ở môi trường local
+- CORS để trống cho phép mọi origin
+```
+
+Leave a blank line before the list. Do not insert blank lines between short
+items. Nested lists keep `- ` and a consistent indent. One-item lists and lists
+that replace an explanation are not lists; rewrite as prose or a table.
 
 ## Rewrite examples
 
@@ -159,6 +219,9 @@ English loanwords.
   rhythm. Change the sentence.
 - Quoted verbatim claims should be scarce and sourced. Repeated short quoted
   labels (`"platform"`, `"open source"`, `"tốt nhất"`) are a voice defect.
+- Unordered lists use `- ` only. Capitalize the first letter of every item
+  (`- Xin chào`, not `- xin chào`). Items in one list share grammar and
+  end-marks. A bold label in a list takes dấu hai chấm, not `—`.
 
 ## Source basis checked 2026-08-12
 
@@ -172,3 +235,7 @@ English loanwords.
 - Chương trình Ngữ văn, Thông tư 32/2018/TT-BGDĐT: dấu gạch ngang is taught as
   dialogue, aside, list, linked names, and number ranges; dấu ngoặc kép as
   direct quotation, special/ironic wording, and work titles.
+- Nghị định 30/2020/NĐ-CP, Phụ lục II: viết hoa chữ cái đầu câu hoàn chỉnh sau
+  dấu chấm / hỏi / than và khi xuống dòng; gạch đầu dòng `-` in official
+  recipient lists uses `;` on each line and `.` on the last. That administrative
+  end-mark pattern is not the default for this site's articles.

@@ -119,6 +119,14 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Use analyzer quote counts as evidence, not as a verdict. An unpaired quote is
   at least `MINOR`. A pattern of short quoted labels that makes the page sound
   generated is `MAJOR`. A few attributed verbatim strings are not findings.
+- Write gạch đầu dòng as Markdown `- ` plus one space. Capitalize the first
+  letter of every item: `- Xin chào` is correct, `- xin chào` is a finding.
+  Flag `–` / `—` / `*` / `+` as list markers, mixed markers in one article, and
+  `- **Nhãn** — giải thích`. Licensed: parallel fragments with no end-mark, or
+  complete sentences that end with `.`; both start with a capital. Unlicensed:
+  mixing those types; administrative `;` on every item unless quoting an official
+  document; a one-item list; a list that replaces an explanation. Numbered `1. `
+  is for order or steps only.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -135,10 +143,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   than applying a universal numeric limit.
 - Ensure tables compare repeated fields and remain readable on mobile.
 - Use lists for genuinely parallel items, not as a substitute for explanation.
+  Check marker, parallelism, capitalization, and end-marks against the gạch đầu
+  dòng rules in section 6.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
-- Check long paragraphs, repeated headings, and dash/quote-punctuation warnings
-  reported by the analysis script.
+- Check long paragraphs, repeated headings, and dash/quote/list-punctuation
+  warnings reported by the analysis script.
 
 ## 8. SEO baseline
 
@@ -342,4 +352,6 @@ Use `None` when the final three sections have no unresolved item.
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
   gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:
   https://giaoduc.edu.vn/phan-biet-dau-gach-ngang-va-gach-noi/
-- Quyết định 1989/QĐ-BGDĐT (2018), compact dates and transcription hyphens.
+- Nghị định 30/2020/NĐ-CP, Phụ lục II: viết hoa đầu câu hoàn chỉnh khi xuống
+  dòng; official recipient lists use `-` with `;` then a final `.`. That
+  end-mark pattern is not the default for this site's articles.

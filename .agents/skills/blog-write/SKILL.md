@@ -98,6 +98,8 @@ Instruct Opus 5 to punctuate for Vietnamese, not English-blog rhythm. Forbid the
 
 Instruct Opus 5 to use dấu ngoặc kép only as a pair, for verbatim speech or sourced wording (usually after dấu hai chấm), a work title, or a rare distanced term. Do not quote product names, keywords, first-use specialist terms, or ordinary analysis. Define those in prose, a parenthetical gloss, one italic mention, or backticks for identifiers. Keep one quote style per article. Nested quotes use dấu nháy đơn inside ngoặc kép.
 
+Instruct Opus 5 to write unordered lists as Markdown `- ` plus one space, never `–`, `—`, `*`, or `+`. Capitalize the first letter of every item: `- Xin chào` is correct, `- xin chào` is not. Keep items in one list parallel: either fragments with no end-mark, or complete sentences that end with dấu chấm. Do not mix those types, and do not use the administrative `;` / `.` list pattern. A bold label in a list takes dấu hai chấm, not an em dash. Number steps with `1. ` only when order matters.
+
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
 
 Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên NLT’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
@@ -142,7 +144,7 @@ Audit content correctness before editorial or SEO polish:
 
 Record a compact audit ledger with the claim or section, source, status (`verified`, `corrected`, `removed`, or `needs human evidence`), and action taken. Keep `draft: true` while any material claim remains unresolved.
 
-After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, Vietnamese punctuation (no em-dash voice; dashes and ngoặc kép used only for licensed jobs), link destinations, visual purpose and accessibility, dates, and accidental competitor imitation.
+After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, Vietnamese punctuation (no em-dash voice; dashes, ngoặc kép, and gạch đầu dòng used only for licensed jobs), link destinations, visual purpose and accessibility, dates, and accidental competitor imitation.
 
 Confirm the AEO/GEO applicability decisions still fit the finished article. Audit the applicable actions from `references/answer-generative-discovery.md`, crawler and preview controls, structured-data fidelity, and measurement plan. Do not fail a useful page merely because an engine did not select it, and do not claim compliance with a universal AEO/GEO standard.
 
