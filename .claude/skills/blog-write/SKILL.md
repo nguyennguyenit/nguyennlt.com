@@ -100,6 +100,8 @@ Instruct Opus 5 to use dấu ngoặc kép only as a pair, for verbatim speech or
 
 Instruct Opus 5 to write unordered lists as Markdown `- ` plus one space, never `–`, `—`, `*`, or `+`. Capitalize the first letter of every item: `- Xin chào` is correct, `- xin chào` is not. Keep items in one list parallel: either fragments with no end-mark, or complete sentences that end with dấu chấm. Do not mix those types, and do not use the administrative `;` / `.` list pattern. A bold label in a list takes dấu hai chấm, not an em dash. Number steps with `1. ` only when order matters.
 
+Instruct Opus 5 to use dấu chấm phẩy between parallel independent clauses or complex items that already contain commas, with no capital after `;` unless the next word is a proper name. Use dấu hỏi only on genuine questions. Keep dấu cảm rare; no hype `!` in title, meta, or body. Use dấu lửng as exactly three dots for unfinished enumeration or omitted quoted matter, not as a trailing-off pause. Do not stack `??`, `!!`, `?!`, or `......`.
+
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
 
 Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên NLT’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.

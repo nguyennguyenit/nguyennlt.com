@@ -18,12 +18,15 @@ Vietnamese school and grammar references commonly inventory these marks:
 |------|-----------------|----------------------------------|
 | `.` | dấu chấm | End a declarative sentence. Prefer a new sentence over a dash-pause. |
 | `,` | dấu phẩy | Separate clauses, appositives, and items of the same function. |
-| `;` | dấu chấm phẩy | Separate parallel independent clauses or complex list items. |
+| `;` | dấu chấm phẩy | Separate parallel independent clauses or complex list items that already contain commas. Do not capitalize the next word unless it is a proper name. |
 | `:` | dấu hai chấm | Signal that what follows explains, enumerates, or quotes what precedes. |
 | `–` | dấu gạch ngang | Linked names/ranges, a rare enclosed aside, or start-of-line dialogue. Article lists use Markdown `- `, not this mark. |
 | `()` | dấu ngoặc đơn | Secondary gloss, source note, expansion of an uncommon term. |
 | `“ ”` / `" "` | dấu ngoặc kép | Verbatim speech or source wording, a work title, or a rare distanced term. |
-| `?` `!` `…` `[]` | hỏi, cảm, lửng, móc vuông | Questions, exclamations, omission, editorial interpolation. |
+| `?` | dấu hỏi | End a genuine question. Capitalize the next sentence. |
+| `!` | dấu cảm | End an exclamation or command. Rare in this site's editorial voice. |
+| `…` | dấu lửng | Unfinished enumeration or omitted quoted matter. Exactly three dots. |
+| `[]` | dấu móc vuông | Editorial interpolation in a quotation, not a casual aside. |
 
 Do not invent a twelfth mark by importing the English em dash.
 
@@ -209,6 +212,89 @@ Unpaired quotes, quotes around a paraphrase, and a paragraph stuffed with short
 quoted labels are voice defects. Do not “fix” missing quotes by wrapping extra
 English loanwords.
 
+## Dấu chấm phẩy (`;`)
+
+Use it between parallel independent clauses, especially when they are symmetric
+or the second clause completes the first, and between complex list items that
+already contain commas (*Ngữ pháp tiếng Việt* §6). The pause is longer than a
+comma and shorter than a period.
+
+No space before the mark; one space after. Do **not** capitalize the next word
+unless it is a proper name. Do not use `;` to end a sentence, to replace a
+period, or as the default end-mark on this site's Markdown lists.
+
+Avoid:
+
+> Team tự host gateway; Team vẫn phải lo identity.
+
+Prefer a period, or keep the semicolon and the lowercase continuation:
+
+> Team tự host gateway; team vẫn phải lo identity.
+
+A semicolon inside one list item is fine when it separates two parallel clauses.
+Do not sprinkle semicolons as an English-academic tic when a comma or a new
+sentence is clearer.
+
+## Dấu hỏi (`?`)
+
+End a genuine interrogative sentence. Capitalize the next sentence. No space
+before the mark.
+
+Use `?` on a real reader question, including an FAQ heading that is actually a
+question. Do not mark a statement as a question. A clause that only *looks* like
+a question but is a premise does not take `?`: `Văn học nghệ thuật là gì, xưa nay
+người ta định nghĩa nhiều rồi.`
+
+Do not stack `??`, mix `?!`, or pad the article with rhetorical hooks such as
+repeated `Bạn đã bao giờ…?`. One direct question that the section then answers
+is enough. `(?)` after a sourced claim is a doubt mark, not a substitute for
+checking the source.
+
+## Dấu cảm (`!`)
+
+End an exclamation or a command. This site's default voice is explanatory, so
+`!` is rare in original prose. Do not use it for hype, urgency, or fake
+enthusiasm in titles, meta descriptions, headings, or body.
+
+Keep a quoted exclamation that belongs to the source. Do not stack `!!` or `!!!`.
+`(!)` or `(!?)` after a quotation marks editorial irony or doubt; do not sprinkle
+them as decoration.
+
+Avoid:
+
+> Đây là paved road tốt nhất!
+
+Prefer:
+
+> Đây là paved road mặc định, không phải cái lồng.
+
+## Dấu lửng (`…`)
+
+Write exactly three dots: `…` or `...`. Not two, not four, not `……`. No space
+before the mark.
+
+Licensed jobs (*Ngữ pháp tiếng Việt* §4; Ngữ văn 7):
+
+1. **Unfinished enumeration:** `Hà Nội, Hải Phòng, Đà Nẵng,...`
+2. **Omitted matter in a quotation:** `(...)` or `[...]` to show the citer cut
+   words. Prefer `[...]` when the omission is an editorial interpolation.
+3. **Quoted hesitation or a cut-off utterance** that belongs to the source, not
+   to the article's narrator.
+
+Do not use `…` as a dramatic pause, a softer period, a fake em dash, or a
+trailing-off blog cadence (`Và đó là lý do…`). Do not start an original sentence
+with `…`. If the thought is complete, use dấu chấm.
+
+Avoid:
+
+> Golden path phải là đường lát sẵn…
+> Bạn đã sẵn sàng chưa???
+
+Prefer:
+
+> Golden path phải là đường lát sẵn, không phải cái lồng.
+> Team đã pin đúng repo chưa?
+
 ## Density and voice
 
 - Zero em dashes in original Vietnamese prose is the default.
@@ -222,11 +308,18 @@ English loanwords.
 - Unordered lists use `- ` only. Capitalize the first letter of every item
   (`- Xin chào`, not `- xin chào`). Items in one list share grammar and
   end-marks. A bold label in a list takes dấu hai chấm, not `—`.
+- Dấu chấm phẩy is for parallel clauses or complex comma-bearing items, not a
+  period substitute and not this site's default list end-mark.
+- Dấu hỏi marks a real question. Dấu cảm is rare. Dấu lửng is three dots for
+  unfinished enumeration or omitted quoted matter, not a trailing-off pause.
 
 ## Source basis checked 2026-08-12
 
 - *Ngữ pháp tiếng Việt*, Trung tâm KHXH&NV Quốc gia, Nxb Khoa học Xã hội, 2002,
-  dấu hai chấm / dấu ngang / dấu ngoặc đơn / dấu ngoặc kép:
+  dấu chấm / hỏi / cảm / lửng / phẩy / chấm phẩy / hai chấm / ngang / ngoặc đơn /
+  ngoặc kép:
+  https://ngonngu.net/cv_daucau_khxh_02/91
+  https://ngonngu.net/cv_daucau_khxh_03/92
   https://ngonngu.net/cv_daucau_khxh_04/93
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) and Đại từ điển tiếng Việt (Nguyễn Như Ý),
   as summarized in Tạp chí Giáo dục TP.HCM:

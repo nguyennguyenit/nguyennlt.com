@@ -18,9 +18,8 @@ the artifact pass by silently fixing it during the first review.
 Read [references/audit-method.md](references/audit-method.md) completely before
 auditing. Reopen every time-sensitive official source used to support a finding.
 When checking Vietnamese prose, apply the punctuation checks in that file:
-prefer native marks over English-style dashes, use ngoặc kép only for
-licensed quotation jobs, and write gạch đầu dòng as Markdown `- ` with a
-capital first letter and parallel items.
+prefer native marks over English-style dashes; use ngoặc kép, gạch đầu dòng,
+chấm phẩy, hỏi, cảm, and lửng only for their licensed jobs.
 
 ## Operating rules
 
@@ -71,7 +70,8 @@ Use the report as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, unusually long paragraphs, or a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
-markers, em dashes inside list items, or list items that start lowercase.
+markers, em dashes inside list items, list items that start lowercase, stacked
+`?`/`!`, hype exclamations, or ellipsis used as a pause.
 
 When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
 

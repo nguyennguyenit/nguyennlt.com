@@ -186,6 +186,37 @@ function analyzeListPunctuation(proseBody) {
   };
 }
 
+function analyzeSentencePunctuation(proseBody) {
+  const withoutImages = proseBody.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
+  const withoutCode = withoutImages.replace(/`[^`]*`/g, " ");
+  const withoutUrls = withoutCode.replace(/https?:\/\/[^\s)]+/gi, " ");
+  const stackedQuestion = [...withoutUrls.matchAll(/\?{2,}/g)];
+  const stackedExclamation = [...withoutUrls.matchAll(/!{2,}/g)];
+  const questionExclamation = [...withoutUrls.matchAll(/\?!|!\?/g)];
+  const longEllipsis = [...withoutUrls.matchAll(/\.{4,}|…{2,}/g)];
+  const ellipsisChar = [...withoutUrls.matchAll(/…/g)];
+  const threeDots = [...withoutUrls.matchAll(/(?<!\.)\.{3}(?!\.)/g)];
+  const ellipsisExcerpts = [...withoutUrls.matchAll(/…|(?<!\.)\.{3}(?!\.)/g)]
+    .slice(0, 5)
+    .map((match) => excerptAround(withoutUrls, match.index));
+  const exclamationExcerpts = [...withoutUrls.matchAll(/!/g)]
+    .slice(0, 5)
+    .map((match) => excerptAround(withoutUrls, match.index));
+
+  return {
+    semicolonCount: (withoutUrls.match(/;/g) ?? []).length,
+    questionCount: (withoutUrls.match(/\?/g) ?? []).length,
+    exclamationCount: (withoutUrls.match(/!/g) ?? []).length,
+    ellipsisCount: ellipsisChar.length + threeDots.length,
+    stackedQuestionCount: stackedQuestion.length,
+    stackedExclamationCount: stackedExclamation.length,
+    questionExclamationCount: questionExclamation.length,
+    longEllipsisCount: longEllipsis.length,
+    ellipsisExcerpts,
+    exclamationExcerpts,
+  };
+}
+
 function analyze(file) {
   const { frontmatter, body } = splitFrontmatter(file.content);
   const proseBody = removeFencedCode(body);
@@ -240,6 +271,7 @@ function analyze(file) {
   const dashPunctuation = analyzeDashPunctuation(proseBody);
   const quotePunctuation = analyzeQuotePunctuation(proseBody);
   const listPunctuation = analyzeListPunctuation(proseBody);
+  const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -284,6 +316,28 @@ function analyze(file) {
       `List item(s) start with a lowercase letter (${listPunctuation.lowercaseListItemCount})`,
     );
   }
+  if (sentencePunctuation.stackedQuestionCount > 0) {
+    warnings.push("Stacked question marks detected");
+  }
+  if (sentencePunctuation.stackedExclamationCount > 0) {
+    warnings.push("Stacked exclamation marks detected");
+  }
+  if (sentencePunctuation.questionExclamationCount > 0) {
+    warnings.push("Mixed ?! punctuation detected");
+  }
+  if (sentencePunctuation.longEllipsisCount > 0) {
+    warnings.push("Ellipsis with other than three dots detected");
+  }
+  if (sentencePunctuation.exclamationCount >= 3) {
+    warnings.push(
+      `Repeated exclamation marks detected (${sentencePunctuation.exclamationCount})`,
+    );
+  }
+  if (sentencePunctuation.ellipsisCount >= 5) {
+    warnings.push(
+      `Repeated ellipsis detected (${sentencePunctuation.ellipsisCount})`,
+    );
+  }
 
   return {
     path: file.resolved,
@@ -315,6 +369,7 @@ function analyze(file) {
     dashPunctuation,
     quotePunctuation,
     listPunctuation,
+    sentencePunctuation,
     warnings,
   };
 }
@@ -340,6 +395,12 @@ function delta(candidate, base) {
     "listItemsWithEmDashCount",
     "boldLabelEmDashCount",
     "lowercaseListItemCount",
+  ];
+  const sentenceFields = [
+    "semicolonCount",
+    "questionCount",
+    "exclamationCount",
+    "ellipsisCount",
   ];
   const result = {};
 
@@ -392,6 +453,19 @@ function delta(candidate, base) {
     };
   }
 
+  result.sentencePunctuation = {};
+  for (const field of sentenceFields) {
+    const baseValue = base.sentencePunctuation[field];
+    const candidateValue = candidate.sentencePunctuation[field];
+    const difference = candidateValue - baseValue;
+    result.sentencePunctuation[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
+    };
+  }
+
   result.headingCounts = {};
   for (const level of Object.keys(candidate.headingCounts)) {
     result.headingCounts[level] = {
@@ -425,6 +499,7 @@ function renderMarkdown(report) {
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}`,
+    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
@@ -452,6 +527,9 @@ function renderMarkdown(report) {
     );
     lines.push(
       `- List punctuation: hyphen ${formatChange(comparison.listPunctuation.hyphenMarkerCount)}; em dash in items ${formatChange(comparison.listPunctuation.listItemsWithEmDashCount)}; bold-label em dash ${formatChange(comparison.listPunctuation.boldLabelEmDashCount)}; lowercase start ${formatChange(comparison.listPunctuation.lowercaseListItemCount)}`,
+    );
+    lines.push(
+      `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}`,
     );
   }
 
@@ -495,6 +573,20 @@ function renderMarkdown(report) {
   if (candidate.listPunctuation.lowercaseListItemExcerpts.length > 0) {
     lines.push("", "## List items starting lowercase", "");
     for (const excerpt of candidate.listPunctuation.lowercaseListItemExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.sentencePunctuation.exclamationCount > 0) {
+    lines.push("", "## Exclamation excerpts", "");
+    for (const excerpt of candidate.sentencePunctuation.exclamationExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.sentencePunctuation.ellipsisCount > 0) {
+    lines.push("", "## Ellipsis excerpts", "");
+    for (const excerpt of candidate.sentencePunctuation.ellipsisExcerpts) {
       lines.push(`- ${excerpt}`);
     }
   }

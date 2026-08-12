@@ -127,6 +127,17 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   mixing those types; administrative `;` on every item unless quoting an official
   document; a one-item list; a list that replaces an explanation. Numbered `1. `
   is for order or steps only.
+- Use dấu chấm phẩy between parallel independent clauses or complex
+  comma-bearing items. Do not capitalize after `;` unless the next word is a
+  proper name. Do not treat `;` as a period or as this site's default list
+  end-mark.
+- Use dấu hỏi only on a genuine question, including a real FAQ heading. Flag
+  stacked `??`, mixed `?!`, and a run of rhetorical `Bạn đã bao giờ…?` hooks.
+- Keep dấu cảm rare in original prose. Flag hype `!` in title, meta, headings, or
+  body, and stacked `!!`. A quoted exclamation is not a finding.
+- Use dấu lửng as exactly three dots for unfinished enumeration or omitted
+  quoted matter. Flag `..`, `......`, a sentence that trails off with `…` instead
+  of a period, and `…` used as a dramatic pause.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -292,7 +303,8 @@ Do not score the four dimensions or require all of them equally.
 Compare before and after:
 
 - word count, paragraph length, headings, hierarchy, tables, lists, images,
-  links, dash-punctuation counts, and quote-punctuation counts;
+  links, dash-punctuation counts, quote-punctuation counts, list-punctuation
+  counts, and sentence-punctuation counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
@@ -347,7 +359,10 @@ Use `None` when the final three sections have no unresolved item.
 - Aggarwal et al., GEO, KDD 2024:
   https://doi.org/10.1145/3637528.3671900
 - *Ngữ pháp tiếng Việt*, Trung tâm KHXH&NV Quốc gia, Nxb Khoa học Xã hội, 2002,
-  dấu hai chấm / dấu ngang / dấu ngoặc đơn / dấu ngoặc kép:
+  dấu chấm / hỏi / cảm / lửng / phẩy / chấm phẩy / hai chấm / ngang / ngoặc đơn /
+  ngoặc kép:
+  https://ngonngu.net/cv_daucau_khxh_02/91
+  https://ngonngu.net/cv_daucau_khxh_03/92
   https://ngonngu.net/cv_daucau_khxh_04/93
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) distinction of dấu gạch ngang vs dấu
   gạch nối, as summarized in Tạp chí Giáo dục TP.HCM:
