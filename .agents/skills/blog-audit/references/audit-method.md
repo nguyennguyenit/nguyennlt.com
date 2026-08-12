@@ -89,8 +89,22 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 - Lead with the answer or practical payoff when the intent supports it.
 - Keep one main idea per paragraph and explain necessary transitions.
-- Define specialist terms on first use and keep Vietnamese/English terminology
-  consistent.
+- Define specialist terms on first use. Keep one working term per concept.
+  Keep English when a Vietnamese equivalent is generic or misleading (`model`,
+  not `mô hình` in AI/ML). If the audience may not know the English working
+  term, gloss once in dấu ngoặc đơn (`domain knowledge (kiến thức chuyên môn)`),
+  then repeat only that working term. Use Vietnamese as the working term when a
+  clear equivalent exists and is not misleading. Follow the blog-write
+  `vietnamese-terminology.md` decision questions.
+- Treat these as findings: translating a keep-English term throughout; putting a
+  false friend in parentheses (`model (mô hình)`); mixing forms in one article
+  (`model` then `mô hình`); repeating the same gloss after first use; wrapping a
+  first-use term in ngoặc kép; stuffing both forms into the title. Missing a
+  first-use gloss for a beginner audience is usually `MINOR`. A repeated
+  false-friend translation or mixed labels that would confuse the concept is
+  `MAJOR`. Keeping `model`, `API`, or `SEO` untranslated is not a finding. Use
+  analyzer false-friend and repeated-gloss counts as evidence, not as a verdict.
+  One first-use gloss is not a finding.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
 - Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in
@@ -310,7 +324,7 @@ Compare before and after:
 
 - word count, paragraph length, headings, hierarchy, tables, lists, images,
   links, dash-punctuation counts, quote-punctuation counts, list-punctuation
-  counts, and sentence-punctuation counts;
+  counts, sentence-punctuation counts, and terminology-gloss counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
