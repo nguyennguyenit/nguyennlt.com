@@ -28,7 +28,9 @@ Vietnamese school and grammar references commonly inventory these marks:
 | `…` | dấu lửng | Unfinished enumeration or omitted quoted matter. Exactly three dots. |
 | `[]` | dấu móc vuông | Editorial interpolation in a quotation, not a casual aside. |
 
-Do not invent a twelfth mark by importing the English em dash.
+Do not invent a twelfth mark by importing the English em dash. Dấu gạch chéo
+(`/`) and dấu chấm tròn (`•`) are **not** in that school inventory; use them only
+as the extra-mark rules below allow.
 
 ## Decision rule when a dash feels tempting
 
@@ -82,7 +84,7 @@ visible bullet is a Markdown unordered list. Write it as hyphen plus one space:
 - Mục song song
 ```
 
-Do not start a list item with `–`, `—`, `*`, or `+`. Do not omit the space
+Do not start a list item with `–`, `—`, `*`, `+`, or `•`. Do not omit the space
 (`-Mục`). Keep one marker style in the whole article: `- ` for unordered lists,
 `1. ` for genuine sequences. A heading may introduce a list; a lead-in sentence
 takes dấu hai chấm when the list enumerates or explains that sentence.
@@ -93,8 +95,8 @@ right. The same rule applies to numbered items: `1. Xin chào`.
 
 Pick **one** item type per list and keep every item parallel:
 
-1. **Cụm từ / vế cùng chức năng** (default). Capitalize the first letter. Do not
-   end items with `.` or `;`.
+1. **Cụm từ hoặc vế cùng chức năng** (default). Capitalize the first letter. Do
+   not end items with `.` or `;`.
 2. **Câu hoàn chỉnh.** Capitalize the first letter. End every item with dấu chấm.
 
 Do not mix fragments and sentences in one list. Do not copy administrative
@@ -113,6 +115,7 @@ Avoid:
 - xin chào
 - **Runtime** — pipeline chung, hàng đợi theo session
 * CORS để trống
+• Gateway token để trống sẽ cấp quyền admin.
 – Gateway token để trống sẽ cấp quyền admin.
 ```
 
@@ -295,6 +298,67 @@ Prefer:
 > Golden path phải là đường lát sẵn, không phải cái lồng.
 > Team đã pin đúng repo chưa?
 
+## Dấu gạch chéo (`/`)
+
+Dấu gạch chéo, also called dấu gạch xiên, is **not** one of the 11 school
+punctuation marks. It is a compact separator. No space before or after when it
+is licensed.
+
+Licensed jobs:
+
+1. **Compact dates** in articles and references (Quyết định 1989/QĐ-BGDĐT Điều
+   10): `ngày 20/11/2017`. Pick **one** date style per article: either
+   `20/11/2017` or `20-11-2017`. If the same sentence already uses a dash for a
+   range, use the slash inside each date: `15/10/2017 – 20/11/2017`.
+2. **URLs, paths, MIME types, and code** (`https://…/slug`, `text/html`). Do not
+   rewrite those.
+3. **Established initialisms and units** written that way in the source:
+   `CI/CD`, `km/h`.
+
+Do not use `/` to mean "hoặc" or "và" in running Vietnamese. Write the word.
+Do not stack topics as `SEO/AEO/GEO`. Do not space a slash as `SEO / GEO`.
+Rewrite `và/hoặc` as `hoặc`, or as `và, nếu cần, cả hai`. Do not use `\` in
+prose.
+
+Avoid:
+
+> Kiểm tra SEO / AEO / GEO và/hoặc schema.
+
+Prefer:
+
+> Kiểm tra SEO, AEO và GEO, hoặc schema nếu trang cần.
+
+Keep:
+
+> Snapshot ngày 11/08/2026; giấy phép CC BY-NC 4.0; pipeline CI/CD.
+
+## Dấu chấm tròn (`•`)
+
+`•` is a decorative bullet, not a Vietnamese punctuation mark. School grammar
+lists items with dấu gạch ngang at the start of the line. On this site that job
+belongs to Markdown `- `, which the template already renders as a list marker.
+
+Do not type `•`, `●`, `◦`, or `▪` in article Markdown. Do not paste a bullet
+list copied from Google Docs or Notion. Do not use `•` as an inline separator
+(`Runtime • State • Policy`); use a comma, a list, or a table.
+
+Avoid:
+
+```markdown
+• Mục một
+• Mục hai
+Runtime • State • Policy
+```
+
+Prefer:
+
+```markdown
+- Mục một
+- Mục hai
+```
+
+> Runtime, state và policy.
+
 ## Density and voice
 
 - Zero em dashes in original Vietnamese prose is the default.
@@ -305,9 +369,11 @@ Prefer:
   rhythm. Change the sentence.
 - Quoted verbatim claims should be scarce and sourced. Repeated short quoted
   labels (`"platform"`, `"open source"`, `"tốt nhất"`) are a voice defect.
-- Unordered lists use `- ` only. Capitalize the first letter of every item
-  (`- Xin chào`, not `- xin chào`). Items in one list share grammar and
+- Unordered lists use `- ` only, never `•`. Capitalize the first letter of every
+  item (`- Xin chào`, not `- xin chào`). Items in one list share grammar and
   end-marks. A bold label in a list takes dấu hai chấm, not `—`.
+- Dấu gạch chéo `/` is for compact dates, URLs, paths, and set initialisms such
+  as `CI/CD`. Do not use it as "hoặc" or as a spaced topic stack.
 - Dấu chấm phẩy is for parallel clauses or complex comma-bearing items, not a
   period substitute and not this site's default list end-mark.
 - Dấu hỏi marks a real question. Dấu cảm is rare. Dấu lửng is three dots for
@@ -324,7 +390,8 @@ Prefer:
 - Từ điển tiếng Việt (Viện Ngôn ngữ học) and Đại từ điển tiếng Việt (Nguyễn Như Ý),
   as summarized in Tạp chí Giáo dục TP.HCM:
   https://giaoduc.edu.vn/phan-biet-dau-gach-ngang-va-gach-noi/
-- Quyết định 1989/QĐ-BGDĐT (2018), compact dates and transcription hyphens.
+- Quyết định 1989/QĐ-BGDĐT (2018), compact dates with dấu gạch nối or dấu gạch
+  xiên (`20-11-2017` or `20/11/2017`), one style per article.
 - Chương trình Ngữ văn, Thông tư 32/2018/TT-BGDĐT: dấu gạch ngang is taught as
   dialogue, aside, list, linked names, and number ranges; dấu ngoặc kép as
   direct quotation, special/ironic wording, and work titles.

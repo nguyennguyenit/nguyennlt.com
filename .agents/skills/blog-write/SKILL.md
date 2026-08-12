@@ -98,9 +98,11 @@ Instruct Opus 5 to punctuate for Vietnamese, not English-blog rhythm. Forbid the
 
 Instruct Opus 5 to use dấu ngoặc kép only as a pair, for verbatim speech or sourced wording (usually after dấu hai chấm), a work title, or a rare distanced term. Do not quote product names, keywords, first-use specialist terms, or ordinary analysis. Define those in prose, a parenthetical gloss, one italic mention, or backticks for identifiers. Keep one quote style per article. Nested quotes use dấu nháy đơn inside ngoặc kép.
 
-Instruct Opus 5 to write unordered lists as Markdown `- ` plus one space, never `–`, `—`, `*`, or `+`. Capitalize the first letter of every item: `- Xin chào` is correct, `- xin chào` is not. Keep items in one list parallel: either fragments with no end-mark, or complete sentences that end with dấu chấm. Do not mix those types, and do not use the administrative `;` / `.` list pattern. A bold label in a list takes dấu hai chấm, not an em dash. Number steps with `1. ` only when order matters.
+Instruct Opus 5 to write unordered lists as Markdown `- ` plus one space, never `–`, `—`, `*`, `+`, or `•`. Capitalize the first letter of every item: `- Xin chào` is correct, `- xin chào` is not. Keep items in one list parallel: either fragments with no end-mark, or complete sentences that end with dấu chấm. Do not mix those types, and do not use the administrative `;` / `.` list pattern. A bold label in a list takes dấu hai chấm, not an em dash. Number steps with `1. ` only when order matters.
 
 Instruct Opus 5 to use dấu chấm phẩy between parallel independent clauses or complex items that already contain commas, with no capital after `;` unless the next word is a proper name. Use dấu hỏi only on genuine questions. Keep dấu cảm rare; no hype `!` in title, meta, or body. Use dấu lửng as exactly three dots for unfinished enumeration or omitted quoted matter, not as a trailing-off pause. Do not stack `??`, `!!`, `?!`, or `......`.
+
+Instruct Opus 5 to use dấu gạch chéo `/` only in compact dates, URLs, paths, MIME types, code, or set initialisms such as `CI/CD`. Do not use `/` for "hoặc", do not write `và/hoặc`, and do not space a slash as `SEO / GEO`. Never paste `•` as a list marker or inline separator.
 
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
 

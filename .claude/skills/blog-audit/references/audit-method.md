@@ -121,12 +121,16 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   generated is `MAJOR`. A few attributed verbatim strings are not findings.
 - Write gạch đầu dòng as Markdown `- ` plus one space. Capitalize the first
   letter of every item: `- Xin chào` is correct, `- xin chào` is a finding.
-  Flag `–` / `—` / `*` / `+` as list markers, mixed markers in one article, and
-  `- **Nhãn** — giải thích`. Licensed: parallel fragments with no end-mark, or
+  Flag `–` / `—` / `*` / `+` / `•` as list markers, mixed markers in one article,
+  and `- **Nhãn** — giải thích`. Licensed: parallel fragments with no end-mark, or
   complete sentences that end with `.`; both start with a capital. Unlicensed:
   mixing those types; administrative `;` on every item unless quoting an official
-  document; a one-item list; a list that replaces an explanation. Numbered `1. `
-  is for order or steps only.
+  document; a one-item list; a list that replaces an explanation; a pasted `•`
+  list. Numbered `1. ` is for order or steps only.
+- Use dấu gạch chéo `/` in compact dates (`20/11/2017`), URLs, paths, MIME types,
+  code, and set initialisms such as `CI/CD`. Flag spaced slashes (`SEO / GEO`),
+  `và/hoặc`, and `/` used as "hoặc" in running prose. Keep one date style per
+  article.
 - Use dấu chấm phẩy between parallel independent clauses or complex
   comma-bearing items. Do not capitalize after `;` unless the next word is a
   proper name. Do not treat `;` as a period or as this site's default list

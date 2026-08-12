@@ -145,6 +145,7 @@ function analyzeListPunctuation(proseBody) {
   const plus = [...proseBody.matchAll(/^\s*\+ /gm)];
   const enDashMarker = [...proseBody.matchAll(/^\s*– /gm)];
   const emDashMarker = [...proseBody.matchAll(/^\s*— /gm)];
+  const bulletMarker = [...proseBody.matchAll(/^\s*[•●◦▪]\s+/gm)];
   const numbered = [...proseBody.matchAll(/^\s*\d+\. /gm)];
   const unorderedMarkerTypes = [
     hyphen.length > 0,
@@ -152,6 +153,7 @@ function analyzeListPunctuation(proseBody) {
     plus.length > 0,
     enDashMarker.length > 0,
     emDashMarker.length > 0,
+    bulletMarker.length > 0,
   ].filter(Boolean).length;
   const listItemLines = [
     ...proseBody.matchAll(/^\s*(?:[-*+] |[–—] |\d+\. )(.*)$/gm),
@@ -171,9 +173,11 @@ function analyzeListPunctuation(proseBody) {
     plusMarkerCount: plus.length,
     enDashMarkerCount: enDashMarker.length,
     emDashMarkerCount: emDashMarker.length,
+    bulletMarkerCount: bulletMarker.length,
+    bulletCharCount: (proseBody.match(/[•●◦▪]/g) ?? []).length,
     numberedCount: numbered.length,
     mixedUnorderedMarkers: unorderedMarkerTypes > 1,
-    typographicListMarkers: enDashMarker.length + emDashMarker.length,
+    typographicListMarkers: enDashMarker.length + emDashMarker.length + bulletMarker.length,
     listItemsWithEmDashCount: itemsWithEmDash.length,
     boldLabelEmDashCount: boldLabelEmDash.length,
     lowercaseListItemCount: lowercaseItems.length,
@@ -214,6 +218,8 @@ function analyzeSentencePunctuation(proseBody) {
     longEllipsisCount: longEllipsis.length,
     ellipsisExcerpts,
     exclamationExcerpts,
+    spacedSlashCount: (withoutUrls.match(/ \//g) ?? []).length,
+    vaHoacCount: (withoutUrls.match(/và\/hoặc/gi) ?? []).length,
   };
 }
 
@@ -298,7 +304,7 @@ function analyze(file) {
     );
   }
   if (listPunctuation.typographicListMarkers > 0) {
-    warnings.push("Typographic dash used as a list marker");
+    warnings.push("Typographic dash or bullet used as a list marker");
   }
   if (listPunctuation.mixedUnorderedMarkers) {
     warnings.push("Mixed unordered list markers detected");
@@ -314,6 +320,11 @@ function analyze(file) {
   if (listPunctuation.lowercaseListItemCount > 0) {
     warnings.push(
       `List item(s) start with a lowercase letter (${listPunctuation.lowercaseListItemCount})`,
+    );
+  }
+  if (listPunctuation.bulletCharCount > 0) {
+    warnings.push(
+      `Bullet character (•) detected ${listPunctuation.bulletCharCount} time(s)`,
     );
   }
   if (sentencePunctuation.stackedQuestionCount > 0) {
@@ -337,6 +348,14 @@ function analyze(file) {
     warnings.push(
       `Repeated ellipsis detected (${sentencePunctuation.ellipsisCount})`,
     );
+  }
+  if (sentencePunctuation.spacedSlashCount > 0) {
+    warnings.push(
+      `Spaced slash detected (${sentencePunctuation.spacedSlashCount})`,
+    );
+  }
+  if (sentencePunctuation.vaHoacCount > 0) {
+    warnings.push("và/hoặc detected; prefer writing 'hoặc'");
   }
 
   return {
@@ -401,6 +420,8 @@ function delta(candidate, base) {
     "questionCount",
     "exclamationCount",
     "ellipsisCount",
+    "spacedSlashCount",
+    "vaHoacCount",
   ];
   const result = {};
 
@@ -498,8 +519,8 @@ function renderMarkdown(report) {
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
-    `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}`,
-    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}`,
+    `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
+    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, và/hoặc=${candidate.sentencePunctuation.vaHoacCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
