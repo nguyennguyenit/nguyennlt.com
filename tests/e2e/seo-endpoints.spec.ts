@@ -6,7 +6,22 @@ test('robots.txt exposes sitemap + allows AI crawlers', async ({ request }) => {
   const body = await res.text();
   expect(body).toContain('Sitemap:');
   expect(body).toMatch(/User-agent:\s*GPTBot/);
+  expect(body).toMatch(/User-agent:\s*OAI-SearchBot/);
   expect(body).toMatch(/User-agent:\s*ClaudeBot/);
+  expect(body).toMatch(/User-agent:\s*Claude-SearchBot/);
+  expect(body).toMatch(/User-agent:\s*PerplexityBot/);
+  expect(body).toMatch(/User-agent:\s*Google-Extended/);
+  expect(body).toContain('# llms.txt:');
+  expect(body).not.toContain('# BEGIN Cloudflare Managed content');
+});
+
+test('/preview is noindexed so it can stay out of search results', async ({ page }) => {
+  const response = await page.goto('/preview');
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, nofollow',
+  );
 });
 
 test('sitemap-index.xml lists urls', async ({ request }) => {

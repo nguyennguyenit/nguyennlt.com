@@ -103,6 +103,37 @@ Remove `localhost` when confident (optional; keep for dev).
 
 Both: submit `https://nguyennlt.com/sitemap-index.xml`.
 
+### 6.1 Cloudflare: do not override origin robots.txt
+
+Origin `/robots.txt` (`src/pages/robots.txt.ts`) **allows** search and training
+crawlers (`OAI-SearchBot`, `GPTBot`, `Claude-SearchBot`, `ClaudeBot`,
+`PerplexityBot`, `Google-Extended`) because the site wants citation. Cloudflare
+can still prepend managed `Disallow: /` groups and **403** those user-agents at
+the edge. Origin `Allow` cannot override a WAF block.
+
+In the Cloudflare dashboard for `nguyennlt.com`:
+
+1. **Security Settings → Bot traffic → Set your preference to block training in
+   robots.txt** → **Off**. Live `/robots.txt` must **not** contain
+   `# BEGIN Cloudflare Managed content`.
+   Docs: https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/
+2. **Security Settings → Configure AI bot policies** (legacy: **Block AI bots**)
+   → **Allow (do not block)** for Search. If origin continues to allow
+   `GPTBot` / `ClaudeBot`, also allow Training. Mixed-purpose crawlers blocked
+   for training will also miss search.
+   Docs: https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/
+
+Verify after saving (expect `HTTP/2 200` and no Cloudflare managed preamble):
+
+```bash
+curl -sI -A 'GPTBot' https://nguyennlt.com/ | head -n 1
+curl -sI -A 'OAI-SearchBot' https://nguyennlt.com/ | head -n 1
+curl -s https://nguyennlt.com/robots.txt | head -n 20
+```
+
+`production-smoke` fails if the managed preamble is present or those user-agents
+get 403.
+
 ### 7. Web Analytics
 
 CF Pages project → **Metrics → Web Analytics → Enable**. Zero-code beacon auto-injects.

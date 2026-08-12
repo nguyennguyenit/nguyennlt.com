@@ -32,14 +32,14 @@ describe('buildLlmsTxt', () => {
 
   it('lists all categories with absolute URLs', () => {
     expect(out).toContain('## Categories');
-    expect(out).toContain('(https://x.com/ai)');
-    expect(out).toContain('(https://x.com/seo)');
-    expect(out).toContain('(https://x.com/digital-marketing)');
+    expect(out).toContain('(https://x.com/ai/)');
+    expect(out).toContain('(https://x.com/seo/)');
+    expect(out).toContain('(https://x.com/digital-marketing/)');
   });
 
   it('lists each post with title, URL, description', () => {
-    expect(out).toContain('- [Bài AI](https://x.com/ai/bai-ai) — Mô tả AI');
-    expect(out).toContain('- [Bài SEO](https://x.com/seo/bai-seo) — Mô tả SEO');
+    expect(out).toContain('- [Bài AI](https://x.com/ai/bai-ai/) — Mô tả AI');
+    expect(out).toContain('- [Bài SEO](https://x.com/seo/bai-seo/) — Mô tả SEO');
   });
 
   it('sorts posts newest first', () => {
@@ -59,6 +59,11 @@ describe('buildLlmsFullTxt', () => {
   it('includes each post body or description', () => {
     expect(out).toContain('Nội dung AI');
     expect(out).toContain('Mô tả SEO');
+  });
+
+  it('emits canonical post URLs with a trailing slash', () => {
+    expect(out).toContain('URL: https://x.com/ai/bai-ai/');
+    expect(out).toContain('URL: https://x.com/seo/bai-seo/');
   });
 
   it('separates posts with dividers', () => {
