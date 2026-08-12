@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -223,6 +224,99 @@ function analyzeSentencePunctuation(proseBody) {
   };
 }
 
+const VIETNAMESE_CHAR =
+  /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ]/;
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function loadFalseFriendMatchers() {
+  const starts = [process.cwd(), path.dirname(fileURLToPath(import.meta.url))];
+  for (const start of starts) {
+    let dir = path.resolve(start);
+    while (true) {
+      const file = path.join(dir, "data/editorial-terminology.json");
+      if (fs.existsSync(file)) {
+        try {
+          const lexicon = JSON.parse(fs.readFileSync(file, "utf8"));
+          return falseFriendMatchersFromLexicon(lexicon);
+        } catch {
+          return [];
+        }
+      }
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+  }
+  return [];
+}
+
+function falseFriendMatchersFromLexicon(lexicon) {
+  const matchers = [];
+  for (const term of lexicon.terms ?? []) {
+    const englishForms = term.english?.length ? term.english : [term.workingTerm];
+    for (const english of englishForms ?? []) {
+      if (!english) continue;
+      const plural = /^[A-Za-z]+$/.test(english) ? "(?:s)?" : "";
+      for (const friend of term.falseFriends ?? []) {
+        matchers.push({
+          pattern: new RegExp(
+            `\\b${escapeRegExp(english)}${plural}\\s*\\(\\s*${escapeRegExp(friend)}`,
+            "gi",
+          ),
+          label: `${english} (${friend})`,
+        });
+      }
+    }
+  }
+  return matchers;
+}
+
+function analyzeTerminology(proseBody) {
+  const withoutUrls = proseBody.replace(/https?:\/\/[^\s)]+/g, " ");
+  const falseFriendExcerpts = [];
+
+  for (const item of loadFalseFriendMatchers()) {
+    for (const match of withoutUrls.matchAll(item.pattern)) {
+      falseFriendExcerpts.push(`${item.label}: ${excerptAround(withoutUrls, match.index)}`);
+    }
+  }
+
+  const glossPattern =
+    /\b([A-Za-z][A-Za-z0-9]+(?:[ /-]+[A-Za-z][A-Za-z0-9]+){0,4})\s*\(([^)]{2,60})\)/g;
+  const glossCounts = new Map();
+  const glossExcerpts = new Map();
+
+  for (const match of withoutUrls.matchAll(glossPattern)) {
+    const english = match[1].trim();
+    const gloss = match[2].trim();
+    if (!VIETNAMESE_CHAR.test(gloss)) continue;
+    const key = `${english.toLocaleLowerCase("en")}|${gloss.toLocaleLowerCase("vi")}`;
+    glossCounts.set(key, (glossCounts.get(key) ?? 0) + 1);
+    if (!glossExcerpts.has(key)) {
+      glossExcerpts.set(key, excerptAround(withoutUrls, match.index));
+    }
+  }
+
+  const repeatedGlosses = [...glossCounts.entries()]
+    .filter(([, count]) => count >= 2)
+    .map(([key, count]) => {
+      const [english, gloss] = key.split("|");
+      return { english, gloss, count, excerpt: glossExcerpts.get(key) };
+    });
+
+  return {
+    falseFriendGlossCount: falseFriendExcerpts.length,
+    falseFriendGlossExcerpts: falseFriendExcerpts.slice(0, 5),
+    repeatedGlossPairCount: repeatedGlosses.length,
+    repeatedGlossExcerpts: repeatedGlosses.slice(0, 5).map(
+      (item) => `${item.english} (${item.gloss}) ×${item.count}: ${item.excerpt}`,
+    ),
+  };
+}
+
 function analyze(file) {
   const { frontmatter, body } = splitFrontmatter(file.content);
   const proseBody = removeFencedCode(body);
@@ -278,6 +372,7 @@ function analyze(file) {
   const quotePunctuation = analyzeQuotePunctuation(proseBody);
   const listPunctuation = analyzeListPunctuation(proseBody);
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
+  const terminology = analyzeTerminology(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -359,6 +454,16 @@ function analyze(file) {
       `Long slash-stack of topics detected (${sentencePunctuation.slashStackCount})`,
     );
   }
+  if (terminology.falseFriendGlossCount > 0) {
+    warnings.push(
+      `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see data/editorial-terminology.json`,
+    );
+  }
+  if (terminology.repeatedGlossPairCount > 0) {
+    warnings.push(
+      `Repeated bilingual gloss after first use detected (${terminology.repeatedGlossPairCount} pair(s))`,
+    );
+  }
 
   return {
     path: file.resolved,
@@ -391,6 +496,7 @@ function analyze(file) {
     quotePunctuation,
     listPunctuation,
     sentencePunctuation,
+    terminology,
     warnings,
   };
 }
@@ -425,6 +531,7 @@ function delta(candidate, base) {
     "spacedSlashCount",
     "slashStackCount",
   ];
+  const terminologyFields = ["falseFriendGlossCount", "repeatedGlossPairCount"];
   const result = {};
 
   for (const field of numericFields) {
@@ -489,6 +596,19 @@ function delta(candidate, base) {
     };
   }
 
+  result.terminology = {};
+  for (const field of terminologyFields) {
+    const baseValue = base.terminology[field];
+    const candidateValue = candidate.terminology[field];
+    const difference = candidateValue - baseValue;
+    result.terminology[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
+    };
+  }
+
   result.headingCounts = {};
   for (const level of Object.keys(candidate.headingCounts)) {
     result.headingCounts[level] = {
@@ -523,6 +643,7 @@ function renderMarkdown(report) {
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
+    `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
@@ -553,6 +674,9 @@ function renderMarkdown(report) {
     );
     lines.push(
       `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}`,
+    );
+    lines.push(
+      `- Terminology: false-friend glosses ${formatChange(comparison.terminology.falseFriendGlossCount)}; repeated gloss pairs ${formatChange(comparison.terminology.repeatedGlossPairCount)}`,
     );
   }
 
@@ -610,6 +734,20 @@ function renderMarkdown(report) {
   if (candidate.sentencePunctuation.ellipsisCount > 0) {
     lines.push("", "## Ellipsis excerpts", "");
     for (const excerpt of candidate.sentencePunctuation.ellipsisExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.terminology.falseFriendGlossExcerpts.length > 0) {
+    lines.push("", "## False-friend glosses", "");
+    for (const excerpt of candidate.terminology.falseFriendGlossExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.terminology.repeatedGlossExcerpts.length > 0) {
+    lines.push("", "## Repeated bilingual glosses", "");
+    for (const excerpt of candidate.terminology.repeatedGlossExcerpts) {
       lines.push(`- ${excerpt}`);
     }
   }

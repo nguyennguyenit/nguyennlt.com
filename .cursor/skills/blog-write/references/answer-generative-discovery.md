@@ -80,7 +80,10 @@ optimizing extraction.
   add evidence, nuance, examples, and exceptions.
 - Use semantic headings and a logical H2/H3 hierarchy. Do not substitute bold
   text for headings or flatten a long article into many peer H2 sections.
-- Define important entities and specialist terms on first use. Preserve the
+- Define important entities and specialist terms on first use. Keep one working
+  term per concept so an extracted answer does not mix a keep-English term with
+  its false friend, or drop a first-use gloss and later invent a new translation.
+  Look up decided terms in `data/editorial-terminology.json`. Preserve the
   subject, scope, conditions, date, and version needed to keep an extracted
   answer accurate.
 - Use steps, lists, and comparison tables only when the information naturally

@@ -1,0 +1,1733 @@
+{
+  "version": 1,
+  "updated": "2026-08-12",
+  "terms": [
+    {
+      "id": "aeo",
+      "bucket": "keep-english",
+      "domains": [
+        "SEO",
+        "AI"
+      ],
+      "workingTerm": "AEO",
+      "english": [
+        "AEO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "AEO (Answer Engine Optimization)",
+      "beginnerClause": null,
+      "notes": "Answer Engine Optimization. Keep the initialism.",
+      "expansion": "Answer Engine Optimization"
+    },
+    {
+      "id": "agent-ai",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "agent",
+      "english": [
+        "agent",
+        "agents"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "đặc vụ",
+        "đại lý"
+      ],
+      "gloss": null,
+      "firstUse": "agent",
+      "beginnerClause": "tức chương trình tự gọi tool và lặp bước để hoàn thành một việc",
+      "notes": "Do not use đặc vụ or đại lý as the working term."
+    },
+    {
+      "id": "api",
+      "bucket": "keep-english",
+      "domains": [
+        "AI",
+        "SEO",
+        "DigitalMarketing"
+      ],
+      "workingTerm": "API",
+      "english": [
+        "API"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "API (Application Programming Interface)",
+      "beginnerClause": null,
+      "notes": "Do not gloss for a practitioner audience.",
+      "expansion": "Application Programming Interface"
+    },
+    {
+      "id": "backlink",
+      "bucket": "keep-english",
+      "domains": [
+        "SEO"
+      ],
+      "workingTerm": "backlink",
+      "english": [
+        "backlink",
+        "backlinks"
+      ],
+      "vietnamese": [
+        "liên kết ngược"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "backlink",
+      "beginnerClause": null,
+      "notes": "Vietnamese practitioners already say backlink. liên kết ngược is optional explanation, not the working term."
+    },
+    {
+      "id": "building-block",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "building block",
+      "english": [
+        "building block",
+        "building blocks"
+      ],
+      "vietnamese": [
+        "khối thành phần"
+      ],
+      "falseFriends": [],
+      "gloss": "khối thành phần",
+      "firstUse": "building block (khối thành phần)",
+      "beginnerClause": null,
+      "notes": "GoClaw series: a component you assemble, not the whole platform."
+    },
+    {
+      "id": "checkpoint",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "checkpoint",
+      "english": [
+        "checkpoint",
+        "checkpoints"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "checkpoint",
+      "beginnerClause": null,
+      "notes": "Durable progress marker for a long agent run."
+    },
+    {
+      "id": "ci-cd",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "CI/CD",
+      "english": [
+        "CI/CD"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "CI/CD (Continuous Integration/Continuous Delivery)",
+      "beginnerClause": null,
+      "notes": "Set initialism. Keep the slash unspaced. Expand once as Continuous Integration/Continuous Delivery; Deployment is acceptable if quoting a source.",
+      "expansion": "Continuous Integration/Continuous Delivery"
+    },
+    {
+      "id": "cognitive-load",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "cognitive load",
+      "english": [
+        "cognitive load"
+      ],
+      "vietnamese": [
+        "tải nhận thức"
+      ],
+      "falseFriends": [],
+      "gloss": "tải nhận thức",
+      "firstUse": "cognitive load (tải nhận thức)",
+      "beginnerClause": "tức lượng thứ một kỹ sư phải nhớ và tự lo",
+      "notes": "Platform Engineering term. Gloss once, then keep English."
+    },
+    {
+      "id": "control-flow",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "control flow",
+      "english": [
+        "control flow"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "control flow",
+      "beginnerClause": null,
+      "notes": "Execution branching of an agent/workflow, not airplane control."
+    },
+    {
+      "id": "control-plane",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "control plane",
+      "english": [
+        "control plane"
+      ],
+      "vietnamese": [
+        "lớp điều khiển nền tảng"
+      ],
+      "falseFriends": [],
+      "gloss": "lớp điều khiển nền tảng",
+      "firstUse": "control plane (lớp điều khiển nền tảng)",
+      "beginnerClause": null,
+      "notes": "IAM, CI/CD, secrets, policy, environments. GoClaw does not occupy this layer."
+    },
+    {
+      "id": "control-surface",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "control surface",
+      "english": [
+        "control surface"
+      ],
+      "vietnamese": [
+        "mặt điều khiển"
+      ],
+      "falseFriends": [],
+      "gloss": "mặt điều khiển",
+      "firstUse": "control surface (mặt điều khiển)",
+      "beginnerClause": null,
+      "notes": "A dashboard/API to operate agents is a control surface, not a full developer platform."
+    },
+    {
+      "id": "cors",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "CORS",
+      "english": [
+        "CORS"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "CORS (Cross-Origin Resource Sharing)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Cross-Origin Resource Sharing"
+    },
+    {
+      "id": "cost-governance",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "cost governance",
+      "english": [
+        "cost governance"
+      ],
+      "vietnamese": [
+        "quản trị chi phí"
+      ],
+      "falseFriends": [],
+      "gloss": "quản trị chi phí",
+      "firstUse": "cost governance (quản trị chi phí)",
+      "beginnerClause": null,
+      "notes": "Quota and cost tracking inside GoClaw do not replace org-level cost governance."
+    },
+    {
+      "id": "cve",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "CVE",
+      "english": [
+        "CVE"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "CVE (Common Vulnerabilities and Exposures)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism. Never invent CVE numbers.",
+      "expansion": "Common Vulnerabilities and Exposures"
+    },
+    {
+      "id": "docker",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Docker",
+      "english": [
+        "Docker"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "Docker",
+      "beginnerClause": null,
+      "notes": "Product name."
+    },
+    {
+      "id": "domain-knowledge",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "domain knowledge",
+      "english": [
+        "domain knowledge"
+      ],
+      "vietnamese": [
+        "kiến thức chuyên môn"
+      ],
+      "falseFriends": [],
+      "gloss": "kiến thức chuyên môn",
+      "firstUse": "domain knowledge (kiến thức chuyên môn)",
+      "beginnerClause": null,
+      "notes": "Vietnamese is broader than the RAG/agent sense. Keep English; gloss once."
+    },
+    {
+      "id": "eval-llm",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "eval",
+      "english": [
+        "eval",
+        "evals",
+        "evaluation"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "eval",
+      "beginnerClause": "tức đo chất lượng agent theo phiên bản và tập tình huống",
+      "notes": "Keep eval/evals as the working term. Đánh giá is too generic to replace it."
+    },
+    {
+      "id": "execution-plane",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "execution plane",
+      "english": [
+        "execution plane"
+      ],
+      "vietnamese": [
+        "lớp thực thi"
+      ],
+      "falseFriends": [],
+      "gloss": "lớp thực thi",
+      "firstUse": "execution plane (lớp thực thi)",
+      "beginnerClause": null,
+      "notes": "Where GoClaw sits: gateway, pipeline, tools, state, traces."
+    },
+    {
+      "id": "fail-closed",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "fail-closed",
+      "english": [
+        "fail-closed",
+        "fail closed"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": "hỏng thì chặn, không mở",
+      "firstUse": "fail-closed (hỏng thì chặn, không mở)",
+      "beginnerClause": null,
+      "notes": "Do not translate as thất bại đã đóng."
+    },
+    {
+      "id": "gateway",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "gateway",
+      "english": [
+        "gateway"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "cổng"
+      ],
+      "gloss": null,
+      "firstUse": "gateway",
+      "beginnerClause": null,
+      "notes": "Cổng is too generic. Keep gateway for the request entry service."
+    },
+    {
+      "id": "geo",
+      "bucket": "keep-english",
+      "domains": [
+        "SEO",
+        "AI"
+      ],
+      "workingTerm": "GEO",
+      "english": [
+        "GEO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "GEO (Generative Engine Optimization)",
+      "beginnerClause": null,
+      "notes": "Generative Engine Optimization. Keep the initialism.",
+      "expansion": "Generative Engine Optimization"
+    },
+    {
+      "id": "go-lang",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Go",
+      "english": [
+        "Go"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "Go",
+      "beginnerClause": null,
+      "notes": "The programming language. Never translate."
+    },
+    {
+      "id": "goclaw",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "GoClaw",
+      "english": [
+        "GoClaw"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "GoClaw",
+      "beginnerClause": null,
+      "notes": "Product name. Never translate or quote for emphasis."
+    },
+    {
+      "id": "guardrail",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "guardrail",
+      "english": [
+        "guardrail",
+        "guardrails"
+      ],
+      "vietnamese": [
+        "hàng rào an toàn"
+      ],
+      "falseFriends": [],
+      "gloss": "hàng rào an toàn",
+      "firstUse": "guardrail (hàng rào an toàn)",
+      "beginnerClause": null,
+      "notes": "Must be able to block behavior. A prompt reminder is not a guardrail."
+    },
+    {
+      "id": "harness",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "harness",
+      "english": [
+        "harness"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "khai thác",
+        "bộ dây"
+      ],
+      "gloss": "lớp điều khiển hành vi agent",
+      "firstUse": "harness (lớp điều khiển hành vi agent)",
+      "beginnerClause": null,
+      "notes": "Prompt vs harness vs runtime split. Do not use khai thác or bộ dây."
+    },
+    {
+      "id": "hook",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "hook",
+      "english": [
+        "hook",
+        "hooks"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "hook",
+      "beginnerClause": null,
+      "notes": "Extension point in the agent run, not a fishing hook."
+    },
+    {
+      "id": "http",
+      "bucket": "keep-english",
+      "domains": [
+        "AI",
+        "SEO"
+      ],
+      "workingTerm": "HTTP",
+      "english": [
+        "HTTP"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "HTTP (Hypertext Transfer Protocol)",
+      "beginnerClause": null,
+      "notes": null,
+      "expansion": "Hypertext Transfer Protocol"
+    },
+    {
+      "id": "human-in-the-loop",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "human-in-the-loop",
+      "english": [
+        "human-in-the-loop",
+        "human in the loop"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": "có người duyệt trong vòng lặp",
+      "firstUse": "human-in-the-loop (có người duyệt trong vòng lặp)",
+      "beginnerClause": null,
+      "notes": "Keep the hyphenated English working term."
+    },
+    {
+      "id": "iam",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "IAM",
+      "english": [
+        "IAM"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "IAM (Identity and Access Management)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Identity and Access Management"
+    },
+    {
+      "id": "idempotency",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "idempotency",
+      "english": [
+        "idempotency",
+        "idempotent"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": "chạy lại không tạo thêm một hành động",
+      "firstUse": "idempotency (chạy lại không tạo thêm một hành động)",
+      "beginnerClause": null,
+      "notes": "No stable short Vietnamese working term."
+    },
+    {
+      "id": "idp",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "IDP",
+      "english": [
+        "IDP",
+        "Internal Developer Platform"
+      ],
+      "vietnamese": [
+        "nền tảng cho developer nội bộ"
+      ],
+      "falseFriends": [],
+      "gloss": "nền tảng cho developer nội bộ",
+      "firstUse": "IDP (Internal Developer Platform)",
+      "beginnerClause": null,
+      "notes": "CNCF sense: a composed platform, not one purchased product. Distinct from identity-provider IDP; in this series it means Internal Developer Platform.",
+      "expansion": "Internal Developer Platform"
+    },
+    {
+      "id": "keyword",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "SEO",
+        "DigitalMarketing"
+      ],
+      "workingTerm": "từ khóa",
+      "english": [
+        "keyword",
+        "keywords"
+      ],
+      "vietnamese": [
+        "từ khóa"
+      ],
+      "falseFriends": [],
+      "gloss": "keyword",
+      "firstUse": "từ khóa (keyword)",
+      "beginnerClause": null,
+      "notes": "Common Vietnamese SEO term. Optional English once."
+    },
+    {
+      "id": "kubernetes",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Kubernetes",
+      "english": [
+        "Kubernetes",
+        "K8s"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "Kubernetes",
+      "beginnerClause": null,
+      "notes": "Product/system name. Prefer Kubernetes over K8s in running prose."
+    },
+    {
+      "id": "latency",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "latency",
+      "english": [
+        "latency"
+      ],
+      "vietnamese": [
+        "độ trễ"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "latency",
+      "beginnerClause": null,
+      "notes": "Practitioners already say latency. độ trễ is optional explanation, not the working term."
+    },
+    {
+      "id": "llm",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "LLM",
+      "english": [
+        "LLM"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "mô hình ngôn ngữ lớn"
+      ],
+      "gloss": null,
+      "firstUse": "LLM (Large Language Model)",
+      "beginnerClause": "tức model ngôn ngữ lớn",
+      "notes": "Keep the initialism. Expand Large Language Model once. Do not replace it with mô hình ngôn ngữ lớn as the working term.",
+      "expansion": "Large Language Model"
+    },
+    {
+      "id": "mcp",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "MCP",
+      "english": [
+        "MCP"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "MCP (Model Context Protocol)",
+      "beginnerClause": null,
+      "notes": "Protocol name. Expand the English full form once, then keep MCP.",
+      "expansion": "Model Context Protocol"
+    },
+    {
+      "id": "model-ml",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "model",
+      "english": [
+        "model",
+        "models"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "mô hình"
+      ],
+      "gloss": null,
+      "firstUse": "model",
+      "beginnerClause": "tức hệ thống đã được huấn luyện để sinh văn bản hoặc quyết định",
+      "notes": "In AI/ML, mô hình is generic or misleading. Do not write model (mô hình)."
+    },
+    {
+      "id": "multi-tenancy",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "multi-tenancy",
+      "english": [
+        "multi-tenancy",
+        "multi-tenant"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "đa thuê bao"
+      ],
+      "gloss": "cô lập dữ liệu theo tenant",
+      "firstUse": "multi-tenancy (cô lập dữ liệu theo tenant)",
+      "beginnerClause": null,
+      "notes": "Đa thuê bao is a telecom calque. Keep English; gloss the isolation job."
+    },
+    {
+      "id": "observability",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "observability",
+      "english": [
+        "observability"
+      ],
+      "vietnamese": [
+        "khả năng quan sát hệ thống"
+      ],
+      "falseFriends": [],
+      "gloss": "khả năng quan sát hệ thống",
+      "firstUse": "observability (khả năng quan sát hệ thống)",
+      "beginnerClause": null,
+      "notes": "Having traces is not the same as having an observability operating model."
+    },
+    {
+      "id": "openclaw",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "OpenClaw",
+      "english": [
+        "OpenClaw"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "OpenClaw",
+      "beginnerClause": null,
+      "notes": "Different product from GoClaw. Never translate or conflate."
+    },
+    {
+      "id": "opentelemetry",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "OpenTelemetry",
+      "english": [
+        "OpenTelemetry",
+        "OTel",
+        "otel"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "OpenTelemetry",
+      "beginnerClause": null,
+      "notes": "Prefer OpenTelemetry in prose. otel is the build tag/code form."
+    },
+    {
+      "id": "opinionated",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "opinionated",
+      "english": [
+        "opinionated"
+      ],
+      "vietnamese": [
+        "có chủ kiến thiết kế"
+      ],
+      "falseFriends": [
+        "bướng bỉnh"
+      ],
+      "gloss": "có chủ kiến thiết kế",
+      "firstUse": "opinionated (có chủ kiến thiết kế)",
+      "beginnerClause": null,
+      "notes": "Do not use bướng bỉnh."
+    },
+    {
+      "id": "orchestration",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "orchestration",
+      "english": [
+        "orchestration"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "dàn nhạc"
+      ],
+      "gloss": null,
+      "firstUse": "orchestration",
+      "beginnerClause": "tức lớp điều khiển bước, tool, retry và điểm dừng",
+      "notes": "Keep English. Not limited to multi-agent."
+    },
+    {
+      "id": "otlp",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "OTLP",
+      "english": [
+        "OTLP"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "OTLP (OpenTelemetry Protocol)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "OpenTelemetry Protocol"
+    },
+    {
+      "id": "paas",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "PaaS",
+      "english": [
+        "PaaS"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "PaaS (Platform as a Service)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism. Distinct from IDP.",
+      "expansion": "Platform as a Service"
+    },
+    {
+      "id": "paved-road",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "paved road",
+      "english": [
+        "paved road",
+        "golden path"
+      ],
+      "vietnamese": [
+        "con đường lát sẵn"
+      ],
+      "falseFriends": [],
+      "gloss": "con đường lát sẵn, còn gọi là golden path",
+      "firstUse": "paved road (con đường lát sẵn, còn gọi là golden path)",
+      "beginnerClause": null,
+      "notes": "Treat golden path as the same concept. After first use, prefer paved road unless quoting CNCF."
+    },
+    {
+      "id": "pgvector",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "pgvector",
+      "english": [
+        "pgvector"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "pgvector",
+      "beginnerClause": null,
+      "notes": "Extension/product name."
+    },
+    {
+      "id": "pipeline",
+      "bucket": "keep-english",
+      "domains": [
+        "AI",
+        "SEO"
+      ],
+      "workingTerm": "pipeline",
+      "english": [
+        "pipeline"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "pipeline",
+      "beginnerClause": null,
+      "notes": null
+    },
+    {
+      "id": "platform-as-a-product",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "platform-as-a-product",
+      "english": [
+        "platform-as-a-product",
+        "platform as a product"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": "đối xử platform như một sản phẩm cho developer nội bộ",
+      "firstUse": "platform-as-a-product (đối xử platform như một sản phẩm cho developer nội bộ)",
+      "beginnerClause": null,
+      "notes": "Platform Engineering slogan. Keep the English label."
+    },
+    {
+      "id": "platform-engineering",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Platform Engineering",
+      "english": [
+        "Platform Engineering"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "Platform Engineering",
+      "beginnerClause": null,
+      "notes": "Discipline name. Keep English capitalization as a proper label."
+    },
+    {
+      "id": "policy",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "policy",
+      "english": [
+        "policy",
+        "policies"
+      ],
+      "vietnamese": [
+        "chính sách"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "policy",
+      "beginnerClause": null,
+      "notes": "In platform/agent articles keep policy for org/runtime rules. chính sách is fine for business refund policy."
+    },
+    {
+      "id": "postgresql",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "PostgreSQL",
+      "english": [
+        "PostgreSQL",
+        "Postgres"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "PostgreSQL",
+      "beginnerClause": null,
+      "notes": "Official product name. Prefer PostgreSQL over Postgres in running prose."
+    },
+    {
+      "id": "production",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "production",
+      "english": [
+        "production"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "sản xuất"
+      ],
+      "gloss": null,
+      "firstUse": "production",
+      "beginnerClause": null,
+      "notes": "Sản xuất is the factory sense. Keep production for the live environment."
+    },
+    {
+      "id": "prompt",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "prompt",
+      "english": [
+        "prompt",
+        "prompts"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "lời nhắc"
+      ],
+      "gloss": null,
+      "firstUse": "prompt",
+      "beginnerClause": null,
+      "notes": "Do not use lời nhắc as the working term."
+    },
+    {
+      "id": "prompt-injection",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "prompt injection",
+      "english": [
+        "prompt injection"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "prompt injection",
+      "beginnerClause": null,
+      "notes": "Keep the English attack name."
+    },
+    {
+      "id": "provider",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "provider",
+      "english": [
+        "provider",
+        "providers"
+      ],
+      "vietnamese": [
+        "nhà cung cấp"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "provider",
+      "beginnerClause": null,
+      "notes": "LLM/tool provider. nhà cung cấp is fine in general prose; keep provider next to LLM."
+    },
+    {
+      "id": "quality-gate",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "quality gate",
+      "english": [
+        "quality gate",
+        "quality gates"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "quality gate",
+      "beginnerClause": null,
+      "notes": "A check that can block a run or release."
+    },
+    {
+      "id": "queue",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "hàng đợi",
+      "english": [
+        "queue",
+        "queues"
+      ],
+      "vietnamese": [
+        "hàng đợi"
+      ],
+      "falseFriends": [],
+      "gloss": "queue",
+      "firstUse": "hàng đợi (queue)",
+      "beginnerClause": null,
+      "notes": "The GoClaw series already uses hàng đợi in running prose."
+    },
+    {
+      "id": "quota",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "quota",
+      "english": [
+        "quota",
+        "quotas"
+      ],
+      "vietnamese": [
+        "hạn mức"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "quota",
+      "beginnerClause": null,
+      "notes": "Keep quota as the working term. hạn mức may explain once in a clause."
+    },
+    {
+      "id": "rag",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "RAG",
+      "english": [
+        "RAG"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "RAG (Retrieval-Augmented Generation)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Retrieval-Augmented Generation"
+    },
+    {
+      "id": "rate-limit",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "rate limit",
+      "english": [
+        "rate limit",
+        "rate-limit",
+        "rate limiting"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "rate limit",
+      "beginnerClause": null,
+      "notes": "Keep English."
+    },
+    {
+      "id": "rbac",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "RBAC",
+      "english": [
+        "RBAC"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "RBAC (Role-Based Access Control)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Role-Based Access Control"
+    },
+    {
+      "id": "registry",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "registry",
+      "english": [
+        "registry"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "đăng ký"
+      ],
+      "gloss": null,
+      "firstUse": "registry",
+      "beginnerClause": null,
+      "notes": "Catalog of agents or tools. Do not use đăng ký as the working term."
+    },
+    {
+      "id": "rollback",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "rollback",
+      "english": [
+        "rollback"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "rollback",
+      "beginnerClause": null,
+      "notes": "Keep English."
+    },
+    {
+      "id": "rpo-rto",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "RPO/RTO",
+      "english": [
+        "RPO/RTO",
+        "RPO",
+        "RTO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "RPO/RTO (Recovery Point Objective / Recovery Time Objective)",
+      "beginnerClause": null,
+      "notes": "Keep the paired initialism. Expand in a clause if the audience is new.",
+      "expansion": "Recovery Point Objective / Recovery Time Objective"
+    },
+    {
+      "id": "runtime",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "runtime",
+      "english": [
+        "runtime"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "runtime",
+      "beginnerClause": null,
+      "notes": null
+    },
+    {
+      "id": "saas",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SaaS",
+      "english": [
+        "SaaS"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SaaS (Software as a Service)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism. Also a GoClaw tenancy mode name.",
+      "expansion": "Software as a Service"
+    },
+    {
+      "id": "sandbox",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "sandbox",
+      "english": [
+        "sandbox"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "hộp cát"
+      ],
+      "gloss": null,
+      "firstUse": "sandbox",
+      "beginnerClause": null,
+      "notes": "Do not use hộp cát."
+    },
+    {
+      "id": "scheduler",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "scheduler",
+      "english": [
+        "scheduler"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "scheduler",
+      "beginnerClause": null,
+      "notes": "Keep English."
+    },
+    {
+      "id": "schema",
+      "bucket": "keep-english",
+      "domains": [
+        "SEO"
+      ],
+      "workingTerm": "schema",
+      "english": [
+        "schema"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "schema",
+      "beginnerClause": null,
+      "notes": "schema.org / structured data. Keep English."
+    },
+    {
+      "id": "sdk",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SDK",
+      "english": [
+        "SDK"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SDK (Software Development Kit)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism. GoClaw is a service, not an SDK.",
+      "expansion": "Software Development Kit"
+    },
+    {
+      "id": "search-engine",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "SEO"
+      ],
+      "workingTerm": "công cụ tìm kiếm",
+      "english": [
+        "search engine",
+        "search engines"
+      ],
+      "vietnamese": [
+        "công cụ tìm kiếm"
+      ],
+      "falseFriends": [],
+      "gloss": "search engine",
+      "firstUse": "công cụ tìm kiếm (search engine)",
+      "beginnerClause": null,
+      "notes": "Clear Vietnamese equivalent. Optional English once."
+    },
+    {
+      "id": "secrets",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "secrets",
+      "english": [
+        "secret",
+        "secrets"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "bí mật"
+      ],
+      "gloss": null,
+      "firstUse": "secrets",
+      "beginnerClause": null,
+      "notes": "Credential material. Do not use bí mật as the working term."
+    },
+    {
+      "id": "self-hosted",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tự host",
+      "english": [
+        "self-hosted",
+        "self host",
+        "self-host"
+      ],
+      "vietnamese": [
+        "tự host"
+      ],
+      "falseFriends": [],
+      "gloss": "self-hosted",
+      "firstUse": "tự host (self-hosted)",
+      "beginnerClause": null,
+      "notes": "The GoClaw series already uses tự host in running prose."
+    },
+    {
+      "id": "self-service",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "self-service",
+      "english": [
+        "self-service"
+      ],
+      "vietnamese": [
+        "tự phục vụ"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "self-service",
+      "beginnerClause": null,
+      "notes": "Platform Engineering working term. tự phục vụ may explain once in a clause."
+    },
+    {
+      "id": "seo",
+      "bucket": "keep-english",
+      "domains": [
+        "SEO",
+        "DigitalMarketing",
+        "AI"
+      ],
+      "workingTerm": "SEO",
+      "english": [
+        "SEO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SEO (Search Engine Optimization)",
+      "beginnerClause": null,
+      "notes": "Do not gloss for a practitioner audience.",
+      "expansion": "Search Engine Optimization"
+    },
+    {
+      "id": "session",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "session",
+      "english": [
+        "session",
+        "sessions"
+      ],
+      "vietnamese": [
+        "phiên"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "session",
+      "beginnerClause": null,
+      "notes": "Keep session for agent conversation/run grouping."
+    },
+    {
+      "id": "sla",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SLA",
+      "english": [
+        "SLA"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SLA (Service Level Agreement)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Service Level Agreement"
+    },
+    {
+      "id": "slo",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SLO",
+      "english": [
+        "SLO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SLO (Service Level Objective)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Service Level Objective"
+    },
+    {
+      "id": "span",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "span",
+      "english": [
+        "span",
+        "spans"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "nhịp"
+      ],
+      "gloss": null,
+      "firstUse": "span",
+      "beginnerClause": null,
+      "notes": "OpenTelemetry/trace unit. Do not use nhịp."
+    },
+    {
+      "id": "sqlite",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SQLite",
+      "english": [
+        "SQLite"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SQLite",
+      "beginnerClause": null,
+      "notes": "Product name. GoClaw Lite uses SQLite."
+    },
+    {
+      "id": "sso",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "SSO",
+      "english": [
+        "SSO"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "SSO (Single Sign-On)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism.",
+      "expansion": "Single Sign-On"
+    },
+    {
+      "id": "state-agent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "state",
+      "english": [
+        "state"
+      ],
+      "vietnamese": [
+        "trạng thái"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "state",
+      "beginnerClause": null,
+      "notes": "Architecture/capability label stays state. Running prose may say trạng thái for ordinary progress. Do not mix them as interchangeable labels for the platform capability."
+    },
+    {
+      "id": "subagent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "subagent",
+      "english": [
+        "subagent",
+        "subagents"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "đặc vụ phụ"
+      ],
+      "gloss": null,
+      "firstUse": "subagent",
+      "beginnerClause": null,
+      "notes": "Keep English. Do not calque đặc vụ phụ."
+    },
+    {
+      "id": "telemetry",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "telemetry",
+      "english": [
+        "telemetry"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "telemetry",
+      "beginnerClause": null,
+      "notes": "The emitted signals. Distinct from observability, the operating model."
+    },
+    {
+      "id": "tenant",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tenant",
+      "english": [
+        "tenant",
+        "tenants"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "người thuê"
+      ],
+      "gloss": null,
+      "firstUse": "tenant",
+      "beginnerClause": "tức ranh giới dữ liệu của một khách hàng hoặc nhóm",
+      "notes": "Do not use người thuê."
+    },
+    {
+      "id": "timeout",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "timeout",
+      "english": [
+        "timeout",
+        "timeouts"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "timeout",
+      "beginnerClause": null,
+      "notes": "Keep English."
+    },
+    {
+      "id": "token-ml",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "token",
+      "english": [
+        "token",
+        "tokens"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "mã thông báo"
+      ],
+      "gloss": null,
+      "firstUse": "token",
+      "beginnerClause": null,
+      "notes": "Do not use mã thông báo as the working term."
+    },
+    {
+      "id": "tool-agent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tool",
+      "english": [
+        "tool",
+        "tools"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "tool",
+      "beginnerClause": null,
+      "notes": "Agent tool-calling. Ordinary Vietnamese công cụ is fine for non-agent tools; do not replace tool as the working term in agent articles."
+    },
+    {
+      "id": "tracing",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tracing",
+      "english": [
+        "tracing",
+        "trace",
+        "traces"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "tracing",
+      "beginnerClause": null,
+      "notes": "Keep tracing/trace. Do not use dấu vết as the working term."
+    },
+    {
+      "id": "webhook",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "webhook",
+      "english": [
+        "webhook",
+        "webhooks"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "webhook",
+      "beginnerClause": null,
+      "notes": "Keep English."
+    },
+    {
+      "id": "workflow",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "workflow",
+      "english": [
+        "workflow",
+        "workflows"
+      ],
+      "vietnamese": [
+        "luồng công việc"
+      ],
+      "falseFriends": [],
+      "gloss": null,
+      "firstUse": "workflow",
+      "beginnerClause": null,
+      "notes": "Keep workflow in agent/platform articles. luồng công việc may explain once in a clause."
+    }
+  ]
+}

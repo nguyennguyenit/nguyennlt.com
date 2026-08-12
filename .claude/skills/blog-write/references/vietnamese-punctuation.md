@@ -21,7 +21,7 @@ Vietnamese school and grammar references commonly inventory these marks:
 | `;` | dấu chấm phẩy | Separate parallel independent clauses or complex list items that already contain commas. Do not capitalize the next word unless it is a proper name. |
 | `:` | dấu hai chấm | Signal that what follows explains, enumerates, or quotes what precedes. |
 | `–` | dấu gạch ngang | Linked names/ranges, a rare enclosed aside, or start-of-line dialogue. Article lists use Markdown `- `, not this mark. |
-| `()` | dấu ngoặc đơn | Secondary gloss, source note, expansion of an uncommon term. |
+| `()` | dấu ngoặc đơn | Secondary gloss, source note, expansion of an uncommon term. First-use English/Vietnamese glosses follow [vietnamese-terminology.md](vietnamese-terminology.md). |
 | `“ ”` / `" "` | dấu ngoặc kép | Verbatim speech or source wording, a work title, or a rare distanced term. |
 | `?` | dấu hỏi | End a genuine question. Capitalize the next sentence. |
 | `!` | dấu cảm | End an exclamation or command. Rare in this site's editorial voice. |

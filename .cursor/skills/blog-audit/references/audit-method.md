@@ -89,8 +89,23 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 - Lead with the answer or practical payoff when the intent supports it.
 - Keep one main idea per paragraph and explain necessary transitions.
-- Define specialist terms on first use and keep Vietnamese/English terminology
-  consistent.
+- Define specialist terms on first use. Keep one working term per concept.
+  Look up decided terms with `node scripts/terminology.mjs search`, `packet`,
+  or `check`. Do not grow word lists in this file. If the lexicon already has
+  the term, that bucket wins. If it does not, follow the blog-write
+  `vietnamese-terminology.md` decision questions, then add the term to
+  `data/editorial-terminology.json`.
+- Treat these as findings: translating a keep-English term throughout; putting a
+  false friend in parentheses; mixing forms in one article; repeating the same
+  gloss after first use; wrapping a first-use term in ngoặc kép; stuffing both
+  forms into the title. Missing a first-use Vietnamese gloss for a beginner
+  audience is usually `MINOR`. Missing the English expansion of a lexicon
+  abbreviation (`SaaS` without `SaaS (Software as a Service)` once) is usually
+  `MINOR`. A repeated false-friend translation or mixed labels that would
+  confuse the concept is `MAJOR`. Keeping a keep-English term untranslated is
+  not a finding. Repeating an abbreviation expansion after first use is `MINOR`.
+  Use analyzer and `terminology.mjs check` counts as evidence, not as a verdict.
+  One first-use gloss or expansion is not a finding.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
 - Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in
@@ -310,7 +325,7 @@ Compare before and after:
 
 - word count, paragraph length, headings, hierarchy, tables, lists, images,
   links, dash-punctuation counts, quote-punctuation counts, list-punctuation
-  counts, and sentence-punctuation counts;
+  counts, sentence-punctuation counts, and terminology-gloss counts;
 - sections, claims, sources, examples, and reader actions added or removed;
 - useful nuance or caveats lost;
 - unsupported claims strengthened;
