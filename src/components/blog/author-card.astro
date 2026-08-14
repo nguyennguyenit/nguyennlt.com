@@ -35,8 +35,10 @@ const a = getAuthor(author);
       )
     }
     <div class="min-w-0 flex-1">
-      <p class="font-sans text-base font-semibold text-[var(--color-ink)]">{a.name}</p>
-      <p class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{a.bio}</p>
+      <p data-author-name class="font-sans text-base font-semibold text-[var(--color-ink)]">
+        {a.fullName}
+      </p>
+      <p data-author-bio class="mt-1 text-sm leading-6 text-[var(--color-muted)]">{a.bio}</p>
       <ul class="mt-3 flex flex-wrap gap-3 font-mono text-xs">
         {
           a.social.map((s) => (

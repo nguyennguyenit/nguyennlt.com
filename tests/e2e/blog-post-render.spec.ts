@@ -130,6 +130,12 @@ test('published AI agent platform article renders its metadata and editorial ima
       url: 'https://nguyennlt.com/',
     },
   });
+
+  const authorCard = page.locator('[data-author-card]');
+  await expect(authorCard.locator('[data-author-name]')).toHaveText('Nguyễn Lê Thái Nguyên');
+  await expect(authorCard.locator('[data-author-bio]')).toHaveText(
+    'Solo-builder. 10+ năm kinh nghiệm trong lĩnh vực Digital Marketing. Đam mê nghiên cứu AI & Automation, ứng dụng AI vào ngành.',
+  );
 });
 
 test('article section headings fill the line instead of balancing early', async ({ page }) => {
