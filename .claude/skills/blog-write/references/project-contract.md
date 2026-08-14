@@ -28,9 +28,9 @@ Record only roles Nguyên has stated and that the repository can point to. Do no
 Nguyên’s stated product split, for writing only. This is not a feature matrix and not a substitute for current product docs.
 
 - **GoClaw** (`nextlevelbuilder/goclaw`) is the public project and runtime. Keep OSS claims scoped to that repo and its docs.
-- **Dewee** is the commercial edition of GoClaw for enterprise, with more features than the public project. Write `Dewee`, never `Dewey`, `dewee`, or a Vietnamese calque.
-- Do not call Dewee “GoClaw” or call public GoClaw “Dewee”. Do not list Dewee features, pricing, SLA, or modules unless Nguyên supplies them or a current primary source supports the exact claim.
-- “Nhiều tính năng hơn” is the approved qualitative contrast. Do not invent the extra feature list.
+- **Dewee** is the commercial edition of GoClaw for enterprise, with more features and better security than the public project. Write `Dewee`, never `Dewey`, `dewee`, or a Vietnamese calque.
+- Do not call Dewee “GoClaw” or call public GoClaw “Dewee”. Do not list Dewee features, pricing, SLA, modules, or security controls unless Nguyên supplies them or a current primary source supports the exact claim.
+- Approved qualitative contrasts only: “nhiều tính năng hơn” and “bảo mật tốt hơn”. Do not invent the extra feature list or a security architecture for Dewee.
 - Do not collapse Dewee into AgentBrain, Emree, or other NextLevelBuilder names, and do not invent a hierarchy among them. Nguyên named Dewee as the commercial/enterprise edition of GoClaw; that is the wording to use when the commercial edition is in scope.
 - Contributor identity applies to GoClaw. Do not extend it to “tác giả Dewee” or official Dewee spokesperson unless Nguyên states that role separately.
 - A page about public GoClaw may mention that a commercial enterprise edition named Dewee exists. It must not evaluate Dewee as if it were the GitHub repo.
