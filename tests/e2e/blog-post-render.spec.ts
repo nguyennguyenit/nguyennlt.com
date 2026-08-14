@@ -110,14 +110,21 @@ test('article section headings fill the line instead of balancing early', async 
     level: 2,
     name: 'Khi nào GoClaw là lựa chọn hợp lý?',
   });
+  const subheading = page.getByRole('heading', {
+    level: 3,
+    name: 'GoClaw có phải là Internal Developer Platform không?',
+  });
   await expect(heading).toHaveCSS('text-wrap', 'wrap');
-  expect(
-    await heading.evaluate((element) => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return range.getClientRects().length;
-    }),
-  ).toBe(1);
+  await expect(subheading).toHaveCSS('text-wrap', 'wrap');
+  for (const level of [heading, subheading]) {
+    expect(
+      await level.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+      }),
+    ).toBe(1);
+  }
 });
 
 for (const width of [375, 1280] as const) {
