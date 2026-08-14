@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { defaultShareImage } from '@/lib/seo/share-image';
+import { loadSitemapLastmods, sitemapPathname } from '@/lib/seo/sitemap-lastmod';
+
+describe('defaultShareImage', () => {
+  it('resolves the author portrait against the site origin', () => {
+    expect(defaultShareImage('https://nguyennlt.com')).toBe(
+      'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+    );
+    expect(defaultShareImage('https://nguyennlt.com/')).toBe(
+      'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+    );
+  });
+});
+
+describe('sitemapPathname', () => {
+  it('normalizes to a trailing-slash pathname', () => {
+    expect(sitemapPathname('https://nguyennlt.com/')).toBe('/');
+    expect(sitemapPathname('https://nguyennlt.com/ai')).toBe('/ai/');
+    expect(sitemapPathname('https://nguyennlt.com/ai/goclaw-la-gi/')).toBe(
+      '/ai/goclaw-la-gi/',
+    );
+  });
+});
+
+describe('loadSitemapLastmods', () => {
+  const map = loadSitemapLastmods();
+
+  it('uses modDatetime for a published post when present', () => {
+    expect(map.get('/ai/goclaw-la-gi/')?.toISOString()).toBe(
+      new Date('2026-08-12T21:55:00+07:00').toISOString(),
+    );
+  });
+
+  it('does not include draft fixtures', () => {
+    expect(map.has('/ai/sample-ai-trends-2026/')).toBe(false);
+  });
+
+  it('does not invent dates for contact or newsletter', () => {
+    expect(map.has('/contact/')).toBe(false);
+    expect(map.has('/newsletter/')).toBe(false);
+  });
+
+  it('stamps legal pages from lastUpdated', () => {
+    expect(map.get('/privacy/')?.toISOString().startsWith('2026-04-22')).toBe(true);
+  });
+
+  it('stamps the homepage from the newest published post', () => {
+    expect(map.get('/')?.toISOString()).toBe(
+      new Date('2026-08-12T21:55:00+07:00').toISOString(),
+    );
+  });
+});

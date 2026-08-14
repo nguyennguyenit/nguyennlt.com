@@ -1,4 +1,5 @@
 import type { SitemapItem } from '@astrojs/sitemap';
+import { loadSitemapLastmods, sitemapPathname } from './sitemap-lastmod';
 
 type Changefreq = NonNullable<SitemapItem['changefreq']>;
 
@@ -11,9 +12,17 @@ export function sitemapFilter(page: string): boolean {
   return true;
 }
 
-export function sitemapSerialize(item: SitemapItem): SitemapItem {
+export function sitemapSerialize(
+  item: SitemapItem,
+  lastmods?: Map<string, Date>,
+): SitemapItem {
   const url = item.url;
-  if (PILLAR_RE.test(url)) {
+  const pathname = sitemapPathname(url);
+
+  if (pathname === '/') {
+    item.priority = 1.0;
+    item.changefreq = 'weekly' as Changefreq;
+  } else if (PILLAR_RE.test(url)) {
     item.priority = 0.9;
     item.changefreq = 'weekly' as Changefreq;
   } else if (POST_RE.test(url)) {
@@ -26,5 +35,14 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem {
     item.priority = 0.6;
     item.changefreq = 'yearly' as Changefreq;
   }
+
+  const lastmod = lastmods?.get(pathname);
+  if (lastmod) item.lastmod = lastmod;
+
   return item;
+}
+
+export function createSitemapSerialize(root = process.cwd()) {
+  const lastmods = loadSitemapLastmods(root);
+  return (item: SitemapItem) => sitemapSerialize(item, lastmods);
 }

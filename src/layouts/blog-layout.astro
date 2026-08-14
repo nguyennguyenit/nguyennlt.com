@@ -62,7 +62,8 @@ const blogPostingSchema = buildBlogPostingSchema({
   image: ogImageAbs,
   datePublished: pubIso,
   dateModified: modIso,
-  authorName: authorData.name,
+  authorName: authorData.fullName,
+  authorUrl: `${site}/`,
   siteUrl: site,
 });
 

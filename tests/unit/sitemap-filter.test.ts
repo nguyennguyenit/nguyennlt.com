@@ -33,4 +33,18 @@ describe('sitemapSerialize', () => {
     expect(out.priority).toBe(0.6);
     expect(out.changefreq).toBe('yearly');
   });
+
+  it('assigns homepage weekly at priority 1.0', () => {
+    const out = sitemapSerialize({ url: 'https://x/' });
+    expect(out.priority).toBe(1.0);
+    expect(out.changefreq).toBe('weekly');
+  });
+
+  it('stamps lastmod from the lookup map and skips unknown paths', () => {
+    const lastmods = new Map<string, Date>([['/ai/my-post/', new Date('2026-08-11T00:00:00Z')]]);
+    const stamped = sitemapSerialize({ url: 'https://x/ai/my-post/' }, lastmods);
+    expect(stamped.lastmod).toEqual(new Date('2026-08-11T00:00:00Z'));
+    const skipped = sitemapSerialize({ url: 'https://x/contact/' }, lastmods);
+    expect(skipped.lastmod).toBeUndefined();
+  });
 });

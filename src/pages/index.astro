@@ -10,6 +10,7 @@ import { filterNonDraft, selectFeaturedPost, sortByDateDesc } from '../lib/posts
 import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
 import { getAuthor } from '../lib/authors';
 import { loadFeaturedProjects } from '../lib/projects';
+import { defaultShareImage } from '../lib/seo/share-image';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const siteName = 'nguyennlt.com';
@@ -28,6 +29,7 @@ const websiteSchema = buildWebsiteSchema({
 const orgSchema = buildOrganizationSchema({
   name: siteName,
   url: `${site}/`,
+  logo: defaultShareImage(site),
   sameAs: author.social.map((social) => social.href),
 });
 const personSchema = buildPersonSchema({
@@ -38,7 +40,12 @@ const personSchema = buildPersonSchema({
   image: author.avatar ? `${site}${author.avatar.src}` : undefined,
   sameAs: author.social.map((social) => social.href),
 });
-const seo = { title: siteName, description, url: `${site}/` };
+const seo = {
+  title: `${author.homepagePositioning.emphasis} — ${siteName}`,
+  description,
+  url: `${site}/`,
+  image: defaultShareImage(site),
+};
 ---
 
 <BaseLayout seo={seo}>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/base-layout.astro';
 import SocialLinks from '../components/about/social-links.astro';
 import { getAuthor } from '../lib/authors';
+import { defaultShareImage } from '../lib/seo/share-image';
 
 const author = getAuthor('nguyennlt');
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
@@ -9,8 +10,9 @@ const email = author.email;
 
 const seo = {
   title: 'Liên hệ — nguyennlt.com',
-  description: 'Email + social links. Phản hồi trong 24-48h giờ làm việc.',
+  description: 'Email và mạng xã hội. Phản hồi trong 24–48 giờ làm việc.',
   url: `${site}/contact`,
+  image: defaultShareImage(site),
 };
 ---
 

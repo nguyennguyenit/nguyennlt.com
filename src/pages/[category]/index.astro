@@ -4,10 +4,11 @@ import BaseLayout from '../../layouts/base-layout.astro';
 import PostList from '../../components/blog/post-list.astro';
 import PillarHero from '../../components/blog/pillar-hero.astro';
 import Schema from '../../components/seo/schema.astro';
-import { buildBreadcrumbSchema } from '../../lib/seo/schemas';
+import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../../lib/seo/schemas';
 import { CATEGORY_SLUGS_ARRAY, type Category } from '../../lib/category';
 import { filterNonDraft, sortByDateDesc, byCategory } from '../../lib/posts';
 import { canonicalUrl } from '../../lib/seo/canonical';
+import { defaultShareImage } from '../../lib/seo/share-image';
 
 export async function getStaticPaths() {
   return CATEGORY_SLUGS_ARRAY.map((slug) => ({ params: { category: slug } }));
@@ -37,7 +38,14 @@ const seo = {
   title: `${pillar.data.title} — nguyennlt.com`,
   description: pillar.data.description,
   url: pageUrl,
+  image: defaultShareImage(site),
 };
+
+const collectionPage = buildCollectionPageSchema({
+  name: pillar.data.title,
+  description: pillar.data.description,
+  url: pageUrl,
+});
 
 const breadcrumb = buildBreadcrumbSchema([
   { name: 'Trang chủ', url: `${site}/` },
@@ -47,6 +55,7 @@ const breadcrumb = buildBreadcrumbSchema([
 
 <BaseLayout seo={seo}>
   <Fragment slot="schema">
+    <Schema data={collectionPage} />
     <Schema data={breadcrumb} />
   </Fragment>
 

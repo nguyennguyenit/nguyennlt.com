@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/base-layout.astro';
 import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
+import { defaultShareImage } from '../lib/seo/share-image';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 
@@ -8,6 +9,7 @@ const seo = {
   title: 'Newsletter — nguyennlt.com',
   description: 'Đăng ký bản tin AI, SEO và Digital Marketing. 1-2 email mỗi tuần, không spam.',
   url: `${site}/newsletter`,
+  image: defaultShareImage(site),
 };
 ---
 

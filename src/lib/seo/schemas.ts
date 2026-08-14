@@ -125,6 +125,22 @@ export function buildOrganizationSchema(i: OrganizationInput): object {
   };
 }
 
+export interface CollectionPageInput {
+  name: string;
+  description: string;
+  url: string;
+}
+
+export function buildCollectionPageSchema(i: CollectionPageInput): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: i.name,
+    description: i.description,
+    url: i.url,
+  };
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
