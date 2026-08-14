@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-12",
+  "updated": "2026-08-14",
   "terms": [
     {
       "id": "aeo",
@@ -20,6 +20,27 @@
       "beginnerClause": null,
       "notes": "Answer Engine Optimization. Keep the initialism.",
       "expansion": "Answer Engine Optimization"
+    },
+    {
+      "id": "agency-ai",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "agency",
+      "english": [
+        "agency"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "đại lý",
+        "đặc vụ"
+      ],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "agency",
+      "beginnerClause": "tức khả năng tự quyết và theo đuổi mục tiêu",
+      "notes": "Do not use đại lý or đặc vụ. Distinct from the working term agent."
     },
     {
       "id": "agent-ai",
@@ -103,6 +124,25 @@
       "notes": "GoClaw series: a component you assemble, not the whole platform."
     },
     {
+      "id": "chatbot",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "chatbot",
+      "english": [
+        "chatbot",
+        "chatbots"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "chatbot",
+      "beginnerClause": null,
+      "notes": "Vietnamese practitioners say chatbot. Do not translate to bot trò chuyện as the working term."
+    },
+    {
       "id": "checkpoint",
       "bucket": "keep-english",
       "domains": [
@@ -156,6 +196,26 @@
       "firstUse": "cognitive load (tải nhận thức)",
       "beginnerClause": "tức lượng thứ một kỹ sư phải nhớ và tự lo",
       "notes": "Platform Engineering term. Gloss once, then keep English."
+    },
+    {
+      "id": "context-window",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "context window",
+      "english": [
+        "context window"
+      ],
+      "vietnamese": [
+        "cửa sổ ngữ cảnh"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "cửa sổ ngữ cảnh",
+      "firstUse": "context window (cửa sổ ngữ cảnh)",
+      "beginnerClause": null,
+      "notes": "The tokens sent into one model call. Not the same as memory."
     },
     {
       "id": "control-flow",
@@ -248,6 +308,25 @@
       "firstUse": "cost governance (quản trị chi phí)",
       "beginnerClause": null,
       "notes": "Quota and cost tracking inside GoClaw do not replace org-level cost governance."
+    },
+    {
+      "id": "crm",
+      "bucket": "keep-english",
+      "domains": [
+        "AI",
+        "DigitalMarketing"
+      ],
+      "workingTerm": "CRM",
+      "english": [
+        "CRM"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": "Customer Relationship Management",
+      "gloss": null,
+      "firstUse": "CRM (Customer Relationship Management)",
+      "beginnerClause": null,
+      "notes": "Keep the initialism."
     },
     {
       "id": "cve",
@@ -360,6 +439,25 @@
       "notes": "Do not translate as thất bại đã đóng."
     },
     {
+      "id": "function-calling",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "function calling",
+      "english": [
+        "function calling",
+        "function call"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "function calling",
+      "beginnerClause": "tức cơ chế model yêu cầu ứng dụng gọi một hàm hoặc API",
+      "notes": "OpenAI treats function calling as a kind of tool calling. Do not invent a Vietnamese calque."
+    },
+    {
       "id": "gateway",
       "bucket": "keep-english",
       "domains": [
@@ -450,6 +548,27 @@
       "firstUse": "guardrail (hàng rào an toàn)",
       "beginnerClause": null,
       "notes": "Must be able to block behavior. A prompt reminder is not a guardrail."
+    },
+    {
+      "id": "hallucination",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "hallucination",
+      "english": [
+        "hallucination",
+        "hallucinations"
+      ],
+      "vietnamese": [
+        "ảo giác"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "ảo giác",
+      "firstUse": "hallucination (ảo giác)",
+      "beginnerClause": null,
+      "notes": "Keep English working term. Gloss ảo giác once."
     },
     {
       "id": "harness",
@@ -584,6 +703,24 @@
       "expansion": "Internal Developer Platform"
     },
     {
+      "id": "json-schema",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "JSON schema",
+      "english": [
+        "JSON schema"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "JSON schema",
+      "beginnerClause": null,
+      "notes": "Tool parameter shape. Distinct from SEO schema.org. Do not translate."
+    },
+    {
       "id": "keyword",
       "bucket": "vietnamese-working",
       "domains": [
@@ -678,6 +815,26 @@
       "beginnerClause": null,
       "notes": "Protocol name. Expand the English full form once, then keep MCP.",
       "expansion": "Model Context Protocol"
+    },
+    {
+      "id": "memory-agent",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "memory",
+      "english": [
+        "memory"
+      ],
+      "vietnamese": [
+        "bộ nhớ"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "bộ nhớ",
+      "firstUse": "memory (bộ nhớ)",
+      "beginnerClause": null,
+      "notes": "Agent persistence layer. Context window is not memory. Ordinary Vietnamese trí nhớ may explain once in a clause but is not the working term."
     },
     {
       "id": "model-ml",
@@ -1166,6 +1323,24 @@
       "beginnerClause": null,
       "notes": "Keep the initialism.",
       "expansion": "Role-Based Access Control"
+    },
+    {
+      "id": "react-paradigm",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "ReAct",
+      "english": [
+        "ReAct"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": "Reasoning and Acting",
+      "gloss": null,
+      "firstUse": "ReAct (Reasoning and Acting)",
+      "beginnerClause": null,
+      "notes": "Paper and IBM paradigm name. Expand once, then ReAct only."
     },
     {
       "id": "registry",
