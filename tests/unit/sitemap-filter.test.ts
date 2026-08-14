@@ -43,7 +43,7 @@ describe('sitemapSerialize', () => {
   it('stamps lastmod from the lookup map and skips unknown paths', () => {
     const lastmods = new Map<string, Date>([['/ai/my-post/', new Date('2026-08-11T00:00:00Z')]]);
     const stamped = sitemapSerialize({ url: 'https://x/ai/my-post/' }, lastmods);
-    expect(stamped.lastmod).toEqual(new Date('2026-08-11T00:00:00Z'));
+    expect(stamped.lastmod).toBe('2026-08-11T00:00:00.000Z');
     const skipped = sitemapSerialize({ url: 'https://x/contact/' }, lastmods);
     expect(skipped.lastmod).toBeUndefined();
   });

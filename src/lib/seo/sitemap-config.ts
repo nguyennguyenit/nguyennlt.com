@@ -37,7 +37,7 @@ export function sitemapSerialize(
   }
 
   const lastmod = lastmods?.get(pathname);
-  if (lastmod) item.lastmod = lastmod;
+  if (lastmod) item.lastmod = lastmod.toISOString();
 
   return item;
 }
