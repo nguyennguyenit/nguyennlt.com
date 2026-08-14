@@ -13,12 +13,12 @@ test('published GoClaw article renders its metadata and editorial images', async
   const response = await page.goto('/ai/goclaw-la-gi');
   expect(response?.status()).toBe(200);
 
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
-    }),
-  ).toBeVisible();
+  const title = page.getByRole('heading', {
+    level: 1,
+    name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
+  });
+  await expect(title).toBeVisible();
+  await expect(page.locator('[data-article-title]')).toHaveCSS('text-wrap', 'wrap');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://nguyennlt.com/ai/goclaw-la-gi/',
@@ -33,6 +33,27 @@ test('published GoClaw article renders its metadata and editorial images', async
   await expect
     .poll(() => hero.evaluate((element: HTMLImageElement) => element.naturalWidth))
     .toBe(1536);
+
+  const caption = page.locator('[data-image-caption]').first();
+  await expect(caption).toHaveText(
+    'GoClaw nên được nhìn như một execution gateway nằm trong hệ thống platform lớn hơn, không phải toàn bộ platform.',
+  );
+  await expect(caption).toHaveCSS('font-style', 'italic');
+  await expect(caption).toHaveCSS('text-align', 'center');
+  await expect(caption).toHaveCSS('font-size', '14px');
+  await expect(page.locator('[data-image-caption]')).toHaveCount(9);
+  await expect(page.locator('[data-image-caption]', { hasText: /Lưu ý minh bạch/ })).toHaveCount(0);
+
+  const imageBox = await hero.boundingBox();
+  const captionBox = await caption.boundingBox();
+  expect(imageBox).not.toBeNull();
+  expect(captionBox).not.toBeNull();
+  expect(captionBox!.y - (imageBox!.y + imageBox!.height)).toBeGreaterThanOrEqual(0);
+  expect(captionBox!.y - (imageBox!.y + imageBox!.height)).toBeLessThan(12);
+  expect(
+    Math.abs(captionBox!.x + captionBox!.width / 2 - (imageBox!.x + imageBox!.width / 2)),
+  ).toBeLessThan(4);
+
   await expect(page.getByRole('img', { name: /version-pinning|ĐÚNG REPO/i })).toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
 });

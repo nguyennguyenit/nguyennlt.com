@@ -281,6 +281,7 @@ test.describe('NameThatUI design foundation', () => {
     await expect(body).toHaveCSS('font-weight', '400');
     await expect(heading).toHaveCSS('font-family', /Be Vietnam Pro/);
     await expect(heading).toHaveCSS('font-weight', '700');
+    await expect(heading).toHaveCSS('text-wrap', 'balance');
     await expect(sectionHeading).toHaveCSS('font-weight', '700');
     await expect(primaryButton).toHaveCSS('font-weight', '700');
     await expect(toggle).toHaveCSS('min-width', '44px');
