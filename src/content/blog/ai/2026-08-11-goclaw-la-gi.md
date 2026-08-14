@@ -14,13 +14,9 @@ modDatetime: 2026-08-14T19:25:00+07:00
 
 > **Trả lời nhanh:** GoClaw là một gateway kiêm runtime tự host để chạy AI Agent theo một pipeline chung, với multi-tenancy, tool, memory, tracing, quota và các control bảo mật cấu hình được. Dưới góc Platform Engineering, nó phù hợp nhất ở **execution plane**. Nó không thay thế toàn bộ Internal Developer Platform, vì identity của tổ chức, secret lifecycle, CI/CD, policy, SLO, eval trước release và quy trình vận hành vẫn cần platform team sở hữu.
 
-GoClaw là một gateway kiêm runtime service cho AI Agent, viết bằng Go, chạy dưới dạng một binary duy nhất. Theo [README chính thức](https://github.com/nextlevelbuilder/goclaw), dự án tự mô tả là "Multi-Tenant AI Agent Platform" và "multi-agent AI gateway built in Go". Nó đứng giữa ứng dụng của bạn và các nhà cung cấp LLM, nhận request từ nhiều kênh, chạy một pipeline xử lý chuẩn hóa, gọi tool, lưu trạng thái hội thoại và ghi trace.
+Nhiều team nghe AI Agent Platform rồi tưởng mua một runtime là có Internal Developer Platform. GoClaw chạy được agent, nhận request, gọi tool và ghi trace. Phần identity, secret lifecycle, CI/CD, policy, SLO và eval vẫn do platform team sở hữu.
 
-Nói ngắn gọn: GoClaw giải quyết phần _thực thi_ của một AI Agent. Bạn không phải tự viết vòng lặp gọi model, tự quản lý lịch sử hội thoại, tự cắm từng tool, tự phân tách dữ liệu giữa các khách hàng.
-
-Nhưng đây là điểm mà bài này muốn nói rõ, vì nó quyết định cách bạn đưa GoClaw vào tổ chức: **một sản phẩm tự gọi mình là "platform" không đồng nghĩa với việc nó là Internal Developer Platform của team bạn.** Dưới lăng kính Platform Engineering, GoClaw là một _building block_ mạnh ở tầng execution — một paved road cho việc chạy agent. Phần còn lại của một platform hoàn chỉnh (identity, secret lifecycle, CI/CD, policy, SLO, cost governance, eval gates) vẫn thuộc quyền sở hữu và trách nhiệm của platform team.
-
-Bài viết này đánh giá GoClaw theo từng năng lực platform — kèm giới hạn vận hành — chỉ rõ ranh giới đó, và đưa ra checklist để bạn tự kiểm trong một ngày.
+Vậy đang nói đúng repo GoClaw nào, nó đứng ở tầng execution ra sao, và một ngày kiểm những gì? Phần dưới chốt đúng dự án trước, rồi đọc từng năng lực platform kèm giới hạn vận hành.
 
 _Lưu ý minh bạch: nội dung dưới đây được đối chiếu với tài liệu và mã nguồn công khai của GoClaw vào ngày 11/08/2026. Đây không phải benchmark production độc lập, cũng không phải báo cáo trải nghiệm vận hành thực tế. Những gì tài liệu khẳng định sẽ được ghi là "theo tài liệu"; những gì là suy luận kiến trúc sẽ được ghi rõ là phân tích._
 
@@ -35,6 +31,8 @@ Tên "GoClaw" bị trùng giữa vài dự án không liên quan. Trước khi �
 - **Bài này nói về** [`nextlevelbuilder/goclaw`](https://github.com/nextlevelbuilder/goclaw) trên GitHub. Site sản phẩm là [goclaw.sh](https://goclaw.sh); tài liệu đầy đủ nằm ở [docs.goclaw.sh](https://docs.goclaw.sh).
 - **Không phải** [goclaw.org](https://goclaw.org/), một runtime agent cá nhân khác — site đó mô tả khả năng chạy độc lập hoặc cạnh [OpenClaw](https://goclaw.org/docs/readme/). Docs, lệnh và mô hình vận hành của hai bên không thay thế cho nhau.
 - Ngoài ra còn có ít nhất một repo cá nhân và một ứng dụng iOS trùng tên.
+
+Theo [README chính thức](https://github.com/nextlevelbuilder/goclaw), repo này tự mô tả là Multi-Tenant AI Agent Platform và multi-agent AI gateway built in Go. Nó chạy dưới dạng một binary, đứng giữa ứng dụng của bạn và các nhà cung cấp LLM, nhận request từ nhiều kênh, chạy một pipeline chuẩn hóa, gọi tool, lưu trạng thái hội thoại và ghi trace.
 
 Nghe nhỏ nhặt, nhưng trong thực tế đây là nguồn lỗi phổ biến: một kỹ sư copy lệnh cài đặt từ kết quả tìm kiếm của dự án khác rồi kết luận sai về khả năng của sản phẩm. Khi đánh giá, hãy chốt đúng URL repo và đúng nhánh trước khi làm bất cứ điều gì.
 

@@ -39,6 +39,11 @@ material.
   Markdown blockquote, before any paragraph, italic disclosure, H2, image, or
   video? It must render as the site’s left-accent quote, not as a heading or a
   separate framed box.
+- Do exactly two sapo paragraphs follow (2–3 sentences each) before the first
+  H2? Paragraph 1 should set stakes or scene; paragraph 2 should name the next
+  questions. A third sapo paragraph, a brand-CTA close, or “trong bài này bạn
+  sẽ” is a finding. An italic Trust note and the first figure after those two
+  paragraphs are allowed.
 - Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
   tắt`, `## Trả lời nhanh`, `## TL;DR`)? That is MAJOR on a new draft or
   rewrite: it is not a section heading and must not appear in the table of
@@ -181,8 +186,9 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 7. Structure and scanability
 
-- On a new draft or a requested rewrite, a missing lead callout, or a
-  **Trả lời nhanh** that is not the first body element, is MAJOR. Writing the
+- On a new draft or a requested rewrite, a missing lead callout, a
+  **Trả lời nhanh** that is not the first body element, or a sapo that is not
+  exactly two short paragraphs before the first H2, is MAJOR. Writing the
   lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm tắt`, `Trả lời nhanh`) is the same
   class of defect: it is not a section and must not enter the table of contents.
   Do not fail a live page solely for lacking the callout unless this audit is

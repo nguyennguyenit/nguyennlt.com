@@ -60,8 +60,11 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 Accept an outline only when:
 
 - the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
-  that satisfy the primary intent, before any paragraph, italic disclosure, H2,
-  image, or video;
+  that satisfy the primary intent;
+- exactly two sapo paragraphs follow, each 2–3 sentences, then the first H2;
+  paragraph 1 is stakes or scene, paragraph 2 names the next questions;
+  no third sapo paragraph, no brand-CTA “cùng tìm hiểu… nhé”, no “trong bài
+  này bạn sẽ”;
 - that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;

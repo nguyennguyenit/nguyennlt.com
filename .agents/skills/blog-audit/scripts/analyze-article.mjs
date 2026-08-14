@@ -72,11 +72,32 @@ function stripMarkdown(text) {
     .replace(/[`*_>#|~-]/g, " ");
 }
 
+function isSapoParagraph(block) {
+  if (!block) return false;
+  if (/^(#{1,6}\s|(?:>[ \t]*)+|!\[|[-*+]\s|\d+\.\s)/.test(block)) return false;
+  const trimmed = block.trim();
+  if (/^_[^_\n]+_$/.test(trimmed) || /^\*[^*\n]+\*$/.test(trimmed)) return false;
+  return true;
+}
+
 function analyzeOpeningSummary(body) {
-  const firstBlock = body.trimStart().split(/\r?\n(?:[ \t]*\r?\n)+/)[0]?.trim() ?? "";
+  const blocks = body
+    .trimStart()
+    .split(/\r?\n(?:[ \t]*\r?\n)+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+  const firstBlock = blocks[0] ?? "";
   const leadQuote = /^(?:>[ \t]*)+\*\*(Tóm tắt ngắn|Trả lời nhanh):\*\*/;
   const present = leadQuote.test(firstBlock);
   const labelAnywhere = /\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(body);
+  const beforeFirstHeading = body.split(/^##\s+/m)[0] ?? body;
+  const preHeadingBlocks = beforeFirstHeading
+    .trimStart()
+    .split(/\r?\n(?:[ \t]*\r?\n)+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+  const sapoStart = present ? 1 : 0;
+  const sapoParagraphs = preHeadingBlocks.slice(sapoStart).filter(isSapoParagraph);
   const headingAsSummary = [
     ...body.matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm),
   ]
@@ -89,6 +110,7 @@ function analyzeOpeningSummary(body) {
   return {
     present,
     misplaced: !present && labelAnywhere,
+    sapoParagraphCount: sapoParagraphs.length,
     headingAsSummary,
     preview: firstBlock.slice(0, 160),
   };
@@ -494,6 +516,11 @@ function analyze(file) {
         : "Opening is not a Trả lời nhanh blockquote as the first body element",
     );
   }
+  if (openingSummary.present && openingSummary.sapoParagraphCount !== 2) {
+    warnings.push(
+      `Sapo is not exactly two paragraphs before the first H2 (${openingSummary.sapoParagraphCount})`,
+    );
+  }
   if (openingSummary.headingAsSummary.length > 0) {
     warnings.push(
       `Lead summary written as a heading instead of a Trả lời nhanh blockquote (${openingSummary.headingAsSummary.join("; ")})`,
@@ -680,7 +707,7 @@ function renderMarkdown(report) {
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
-    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
   ];
 
   if (candidate.frontmatter.title !== null) {
