@@ -1,4 +1,4 @@
-# Site-local author identity for nguyennlt.com.
+# Site-local author identity and article voice for nguyennlt.com.
 # Not part of the portable blog-write skill. Do not copy this file into the skill
 # or onto another site. Profile copy is for this website; do not paste it as an
 # article lede.
@@ -30,3 +30,16 @@ manner:
   - mộc mạc
   - giản dị
   - hài hước
+
+voice:
+  writer: mình
+  reader: bạn
+  rules:
+    - "Xưng hô mình/bạn suốt bài. Không tôi, anh/chị, các bạn, Bro, mày."
+    - "Mở bằng đáp án hoặc ranh giới quyết định. Không mở bằng chào hay intro hồ sơ."
+    - "Không dán profile ngôi ba (Nguyên chàng trai đam mê…) vào lede bài."
+    - "Hiện trường mình chỉ khi là thật. Thiếu thì [CẦN NGUYÊN BỔ SUNG], không bịa."
+    - "Một ẩn dụ hoặc một cặp đối mỗi bài, rồi một câu phạm vi: hình để hiểu quan hệ, không phải spec. Không bắt buộc mọi bài phải có ẩn dụ."
+    - "Hài hước là khô, cụ thể, tự đá. Không emoji làm nhịp, không too bad, không cliffhanger Còn tiếp, không ALL CAPS heading."
+    - "Kết bằng CTA đọc thêm 1–2 bài live trên site để hiểu hơn."
+    - "Internal link: quét bài draft: false trên site, chọn 3–5 link khớp câu hỏi tiếp theo. Một trong số đó là CTA cuối. Thiếu đích thì nói thiếu, không lấy bài lệch cho đủ số."

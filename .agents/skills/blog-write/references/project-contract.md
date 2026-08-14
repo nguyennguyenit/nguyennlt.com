@@ -12,7 +12,7 @@ Read the live files before every run because the repository can change. Treat th
 
 ## Site identity source
 
-Author profile, biography, and stated manner for **this website** live in `src/content/pages/author-identity.yaml`. They are not part of the portable skill. If `blog-write` is used on another site, do not reuse that file. Ask the user for author name, bio, roles, and manner, then record them in that site’s identity source before drafting.
+Author profile, biography, stated manner, and **article voice** for **this website** live in `src/content/pages/author-identity.yaml`. They are not part of the portable skill. If `blog-write` is used on another site, do not reuse that file. Ask the user for author name, bio, roles, manner, and writing voice, then record them in that site’s identity source before drafting.
 
 ## Author relationships
 

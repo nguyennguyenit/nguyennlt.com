@@ -12,4 +12,11 @@ describe('loadAuthorIdentity', () => {
     expect(identity.writingTopics).toEqual(['Digital Marketing', 'SEO', 'AI Automation']);
     expect(identity.manner).toEqual(['dễ hiểu', 'chân thành', 'mộc mạc', 'giản dị', 'hài hước']);
   });
+
+  it('keeps the site-local article voice', () => {
+    expect(identity.voice.writer).toBe('mình');
+    expect(identity.voice.reader).toBe('bạn');
+    expect(identity.voice.rules.some((rule) => rule.includes('mình/bạn'))).toBe(true);
+    expect(identity.voice.rules.some((rule) => rule.includes('3–5'))).toBe(true);
+  });
 });

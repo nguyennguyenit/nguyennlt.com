@@ -87,6 +87,11 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 6. Editorial quality and originality
 
+Audit address, manner, humour, ending, and internal-link pattern against the
+current site’s identity/voice file. On this site that is
+`src/content/pages/author-identity.yaml`. Do not require another site’s voice.
+If that file is missing, ask rather than importing a default house style.
+
 - Lead with the answer or practical payoff when the intent supports it.
 - Keep one main idea per paragraph and explain necessary transitions.
 - Define specialist terms on first use. Keep one working term per concept.

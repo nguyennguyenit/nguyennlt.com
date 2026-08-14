@@ -45,8 +45,11 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 ## Originality and voice
 
-- Write for Vietnamese readers in plain, direct language.
-- Lead with the answer or practical payoff.
+House voice (address, manner, humour, ending CTA, internal-link quota) is **site-specific**. Read the current site’s identity source (`src/content/pages/author-identity.yaml` on this site, `voice` plus `manner`). If that source is missing or this skill is used on another site, ask the user for writing voice and record it in that site’s identity file before drafting. Do not reuse another site’s voice.
+
+Craft rules below still apply: evidence, originality, punctuation, and terminology. They are not a substitute for the site voice file.
+
+- Write in the current site’s recorded voice. Do not invent a house style.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.
 - Do not manufacture the site author’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based. Biography and profile copy come from the current site’s identity source (`src/content/pages/author-identity.yaml` on this site). If that source is missing, ask the user and record it there. Do not reuse another site’s bio, and do not paste profile intro copy as an article lede.
@@ -67,7 +70,7 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action rather than restating the article.
+- the ending follows the site voice file (on this site: CTA to read more live articles) rather than restating the article.
 
 When AEO is applicable, map each material question to one owning section and
 place a direct, qualified answer near its start. When GEO is applicable, map

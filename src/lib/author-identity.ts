@@ -13,6 +13,11 @@ export const authorIdentitySchema = z.object({
   current: z.string().trim().min(1),
   writingTopics: z.array(z.string().trim().min(1)).min(1),
   manner: z.array(z.string().trim().min(1)).min(1),
+  voice: z.object({
+    writer: z.string().trim().min(1),
+    reader: z.string().trim().min(1),
+    rules: z.array(z.string().trim().min(1)).min(1),
+  }),
 });
 
 export type AuthorIdentity = z.infer<typeof authorIdentitySchema>;
