@@ -87,6 +87,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 6. Editorial quality and originality
 
+This section governs **articles**. Do not require homepage intro slang, first-person banter, or profile-card cadence in an article. Homepage, project, and newsletter copy use the homepage register in the blog-write `project-contract.md`; audit those surfaces against that register, not against article SERP structure.
+
 - Lead with the answer or practical payoff when the intent supports it.
 - Keep one main idea per paragraph and explain necessary transitions.
 - Define specialist terms on first use. Keep one working term per concept.

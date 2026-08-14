@@ -45,6 +45,8 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 ## Originality and voice
 
+This section governs **articles**. Homepage profile, project, and newsletter copy use the homepage register in [project-contract.md](project-contract.md). Do not write articles in the homepage intro voice, and do not write the homepage as a SERP article.
+
 - Write for Vietnamese readers in plain, direct language.
 - Lead with the answer or practical payoff.
 - Prefer specific examples and decision criteria over generic motivation.

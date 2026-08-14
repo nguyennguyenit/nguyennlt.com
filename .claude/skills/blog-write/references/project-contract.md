@@ -10,6 +10,36 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Homepage voice
+
+The homepage is the canonical profile and portfolio surface. Live copy lives in `src/lib/authors.ts`, `src/content/pages/featured-projects.yaml`, newsletter defaults, and homepage meta/schema. It is the same person and the same anti-hype stance as articles, but a different job.
+
+Do not write the homepage as a SERP article. Do not write articles in the homepage intro register. Article voice stays in [editorial-method.md](editorial-method.md). Homepage copy still follows [vietnamese-punctuation.md](vietnamese-punctuation.md) and [vietnamese-terminology.md](vietnamese-terminology.md).
+
+Treat this section as the target register. Do not imitate the live `introduction` strings until Nguyên has approved a rewrite.
+
+### Job by surface
+
+| Surface | Job |
+|---|---|
+| H1 + lead | Name the site topic. Do not tell a story. |
+| Introduction | Who Nguyên is, what he is doing now, who should stay. |
+| Expertise / topic chips | Factual labels only. No slogans. |
+| Featured project cards | One sentence of what the product does. No anecdote. |
+| Meta, Person `bio`, newsletter | The same positioning as the H1, in a more neutral register than the intro. |
+
+Those layers must agree. Do not let the H1, bio, intro, and newsletter state different site purposes.
+
+### Register
+
+- First person (`mình`) in the introduction. Direct Vietnamese. Short sentences. Dry anti-hype.
+- Keep: first person, natural Vietnamese, marketer → AI/tooling path, Vietnam and ecommerce focus, refusal of agency slogans.
+- Do not: dismiss the reader, use unexplained slang as personality, empty adjectives, hype `!`, or the English em dash (`—`). Anti-hype does not require sounding uninterested. A joke is allowed only when it is specific and does not weaken Trust.
+- Open with fact, not attitude: name + work; then scope (AI × Digital Marketing × ecommerce, Vietnam); then who should stay and the next step.
+- Prefer concrete work over vibe. One English working term per concept, and only as a real label (`SEO`, `MCP`, `Facebook Ads`).
+- Do not invent case studies, metrics, expert claims, or availability. Expertise chips must match work Nguyên actually does.
+- Project cards stay in the capability register even when the intro is more spoken.
+
 ## Repository and content
 
 - Repository: `/Users/plateau/Project/nguyennlt.com`

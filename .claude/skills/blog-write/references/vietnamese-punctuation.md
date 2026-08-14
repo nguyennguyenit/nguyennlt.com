@@ -1,7 +1,8 @@
 # Vietnamese punctuation for editorial prose
 
 Use this file when drafting or instructing Opus 5. It governs **Vietnamese article
-body, title, description, headings, captions, alt text, and list-item wording**.
+body, title, description, headings, captions, alt text, and list-item wording**,
+and **durable site copy** (homepage profile, project cards, newsletter, meta).
 It does not rewrite English agent instructions, code, or URLs. Markdown `- `
 is the list marker; the words after it follow the gạch đầu dòng rules below.
 

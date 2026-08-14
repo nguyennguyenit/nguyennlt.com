@@ -95,7 +95,7 @@ Follow the complete checks in `references/audit-method.md`:
 1. brief, intent, and reader outcome;
 2. factual correctness and source fidelity;
 3. logic, completeness, and internal consistency;
-4. originality, voice, editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;
+4. originality, voice (article register, not homepage intro), editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;
 5. SEO, AEO, GEO, E-E-A-T, and Trust;
 6. links, manifest-to-asset-to-render fidelity, media, accessibility, metadata, schema, and crawler controls;
 7. repository validation and rendered behavior;
