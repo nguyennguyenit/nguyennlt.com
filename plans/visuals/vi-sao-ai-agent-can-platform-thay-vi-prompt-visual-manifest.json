@@ -6,38 +6,24 @@
   },
   "decisions": [
     {
-      "id": "prompt-harness-runtime",
-      "section": "Prompt, harness và runtime",
-      "role": "explain",
-      "status": "asset",
-      "format": "svg",
-      "route": "deterministic-svg",
-      "styleFamily": "clean-technical-vector",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.svg",
-      "aspectRatio": "16:9",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
       "groundTruth": {
-        "status": "verified",
-        "evidence": [
-          "https://developers.cloudflare.com/agents/harnesses/"
-        ]
+        "status": "not-applicable",
+        "evidence": []
       },
-      "textPolicy": "deterministic-labels",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Ba lớp xếp chồng: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.",
-        "caption": "Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi.",
-        "longDescriptionRequired": true,
-        "longDescription": "The owning article section states Cloudflare's split: a harness owns model calls, prompt construction, tool selection and memory strategy; a runtime supplies state, session, routing, scheduling, durable execution and observability. The SVG nests Prompt inside Harness inside Runtime to match that containment, not three sibling boxes."
-      },
+      "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "hand-authored SVG",
-        "model": null,
-        "sourceUrl": "https://developers.cloudflare.com/agents/harnesses/",
-        "publicSource": true,
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": null
+        "promptReviewedBy": "Claude Opus 5"
       },
       "inspection": {
         "factual": "pass",
@@ -45,45 +31,239 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": { "suitable": false },
+      "id": "hero-prompt-vs-platform",
+      "section": "Mở bài",
+      "role": "orient",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai cột: Prompt nghĩ trong một lượt bằng câu chữ; Platform làm được việc, đặt giới hạn và xử lý khi sai.",
+        "caption": "Prompt quyết định agent nghĩ gì. Platform quyết định agent làm được gì, đi được bao xa, và chuyện gì xảy ra khi nó làm sai.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": true,
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.48
+        },
+        "safeArea": {
+          "x": 0.08,
+          "y": 0.08,
+          "width": 0.84,
+          "height": 0.84
+        }
+      },
       "limitations": [
-        "Cloudflare's harness/runtime split is one vendor's layering, not a universal glossary. The article already flags that limit; the SVG inherits it."
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
       ]
     },
     {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "id": "when-prompt-workflow-agent",
+      "section": "Khi nào prompt là đủ?",
+      "role": "compare",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/when-prompt-workflow-agent.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba cột: Prompt một lượt chỉ đọc có người duyệt; Workflow đường đi đã biết; Agent tự định hướng tool.",
+        "caption": "Bắt đầu từ lựa chọn đơn giản nhất. Prompt khi tác vụ một lượt. Workflow khi đường đi đã biết. Agent khi model phải tự định hướng tool.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "The Agent column includes a short English aside on the generated asset; the article caption owns the claim."
+      ]
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "id": "six-failure-modes",
+      "section": "Sáu dấu hiệu bạn đã vượt khỏi phạm vi của prompt",
+      "role": "summarize",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/six-failure-modes.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Sáu dấu hiệu: restart quên state, sai credential, lặp vô hạn, tự hoàn quá ngưỡng, chỉ có câu trả lời cuối, sửa prompt làm hỏng ca cũ.",
+        "caption": "Mỗi dấu hiệu trỏ tới một lớp hệ thống. Không dấu hiệu nào được giải bằng cách viết lại câu chữ trong prompt.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
+      ]
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "id": "prompt-harness-runtime",
+      "section": "Platform là gì: prompt, harness và runtime",
+      "role": "explain",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba lớp lồng nhau: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.",
+        "caption": "Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "Cloudflare's harness/runtime split is one vendor's layering. Labels on the raster are short English/Vietnamese mix matching the article."
+      ]
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
       "id": "refund-durable-flow",
       "section": "1. Trạng thái bền vững và idempotency",
       "role": "explain",
       "status": "asset",
-      "format": "svg",
-      "route": "deterministic-svg",
-      "styleFamily": "clean-technical-vector",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-durable-flow.svg",
-      "aspectRatio": "16:9",
-      "groundTruth": {
-        "status": "verified",
-        "evidence": [
-          "https://docs.langchain.com/oss/javascript/langgraph/persistence",
-          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
-        ]
-      },
-      "textPolicy": "deterministic-labels",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-durable-flow.webp",
       "accessibility": {
         "decorative": false,
         "alt": "Bốn bước hoàn tiền: xác minh đơn ghi checkpoint, chờ duyệt nếu vượt ngưỡng, khóa chống trùng, rồi gọi API thanh toán một lần.",
         "caption": "Mỗi bước ghi checkpoint. Run có thể dừng chờ người duyệt rồi tiếp tục. Lệnh thanh toán đi qua khóa chống trùng.",
-        "longDescriptionRequired": true,
-        "longDescription": "LangGraph checkpointers persist thread graph state for human-in-the-loop, time travel and fault tolerance. Microsoft asks long-running orchestrations to persist shared state externally so work can resume after interruptions. The four labeled refund steps are the article's scenario, not a vendor diagram."
+        "longDescriptionRequired": false
       },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "The four labeled steps are the article's refund scenario, not a vendor diagram."
+      ]
+    },
+    {
+      "id": "identity-tools",
+      "section": "2. Danh tính và quyền ở lớp tool",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The six-failure taxonomy already maps credential misuse to identity and tool permissions; the section prose names AWS identity/authorization without adding a new information type."
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "hand-authored SVG",
-        "model": null,
-        "sourceUrl": "https://docs.langchain.com/oss/javascript/langgraph/persistence",
-        "publicSource": true,
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": null
+        "promptReviewedBy": "Claude Opus 5"
       },
       "inspection": {
         "factual": "pass",
@@ -91,45 +271,44 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": { "suitable": false },
-      "limitations": [
-        "The four labeled steps (verify the order, wait for approval, lock against duplicates, call the payment API) are the article's refund example. LangGraph and Microsoft describe checkpointing and durable state; they do not publish this four-box refund sequence."
-      ]
-    },
-    {
       "id": "bounded-agent-loop",
       "section": "3. Orchestration có giới hạn",
       "role": "explain",
       "status": "asset",
-      "format": "svg",
-      "route": "deterministic-svg",
-      "styleFamily": "clean-technical-vector",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/bounded-agent-loop.svg",
-      "aspectRatio": "16:9",
-      "groundTruth": {
-        "status": "verified",
-        "evidence": [
-          "https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/",
-          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
-        ]
-      },
-      "textPolicy": "deterministic-labels",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/bounded-agent-loop.webp",
       "accessibility": {
         "decorative": false,
         "alt": "Vòng lặp lập kế hoạch, hành động, quan sát, điều chỉnh với các chốt giới hạn số bước, token, gọi tool, thời gian và retry nằm trong code.",
         "caption": "Bốn bước của vòng lặp. Năm giới hạn được thực thi bằng code, không bằng câu chữ trong prompt.",
-        "longDescriptionRequired": true,
-        "longDescription": "JetBrains describes the orchestration control loop as plan, route, execute, observe, adapt, with runtime limits such as retry counts, timeouts and explicit stopping conditions. Microsoft tells single-agent systems to set iteration limits against infinite tool-call loops. The SVG uses four nodes plus a center 'Giới hạn code' badge; routing is not a separate box."
+        "longDescriptionRequired": false
       },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "JetBrains names five stages including route; the article and raster use four nodes."
+      ]
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "hand-authored SVG",
-        "model": null,
-        "sourceUrl": "https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/",
-        "publicSource": true,
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": null
+        "promptReviewedBy": "Claude Opus 5"
       },
       "inspection": {
         "factual": "pass",
@@ -137,44 +316,95 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": { "suitable": false },
+      "id": "guardrail-funnel",
+      "section": "4. Guardrail nhiều lớp và phê duyệt của người",
+      "role": "explain",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/guardrail-funnel.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Phễu guardrail: input check, lọc nhạy cảm, tách đọc và ghi, output check, rồi rẽ dưới ngưỡng agent tự hoàn hoặc vượt ngưỡng chờ người duyệt.",
+        "caption": "Prompt định hướng hành vi. Guardrail phải chặn được hành vi. Khoản vượt ngưỡng dừng lại chờ người duyệt.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
       "limitations": [
-        "JetBrains names a five-stage loop (plan, route, execute, observe, adapt). The article and SVG collapse that to four nodes (lập kế hoạch, hành động, quan sát, điều chỉnh) and show the five code limits as surrounding labels, not as a vendor control panel."
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
       ]
     },
     {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
       "id": "agent-trace-anatomy",
       "section": "5. Observability và trace",
       "role": "explain",
       "status": "asset",
-      "format": "svg",
-      "route": "deterministic-svg",
-      "styleFamily": "clean-technical-vector",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/agent-trace-anatomy.svg",
-      "aspectRatio": "16:9",
-      "groundTruth": {
-        "status": "verified",
-        "evidence": [
-          "https://cloud.google.com/resources/core-concepts-ai-agents"
-        ]
-      },
-      "textPolicy": "deterministic-labels",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/agent-trace-anatomy.webp",
       "accessibility": {
         "decorative": false,
-        "alt": "Trace lần lượt ghi phiên bản model và prompt, context đã truy xuất, tool call kèm retry, rồi kết quả với phê duyệt và chi phí.",
+        "alt": "Từ kết quả hoàn sai số tiền lần ngược: kết quả và phê duyệt, tool call, context đã truy xuất, rồi model và prompt.",
         "caption": "Một trace đủ dùng để lần từ kết quả sai về đúng nhóm lỗi: model, context, tool, hoặc workflow.",
-        "longDescriptionRequired": true,
-        "longDescription": "Google Cloud's core-concepts page says a production runtime must capture high-fidelity execution traces: a step-by-step recording of the agent's reasoning and tool calls. The four labeled groups (model and prompt, retrieved context, tool call, result) are the article's minimum field list for one run, not a vendor span schema."
+        "longDescriptionRequired": false
       },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "The four stations are equally plausible candidates. The raster does not name a single root cause."
+      ]
+    },
+    {
+      "id": "evals",
+      "section": "6. Evals chạy trước và sau mỗi thay đổi",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The eval lifecycle is a textual procedure with a Databricks source link; a decorative scorecard would invent pass/fail scores the article refuses."
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "hand-authored SVG",
-        "model": null,
-        "sourceUrl": "https://cloud.google.com/resources/core-concepts-ai-agents",
-        "publicSource": true,
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": null
+        "promptReviewedBy": "Claude Opus 5"
       },
       "inspection": {
         "factual": "pass",
@@ -182,45 +412,44 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": { "suitable": false },
-      "limitations": [
-        "Google Cloud defines traces as a step-by-step recording of reasoning and tool calls. The four timeline groups and the footer claim about separating model, context, tool and workflow errors are the article's diagnostic frame, not a published OpenTelemetry or vendor field list."
-      ]
-    },
-    {
       "id": "three-platform-levels",
       "section": "Ba mức trưởng thành",
       "role": "compare",
       "status": "asset",
-      "format": "svg",
-      "route": "deterministic-svg",
-      "styleFamily": "clean-technical-vector",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-platform-levels.svg",
-      "aspectRatio": "16:9",
-      "groundTruth": {
-        "status": "verified",
-        "evidence": [
-          "https://www.ibm.com/think/topics/ai-agent-management",
-          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
-        ]
-      },
-      "textPolicy": "deterministic-labels",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-platform-levels.webp",
       "accessibility": {
         "decorative": false,
         "alt": "Ba mức: prompted feature một lượt chỉ đọc; agent runtime tối thiểu với tool, state và phê duyệt; shared platform với control plane dùng chung.",
         "caption": "Mỗi mức là một điểm dừng hợp lệ. Leo lên mức cao hơn khi mức hiện tại không còn giữ được rủi ro thực tế.",
-        "longDescriptionRequired": true,
-        "longDescription": "Microsoft's agent design-pattern guide says to use the lowest level of complexity that reliably meets requirements, and ladders Direct model call / Single agent with tools / Multiagent orchestration. IBM describes an agent control plane as the management layer that connects orchestration, governance and monitoring when agent count grows. The SVG titles (Prompted feature, Agent runtime tối thiểu, Shared platform) are the article's three stop-points, not Microsoft's three names."
+        "longDescriptionRequired": false
       },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "Box titles are the article's maturity frame, not Microsoft's Direct / Single / Multiagent names."
+      ]
+    },
+    {
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "hand-authored SVG",
-        "model": null,
-        "sourceUrl": "https://www.ibm.com/think/topics/ai-agent-management",
-        "publicSource": true,
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": null
+        "promptReviewedBy": "Claude Opus 5"
       },
       "inspection": {
         "factual": "pass",
@@ -228,10 +457,44 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": { "suitable": false },
+      "id": "min-architecture",
+      "section": "Kiến trúc tối thiểu cho một team nhỏ",
+      "role": "explain",
+      "status": "asset",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/min-architecture.webp",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Bảy thành phần mức 2: API và run_id, orchestrator có giới hạn, tool registry, database checkpoint, approval queue, trace store, eval suite.",
+        "caption": "Bảy thành phần này đã là một platform theo nghĩa kiến trúc. Chúng có thể nằm gọn trong một codebase và phục vụ đúng một agent hoàn tiền.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
       "limitations": [
-        "Box titles are the article's maturity frame (Prompted feature / Agent runtime tối thiểu / Shared platform). They are not Microsoft's Direct model call / Single agent with tools / Multiagent orchestration ladder. IBM only names the third layer as a control plane."
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
       ]
+    },
+    {
+      "id": "decision-checklist",
+      "section": "Checklist quyết định",
+      "role": "summarize",
+      "status": "no-visual",
+      "reason": "The section is already a six-question checklist in HTML; a second visual checklist would duplicate selectable text."
+    },
+    {
+      "id": "faq",
+      "section": "Câu hỏi thường gặp",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "FAQ answers are short prose; an image would not add a new relationship."
+    },
+    {
+      "id": "next-step",
+      "section": "Việc nên làm tiếp theo",
+      "role": "demonstrate",
+      "status": "no-visual",
+      "reason": "The next-step is a writing exercise for the reader's own agent, not a topology to draw."
     }
   ]
 }

@@ -129,25 +129,30 @@ test('published AI agent platform article renders its metadata and editorial ima
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png',
+    'https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp',
   );
 
   const image = page.getByRole('img', {
-    name: /Ba lớp xếp chồng/,
+    name: /Hai cột: Prompt/,
   });
   await expect(image).toBeVisible();
   await expect(image).toHaveAttribute(
     'src',
-    '/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.svg',
+    '/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp',
   );
   await expect
-    .poll(() => image.evaluate((element: HTMLImageElement) => element.getBoundingClientRect().width))
-    .toBeGreaterThan(200);
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('img', { name: /Ba cột: Prompt/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Sáu dấu hiệu/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba lớp lồng nhau/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /Bốn bước hoàn tiền/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /Vòng lặp lập kế hoạch/ })).toBeVisible();
-  await expect(page.getByRole('img', { name: /Trace lần lượt ghi/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Phễu guardrail/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Từ kết quả hoàn sai/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /Ba mức: prompted feature/ })).toBeVisible();
-  await expect(page.locator('[data-image-caption]')).toHaveCount(5);
+  await expect(page.getByRole('img', { name: /Bảy thành phần mức 2/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(10);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
 
   const schemas = await page
@@ -205,7 +210,7 @@ for (const width of [375, 1280] as const) {
       await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
-      await expect(page.getByRole('img', { name: /Ba lớp xếp chồng/ })).toBeVisible();
+      await expect(page.getByRole('img', { name: /Hai cột: Prompt/ })).toBeVisible();
     });
   }
 }
