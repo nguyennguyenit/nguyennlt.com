@@ -291,8 +291,9 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
   Using GoClaw insider insight while sounding unaffiliated is a Trust failure.
   Attributing Dewee features or security claims to public GoClaw, inventing a
-  Dewee security architecture, or evaluating Dewee as if it were
-  `nextlevelbuilder/goclaw`, is a finding.
+  Dewee security architecture, evaluating Dewee as if it were
+  `nextlevelbuilder/goclaw`, or linking Dewee to a URL other than
+  https://dewee.sh/ without a current primary source, is a finding.
 - **Who/How/Why:** identify who is responsible, how evidence was produced when
   material, and why the page exists for the reader.
 

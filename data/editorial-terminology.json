@@ -362,7 +362,7 @@
       "gloss": null,
       "firstUse": "Dewee",
       "beginnerClause": null,
-      "notes": "Commercial enterprise edition of GoClaw. Product name. Never translate, never write Dewey, and do not treat as the public GoClaw repo. Approved contrasts vs public GoClaw: more features, better security. Do not invent the security control list."
+      "notes": "Commercial enterprise edition of GoClaw. Official site https://dewee.sh/. Product name: write Dewee in Vietnamese prose; dewee in the URL and when quoting the site wordmark. Never write Dewey. Do not treat as the public GoClaw repo. Approved contrasts vs public GoClaw: more features, better security. Specific capabilities need dewee.sh or Nguyên."
     },
     {
       "id": "docker",
