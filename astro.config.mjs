@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import { sitemapFilter, createSitemapSerialize } from './src/lib/seo/sitemap-config.ts';
 import { llmsTxtIntegration } from './src/lib/ai-search/llms-integration.ts';
 import { pagefindIntegration } from './src/lib/ai-search/pagefind-integration.ts';
+import { rehypeImageCaptions } from './src/lib/rehype-image-captions.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,10 +19,16 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 
+  markdown: {
+    rehypePlugins: [rehypeImageCaptions],
+  },
+
   // Integration order matters: llmsTxt BEFORE pagefind (both use
   // `astro:build:done`; array order = execution order).
   integrations: [
-    mdx(),
+    mdx({
+      rehypePlugins: [rehypeImageCaptions],
+    }),
     sitemap({
       filter: sitemapFilter,
       serialize: createSitemapSerialize(),

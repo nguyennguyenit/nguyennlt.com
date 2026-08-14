@@ -30,6 +30,9 @@ Core palette:
   breaking early. Other headings use balanced wrapping. Body copy uses standard wrapping
   so WebKit does not balance prose into visibly narrow lines on mobile.
 - Article prose is capped by `--container-prose` at 680px.
+- Article image captions are italic, smaller than body copy, centered, and sit
+  tightly under the image. They come from the italic paragraph immediately after
+  a Markdown image and render as `figcaption`.
 
 ## Geometry and composition
 
