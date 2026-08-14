@@ -112,6 +112,30 @@ test('preview exercises nested TOC links with standalone touch targets', async (
   await expect(page).toHaveURL(/#tags$/);
 });
 
+test('framed Tóm tắt ngắn box uses a rounded accent panel, not a quote bar', async ({ page }) => {
+  await page.goto('/privacy');
+  const box = await page.locator('[data-prose]').evaluate((prose) => {
+    const aside = document.createElement('aside');
+    aside.setAttribute('data-quick-summary', '');
+    aside.innerHTML = '<p><strong>Tóm tắt ngắn:</strong> Probe.</p>';
+    prose.prepend(aside);
+    const styles = getComputedStyle(aside);
+    return {
+      radius: styles.borderRadius,
+      borderWidth: styles.borderWidth,
+      fontStyle: styles.fontStyle,
+      background: styles.backgroundColor,
+      color: styles.color,
+    };
+  });
+
+  expect(box.radius).toBe('20px');
+  expect(box.borderWidth).toBe('1px');
+  expect(box.fontStyle).toBe('normal');
+  expect(box.background).not.toBe('rgba(0, 0, 0, 0)');
+  expect(box.color).not.toBe('rgba(0, 0, 0, 0)');
+});
+
 test('newsletter fields and submit action meet the standalone touch target contract', async ({
   page,
 }) => {

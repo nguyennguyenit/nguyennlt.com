@@ -72,6 +72,17 @@ function stripMarkdown(text) {
     .replace(/[`*_>#|~-]/g, " ");
 }
 
+function analyzeOpeningSummary(body) {
+  const firstBlock = body.trimStart().split(/\r?\n(?:[ \t]*\r?\n)+/)[0]?.trim() ?? "";
+  const present = /^(?:>[ \t]*)+\*\*Tóm tắt ngắn:\*\*/.test(firstBlock);
+  const labelElsewhere = /\*\*Tóm tắt ngắn:\*\*/.test(body);
+  return {
+    present,
+    misplaced: !present && labelElsewhere,
+    preview: firstBlock.slice(0, 160),
+  };
+}
+
 function excerptAround(text, index, radius = 42) {
   const start = Math.max(0, index - radius);
   const end = Math.min(text.length, index + radius);
@@ -373,6 +384,7 @@ function analyze(file) {
   const listPunctuation = analyzeListPunctuation(proseBody);
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const terminology = analyzeTerminology(proseBody);
+  const openingSummary = analyzeOpeningSummary(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -464,6 +476,13 @@ function analyze(file) {
       `Repeated bilingual gloss after first use detected (${terminology.repeatedGlossPairCount} pair(s))`,
     );
   }
+  if (!openingSummary.present) {
+    warnings.push(
+      openingSummary.misplaced
+        ? "Tóm tắt ngắn is present but is not the first body element"
+        : "Opening is not a Tóm tắt ngắn blockquote",
+    );
+  }
 
   return {
     path: file.resolved,
@@ -497,6 +516,7 @@ function analyze(file) {
     listPunctuation,
     sentencePunctuation,
     terminology,
+    openingSummary,
     warnings,
   };
 }
@@ -644,6 +664,7 @@ function renderMarkdown(report) {
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

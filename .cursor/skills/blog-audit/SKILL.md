@@ -73,7 +73,8 @@ node scripts/terminology.mjs check <candidate>
 
 Use the reports as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
-missing alt text, unusually long paragraphs, or a jump in em dashes,
+missing alt text, unusually long paragraphs, a missing or misplaced Tóm tắt
+ngắn opening box, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,

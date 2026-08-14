@@ -68,3 +68,32 @@
   line-height: 1.5;
   text-align: center;
 }
+
+[data-prose] [data-quick-summary] {
+  margin: 0 0 1.75em;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 32%, var(--color-border-strong));
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-card));
+  color: var(--color-ink);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
+[data-prose] [data-quick-summary]::before,
+[data-prose] [data-quick-summary]::after,
+[data-prose] [data-quick-summary] p::before,
+[data-prose] [data-quick-summary] p::after {
+  content: none;
+}
+
+[data-prose] [data-quick-summary] p {
+  margin: 0;
+  color: var(--color-ink);
+  font-style: normal;
+}
+
+[data-prose] [data-quick-summary] p + p {
+  margin-top: 0.75em;
+}

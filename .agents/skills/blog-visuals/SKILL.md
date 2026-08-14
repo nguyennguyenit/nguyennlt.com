@@ -40,7 +40,7 @@ Require one `VisualBrief` per candidate visual:
   "groundTruth": ["Gateway routes requests to agents", "PostgreSQL stores durable state"],
   "evidence": ["https://official.example/architecture"],
   "prohibited": ["invented dashboard", "unverified direction"],
-  "placement": "after the opening explanation",
+  "placement": "after the Tóm tắt ngắn box",
   "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
 }
 ```

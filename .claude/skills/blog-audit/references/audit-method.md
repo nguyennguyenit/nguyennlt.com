@@ -35,6 +35,15 @@ material.
 ## 3. Brief and reader outcome
 
 - Does the opening satisfy the primary intent quickly?
+- Is the first body element after frontmatter a `> **Tóm tắt ngắn:**`
+  Markdown blockquote (rendered as the framed lead box), before any H2, image,
+  video, italic disclosure, or ordinary paragraph?
+- Does that box answer the primary intent in 2–4 sentences, keep the bold
+  label on the same line as the first sentence, and avoid greeting, profile
+  intro, or “trong bài này bạn sẽ”?
+- Is the same summary repeated later as **Trả lời nhanh** or **Tóm tắt
+  nhanh**? That duplication is a finding. A later section-local **Trả lời
+  nhanh** is fine only when it adds a distinct answer.
 - Does the article deliver the title and description promise?
 - Is the audience level, vocabulary, depth, and assumed context correct?
 - Is the desired reader outcome observable: know, decide, execute, troubleshoot,
@@ -168,6 +177,9 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 7. Structure and scanability
 
+- On a new draft or a requested rewrite, a missing, misplaced, or unlabeled
+  lead box is MAJOR. Do not fail a live page solely for lacking the box unless
+  this audit is bringing that page up to the current opening format.
 - Use one H1 and a logical H2/H3 hierarchy without skipped levels.
 - Use semantic headings instead of bold-only pseudo-headings.
 - Keep each heading distinct and descriptive.

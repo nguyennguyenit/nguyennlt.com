@@ -99,6 +99,7 @@ Title is chosen per layout (none, small, column headers, pill, ribbon). Cloning 
 
 A long article may use a hero, overview, mechanism, evidence, and summary, but this is a menu—not a quota. Ask for every candidate: “If this disappears, what does the reader lose?”
 
+- Never place a visual before the article’s framed `Tóm tắt ngắn` lead box. The first image, if any, comes after that box.
 - Avoid adjacent visuals with identical **layout** (same ribbon, same box grid) even when the drawing language matches.
 - Prefer layout-catalog variety over switching illustration families.
 - Explainer sketchnote may include short labels; still no fake metrics, logos, or UI.
