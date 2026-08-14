@@ -347,6 +347,24 @@
       "expansion": "Common Vulnerabilities and Exposures"
     },
     {
+      "id": "dewee",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Dewee",
+      "english": [
+        "Dewee"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "Dewee",
+      "beginnerClause": null,
+      "notes": "Commercial enterprise edition of GoClaw. Product name. Never translate, never write Dewey, and do not treat as the public GoClaw repo."
+    },
+    {
       "id": "docker",
       "bucket": "keep-english",
       "domains": [
@@ -527,7 +545,7 @@
       "gloss": null,
       "firstUse": "GoClaw",
       "beginnerClause": null,
-      "notes": "Product name. Never translate or quote for emphasis."
+      "notes": "Product name for the public GoClaw project. Never translate or quote for emphasis. The commercial enterprise edition is Dewee; do not use GoClaw for that product."
     },
     {
       "id": "guardrail",

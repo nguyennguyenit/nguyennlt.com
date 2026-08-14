@@ -23,6 +23,18 @@ Record only roles Nguyên has stated and that the repository can point to. Do no
 - The relationship licenses first-hand statements about work Nguyên actually did or saw. It does not license unsourced claims about product intent, other people’s motives, or production outcomes he did not witness.
 - Do not write as an unaffiliated reviewer of public docs while omitting the relationship. A “đối chiếu tài liệu công khai” note may still be true for the method of a given article; it must not hide the contributor role.
 
+## GoClaw and Dewee
+
+Nguyên’s stated product split, for writing only. This is not a feature matrix and not a substitute for current product docs.
+
+- **GoClaw** (`nextlevelbuilder/goclaw`) is the public project and runtime. Keep OSS claims scoped to that repo and its docs.
+- **Dewee** is the commercial edition of GoClaw for enterprise, with more features than the public project. Write `Dewee`, never `Dewey`, `dewee`, or a Vietnamese calque.
+- Do not call Dewee “GoClaw” or call public GoClaw “Dewee”. Do not list Dewee features, pricing, SLA, or modules unless Nguyên supplies them or a current primary source supports the exact claim.
+- “Nhiều tính năng hơn” is the approved qualitative contrast. Do not invent the extra feature list.
+- Do not collapse Dewee into AgentBrain, Emree, or other NextLevelBuilder names, and do not invent a hierarchy among them. Nguyên named Dewee as the commercial/enterprise edition of GoClaw; that is the wording to use when the commercial edition is in scope.
+- Contributor identity applies to GoClaw. Do not extend it to “tác giả Dewee” or official Dewee spokesperson unless Nguyên states that role separately.
+- A page about public GoClaw may mention that a commercial enterprise edition named Dewee exists. It must not evaluate Dewee as if it were the GitHub repo.
+
 ## Repository and content
 
 - Repository: `/Users/plateau/Project/nguyennlt.com`
