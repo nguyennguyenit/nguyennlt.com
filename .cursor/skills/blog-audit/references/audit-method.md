@@ -287,8 +287,8 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
   allowed identity is contributor trong team leader của GoClaw, as recorded in
   the blog-write `project-contract.md`. Missing that disclosure, or upgrading
   it to author/maintainer/owner or “là team leader”, is a finding. Upgrading
-  biography (still a 20-person manager, invented degree, current SEA operation)
-  is a finding.
+  the current site’s recorded biography, or importing another site’s bio, is a
+  finding.
 - **Trustworthiness:** verify material claims, dates, disclosures, limitations,
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
   Using GoClaw insider insight while sounding unaffiliated is a Trust failure.

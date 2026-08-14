@@ -1,0 +1,32 @@
+# Site-local author identity for nguyennlt.com.
+# Not part of the portable blog-write skill. Do not copy this file into the skill
+# or onto another site. Profile copy is for this website; do not paste it as an
+# article lede.
+
+profile: >
+  Nguyên chàng trai đam mê công nghệ, bán website, làm dịch vụ SEO. Đam mê tìm
+  hiểu về AI, Automation, Digital Marketing. Hay viết về Digital Marketing nói
+  chung và SEO & AI Automation nói riêng với phong cách dễ hiểu, chân thành,
+  mộc mạc, giản dị và hài hước.
+
+education:
+  field: Công nghệ thông tin, ngành Mạng máy tính và Truyền thông dữ liệu (Computer Network and Data Communication)
+  school: Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.HCM
+
+past:
+  - "Manager trong một team marketing 20 nhân sự, kinh doanh hàng trend bốn thị trường Đông Nam Á: Thái Lan, Philippines, Indonesia, Malaysia."
+  - "Bán website và làm dịch vụ SEO."
+
+current: Fullstack Digital Marketing Freelancer
+
+writingTopics:
+  - Digital Marketing
+  - SEO
+  - AI Automation
+
+manner:
+  - dễ hiểu
+  - chân thành
+  - mộc mạc
+  - giản dị
+  - hài hước
