@@ -12,17 +12,19 @@ lang: vi
 modDatetime: 2026-08-14T19:20:00.000Z
 ---
 
-> **Tóm tắt ngắn:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
+Cùng một khung chat có thể chứa hai loại hệ thống rất khác nhau. Chatbot nhận một câu hỏi và trả về một câu trả lời. AI Agent nhận một mục tiêu, tự chọn bước đi, gọi tool, đọc kết quả thật rồi quyết định làm tiếp hay dừng lại.
 
-Bài viết mô tả ranh giới này dựa trên tài liệu chính thức của IBM, Anthropic, AWS, OpenAI và Microsoft, tra cứu ngày 14/08/2026. Mục tiêu là giúp bạn phân loại đúng một sản phẩm hoặc một use case trước khi đặt kỳ vọng và trước khi chọn kiến trúc.
+_Bài viết mô tả ranh giới này dựa trên tài liệu chính thức của IBM, Anthropic, AWS, OpenAI và Microsoft, tra cứu ngày 14/08/2026. Mục tiêu là giúp bạn phân loại đúng một sản phẩm hoặc một use case trước khi đặt kỳ vọng và trước khi chọn kiến trúc._
 
-[IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. Cũng theo IBM, chatbot không agentic thường không có tool, memory hay suy luận: chúng phục vụ mục tiêu ngắn, không lập kế hoạch trước và cần người dùng nhập tiếp ở từng lượt. [AWS mô tả theo cùng hướng](https://aws.amazon.com/what-is/ai-agents/): con người đặt mục tiêu, còn agent tự chọn những hành động cần làm để đạt mục tiêu đó.
-
-Nói cách khác, câu hỏi phân loại không phải là hệ thống có trò chuyện được hay không. Câu hỏi đúng là: sau khi model đưa ra một quyết định, có thứ gì trong hệ thống thật sự chạy hay không, và ai đã cho phép nó chạy.
+> **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
 
 ![Sơ đồ so sánh: chatbot đi một chiều từ câu hỏi đến câu trả lời rồi kết thúc; agent chạy vòng lặp giữa model, tool và kết quả quan sát trước khi đạt mục tiêu hoặc dừng](/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp)
 
 _Chatbot kết thúc ở câu trả lời. Agent chỉ dừng khi đạt mục tiêu hoặc chạm giới hạn đã đặt trước._
+
+[IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. Cũng theo IBM, chatbot không agentic thường không có tool, memory hay suy luận: chúng phục vụ mục tiêu ngắn, không lập kế hoạch trước và cần người dùng nhập tiếp ở từng lượt. [AWS mô tả theo cùng hướng](https://aws.amazon.com/what-is/ai-agents/): con người đặt mục tiêu, còn agent tự chọn những hành động cần làm để đạt mục tiêu đó.
+
+Nói cách khác, câu hỏi phân loại không phải là hệ thống có trò chuyện được hay không. Câu hỏi đúng là: sau khi model đưa ra một quyết định, có thứ gì trong hệ thống thật sự chạy hay không, và ai đã cho phép nó chạy.
 
 ## Chatbot, workflow và agent nằm trên một phổ, không phải hai hộp tách biệt
 
