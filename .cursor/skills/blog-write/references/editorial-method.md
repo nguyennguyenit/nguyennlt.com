@@ -59,8 +59,19 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 Accept an outline only when:
 
-- the opening satisfies the primary intent quickly;
+- the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
+  that satisfy the primary intent;
+- exactly two sapo paragraphs follow, each 2–3 sentences, then the first H2;
+  paragraph 1 is stakes or scene, paragraph 2 names the next questions;
+  no third sapo paragraph, no brand-CTA “cùng tìm hiểu… nhé”, no “trong bài
+  này bạn sẽ”;
+- that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
+  lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
+  entry;
+- that callout is not duplicated later with the same text;
 - each H2 answers a distinct reader question;
+- when an H2 has H3 children, one 2–3 sentence bridge sits under the H2
+  before the first H3 (orientation, not a brand CTA and not a jump to H3);
 - prerequisites precede advanced steps;
 - comparisons use explicit criteria;
 - evidence is mapped to claims;

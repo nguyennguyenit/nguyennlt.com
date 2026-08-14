@@ -9,21 +9,14 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
+modDatetime: 2026-08-14T19:20:00.000Z
 ---
 
-Cùng một khung chat có thể chứa hai loại hệ thống rất khác nhau. Chatbot nhận một câu hỏi và trả về một câu trả lời. AI Agent nhận một mục tiêu, tự chọn bước đi, gọi tool, đọc kết quả thật rồi quyết định làm tiếp hay dừng lại.
+> **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
 
-Ranh giới vì vậy không nằm ở giao diện. Nó nằm ở chỗ hệ thống được phép làm gì sau khi sinh ra văn bản. Ba trục quyết định điều đó: tool, memory (bộ nhớ) và quyền hành động.
+Cùng một khung chat có thể chứa hai loại hệ thống rất khác nhau. Nếu bạn gắn nhãn agent cho một chatbot, team sẽ kỳ vọng nó tự làm xong việc rồi bỏ bớt người kiểm tra. Nếu bạn gắn nhãn chatbot cho một hệ thống đã có quyền ghi, rủi ro nằm ở dữ liệu và giao dịch thật, không chỉ ở một đoạn văn sai.
 
-Bài viết mô tả ranh giới này dựa trên tài liệu chính thức của IBM, Anthropic, AWS, OpenAI và Microsoft, tra cứu ngày 14/08/2026. Mục tiêu là giúp bạn phân loại đúng một sản phẩm hoặc một use case trước khi đặt kỳ vọng và trước khi chọn kiến trúc.
-
-## Câu trả lời ngắn: khác ở quyền hành động, không ở giao diện chat
-
-AI Agent khác chatbot ở chỗ nó được phép hành động chứ không chỉ phản hồi. Chatbot nhận input là văn bản và trả output là văn bản, mỗi lượt gần như độc lập. Agent lập kế hoạch, gọi tool, giữ state, quan sát kết quả trả về, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
-
-[IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. Cũng theo IBM, chatbot không agentic thường không có tool, memory hay suy luận: chúng phục vụ mục tiêu ngắn, không lập kế hoạch trước và cần người dùng nhập tiếp ở từng lượt. [AWS mô tả theo cùng hướng](https://aws.amazon.com/what-is/ai-agents/): con người đặt mục tiêu, còn agent tự chọn những hành động cần làm để đạt mục tiêu đó.
-
-Nói cách khác, câu hỏi phân loại không phải là hệ thống có trò chuyện được hay không. Câu hỏi đúng là: sau khi model đưa ra một quyết định, có thứ gì trong hệ thống thật sự chạy hay không, và ai đã cho phép nó chạy.
+Vậy ranh giới nằm ở đâu nếu không phải giao diện? Chatbot, workflow và agent đứng trên phổ nào, và khi nào chatbot vẫn đủ? Phần dưới tách phổ đó, rồi lần lượt tool, memory và quyền hành động.
 
 ![Sơ đồ so sánh: chatbot đi một chiều từ câu hỏi đến câu trả lời rồi kết thúc; agent chạy vòng lặp giữa model, tool và kết quả quan sát trước khi đạt mục tiêu hoặc dừng](/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp)
 
@@ -32,6 +25,8 @@ _Chatbot kết thúc ở câu trả lời. Agent chỉ dừng khi đạt mục t
 ## Chatbot, workflow và agent nằm trên một phổ, không phải hai hộp tách biệt
 
 Chưa phải mọi cửa sổ chat dùng LLM (Large Language Model) đều là agent. Thực tế có một phổ, và nhiều sản phẩm đang nằm ở giữa phổ đó.
+
+[IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. Cũng theo IBM, chatbot không agentic thường không có tool, memory hay suy luận: chúng phục vụ mục tiêu ngắn, không lập kế hoạch trước và cần người dùng nhập tiếp ở từng lượt. [AWS mô tả theo cùng hướng](https://aws.amazon.com/what-is/ai-agents/): con người đặt mục tiêu, còn agent tự chọn những hành động cần làm để đạt mục tiêu đó.
 
 - **Chatbot rule-based:** Hệ thống đi theo kịch bản và từ khóa đã định sẵn, không sinh nội dung mới.
 - **Chatbot dùng LLM:** Hệ thống nhận văn bản và trả văn bản, có thể rất giỏi diễn đạt nhưng không chạm vào hệ thống nào khác.
@@ -133,6 +128,8 @@ Gọi sai tên gây ra ba loại thiệt hại cụ thể.
 Cũng nên tỉnh táo với ngôn ngữ tiếp thị. Từ agent hiện được dùng rất rộng, từ một tính năng tự động hóa nhỏ tới một hệ thống nhiều bước có quyền ghi. Cách kiểm tra nhanh là hỏi nhà cung cấp ba câu: hệ thống được gọi những tool nào, nó lưu state ở đâu, và nó dừng theo điều kiện gì. Bài viết này không chứa liên kết tiếp thị và không giới thiệu sản phẩm trả phí nào.
 
 ## Câu hỏi thường gặp
+
+Bốn câu dưới đây là chỗ hay bị dán nhãn sai. Mỗi câu trả lời theo cơ chế thật (tool, memory, quyền hành động), không theo tên sản phẩm trên UI.
 
 ### ChatGPT có phải AI Agent không?
 

@@ -35,6 +35,24 @@ material.
 ## 3. Brief and reader outcome
 
 - Does the opening satisfy the primary intent quickly?
+- Is the first body element after frontmatter a `> **Trả lời nhanh:**`
+  Markdown blockquote, before any paragraph, italic disclosure, H2, image, or
+  video? It must render as the site’s left-accent quote, not as a heading or a
+  separate framed box.
+- Do exactly two sapo paragraphs follow (2–3 sentences each) before the first
+  H2? Paragraph 1 should set stakes or scene; paragraph 2 should name the next
+  questions. A third sapo paragraph, a brand-CTA close, or “trong bài này bạn
+  sẽ” is a finding. An italic Trust note and the first figure after those two
+  paragraphs are allowed.
+- Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
+  tắt`, `## Trả lời nhanh`, `## TL;DR`)? That is MAJOR on a new draft or
+  rewrite: it is not a section heading and must not appear in the table of
+  contents.
+- Does that callout answer the primary intent in 2–4 sentences, keep the bold
+  label on the same line as the first sentence, and avoid greeting, profile
+  intro, or “trong bài này bạn sẽ”?
+- Is the same summary repeated later as a second **Trả lời nhanh**? That
+  duplication is a finding.
 - Does the article deliver the title and description promise?
 - Is the audience level, vocabulary, depth, and assumed context correct?
 - Is the desired reader outcome observable: know, decide, execute, troubleshoot,
@@ -168,6 +186,13 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 7. Structure and scanability
 
+- On a new draft or a requested rewrite, a missing lead callout, a
+  **Trả lời nhanh** that is not the first body element, or a sapo that is not
+  exactly two short paragraphs before the first H2, is MAJOR. Writing the
+  lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm tắt`, `Trả lời nhanh`) is the same
+  class of defect: it is not a section and must not enter the table of contents.
+  Do not fail a live page solely for lacking the callout unless this audit is
+  bringing that page up to the current opening format.
 - Use one H1 and a logical H2/H3 hierarchy without skipped levels.
 - Use semantic headings instead of bold-only pseudo-headings.
 - Keep each heading distinct and descriptive.
@@ -178,6 +203,9 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   Check marker, parallelism, capitalization, and end-marks against the gạch đầu
   dòng rules in section 6.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
+  An H2 that contains H3s still needs a 2–3 sentence bridge under the H2 before
+  the first H3. Jumping H2 → H3 with no prose is a finding on a new draft or
+  rewrite.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
 - Check long paragraphs, repeated headings, and dash/quote/list-punctuation
   warnings reported by the analysis script.

@@ -69,7 +69,7 @@ Show the synthesis and compact 10-page matrix to the user. Continue to the outli
 
 ### 3. Build the outline
 
-Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. Include only sections that help the reader complete the job. Add a proposed title, slug, meta description, category, tags, target internal links, and evidence needed.
+Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. After frontmatter, the opening is only: (1) `> **Trả lời nhanh:**`, (2) exactly two sapo paragraphs of 2–3 sentences each, then the first H2. Nothing else precedes the callout. Do not write that answer as an H2 such as `Câu trả lời ngắn`. Include only sections that help the reader complete the job. Add a proposed title, slug, meta description, category, tags, target internal links, and evidence needed.
 
 For each candidate visual, create an initial `VisualBrief` with a unique ID, article path/slug, owning section, reader need, role (`orient`, `explain`, `compare`, `demonstrate`, or `summarize`), ground-truth relationships, claim/source evidence, prohibited fabrications, placement, and optional format/style preference. For terminology, architecture, scorecard, checklist, or comparison explainers, set `styleFamily` to `explainer-sketchnote` and name a layout pattern from the visual skill's layout catalog that matches the information type. Do not prefer paper-cut, clay, liquid glass, isometric, or cinematic. A complete illustrated-article request requires an explicit visual decision, but not a minimum image count; `no visual needed` is valid when justified.
 
@@ -79,7 +79,7 @@ Assign specialist concepts to keep-English, gloss-once, or Vietnamese-working be
 node scripts/terminology.mjs packet <term> [<term> ...]
 ```
 
-Prepare a self-contained writing packet for Opus 5 containing the audience, intent, differentiator, approved metadata, target length, full outline, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
+Prepare a self-contained writing packet for Opus 5 containing the audience, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout plus two sapo paragraphs, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
 
 Add an E-E-A-T evidence map to the packet:
 
@@ -99,6 +99,36 @@ Invoke Claude CLI from an unsandboxed execution context with `claude -p --model 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
 Instruct Opus 5 to write natural Vietnamese with concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
+
+Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
+
+```md
+> **Trả lời nhanh:** <2–4 sentences that answer the primary intent>
+
+<Sapo 1: 2–3 sentences of stakes or scene. Why the distinction matters if the reader gets it wrong.>
+
+<Sapo 2: 2–3 sentences that name the next reader questions, then hand off to the first H2.>
+
+## <first real section question>
+```
+
+The callout renders as the site’s left-accent quote (italic body, bold label), not as a heading and not as a separate framed box. Keep the bold label on the same line as the first sentence. Write both the callout and the sapo in the article voice.
+
+Sapo rules: exactly two paragraphs; each 2–3 sentences. Paragraph 1 is context or consequence, not a restatement of the callout. Paragraph 2 poses the questions the coming H2s will answer. Do not greet, paste a profile intro, preview the outline as “trong bài này bạn sẽ”, write “Cùng [brand] tìm hiểu… nhé”, or invent client-volume claims. An optional italic Trust disclosure and the first orient image may sit after the two sapo paragraphs and before the first H2; do not add a third sapo paragraph. Evidence, definitions, and IBM-style citations belong in the first H2, not in the sapo.
+
+It is not a heading: do not write `## Trả lời nhanh`, `## Tóm tắt`, `## Câu trả lời ngắn`, `## TL;DR`, or any other H2/H3 for the lead. A heading would enter the table of contents; the callout must not. The first H2 is the first real section question. Do not invent a second visual component for this lead. Do not repeat the same text later as a second callout.
+
+When an H2 has H3 children, put one short bridge paragraph (2–3 sentences) immediately under the H2, then the first H3:
+
+```md
+## Các nhóm công cụ theo việc cần làm
+
+Thị trường có nhiều tool, nhưng chúng không thay thế nhau. Chọn theo việc bạn đang đo, đang sửa, hay đang xuất bản; ba H3 dưới đây tách đúng ba việc đó.
+
+### Google Analytics
+```
+
+The bridge orients the group: what the H3s cover, how they differ, or which criterion to read them by. It must not jump H2 → H3 with only an image, list, or heading. It must not answer the first H3 in full, preview with “trong mục này bạn sẽ”, or close with “Cùng [brand] tìm hiểu… nhé”. An orient image may follow the bridge. If the H2 has no H3, skip this bridge and open the section with a direct answer as usual.
 
 Instruct Opus 5 to treat English specialist terms as a terminology decision, not a translation default. Use only the terminology map in this packet, looked up from `data/editorial-terminology.json`. Do not invent a fourth translation for a mapped term. For unmatched terms, follow the bucket rules in `references/vietnamese-terminology.md`. On first mention of an abbreviation, expand the English meaning once in parentheses (`SaaS (Software as a Service)`), then use only the short form. Do not wrap terms in ngoặc kép, do not repeat a gloss, do not mix forms, and do not translate product names, code, or UI strings.
 
@@ -170,7 +200,7 @@ Audit E-E-A-T with evidence rather than assigning a numeric score:
 
 Do not force all four dimensions equally when the topic does not require them. Keep `draft: true` for any material Trust failure, fabricated or unverifiable experience, misleading authorship, missing high-risk qualification, or unresolved YMYL claim.
 
-Change `draft` to `false` only when the article is a publication candidate. Run the narrow content checks, then the repository’s current type, test, build, and relevant browser checks. Inspect the rendered article on desktop and mobile, including light/dark themes, table of contents, images, OG output, and broken links.
+Change `draft` to `false` only when the article is a publication candidate. Run the narrow content checks, then the repository’s current type, test, build, and relevant browser checks. Inspect the rendered article on desktop and mobile, including light/dark themes, the Trả lời nhanh blockquote as the first body element, table of contents, images, OG output, and broken links.
 
 Create a focused `post/<slug>` branch and Draft PR when GitHub access is available. The PR body must contain:
 
