@@ -203,6 +203,9 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   Check marker, parallelism, capitalization, and end-marks against the gạch đầu
   dòng rules in section 6.
 - Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
+  An H2 that contains H3s still needs a 2–3 sentence bridge under the H2 before
+  the first H3. Jumping H2 → H3 with no prose is a finding on a new draft or
+  rewrite.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
 - Check long paragraphs, repeated headings, and dash/quote/list-punctuation
   warnings reported by the analysis script.

@@ -70,6 +70,8 @@ Accept an outline only when:
   entry;
 - that callout is not duplicated later with the same text;
 - each H2 answers a distinct reader question;
+- when an H2 has H3 children, one 2–3 sentence bridge sits under the H2
+  before the first H3 (orientation, not a brand CTA and not a jump to H3);
 - prerequisites precede advanced steps;
 - comparisons use explicit criteria;
 - evidence is mapped to claims;

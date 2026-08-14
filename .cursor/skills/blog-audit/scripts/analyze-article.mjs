@@ -80,6 +80,38 @@ function isSapoParagraph(block) {
   return true;
 }
 
+function analyzeH2H3Bridges(body) {
+  const lines = body.split(/\r?\n/);
+  const missing = [];
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const heading = lines[index].match(/^##(?!#)\s+(.+?)\s*$/);
+    if (!heading) continue;
+
+    const between = [];
+    let firstH3 = null;
+    for (let cursor = index + 1; cursor < lines.length; cursor += 1) {
+      const line = lines[cursor];
+      if (/^##(?!#)\s+/.test(line)) break;
+      if (/^###\s+/.test(line)) {
+        firstH3 = line.replace(/^###\s+/, "").trim();
+        break;
+      }
+      between.push(line);
+    }
+
+    if (!firstH3) continue;
+    const blocks = between
+      .join("\n")
+      .split(/\r?\n(?:[ \t]*\r?\n)+/)
+      .map((block) => block.trim())
+      .filter(Boolean);
+    if (!blocks.some(isSapoParagraph)) missing.push(heading[1].trim());
+  }
+
+  return missing;
+}
+
 function analyzeOpeningSummary(body) {
   const blocks = body
     .trimStart()
@@ -418,6 +450,7 @@ function analyze(file) {
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const terminology = analyzeTerminology(proseBody);
   const openingSummary = analyzeOpeningSummary(proseBody);
+  const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -526,6 +559,11 @@ function analyze(file) {
       `Lead summary written as a heading instead of a Trả lời nhanh blockquote (${openingSummary.headingAsSummary.join("; ")})`,
     );
   }
+  if (missingH2H3Bridges.length > 0) {
+    warnings.push(
+      `H2 jumps to H3 with no bridge paragraph (${missingH2H3Bridges.join("; ")})`,
+    );
+  }
 
   return {
     path: file.resolved,
@@ -560,6 +598,7 @@ function analyze(file) {
     sentencePunctuation,
     terminology,
     openingSummary,
+    missingH2H3Bridges,
     warnings,
   };
 }
@@ -708,6 +747,7 @@ function renderMarkdown(report) {
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
+    `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

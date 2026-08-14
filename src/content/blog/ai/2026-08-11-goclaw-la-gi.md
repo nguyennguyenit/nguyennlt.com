@@ -239,6 +239,8 @@ _Năm nhóm rủi ro cần due diligence trước khi đầu tư pilot hoặc pr
 
 ## Câu hỏi thường gặp
 
+Những câu này lặp lại ranh giới đã nêu ở trên, vì đó là chỗ quyết định hay bị kéo lệch. Trả lời ngắn theo đúng lớp: GoClaw là runtime, không phải cả platform.
+
 ### GoClaw có phải là Internal Developer Platform không?
 
 Không, theo cách CNCF định nghĩa IDP. GoClaw là một execution runtime cho agent — một component có thể trở thành paved road trong IDP của bạn. IDP là tổng hợp của nhiều tool và workflow do platform team ghép lại, bao gồm CI/CD, IAM, secrets, policy, môi trường và giám sát. GoClaw không thay thế những phần đó.

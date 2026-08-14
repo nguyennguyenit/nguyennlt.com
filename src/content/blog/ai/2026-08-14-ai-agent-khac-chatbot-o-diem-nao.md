@@ -129,6 +129,8 @@ Cũng nên tỉnh táo với ngôn ngữ tiếp thị. Từ agent hiện đượ
 
 ## Câu hỏi thường gặp
 
+Bốn câu dưới đây là chỗ hay bị dán nhãn sai. Mỗi câu trả lời theo cơ chế thật (tool, memory, quyền hành động), không theo tên sản phẩm trên UI.
+
 ### ChatGPT có phải AI Agent không?
 
 Tùy cách dùng. Khi bạn hỏi và nhận lại văn bản, đó là chatbot. Khi phiên làm việc cho phép model gọi tool, đọc kết quả trả về và lặp thêm bước hướng tới một mục tiêu, phần đó vận hành theo cơ chế agent. Nhãn trên sản phẩm không quyết định; cơ chế bên dưới mới quyết định.

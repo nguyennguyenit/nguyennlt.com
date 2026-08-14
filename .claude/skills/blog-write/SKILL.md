@@ -118,6 +118,18 @@ Sapo rules: exactly two paragraphs; each 2–3 sentences. Paragraph 1 is context
 
 It is not a heading: do not write `## Trả lời nhanh`, `## Tóm tắt`, `## Câu trả lời ngắn`, `## TL;DR`, or any other H2/H3 for the lead. A heading would enter the table of contents; the callout must not. The first H2 is the first real section question. Do not invent a second visual component for this lead. Do not repeat the same text later as a second callout.
 
+When an H2 has H3 children, put one short bridge paragraph (2–3 sentences) immediately under the H2, then the first H3:
+
+```md
+## Các nhóm công cụ theo việc cần làm
+
+Thị trường có nhiều tool, nhưng chúng không thay thế nhau. Chọn theo việc bạn đang đo, đang sửa, hay đang xuất bản; ba H3 dưới đây tách đúng ba việc đó.
+
+### Google Analytics
+```
+
+The bridge orients the group: what the H3s cover, how they differ, or which criterion to read them by. It must not jump H2 → H3 with only an image, list, or heading. It must not answer the first H3 in full, preview with “trong mục này bạn sẽ”, or close with “Cùng [brand] tìm hiểu… nhé”. An orient image may follow the bridge. If the H2 has no H3, skip this bridge and open the section with a direct answer as usual.
+
 Instruct Opus 5 to treat English specialist terms as a terminology decision, not a translation default. Use only the terminology map in this packet, looked up from `data/editorial-terminology.json`. Do not invent a fourth translation for a mapped term. For unmatched terms, follow the bucket rules in `references/vietnamese-terminology.md`. On first mention of an abbreviation, expand the English meaning once in parentheses (`SaaS (Software as a Service)`), then use only the short form. Do not wrap terms in ngoặc kép, do not repeat a gloss, do not mix forms, and do not translate product names, code, or UI strings.
 
 Instruct Opus 5 to punctuate for Vietnamese, not English-blog rhythm. Forbid the em dash (`—`) in original Vietnamese title, description, headings, body, captions, and alt text. Do not use a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) only for linked names, number/time ranges, or a rare enclosed aside with spaces on both sides. Keep dấu gạch nối (`-`) unspaced in loanword transcription, compact dates, and Markdown list markers. If a dash feels necessary, rewrite the sentence rather than swapping glyph.
