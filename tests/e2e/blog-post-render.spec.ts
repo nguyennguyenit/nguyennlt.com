@@ -13,12 +13,12 @@ test('published GoClaw article renders its metadata and editorial images', async
   const response = await page.goto('/ai/goclaw-la-gi');
   expect(response?.status()).toBe(200);
 
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
-    }),
-  ).toBeVisible();
+  const title = page.getByRole('heading', {
+    level: 1,
+    name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
+  });
+  await expect(title).toBeVisible();
+  await expect(page.locator('[data-article-title]')).toHaveCSS('text-wrap', 'pretty');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://nguyennlt.com/ai/goclaw-la-gi/',
