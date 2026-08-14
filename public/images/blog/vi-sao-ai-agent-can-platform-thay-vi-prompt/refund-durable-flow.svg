@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Luồng hoàn tiền có checkpoint và khóa chống trùng</title>
+  <desc id="desc">Bốn bước: xác minh đơn ghi checkpoint, chờ duyệt, khóa chống trùng, rồi gọi API thanh toán.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#DBEAFE" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAFAFA"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+
+  <text x="48" y="52" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="26" font-weight="700" fill="#111111">Run hoàn tiền</text>
+
+  <rect x="36" y="84" width="200" height="220" rx="18" fill="#DBEAFE" stroke="#111111" stroke-width="3"/>
+  <circle cx="68" cy="122" r="18" fill="#2563EB"/>
+  <text x="68" y="129" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="136" y="160" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Xác minh</text>
+  <text x="136" y="196" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#111111">đơn hàng</text>
+  <text x="136" y="248" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" fill="#2563EB">checkpoint</text>
+
+  <rect x="264" y="84" width="200" height="220" rx="18" fill="#FEF9C3" stroke="#111111" stroke-width="3"/>
+  <circle cx="296" cy="122" r="18" fill="#2563EB"/>
+  <text x="296" y="129" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="364" y="160" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Chờ duyệt</text>
+  <text x="364" y="196" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#111111">nếu vượt ngưỡng</text>
+  <text x="364" y="248" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" fill="#2563EB">tạm dừng run</text>
+
+  <rect x="492" y="84" width="200" height="220" rx="18" fill="#FFEDD5" stroke="#111111" stroke-width="3"/>
+  <circle cx="524" cy="122" r="18" fill="#2563EB"/>
+  <text x="524" y="129" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="592" y="160" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" font-weight="700" fill="#111111">Khóa chống</text>
+  <text x="592" y="196" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" font-weight="700" fill="#111111">trùng lặp</text>
+  <text x="592" y="248" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" fill="#2563EB">idempotency</text>
+
+  <rect x="720" y="84" width="204" height="220" rx="18" fill="#DCFCE7" stroke="#111111" stroke-width="3"/>
+  <circle cx="752" cy="122" r="18" fill="#2563EB"/>
+  <text x="752" y="129" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="822" y="160" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Gọi API</text>
+  <text x="822" y="196" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#111111">thanh toán</text>
+  <text x="822" y="248" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="20" fill="#2563EB">một lần</text>
+
+  <line x1="236" y1="194" x2="264" y2="194" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="464" y1="194" x2="492" y2="194" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="692" y1="194" x2="720" y2="194" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M822 320 C822 400 136 400 136 304" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+  <text x="480" y="456" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" fill="#111111">Restart thì resume từ checkpoint, không hoàn lần hai</text>
+
+</svg>

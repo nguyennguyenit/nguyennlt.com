@@ -143,6 +143,11 @@ test('published AI agent platform article renders its metadata and editorial ima
   await expect
     .poll(() => image.evaluate((element: HTMLImageElement) => element.getBoundingClientRect().width))
     .toBeGreaterThan(200);
+  await expect(page.getByRole('img', { name: /Bốn bước hoàn tiền/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Vòng lặp lập kế hoạch/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Trace lần lượt ghi/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba mức: prompted feature/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(5);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
 
   const schemas = await page

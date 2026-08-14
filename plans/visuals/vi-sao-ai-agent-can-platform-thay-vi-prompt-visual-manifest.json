@@ -7,7 +7,7 @@
   "decisions": [
     {
       "id": "prompt-harness-runtime",
-      "section": "Platform là gì: prompt, harness và runtime",
+      "section": "Prompt, harness và runtime",
       "role": "explain",
       "status": "asset",
       "format": "svg",
@@ -17,7 +17,9 @@
       "aspectRatio": "16:9",
       "groundTruth": {
         "status": "verified",
-        "evidence": ["https://developers.cloudflare.com/agents/harnesses/"]
+        "evidence": [
+          "https://developers.cloudflare.com/agents/harnesses/"
+        ]
       },
       "textPolicy": "deterministic-labels",
       "accessibility": {
@@ -25,7 +27,7 @@
         "alt": "Ba lớp xếp chồng: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.",
         "caption": "Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi.",
         "longDescriptionRequired": true,
-        "longDescription": "The owning section lists the same three layers and quotes Cloudflare's harness versus runtime split: harness owns model call, prompt construction, tool selection and memory strategy; runtime supplies state, session, routing, scheduling, durable execution and observability."
+        "longDescription": "The owning article section states Cloudflare's split: a harness owns model calls, prompt construction, tool selection and memory strategy; a runtime supplies state, session, routing, scheduling, durable execution and observability. The SVG nests Prompt inside Harness inside Runtime to match that containment, not three sibling boxes."
       },
       "provenance": {
         "tool": "hand-authored SVG",
@@ -43,41 +45,193 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "homepage": {
-        "suitable": false
-      },
+      "homepage": { "suitable": false },
       "limitations": [
-        "Labels follow Cloudflare vocabulary as scoped in the article, not a universal standard.",
-        "SVG is not used as ogImage; social cards keep the generated OG fallback."
+        "Cloudflare's harness/runtime split is one vendor's layering, not a universal glossary. The article already flags that limit; the SVG inherits it."
       ]
     },
     {
       "id": "refund-durable-flow",
       "section": "1. Trạng thái bền vững và idempotency",
       "role": "explain",
-      "status": "no-visual",
-      "reason": "The refund checkpoint, approval wait, and idempotency lock are already named in the section prose. An unlabeled raster would overclaim those steps."
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-durable-flow.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://docs.langchain.com/oss/javascript/langgraph/persistence",
+          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Bốn bước hoàn tiền: xác minh đơn ghi checkpoint, chờ duyệt nếu vượt ngưỡng, khóa chống trùng, rồi gọi API thanh toán một lần.",
+        "caption": "Mỗi bước ghi checkpoint. Run có thể dừng chờ người duyệt rồi tiếp tục. Lệnh thanh toán đi qua khóa chống trùng.",
+        "longDescriptionRequired": true,
+        "longDescription": "LangGraph checkpointers persist thread graph state for human-in-the-loop, time travel and fault tolerance. Microsoft asks long-running orchestrations to persist shared state externally so work can resume after interruptions. The four labeled refund steps are the article's scenario, not a vendor diagram."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://docs.langchain.com/oss/javascript/langgraph/persistence",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "The four labeled steps (verify the order, wait for approval, lock against duplicates, call the payment API) are the article's refund example. LangGraph and Microsoft describe checkpointing and durable state; they do not publish this four-box refund sequence."
+      ]
     },
     {
       "id": "bounded-agent-loop",
       "section": "3. Orchestration có giới hạn",
       "role": "explain",
-      "status": "no-visual",
-      "reason": "The five runtime limits are a parallel list in the section. A separate diagram would repeat that list without adding topology."
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/bounded-agent-loop.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/",
+          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Vòng lặp lập kế hoạch, hành động, quan sát, điều chỉnh với các chốt giới hạn số bước, token, gọi tool, thời gian và retry nằm trong code.",
+        "caption": "Bốn bước của vòng lặp. Năm giới hạn được thực thi bằng code, không bằng câu chữ trong prompt.",
+        "longDescriptionRequired": true,
+        "longDescription": "JetBrains describes the orchestration control loop as plan, route, execute, observe, adapt, with runtime limits such as retry counts, timeouts and explicit stopping conditions. Microsoft tells single-agent systems to set iteration limits against infinite tool-call loops. The SVG uses four nodes plus a center 'Giới hạn code' badge; routing is not a separate box."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "JetBrains names a five-stage loop (plan, route, execute, observe, adapt). The article and SVG collapse that to four nodes (lập kế hoạch, hành động, quan sát, điều chỉnh) and show the five code limits as surrounding labels, not as a vendor control panel."
+      ]
     },
     {
       "id": "agent-trace-anatomy",
       "section": "5. Observability và trace",
       "role": "explain",
-      "status": "no-visual",
-      "reason": "The trace fields are already an exhaustive list in the section. Pixel-only icons cannot carry those field names."
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/agent-trace-anatomy.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://cloud.google.com/resources/core-concepts-ai-agents"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Trace lần lượt ghi phiên bản model và prompt, context đã truy xuất, tool call kèm retry, rồi kết quả với phê duyệt và chi phí.",
+        "caption": "Một trace đủ dùng để lần từ kết quả sai về đúng nhóm lỗi: model, context, tool, hoặc workflow.",
+        "longDescriptionRequired": true,
+        "longDescription": "Google Cloud's core-concepts page says a production runtime must capture high-fidelity execution traces: a step-by-step recording of the agent's reasoning and tool calls. The four labeled groups (model and prompt, retrieved context, tool call, result) are the article's minimum field list for one run, not a vendor span schema."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://cloud.google.com/resources/core-concepts-ai-agents",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Google Cloud defines traces as a step-by-step recording of reasoning and tool calls. The four timeline groups and the footer claim about separating model, context, tool and workflow errors are the article's diagnostic frame, not a published OpenTelemetry or vendor field list."
+      ]
     },
     {
       "id": "three-platform-levels",
       "section": "Ba mức trưởng thành",
       "role": "compare",
-      "status": "no-visual",
-      "reason": "The three maturity levels are an original decision frame, not a sourced topology. H3s and surrounding prose already compare the levels."
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-platform-levels.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.ibm.com/think/topics/ai-agent-management",
+          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba mức: prompted feature một lượt chỉ đọc; agent runtime tối thiểu với tool, state và phê duyệt; shared platform với control plane dùng chung.",
+        "caption": "Mỗi mức là một điểm dừng hợp lệ. Leo lên mức cao hơn khi mức hiện tại không còn giữ được rủi ro thực tế.",
+        "longDescriptionRequired": true,
+        "longDescription": "Microsoft's agent design-pattern guide says to use the lowest level of complexity that reliably meets requirements, and ladders Direct model call / Single agent with tools / Multiagent orchestration. IBM describes an agent control plane as the management layer that connects orchestration, governance and monitoring when agent count grows. The SVG titles (Prompted feature, Agent runtime tối thiểu, Shared platform) are the article's three stop-points, not Microsoft's three names."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.ibm.com/think/topics/ai-agent-management",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Box titles are the article's maturity frame (Prompted feature / Agent runtime tối thiểu / Shared platform). They are not Microsoft's Direct model call / Single agent with tools / Multiagent orchestration ladder. IBM only names the third layer as a control plane."
+      ]
     }
   ]
 }

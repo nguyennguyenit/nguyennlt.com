@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Bốn nhóm trường trong một trace</title>
+  <desc id="desc">Trace ghi phiên bản model và prompt, context, tool call, rồi trạng thái cuối kèm chi phí và phê duyệt.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#DBEAFE" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FAFAFA"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+
+  <text x="48" y="52" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="26" font-weight="700" fill="#111111">Một trace</text>
+  <line x1="80" y1="270" x2="880" y2="270" stroke="#111111" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="96" width="200" height="120" rx="16" fill="#DBEAFE" stroke="#111111" stroke-width="3"/>
+  <text x="148" y="148" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Model</text>
+  <text x="148" y="184" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#2563EB">và prompt</text>
+  <circle cx="148" cy="270" r="10" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+
+  <rect x="268" y="324" width="200" height="120" rx="16" fill="#FEF9C3" stroke="#111111" stroke-width="3"/>
+  <text x="368" y="376" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Context</text>
+  <text x="368" y="412" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#2563EB">đã truy xuất</text>
+  <circle cx="368" cy="270" r="10" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+
+  <rect x="492" y="96" width="200" height="120" rx="16" fill="#FFEDD5" stroke="#111111" stroke-width="3"/>
+  <text x="592" y="148" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Tool call</text>
+  <text x="592" y="184" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#2563EB">retry, latency</text>
+  <circle cx="592" cy="270" r="10" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+
+  <rect x="712" y="324" width="200" height="120" rx="16" fill="#DCFCE7" stroke="#111111" stroke-width="3"/>
+  <text x="812" y="368" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="24" font-weight="700" fill="#111111">Kết quả</text>
+  <text x="812" y="404" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#2563EB">phê duyệt</text>
+  <text x="812" y="432" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#2563EB">token, cost</text>
+  <circle cx="812" cy="270" r="10" fill="#2563EB" stroke="#111111" stroke-width="2"/>
+
+  <text x="480" y="516" text-anchor="middle" font-family="'Be Vietnam Pro', ui-sans-serif, sans-serif" font-size="22" fill="#111111">Đủ để tách lỗi model, context, tool, workflow</text>
+
+</svg>

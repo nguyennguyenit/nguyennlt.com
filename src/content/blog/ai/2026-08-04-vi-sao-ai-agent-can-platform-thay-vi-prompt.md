@@ -95,6 +95,10 @@ Phần khó nhất của lớp này là **idempotency** (chạy lại không t�
 
 Về mặt năng lực cụ thể, tài liệu [persistence của LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence) là một ví dụ đọc được: nó mô tả checkpoint lưu lại state tại từng bước, khả năng chịu lỗi và resume từ điểm gần nhất, cùng human-in-the-loop (có người duyệt trong vòng lặp) dựa trên chính cơ chế checkpoint đó. Bạn không cần dùng đúng thư viện này. Thứ đáng giữ là hình dung về việc một run có thể tạm dừng và tiếp tục trông như thế nào trong thiết kế.
 
+![Bốn bước hoàn tiền: xác minh đơn ghi checkpoint, chờ duyệt nếu vượt ngưỡng, khóa chống trùng, rồi gọi API thanh toán một lần.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-durable-flow.svg)
+
+_Mỗi bước ghi checkpoint. Run có thể dừng chờ người duyệt rồi tiếp tục. Lệnh thanh toán đi qua khóa chống trùng._
+
 ## 2. Danh tính và quyền ở lớp tool
 
 Model chỉ sinh ra dự đoán. Agent trở nên hữu ích khi đọc được dữ liệu thật và tác động được vào hệ thống thật qua API, function, database hay các tool khác.
@@ -129,6 +133,10 @@ Phần quan trọng nhất là các giới hạn được thực thi. Đây là 
 - Thời gian chạy tối đa.
 - Số lần retry trước khi bàn giao cho người.
 
+![Vòng lặp lập kế hoạch, hành động, quan sát, điều chỉnh với các chốt giới hạn số bước, token, gọi tool, thời gian và retry nằm trong code.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/bounded-agent-loop.svg)
+
+_Bốn bước của vòng lặp. Năm giới hạn được thực thi bằng code, không bằng câu chữ trong prompt._
+
 Microsoft nêu thẳng giới hạn số vòng lặp như một biện pháp thiết kế cần thiết, chứ không phải tùy chọn nâng cao. Một câu đừng thử quá nhiều lần đặt cuối prompt không có hiệu lực cưỡng chế nào.
 
 ## 4. Guardrail nhiều lớp và phê duyệt của người
@@ -156,6 +164,10 @@ Khi một khoản hoàn tiền sai xảy ra, câu hỏi đầu tiên là vì sao
 - Token, chi phí, thời gian.
 - Quyết định phê duyệt hoặc từ chối.
 - Trạng thái cuối của run.
+
+![Trace lần lượt ghi phiên bản model và prompt, context đã truy xuất, tool call kèm retry, rồi kết quả với phê duyệt và chi phí.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/agent-trace-anatomy.svg)
+
+_Một trace đủ dùng để lần từ kết quả sai về đúng nhóm lỗi: model, context, tool, hoặc workflow._
 
 Giá trị lớn nhất của trace là giúp phân biệt bốn nguyên nhân dễ bị nhầm lẫn: lỗi model, lỗi truy xuất context, lỗi tool, và lỗi workflow. Trong ca hoàn tiền, agent hoàn sai số tiền có thể là model tính sai, có thể là tool trả về đơn hàng cũ, cũng có thể là workflow bỏ qua bước kiểm tra hoàn một phần. Ba nguyên nhân đó cần ba cách sửa hoàn toàn khác nhau, và không cái nào đoán được nếu chỉ nhìn output.
 
@@ -194,6 +206,10 @@ Trong mã nguồn mở, [GoClaw](/ai/goclaw-la-gi) minh họa khá rõ cách ph�
 ### Mức 3: Shared agent platform
 
 Nhiều agent hoặc nhiều team lặp lại cùng nhu cầu: registry cho agent và tool, identity và policy dùng chung, secrets, quota và cost control tập trung, deployment kèm versioning và rollback, observability ở cấp tổ chức. IBM mô tả nhu cầu này trong [bài về AI agent management](https://www.ibm.com/think/topics/ai-agent-management): khi số lượng agent tăng lên, tổ chức cần một control plane (lớp điều khiển nền tảng) dùng chung để quản lý và giám sát chúng một cách nhất quán, thay vì để mỗi agent tự mang theo cơ chế riêng.
+
+![Ba mức: prompted feature một lượt chỉ đọc; agent runtime tối thiểu với tool, state và phê duyệt; shared platform với control plane dùng chung.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-platform-levels.svg)
+
+_Mỗi mức là một điểm dừng hợp lệ. Leo lên mức cao hơn khi mức hiện tại không còn giữ được rủi ro thực tế._
 
 Nếu bạn mới có đúng một use case, dựng hạ tầng mức 3 trước thường tốn nhiều hơn giá trị nó mang lại.
 
