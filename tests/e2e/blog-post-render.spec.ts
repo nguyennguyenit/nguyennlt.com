@@ -129,16 +129,20 @@ test('published AI agent platform article renders its metadata and editorial ima
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp',
+    'https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png',
   );
 
   const image = page.getByRole('img', {
-    name: /Prompt nằm trong agent harness/,
+    name: /Ba lớp xếp chồng/,
   });
   await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute(
+    'src',
+    '/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.svg',
+  );
   await expect
-    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
-    .toBe(1536);
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.getBoundingClientRect().width))
+    .toBeGreaterThan(200);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
 
   const schemas = await page
@@ -196,7 +200,7 @@ for (const width of [375, 1280] as const) {
       await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^(?!.*dark)/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
-      await expect(page.getByRole('img', { name: /Prompt nằm trong agent harness/ })).toBeVisible();
+      await expect(page.getByRole('img', { name: /Ba lớp xếp chồng/ })).toBeVisible();
     });
   }
 }

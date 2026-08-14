@@ -61,7 +61,7 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
     'url="https://nguyennlt.com/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp"',
   );
   expect(body).toContain(
-    'url="https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp"',
+    'url="https://nguyennlt.com/og/vi-sao-ai-agent-can-platform-thay-vi-prompt.png"',
   );
   expect(body).toContain('type="image/webp"');
 });
