@@ -18,6 +18,12 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/ai-agent-khac-chatbot-o-diem-nao');
+  await expect(
+    page.getByRole('link', {
       name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
       exact: true,
     }),

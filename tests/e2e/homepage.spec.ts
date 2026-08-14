@@ -101,12 +101,17 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 
   const preview = profile.locator('[data-featured-post-preview]');
   await expect(preview).toBeVisible();
-  await expect(preview).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(preview.getByRole('link')).toHaveAttribute('href', '/ai/goclaw-la-gi');
+  await expect(preview).toContainText(
+    'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+  );
+  await expect(preview.getByRole('link')).toHaveAttribute(
+    'href',
+    '/ai/ai-agent-khac-chatbot-o-diem-nao',
+  );
   const previewCover = preview.locator('[data-post-cover="image"] img');
   await expect(previewCover).toHaveAttribute(
     'src',
-    '/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp',
+    '/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp',
   );
   await expect(previewCover).toHaveAttribute('alt', '');
   await expect(previewCover).toHaveAttribute('loading', 'lazy');
@@ -226,13 +231,16 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(2);
-  await expect(cards.nth(0)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(1)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(0)).toContainText(
+    'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+  );
+  await expect(cards.nth(1)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
+  await expect(cards.nth(2)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
   const cardCover = cards.nth(0).locator('[data-post-cover="image"] img');
   await expect(cardCover).toHaveAttribute(
     'src',
-    '/images/blog/goclaw-la-gi/goclaw-platform-engineering-hero.webp',
+    '/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp',
   );
   await expect(cardCover).toHaveAttribute('alt', '');
   await expect(cardCover).toHaveAttribute('loading', 'lazy');

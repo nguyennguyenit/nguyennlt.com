@@ -4,9 +4,9 @@ test('renders topic filters for the first live post', async ({ page }) => {
   await page.goto('/');
   const filters = page.getByRole('group', { name: 'Lọc bài viết theo chủ đề' });
   await expect(filters).toBeVisible();
-  await expect(filters.getByRole('button')).toHaveText(['Tất cả 2', 'AI 2']);
-  await expect(page.locator('[data-post-card]')).toHaveCount(2);
-  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 2 bài viết.');
+  await expect(filters.getByRole('button')).toHaveText(['Tất cả 3', 'AI 3']);
+  await expect(page.locator('[data-post-card]')).toHaveCount(3);
+  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 3 bài viết.');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
 });
 
@@ -15,7 +15,13 @@ test('the first live post remains visible without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
-  await expect(page.locator('[data-post-card]')).toHaveCount(2);
+  await expect(page.locator('[data-post-card]')).toHaveCount(3);
+  await expect(
+    page.getByRole('link', {
+      name: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByRole('link', {
       name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
