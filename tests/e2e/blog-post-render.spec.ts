@@ -58,6 +58,37 @@ test('published GoClaw article renders its metadata and editorial images', async
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
 });
 
+test('published AI Agent vs chatbot article renders its metadata and editorial images', async ({
+  page,
+}) => {
+  const response = await page.goto('/ai/ai-agent-khac-chatbot-o-diem-nao');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/ai-agent-khac-chatbot-o-diem-nao/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp',
+  );
+
+  const loop = page.getByRole('img', { name: /chatbot đi một chiều/ });
+  await expect(loop).toBeVisible();
+  await expect
+    .poll(() => loop.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('img', { name: /Ba trục phân biệt chatbot và agent/ })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(2);
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {
