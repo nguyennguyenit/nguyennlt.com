@@ -73,11 +73,10 @@ function stripMarkdown(text) {
 }
 
 function analyzeOpeningSummary(body) {
-  const beforeFirstHeading = body.split(/^##\s+/m)[0] ?? body;
-  const afterFirstHeading = body.slice(beforeFirstHeading.length);
-  const leadQuote = /^(?:>[ \t]*)+\*\*(Tóm tắt ngắn|Trả lời nhanh):\*\*/m;
-  const present = leadQuote.test(beforeFirstHeading);
-  const misplaced = !present && leadQuote.test(afterFirstHeading);
+  const firstBlock = body.trimStart().split(/\r?\n(?:[ \t]*\r?\n)+/)[0]?.trim() ?? "";
+  const leadQuote = /^(?:>[ \t]*)+\*\*(Tóm tắt ngắn|Trả lời nhanh):\*\*/;
+  const present = leadQuote.test(firstBlock);
+  const labelAnywhere = /\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(body);
   const headingAsSummary = [
     ...body.matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm),
   ]
@@ -89,9 +88,9 @@ function analyzeOpeningSummary(body) {
     );
   return {
     present,
-    misplaced,
+    misplaced: !present && labelAnywhere,
     headingAsSummary,
-    preview: (beforeFirstHeading.match(leadQuote)?.[0] ?? beforeFirstHeading.trimStart().slice(0, 160)),
+    preview: firstBlock.slice(0, 160),
   };
 }
 
@@ -491,8 +490,8 @@ function analyze(file) {
   if (!openingSummary.present) {
     warnings.push(
       openingSummary.misplaced
-        ? "Trả lời nhanh appears only after the first H2"
-        : "Opening is not a Trả lời nhanh blockquote before the first H2",
+        ? "Trả lời nhanh is present but is not the first body element"
+        : "Opening is not a Trả lời nhanh blockquote as the first body element",
     );
   }
   if (openingSummary.headingAsSummary.length > 0) {

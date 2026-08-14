@@ -59,9 +59,9 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 Accept an outline only when:
 
-- a `> **Trả lời nhanh:**` Markdown blockquote appears near the top, before
-  the first H2 and before the first image, with 2–4 sentences that satisfy the
-  primary intent; a short lede or italic disclosure may precede it;
+- the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
+  that satisfy the primary intent, before any paragraph, italic disclosure, H2,
+  image, or video;
 - that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;

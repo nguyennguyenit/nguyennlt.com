@@ -28,7 +28,7 @@ describe('loadSitemapLastmods', () => {
 
   it('uses modDatetime for a published post when present', () => {
     expect(map.get('/ai/goclaw-la-gi/')?.toISOString()).toBe(
-      new Date('2026-08-12T21:55:00+07:00').toISOString(),
+      new Date('2026-08-14T19:25:00+07:00').toISOString(),
     );
   });
 
