@@ -26,8 +26,8 @@ Core palette:
 - Use self-hosted Be Vietnam Pro for display and body text: regular `400` and bold `700`.
 - Use the system mono stack for paths, dates, badges, labels, and keyboard hints.
 - Do not introduce serif body or interface styling.
-- Article titles use pretty wrapping so the last line is less likely to orphan a
-  single word. Other headings use balanced wrapping. Body copy uses standard wrapping
+- Article titles use standard wrapping so they fill the measure instead of
+  breaking early. Other headings use balanced wrapping. Body copy uses standard wrapping
   so WebKit does not balance prose into visibly narrow lines on mobile.
 - Article prose is capped by `--container-prose` at 680px.
 

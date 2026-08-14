@@ -18,7 +18,7 @@ test('published GoClaw article renders its metadata and editorial images', async
     name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
   });
   await expect(title).toBeVisible();
-  await expect(page.locator('[data-article-title]')).toHaveCSS('text-wrap', 'pretty');
+  await expect(page.locator('[data-article-title]')).toHaveCSS('text-wrap', 'wrap');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://nguyennlt.com/ai/goclaw-la-gi/',
