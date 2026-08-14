@@ -1,290 +1,240 @@
 ---
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
-description: 'Prompt định hướng cách AI Agent suy nghĩ. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
+description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
+modDatetime: 2026-08-14T15:40:00Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
-ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp
 draft: false
 featured: false
 author: nguyennlt
 lang: vi
 ---
 
-Một prompt tốt có thể giúp mô hình trả lời đúng trong một lượt. Nhưng một AI Agent phải làm nhiều hơn: theo đuổi mục tiêu qua nhiều bước, gọi công cụ, ghi nhớ tiến độ, xử lý lỗi và dừng lại trước hành động rủi ro.
+Câu trả lời ngắn: prompt quyết định agent **nghĩ** gì, còn platform quyết định agent **làm được** gì, đi được bao xa, và chuyện gì xảy ra khi nó làm sai.
 
-Vì vậy, **prompt là một phần của agent, không phải toàn bộ agent**. Khi agent bắt đầu tác động đến dữ liệu hoặc quy trình thật, nó cần một platform (hiểu theo nghĩa lớp hạ tầng và cơ chế vận hành bao quanh mô hình) để chạy ổn định, có thể kiểm soát và cải tiến được.
+Một prompt viết khéo có thể tạo ra câu trả lời rất tốt trong một lượt. Nhưng agent thì phải theo đuổi một mục tiêu qua nhiều bước: gọi công cụ, nhớ mình đã làm tới đâu, chờ người khác, xử lý lỗi, và dừng lại trước hành động không thể hoàn tác. Câu chữ không làm thay được những việc đó.
 
-Điều này không có nghĩa mọi chatbot đều cần một bộ platform enterprise. Câu hỏi đúng là: tác vụ của bạn đã vượt qua giới hạn của một lần gọi mô hình hay chưa?
+Bài viết này đi theo một ví dụ duy nhất: một agent xử lý yêu cầu hoàn tiền. Với mỗi kiểu hỏng cụ thể, bài chỉ ra lớp hệ thống tương ứng cần bổ sung. Mục tiêu không phải thuyết phục bạn xây platform, mà giúp bạn quyết định khi nào prompt là đủ, khi nào cần workflow tất định, và khi nào thật sự cần runtime.
 
-## Prompt làm tốt điều gì?
+## Khi nào prompt là đủ?
 
-Prompt định nghĩa cách mô hình nên xử lý một tình huống. Nó có thể chứa:
+Prompt thường là đủ khi tác vụ nằm gọn trong một lần suy luận và kết quả chưa trực tiếp tạo tác động ra bên ngoài.
 
-- Vai trò và mục tiêu.
-- Quy tắc nghiệp vụ.
-- Dữ liệu đầu vào.
-- Định dạng đầu ra.
-- Ví dụ đúng và sai.
-- Hướng dẫn sử dụng công cụ.
+Cụ thể hơn, prompt đơn thuần thường phù hợp khi:
 
-Đây vẫn là thành phần quan trọng. Trong kiến trúc cơ bản của một agent, [OpenAI mô tả ba thành phần cốt lõi](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) là model, tools và instructions. Prompt thường chứa phần lớn instructions.
+- Đầu vào đã được cung cấp sẵn, agent không phải tự đi tìm dữ liệu.
+- Tác vụ kết thúc trong một hoặc hai lượt, không cần nhớ gì qua lần chạy sau.
+- Không có hành động ghi dữ liệu, gửi thông tin ra ngoài hay chuyển tiền.
+- Luôn có người đọc và duyệt kết quả trước khi dùng.
 
-Vấn đề xuất hiện khi ta kỳ vọng prompt đồng thời làm nhiệm vụ của database, workflow engine, hệ thống phân quyền, hàng đợi, log và bộ kiểm thử. Nó không thể.
+Tóm tắt tài liệu, phân loại phản hồi khách hàng, viết bản nháp email, gợi ý tiêu đề: đây là địa hạt của prompt. Với các tác vụ này, lớp vận hành phức tạp thường chưa mang lại lợi ích tương xứng với chi phí.
 
-Một prompt có thể viết “hãy nhớ khách hàng đã xác nhận”. Nhưng nếu tiến trình bị khởi động lại, ai sẽ lưu trạng thái xác nhận đó? Prompt có thể viết “chỉ hoàn tiền tối đa 500.000 đồng”. Nhưng ai thực sự chặn API thanh toán khi model gọi sai số tiền? Prompt có thể yêu cầu “thử lại khi CRM lỗi”. Nhưng thử lại bao nhiêu lần, có tạo giao dịch trùng hay không, và ai cảnh báo khi lỗi kéo dài?
+Có một lựa chọn trung gian hay bị bỏ qua: workflow tất định. Anthropic phân biệt rõ hai thứ trong [bài viết về xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents): workflow là hệ thống trong đó LLM (Large Language Model) và tool được điều phối theo các đường dẫn đã được code định sẵn, còn agent là hệ thống trong đó LLM tự định hướng quá trình và cách sử dụng tool. Anthropic khuyến nghị bắt đầu từ giải pháp đơn giản nhất và chỉ tăng độ phức tạp khi kết quả thực sự tốt hơn, vì hệ thống agentic đánh đổi độ trễ và chi phí để lấy hiệu quả trên tác vụ khó.
 
-Đó là các câu hỏi của hệ thống, không còn là câu hỏi của câu chữ.
+Nếu đường đi từ input đến output đã biết trước, và business rule biểu diễn được bằng code, thì một workflow tất định gọi LLM ở vài điểm sẽ dễ kiểm chứng hơn một agent tự lập kế hoạch. Anthropic cũng mô tả khối xây dựng cơ bản là **augmented LLM**: model được bổ sung khả năng truy xuất, sử dụng tool và ghi nhớ. Đó là điểm xuất phát tự nhiên trước khi nghĩ tới bất cứ kiến trúc nào phức tạp hơn.
 
-## Một prompt rất hay vẫn có thể tạo ra một agent rất yếu
+Microsoft mô tả cùng một ý dưới dạng nấc thang trong [tài liệu về design pattern cho AI agent](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns): đi từ gọi model trực tiếp, lên single agent, rồi mới tới multi-agent. Mỗi nấc chỉ nên leo khi nấc dưới không còn đáp ứng được.
 
-Giả sử bạn xây một agent xử lý yêu cầu hoàn tiền:
+## Sáu dấu hiệu bạn đã vượt khỏi phạm vi của prompt
 
-> Kiểm tra đơn hàng, đối chiếu chính sách, xác nhận lý do với khách, sau đó hoàn tiền nếu đủ điều kiện. Hãy lịch sự, chính xác và không vi phạm chính sách.
+Hãy đưa agent hoàn tiền vào vận hành thật. Nhiệm vụ mô tả trong prompt nghe rất gọn: kiểm tra đơn hàng, đối chiếu chính sách, xác nhận lý do với khách, hoàn tiền nếu đủ điều kiện.
 
-Prompt này mô tả mục tiêu khá rõ. Trong bản demo, agent có thể đọc một đoạn thông tin được dán vào cửa sổ chat và đưa ra câu trả lời hợp lý. Nhưng khi đưa vào vận hành, agent phải đi qua một chuỗi hành động thật:
+Ngoài production, cùng nhiệm vụ ấy trở thành một chuỗi hành động: xác thực người yêu cầu, lấy đơn hàng, tra đúng phiên bản chính sách, kiểm tra giao dịch đã từng hoàn chưa, tính số tiền, xin phê duyệt nếu vượt ngưỡng, gọi API (Application Programming Interface) thanh toán, ghi nhận kết quả, thông báo cho khách, và xử lý khi một bước bất kỳ thất bại.
 
-1. Xác thực người đang yêu cầu.
-2. Lấy đơn hàng mới nhất từ hệ thống.
-3. Tìm đúng phiên bản chính sách áp dụng.
-4. Kiểm tra giao dịch đã từng được hoàn hay chưa.
-5. Tính số tiền và phương thức hoàn.
-6. Xin phê duyệt nếu vượt ngưỡng.
-7. Gọi API thanh toán.
-8. Ghi lại kết quả và thông báo cho khách.
-9. Khôi phục hoặc chuyển cho người phụ trách nếu một bước thất bại.
+Sáu dấu hiệu dưới đây cho biết bạn đã bước ra khỏi vùng mà prompt còn giải quyết được. Mỗi dấu hiệu đi kèm lớp hệ thống chịu trách nhiệm, và phần sau của bài sẽ mở từng lớp ra.
 
-Mỗi bước thêm một loại trạng thái, quyền truy cập hoặc failure mode. Nếu tất cả chỉ tồn tại trong context của model, hệ thống dễ rơi vào bốn lỗi phổ biến:
+| Kiểu hỏng cụ thể trong ca hoàn tiền | Lớp hệ thống cần bổ sung |
+| --- | --- |
+| Tiến trình restart giữa chừng, agent quên đã xác minh đơn hàng và hoàn tiền lần thứ hai | Trạng thái bền vững và khóa chống trùng |
+| Agent gọi API thanh toán bằng credential của một nhân viên khác, hoặc gọi tool nó không được phép dùng | Danh tính và quyền ở lớp tool |
+| Agent lặp vô hạn giữa tra chính sách và hỏi lại khách, đốt token không giới hạn | Orchestration có giới hạn |
+| Agent tự quyết hoàn một khoản vượt ngưỡng vì khách hàng gây áp lực trong hội thoại | Nhiều lớp chặn hành vi và phê duyệt của người |
+| Khách khiếu nại, team chỉ có câu trả lời cuối, không biết agent đã đọc gì và gọi gì | Trace để điều tra từng bước |
+| Sửa prompt để xử lý tốt ca hoàn trễ hạn, vô tình làm hỏng ca đơn đã hoàn một phần | Evals chạy trước và sau thay đổi |
 
-- **Mất trạng thái:** Agent quên bước đã hoàn thành sau khi hết context, timeout hoặc restart.
-- **Hành động ngoài ý muốn:** Model chọn sai tool, sai tham số hoặc bỏ qua bước phê duyệt.
-- **Không thể điều tra:** Team chỉ thấy câu trả lời cuối, không biết agent đã đọc gì và gọi gì.
-- **Không thể đánh giá có hệ thống:** Một lần chạy tốt không chứng minh phiên bản mới vẫn tốt trên hàng trăm tình huống khác.
+Điểm chung của sáu dòng trên: không dòng nào sửa được bằng cách viết lại câu chữ. Bạn có thể ghi đừng hoàn tiền hai lần trong prompt, nhưng câu đó không tạo ra một khóa chống trùng.
 
-Một agent vận hành thật cần vòng lặp _Lập kế hoạch → Hành động → Quan sát kết quả → Điều chỉnh → Tiếp tục hoặc dừng_. [Anthropic phân biệt workflow và agent](https://www.anthropic.com/engineering/building-effective-agents) ở chính điểm này: workflow đi theo đường dẫn đã được code định trước, còn agent tự quyết định quá trình và cách dùng tool. Càng trao nhiều quyền quyết định cho model, ta càng cần cơ chế bên ngoài để giới hạn và quan sát quyền đó.
+## Platform là gì: prompt, harness và runtime
 
-## “Platform” ở đây thực sự là gì?
+Platform ở đây không nhất thiết là một sản phẩm SaaS (Software as a Service). Nó là tập hợp năng lực dùng chung giúp agent tồn tại được bên ngoài một lần gọi model.
 
-Platform không nhất thiết là một sản phẩm SaaS duy nhất. Nó là tập hợp các năng lực dùng chung giúp một hoặc nhiều agent sống bên ngoài một lần gọi model.
+Một cách tách ba lớp dễ nhớ:
 
-Một cách tách hữu ích là:
+- **Prompt** trả lời: agent nên làm gì trong lượt này, theo nguyên tắc nào, xuất ra định dạng gì.
+- **Harness** (lớp điều khiển hành vi agent): nạp context nào, cho phép tool nào, chạy vòng lặp ra sao, khi nào dừng.
+- **Runtime** duy trì hoạt động: agent chạy ở đâu, giữ trạng thái thế nào, phục hồi ra sao, được quan sát bằng gì.
 
-- **Prompt trả lời:** Agent nên làm gì trong lượt này?
-- **Harness điều khiển hành vi:** Nạp context nào, cho phép tool nào, chạy vòng lặp ra sao và khi nào dừng?
-- **Runtime duy trì hoạt động:** Agent chạy ở đâu, giữ trạng thái thế nào, phục hồi ra sao và được quan sát bằng gì?
+Ranh giới giữa harness và runtime lấy từ [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/): harness lo model call, xây dựng prompt, chọn tool và chiến lược memory; runtime cung cấp state, session, routing, scheduling, thực thi bền vững và observability. Đây là cách phân lớp của Cloudflare, không nên xem là một chuẩn thuật ngữ phổ quát. Giá trị của cách chia này nằm ở việc nó buộc bạn hỏi phần này thuộc lớp nào, chứ không nằm ở bản thân từ ngữ.
 
-[Tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/) dùng chính ranh giới harness–runtime này: harness phụ trách model call, prompt construction, tool selection và memory strategy; runtime cung cấp state, session, routing, scheduling, durable execution và observability.
+![Ba lớp xếp chồng: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.svg)
 
-![Prompt nằm trong agent harness; platform bao quanh cung cấp state, tools, orchestration, bảo mật, quan sát và phê duyệt](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp)
+_Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi._
 
-_Prompt chỉ là lõi chỉ dẫn. Các năng lực giúp agent hành động an toàn và bền vững nằm ở harness và platform bao quanh._
+Prompt vẫn là thành phần bắt buộc, không phải thứ bị thay thế. OpenAI mô tả trong [hướng dẫn thực hành xây dựng agent](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) rằng một agent có ba thành phần cốt lõi: model, tools và instructions. Prompt chính là nơi chứa phần lớn instructions. Vấn đề chỉ phát sinh khi ta kỳ vọng prompt kiêm luôn vai trò của database, hệ thống phân quyền, hàng đợi, log và bộ kiểm thử.
 
-Tên sản phẩm có thể khác nhau, nhưng một platform cho agent thường phải giải quyết bảy nhóm năng lực dưới đây.
+Sáu phần tiếp theo là sáu năng lực tối thiểu để một agent hành động thật đứng vững.
 
-### 1. Runtime: agent phải sống lâu hơn một request
+## 1. Trạng thái bền vững và idempotency
 
-Một HTTP request hoặc một lần gọi LLM có thể kết thúc sau vài giây. Tác vụ thật có thể phải chờ khách bổ sung thông tin, chờ quản lý phê duyệt hoặc chờ hệ thống đối tác phản hồi trong nhiều giờ.
+Đây là lớp trả lời câu hỏi: agent có tiếp tục được qua thời gian, lỗi và restart không?
 
-Runtime cần quản lý:
+Một yêu cầu hoàn tiền hiếm khi kết thúc trong vài giây. Nó có thể phải chờ khách bổ sung ảnh chụp sản phẩm, chờ quản lý duyệt khoản vượt ngưỡng, chờ cổng thanh toán phản hồi. Trong khoảng chờ đó, tiến trình có thể bị restart, deploy đè lên, hoặc timeout.
 
-- Vòng đời của một run.
-- Timeout và giới hạn số bước.
-- Retry có kiểm soát.
-- Queue và lịch chạy.
-- Checkpoint để tiếp tục từ bước an toàn.
-- Idempotency để không thực hiện cùng một hành động hai lần.
+Nếu toàn bộ tiến độ chỉ nằm trong context của model, tiến trình bị mất thì agent không có một bản ghi bền vững để tiếp tục. Vì vậy tác vụ chạy dài cần lưu state và kết quả trung gian bên ngoài bộ nhớ tiến trình.
 
-Với tác vụ dài, [Microsoft khuyến nghị lưu tiến độ, kết quả trung gian và lịch sử hội thoại vào kho bền vững](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns), thay vì chỉ dựa vào context trong bộ nhớ của tiến trình.
+Cũng nên tách rõ **context** và **memory**. Context window là dữ liệu bạn gửi vào một lần suy luận. Memory là cơ chế quyết định thông tin nào được lưu, lấy lại khi nào, trong phạm vi của ai, và giữ bao lâu. Trong ca hoàn tiền, ít nhất ba loại trạng thái nên nằm riêng:
 
-### 2. Tools: khả năng hành động cần interface và quyền rõ ràng
+- **Trạng thái run**: đã xác minh đơn hàng, đang chờ duyệt. Cần chính xác và có checkpoint.
+- **Lịch sử hội thoại**: lý do khách đưa ra. Cần giới hạn theo session và theo user.
+- **Memory dài hạn**: kênh liên lạc khách ưa dùng. Cần consent, thời hạn lưu và khả năng xoá.
 
-Model chỉ tạo ra dự đoán. Agent trở nên hữu ích khi có thể đọc dữ liệu và tác động đến hệ thống qua API, function, database, browser hoặc MCP server.
+Nối tất cả lịch sử vào prompt là cách làm dễ nhất và tệ nhất: chi phí tăng, nhiễu tăng, quyền riêng tư khó kiểm soát.
 
-Nhưng “có tool” chưa đủ. Platform cần biết:
+Phần khó nhất của lớp này là **idempotency** (chạy lại không tạo thêm một hành động). Không có nó, mọi cơ chế retry đều trở thành nguồn rủi ro: agent thử lại một lệnh hoàn tiền tưởng như thất bại, trong khi giao dịch đầu đã thành công.
+
+Về mặt năng lực cụ thể, tài liệu [persistence của LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence) là một ví dụ đọc được: nó mô tả checkpoint lưu lại state tại từng bước, khả năng chịu lỗi và resume từ điểm gần nhất, cùng human-in-the-loop (có người duyệt trong vòng lặp) dựa trên chính cơ chế checkpoint đó. Bạn không cần dùng đúng thư viện này. Thứ đáng giữ là hình dung về việc một run có thể tạm dừng và tiếp tục trông như thế nào trong thiết kế.
+
+## 2. Danh tính và quyền ở lớp tool
+
+Model chỉ sinh ra dự đoán. Agent trở nên hữu ích khi đọc được dữ liệu thật và tác động được vào hệ thống thật qua API, function, database hay các tool khác.
+
+Nhưng có tool chưa phải là có kiểm soát. Platform còn phải trả lời được:
 
 - Tool nhận input và trả output theo schema nào.
-- User hiện tại có quyền gọi tool đó không.
-- Hành động là read-only, có thể hoàn tác hay không.
-- Credential được cấp và thu hồi thế nào.
-- Lỗi tạm thời khác lỗi nghiệp vụ ra sao.
-- Tool nào cần người duyệt trước khi chạy.
+- Người dùng đang được phục vụ có quyền kích hoạt tool đó không.
+- Hành động là chỉ đọc, hay có ghi và khó hoàn tác.
+- Credential được cấp, giới hạn phạm vi và thu hồi ra sao.
+- Lỗi tạm thời khác lỗi nghiệp vụ thế nào.
 
-Prompt có thể nhắc model tuân thủ quyền hạn. Quyền thực tế vẫn phải được enforcement tại lớp tool và hạ tầng. [AWS đặt identity, authorization, audit trail và circuit breaker](https://docs.aws.amazon.com/prescriptive-guidance/latest/govern-architect-agentic-ai/agents-layer.html) trong kiến trúc vận hành agent, thay vì coi chúng là một đoạn hướng dẫn cho model.
+Prompt có thể nhắc model tôn trọng quyền hạn. Nhưng quyền thật phải được thực thi ở nơi model không sửa được luật. [Hướng dẫn kiến trúc agentic AI của AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/govern-architect-agentic-ai/agents-layer.html) xếp identity, authorization và audit trail vào ngay trong lớp agent, cùng với circuit breaker để ngắt khi hành vi vượt ngưỡng an toàn. Tức là coi chúng là thành phần kiến trúc, không phải một đoạn văn trong instructions.
 
-### 3. State và memory: context không đồng nghĩa với trí nhớ
+Với agent hoàn tiền, điều này có nghĩa rất cụ thể: tool `refund` không chạy dưới một credential vạn năng dùng chung, mà chạy dưới danh tính có phạm vi giới hạn, có audit trail ghi lại ai đã kích hoạt, cho đơn hàng nào, ở thời điểm nào.
 
-Context window chỉ là dữ liệu được gửi vào một lần suy luận. Memory là cơ chế quyết định thông tin nào được lưu, lấy lại khi nào, trong phạm vi ai và trong bao lâu.
+Google nhấn mạnh cùng hướng trong [tài liệu về core concept của AI agent](https://cloud.google.com/resources/core-concepts-ai-agents): bảo mật là một trong những mối quan tâm nền tảng khi đưa agent lên production, bên cạnh runtime, trace và evaluation.
 
-Một platform thường phải tách ít nhất ba loại trạng thái:
+## 3. Orchestration có giới hạn
 
-| Loại trạng thái   | Ví dụ                                | Yêu cầu chính                         |
-| ----------------- | ------------------------------------ | ------------------------------------- |
-| Trạng thái run    | Đã xác minh đơn hàng, đang chờ duyệt | Chính xác, có checkpoint              |
-| Lịch sử hội thoại | Khách đã cung cấp lý do hoàn tiền    | Giới hạn theo session và user         |
-| Memory dài hạn    | Sở thích kênh liên lạc của khách     | Có consent, retention và khả năng xoá |
+Orchestration là lớp quyết định bước nào chạy trước, output nào chuyển tiếp cho bước sau, khi nào rẽ nhánh, khi nào thử lại, khi nào kết thúc và khi nào giao lại cho người.
 
-Nếu cứ nối toàn bộ lịch sử vào prompt, chi phí và nhiễu tăng lên trong khi quyền riêng tư khó kiểm soát. Platform phải chọn, tóm tắt và truy xuất context có chủ đích; prompt chỉ sử dụng phần context đã được cấp.
+JetBrains mô tả vòng lặp này trong [bài về orchestration cho AI agent](https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/) như chu trình lập kế hoạch, định tuyến, thực thi, quan sát và điều chỉnh, và lưu ý rằng orchestration cần thiết ngay cả với một agent duy nhất, chứ không phải chỉ khi có nhiều agent. OpenAI cũng mô tả agent vận hành theo một run loop chạy tới khi đạt điều kiện thoát, và khuyến nghị bắt đầu bằng single agent trước khi nghĩ đến kiến trúc nhiều agent.
 
-### 4. Orchestration: biến mục tiêu thành luồng thực thi có giới hạn
+Prompt chaining cố định chỉ chạy được A → B → C. Một orchestration loop thật phải xử lý được tình huống hệ thống trả về đơn hàng này đã được hoàn một phần: nghĩa là rẽ nhánh sang một quy trình khác, chứ không phải đi tiếp bước C như kế hoạch ban đầu.
 
-Orchestration không chỉ dành cho multi-agent. Một agent duy nhất vẫn cần bộ điều khiển để quyết định:
+Phần quan trọng nhất là các giới hạn được thực thi. Đây là nơi bạn chặn vòng lặp vô hạn và chi phí mất kiểm soát bằng những điều kiện nằm trong code:
 
-- Bước nào chạy trước.
-- Output nào được chuyển sang bước tiếp theo.
-- Khi nào branch, retry hoặc rollback.
-- Khi nào cần model mạnh hơn.
-- Khi nào kết thúc.
-- Khi nào chuyển cho người.
+- Số bước tối đa của một run.
+- Ngân sách token và chi phí.
+- Số lần gọi mỗi tool.
+- Thời gian chạy tối đa.
+- Số lần retry trước khi bàn giao cho người.
 
-[JetBrains mô tả orchestration](https://www.jetbrains.com/pages/ai-agents/architecture/ai-agent-orchestration/) như lớp nối model, agent, tools, memory và workflow logic thành một hệ thống hoạt động. Prompt chaining cố định có thể chạy A → B → C; một orchestration loop còn phải branch, hợp nhất kết quả, thử lại và thích nghi với output thực tế.
+Microsoft nêu thẳng giới hạn số vòng lặp như một biện pháp thiết kế cần thiết, chứ không phải tùy chọn nâng cao. Một câu đừng thử quá nhiều lần đặt cuối prompt không có hiệu lực cưỡng chế nào.
 
-Đây cũng là nơi cần chống vòng lặp vô hạn và chi phí mất kiểm soát. Các giới hạn như số bước tối đa, ngân sách token, số lần gọi tool hay thời gian chạy phải là điều kiện thực thi, không chỉ là câu “đừng làm quá nhiều” trong prompt.
+## 4. Guardrail nhiều lớp và phê duyệt của người
 
-### 5. Guardrails và human approval: lời nhắc không phải hàng rào
+Quyền của agent càng lớn, một quyết định sai càng đắt. Vì vậy **guardrail** (hàng rào an toàn) không nên là một lớp đơn.
 
-Agent có quyền càng lớn thì hậu quả của một quyết định sai càng cao. Platform cần nhiều lớp phòng vệ:
+OpenAI khuyến nghị tiếp cận **layered defense**: kết hợp nhiều loại guardrail thay vì dựa vào một cơ chế duy nhất, cùng với authentication, authorization và các biện pháp bảo mật phần mềm thông thường. Các lớp thường gặp gồm kiểm tra dữ liệu đầu vào, lọc thông tin nhạy cảm, giới hạn phạm vi hành động, tách quyền đọc khỏi quyền ghi, và kiểm tra đầu ra trước khi nó biến thành hành động.
 
-- Validate input và output.
-- Lọc dữ liệu nhạy cảm.
-- Giới hạn domain và loại hành động.
-- Tách quyền đọc và quyền ghi.
-- Yêu cầu phê duyệt với hành động khó hoàn tác.
-- Cho phép dừng khẩn cấp.
-- Chuyển giao cho người khi vượt ngưỡng lỗi.
+Lớp cuối cùng là can thiệp của con người. OpenAI nêu hai tình huống kích hoạt rõ ràng: khi agent vượt ngưỡng lỗi hoặc thất bại lặp lại, và khi hành động thuộc nhóm rủi ro cao. Với agent hoàn tiền, ranh giới đó vẽ được rất cụ thể. Khoản dưới ngưỡng chính sách thì agent tự xử lý; khoản vượt ngưỡng thì dừng lại và chờ người duyệt.
 
-[OpenAI khuyến nghị guardrails theo nhiều lớp](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) và kết hợp chúng với authentication, authorization, access control cùng các biện pháp bảo mật phần mềm thông thường. Đây là điểm quan trọng: prompt có thể định hướng hành vi, còn guardrail phải có khả năng chặn hành vi.
+Điểm mấu chốt phân biệt guardrail với prompt: prompt định hướng hành vi, còn guardrail phải có khả năng **chặn** hành vi. Nếu một cơ chế chỉ hoạt động khi model chịu hợp tác, nó không phải guardrail.
 
-### 6. Observability: phải biết agent đã làm gì, không chỉ nói gì
+Đây cũng là lý do human-in-the-loop cần được thiết kế ở lớp runtime chứ không phải lớp giao diện. Một điểm chờ phê duyệt chỉ hoạt động được nếu run có thể tạm dừng, giữ nguyên state, và tiếp tục sau khi người duyệt trả lời. Đó chính là cơ chế checkpoint đã nói ở phần 1.
 
-Log một câu trả lời cuối không đủ để debug agent. Team cần trace toàn bộ run:
+## 5. Observability và trace
 
-- Phiên bản model và prompt.
-- Context hoặc tài liệu được truy xuất.
-- Tool call, tham số, kết quả và latency.
-- Các lần retry và handoff.
-- Token, chi phí và thời gian.
+Khi một khoản hoàn tiền sai xảy ra, câu hỏi đầu tiên là vì sao. Nếu bạn chỉ log câu trả lời cuối, câu hỏi đó không có lời đáp.
+
+**Observability** (khả năng quan sát hệ thống) ở đây nghĩa là team đọc được toàn bộ run, không chỉ output. Một trace đủ dùng cho agent thường ghi lại:
+
+- Phiên bản model và phiên bản prompt.
+- Context hoặc tài liệu đã truy xuất.
+- Từng tool call: tham số, kết quả, độ trễ.
+- Các lần retry và các lần bàn giao.
+- Token, chi phí, thời gian.
 - Quyết định phê duyệt hoặc từ chối.
-- Trạng thái cuối cùng của tác vụ.
+- Trạng thái cuối của run.
 
-Observability biến câu hỏi “tại sao agent sai?” thành dữ liệu có thể điều tra. Nó cũng giúp phân biệt lỗi model, lỗi retrieval, lỗi tool và lỗi workflow — bốn nguyên nhân cần bốn cách sửa khác nhau.
+Giá trị lớn nhất của trace là giúp phân biệt bốn nguyên nhân dễ bị nhầm lẫn: lỗi model, lỗi truy xuất context, lỗi tool, và lỗi workflow. Trong ca hoàn tiền, agent hoàn sai số tiền có thể là model tính sai, có thể là tool trả về đơn hàng cũ, cũng có thể là workflow bỏ qua bước kiểm tra hoàn một phần. Ba nguyên nhân đó cần ba cách sửa hoàn toàn khác nhau, và không cái nào đoán được nếu chỉ nhìn output.
 
-### 7. Evals: chất lượng cần được đo qua phiên bản và tình huống
+Google xếp trace cùng nhóm với runtime, bảo mật và evaluation trong các mối quan tâm khi vận hành agent ở production. Tức là hạ tầng quan sát không phải thứ thêm sau, mà là điều kiện để agent vận hành được.
 
-Prompt engineering thường được tối ưu bằng vài lần thử tay. Cách này nhanh ở giai đoạn đầu nhưng không đủ để phát hiện regression.
+## 6. Evals chạy trước và sau mỗi thay đổi
 
-Platform nên hỗ trợ:
+Prompt thường được tinh chỉnh bằng vài lần thử tay. Cách này nhanh ở giai đoạn đầu và mù ở giai đoạn sau: bạn sửa một câu để xử lý tốt hơn ca hoàn trễ hạn, rồi không biết mình vừa làm hỏng ca đơn đã hoàn một phần.
 
-- Tập tình huống đại diện và edge case.
-- Tiêu chí thành công theo từng bước và toàn run.
-- Kiểm tra deterministic cho schema, quyền và business rule.
-- Đánh giá bằng người hoặc model khi tiêu chí mang tính ngữ nghĩa.
-- So sánh prompt, model, tool và workflow version.
-- Lấy mẫu trace production để theo dõi chất lượng.
+Bộ eval cho agent nên bao gồm:
 
-[Databricks mô tả vòng đời evaluation từ development đến production monitoring](https://docs.databricks.com/gcp/en/mlflow3/genai/eval-monitor), dựa trên tracing, scorer và phản hồi của chuyên gia. Bạn không cần dùng đúng công cụ đó; điều cần giữ là khả năng đo cùng một tiêu chí trước và sau khi thay đổi hệ thống.
+- Tập tình huống đại diện, kèm các edge case đã từng gây lỗi thật.
+- Tiêu chí thành công cho từng bước, không chỉ cho kết quả cuối.
+- Kiểm tra tất định với schema, quyền và business rule.
+- Đánh giá bằng người hoặc bằng model khi tiêu chí mang tính ngữ nghĩa.
+- So sánh giữa các phiên bản prompt, model, tool và workflow.
 
-## Ba mức trưởng thành: đừng dựng platform trước khi cần
+Điểm cần nhấn: đánh giá agent khác đánh giá một câu trả lời. Một run có thể cho ra kết quả đúng qua một chuỗi bước sai, ví dụ hoàn đúng số tiền nhưng đã bỏ qua bước kiểm tra trùng lặp. Chỉ chấm output cuối sẽ cho điểm cao cho một hành vi nguy hiểm.
 
-“Cần platform” không có nghĩa phải bắt đầu bằng Kubernetes, multi-agent và một dashboard lớn. Có thể đi theo ba mức.
+Về mặt triển khai, tài liệu [evaluate và monitor GenAI app của Databricks](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor) (cập nhật 2026-07-28) là một ví dụ về cách nối vòng đời này: dùng trace làm đơn vị dữ liệu chung, chấm điểm bằng scorer trong giai đoạn phát triển, rồi tiếp tục chấm trên lưu lượng production để phát hiện suy giảm chất lượng. Đây chỉ là một cách hiện thực hóa. Thứ nên giữ lại là nguyên tắc dùng cùng một bộ tiêu chí ở cả development lẫn production, để tốt hơn là một kết luận đo được chứ không phải cảm giác.
+
+## Ba mức trưởng thành
+
+Yêu cầu một platform không có nghĩa phải mở đầu bằng Kubernetes, multi-agent và một dashboard lớn. Ba mức dưới đây là ba điểm dừng hợp lý khác nhau.
 
 ### Mức 1: Prompted feature
 
-Phù hợp khi tác vụ:
-
-- Một lượt hoặc rất ngắn.
-- Chỉ đọc dữ liệu đã được cung cấp.
-- Không tạo tác động bên ngoài.
-- Người dùng kiểm tra output trước khi sử dụng.
-- Sai sót có chi phí thấp.
-
-Ví dụ: tóm tắt một tài liệu, phân loại phản hồi, đề xuất tiêu đề. Ở mức này, prompt versioning và một tập test nhỏ có thể đã đủ.
+Tác vụ một lượt, chỉ đọc dữ liệu được đưa sẵn, không tạo tác động bên ngoài, luôn có người kiểm tra output. Đủ dùng: quản lý phiên bản prompt và một tập test nhỏ.
 
 ### Mức 2: Agent runtime tối thiểu
 
-Phù hợp khi tác vụ có nhiều bước, gọi vài tool hoặc cần giữ trạng thái trong một run.
+Tác vụ nhiều bước, gọi vài tool, cần giữ trạng thái xuyên suốt một run: đúng ca hoàn tiền. Cần: run ID và state store, tool schema kèm permission, timeout và giới hạn vòng lặp, structured logs, phê duyệt trước hành động rủi ro, eval cho các luồng quan trọng. Đây thường là điểm dừng hợp lý cho một team nhỏ.
 
-Nền tảng tối thiểu nên có:
-
-- Run ID và state store.
-- Tool schema cùng permission rõ ràng.
-- Timeout, retry và giới hạn vòng lặp.
-- Structured logs hoặc traces.
-- Approval trước hành động rủi ro.
-- Bộ eval cho các luồng quan trọng.
-
-Đây thường là điểm hợp lý cho team nhỏ. Một service đơn giản, database hiện có, queue và tracing chuẩn hóa có thể tạo thành platform nội bộ đủ dùng. Không bắt buộc mua một “AI Agent Platform” đóng gói.
+Trong mã nguồn mở, [GoClaw](/ai/goclaw-la-gi) minh họa khá rõ cách phân lớp này: prompt chỉ là một stage trong agent pipeline, còn history, tool, memory, multi-agent orchestration và tracing được xử lý như các thành phần riêng. Đây nên được xem là một ví dụ kiến trúc để tham khảo, không phải lý do để team nhỏ bê nguyên cả stack.
 
 ### Mức 3: Shared agent platform
 
-Chỉ nên tiến lên khi nhiều agent hoặc nhiều team đã lặp lại cùng một nhu cầu:
+Nhiều agent hoặc nhiều team lặp lại cùng nhu cầu: registry cho agent và tool, identity và policy dùng chung, secrets, quota và cost control tập trung, deployment kèm versioning và rollback, observability ở cấp tổ chức. IBM mô tả nhu cầu này trong [bài về AI agent management](https://www.ibm.com/think/topics/ai-agent-management): khi số lượng agent tăng lên, tổ chức cần một control plane (lớp điều khiển nền tảng) dùng chung để quản lý và giám sát chúng một cách nhất quán, thay vì để mỗi agent tự mang theo cơ chế riêng.
 
-- Registry cho agent và tool.
-- Identity và policy dùng chung.
-- Secrets, quota và cost control tập trung.
-- Deployment, versioning và rollback.
-- Shared memory hoặc knowledge với isolation.
-- Observability, eval và governance ở cấp tổ chức.
+Nếu bạn mới có đúng một use case, dựng hạ tầng mức 3 trước thường tốn nhiều hơn giá trị nó mang lại.
 
-Google gọi đây là việc [đối xử với agent fleet bằng cùng mức kỷ luật như một tổ chức engineering](https://cloud.google.com/blog/topics/developers-practitioners/five-guides-to-building-and-scaling-production-ready-ai-agents): có runtime cho tác vụ dài, governance, evaluation và observability. Nhưng nếu bạn mới có một use case đơn giản, xây cả fleet platform trước sẽ tạo nhiều chi phí hơn giá trị.
+## Kiến trúc tối thiểu cho một team nhỏ
 
-Trong thế giới mã nguồn mở, [GoClaw](/ai/goclaw-la-gi) minh họa khá rõ cách phân lớp này: prompt chỉ là một stage trong agent pipeline, còn history, tool/action, memory, multi-agent orchestration và tracing được xử lý như các thành phần riêng. Đây nên được xem là một ví dụ kiến trúc để tham khảo, không phải lý do để team nhỏ bê nguyên cả stack.
+Gọn hơn bạn nghĩ. Một platform mức 2 đủ cho agent hoàn tiền có thể chỉ gồm bảy thành phần:
 
-## Platform tối thiểu cho một team nhỏ trông như thế nào?
-
-Bạn có thể bắt đầu bằng một kiến trúc khá gọn:
-
-1. **API nhận goal** và tạo một `run_id`.
+1. **API nhận goal** và tạo `run_id`.
 2. **Orchestrator có giới hạn** chạy agent loop với số bước và ngân sách rõ ràng.
-3. **Tool registry nhỏ** khai báo schema, quyền, timeout và mức rủi ro.
+3. **Tool registry nhỏ** khai báo schema, quyền, timeout và mức rủi ro của từng tool.
 4. **Database** lưu trạng thái run, checkpoint và kết quả tool quan trọng.
-5. **Approval queue** cho các hành động ghi, gửi hoặc thanh toán.
+5. **Approval queue** cho các hành động ghi, gửi hoặc chuyển tiền.
 6. **Trace store** ghi model, prompt version, tool call, latency, cost và lỗi.
-7. **Eval suite** chạy trước khi đổi prompt, model hoặc workflow.
+7. **Eval suite** chạy trước mỗi lần đổi prompt, model hoặc workflow.
 
-Đó đã là một platform theo nghĩa kiến trúc: một đường chạy chuẩn, có policy và có khả năng quan sát. Nó có thể nằm trong một codebase, dùng hạ tầng sẵn có và chỉ phục vụ một agent.
+Bảy thứ này đã là một platform theo nghĩa kiến trúc: một đường chạy chuẩn, có policy và có khả năng quan sát. Chúng hoàn toàn có thể nằm gọn trong một codebase, dùng hạ tầng sẵn có, và phục vụ đúng một agent.
 
-Nguyên tắc nên giữ là **chuẩn hóa những gì lặp lại, không trừu tượng hóa những gì chưa tồn tại**. Khi agent thứ hai cần cùng cơ chế tool permission hoặc tracing, hãy tách thành capability dùng chung. Trước đó, một implementation đơn giản thường dễ kiểm chứng hơn.
+Nguyên tắc nên giữ: **chuẩn hóa những gì lặp lại, đừng trừu tượng hóa những gì chưa tồn tại**. Đến khi agent thứ hai cần đúng cơ chế tool permission hoặc tracing đó, hãy tách nó thành capability dùng chung.
 
-## Khi nào chỉ một prompt hoặc workflow cố định là đủ?
+## Checklist quyết định
 
-Không phải bài toán nào có LLM cũng nên thành agent.
+Trước khi viết dòng code đầu tiên, chạy qua sáu câu hỏi này:
 
-Chỉ prompt hoặc một workflow deterministic thường tốt hơn khi:
+1. **Đường đi từ input đến output đã biết trước chưa?** Nếu rồi, dùng workflow tất định, không cần agent.
+2. **Agent có thực hiện hành động khó hoàn tác không?** Nếu có, cần tool schema, permission và bước phê duyệt cho đúng hành động đó.
+3. **Một run có thể bị gián đoạn hoặc phải chờ bên khác không?** Nếu có, cần state bền vững, checkpoint và idempotency.
+4. **Hành động có nguy cơ lặp lại gây hậu quả kép không?** Nếu có, cần khóa chống trùng ở lớp tool, không phải ghi chú trong prompt.
+5. **Khi sự cố xảy ra, team có giải thích được agent đã làm gì không?** Nếu không, cần trace chi tiết theo bước.
+6. **Bạn có cách chứng minh phiên bản mới không làm hỏng ca cũ không?** Nếu không, cần eval chạy trước và sau thay đổi.
 
-- Đường đi từ input đến output đã biết trước.
-- Business rule có thể biểu diễn chính xác bằng code.
-- Không cần model tự chọn bước tiếp theo.
-- Độ trễ và chi phí quan trọng.
-- Mỗi hành động phải dự đoán được hoàn toàn.
-- Rủi ro của tự chủ lớn hơn lợi ích.
-
-Anthropic khuyên [bắt đầu từ giải pháp đơn giản nhất và chỉ tăng độ phức tạp khi cần](https://www.anthropic.com/engineering/building-effective-agents), bởi agentic system thường đổi latency và chi phí để lấy hiệu quả tốt hơn trên tác vụ khó. OpenAI cũng lưu ý rằng nếu use case không đủ phức tạp hoặc không phụ thuộc nhiều vào dữ liệu phi cấu trúc, giải pháp deterministic có thể phù hợp hơn.
-
-Một form đăng ký có quy tắc rõ không cần agent. Một pipeline ETL ổn định không cần model tự lập kế hoạch. Một email marketing cần người duyệt có thể chỉ cần prompt tạo nháp. Platform chỉ đáng giá khi bạn thật sự cần tự chủ nhiều bước, khả năng hành động và độ tin cậy vận hành.
-
-## Checklist: use case của bạn đã cần platform chưa?
-
-Hãy trả lời bảy câu hỏi:
-
-1. Agent có cần gọi API, database hoặc công cụ bên ngoài không?
-2. Tác vụ có kéo dài qua nhiều bước, request hoặc lần phê duyệt không?
-3. Agent có thể tạo thay đổi thật đối với dữ liệu, tiền hoặc người dùng không?
-4. Có cần tiếp tục công việc sau timeout, restart hoặc tool failure không?
-5. Bạn có cần giải thích agent đã dùng context nào và thực hiện hành động gì không?
-6. Bạn có cần so sánh chất lượng giữa các phiên bản prompt, model hoặc tool không?
-7. Nhiều agent hoặc team có đang lặp lại cùng nhu cầu runtime, permission và tracing không?
-
-Nếu phần lớn câu trả lời là “không”, hãy giữ giải pháp ở mức prompt hoặc workflow đơn giản. Nếu từ ba câu đầu trở lên là “có”, bạn đã có bài toán hệ thống. Hãy xây platform tối thiểu quanh use case trước, rồi mở rộng từ failure thực tế và nhu cầu lặp lại.
+Câu trả lời không ở câu 1 và có ở bất kỳ câu nào từ 2 đến 6 đều chỉ tới một lớp hệ thống cụ thể cần bổ sung, không phải một prompt cần viết lại.
 
 ## Câu hỏi thường gặp
 
 ### Prompt engineering có còn quan trọng khi đã có platform không?
 
-Có. Prompt vẫn định nghĩa mục tiêu, nguyên tắc và cách model sử dụng context. Platform không sửa được một instruction mơ hồ; nó giúp instruction được cấp đúng dữ liệu, chạy trong giới hạn và được đo lường qua các phiên bản.
+Có. Prompt vẫn định nghĩa mục tiêu, nguyên tắc và cách model sử dụng context. Platform không sửa được một chỉ dẫn mơ hồ; nó chỉ đảm bảo chỉ dẫn ấy nhận đúng dữ liệu, chạy trong giới hạn và được đo qua từng phiên bản.
 
-### Dùng framework agent có đồng nghĩa đã có platform không?
+### Dùng framework agent có nghĩa là đã có platform chưa?
 
-Không hẳn. Framework thường giúp xây agent loop, tool calling hoặc workflow. Một hệ thống production còn có thể cần state bền vững, identity, permission, secrets, deployment, tracing, eval, approval và incident handling. Hãy kiểm tra capability thực tế thay vì dựa vào nhãn “framework” hay “platform”.
+Không hẳn. Framework thường giúp dựng agent loop, tool calling hoặc workflow. Hệ thống production còn cần state bền vững, identity, permission, secrets, deployment, tracing, eval, approval và quy trình xử lý sự cố. Hãy đối chiếu danh sách năng lực thực tế thay vì nhìn nhãn.
 
 ### Một agent duy nhất có cần orchestration không?
 
@@ -292,12 +242,20 @@ Có, nếu nó chạy nhiều bước. Orchestration ở đây là cơ chế the
 
 ### Có nên bắt đầu bằng multi-agent không?
 
-Thường là không. Một agent với bộ tool gọn dễ debug, eval và kiểm soát hơn. Chỉ tách nhiều agent khi một agent không còn xử lý đáng tin cậy do context quá lớn, tool overload, yêu cầu cô lập quyền hoặc các domain chuyên môn thật sự khác nhau. [Microsoft cũng xem độ phức tạp của prompt, quá tải tool và yêu cầu bảo mật](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns) là các lý do cần chứng minh trước khi thêm orchestration phức tạp.
+Thường là không. Cả OpenAI lẫn Microsoft đều khuyến nghị tối ưu single agent trước. Chỉ tách nhiều agent khi một agent không còn xử lý đáng tin cậy vì prompt quá phức tạp, tool quá tải, hoặc cần cô lập quyền giữa các domain thật sự khác nhau.
 
-## Kết luận: prompt là logic, platform là khả năng vận hành
+### Có tiêu chí số nào quyết định lúc nào được phép xây platform không?
 
-Prompt trả lời câu hỏi “agent nên suy nghĩ và hành xử thế nào”. Platform trả lời các câu hỏi còn lại: agent chạy ở đâu, được phép làm gì, nhớ điều gì, phục hồi ra sao, ai phê duyệt, chất lượng được đo thế nào và team điều tra lỗi bằng dữ liệu nào.
+Không. Chỉ một hành động tạo tác động thật cũng đã có thể cần schema, permission, guardrail và approval. Ngược lại, một agent chạy mười bước nhưng chỉ đọc dữ liệu công khai thì rủi ro thấp hơn nhiều. Rủi ro của hành động, chứ không phải số bước, mới là thứ quyết định.
 
-Khi chỉ cần tạo một output để con người xem lại, hãy bắt đầu bằng prompt. Khi model bắt đầu tự chọn bước, gọi tool và tạo tác động thật, hãy coi nó như một hệ thống phần mềm: có runtime, state, policy, observability và evals.
+## Việc nên làm tiếp theo
 
-Bạn có thể tiếp tục xem các bài về [ứng dụng AI thực tế](/ai) tại nguyennlt.com. Điểm khởi đầu không phải là chọn một platform lớn nhất, mà là xác định failure mode đầu tiên prompt không thể tự giải quyết — rồi thêm đúng lớp hệ thống để kiểm soát nó.
+Đừng bắt đầu bằng việc chọn platform. Hãy bắt đầu bằng một bài tập cụ thể, làm được trong một buổi:
+
+Lấy agent bạn đang có. Viết ra chuỗi bước thật của nó khi chạy ngoài production, kèm mọi lần nó chạm vào hệ thống bên ngoài. Với mỗi bước, trả lời ba câu: bước này có ghi dữ liệu không, bước này có thể bị gián đoạn không, và nếu bước này sai thì tôi biết bằng cách nào?
+
+Bước đầu tiên trả lời có cho câu 1 hoặc câu 2, hoặc không biết cho câu 3, chính là failure mode đầu tiên prompt không giải quyết được. Thêm đúng lớp hệ thống cho bước đó: một khóa chống trùng, một điểm phê duyệt, một trace, rồi dừng lại. Lặp lại khi bước tiếp theo cần đến.
+
+Đó là cách một platform hình thành: từ các rủi ro có thật, không phải từ một sơ đồ kiến trúc vẽ trước.
+
+Bạn có thể đọc thêm các bài về [ứng dụng AI thực tế](/ai) tại nguyennlt.com.

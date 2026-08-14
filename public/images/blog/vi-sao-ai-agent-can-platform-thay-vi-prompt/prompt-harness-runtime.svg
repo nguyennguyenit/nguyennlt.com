@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Ba lÛp prompt, harness và runtime</title>
+  <desc id="desc">Prompt n±m trong harness. Harness n¡p context, chÍn tool và ch¡y vòng l·p. Runtime cung c¥p state, session, lËch ch¡y và observability.</desc>
+  <rect width="960" height="540" fill="#F8FAFC"/>
+  <text x="480" y="36" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Ba lÛp quanh mÙt agent</text>
+
+  <rect x="48" y="56" width="864" height="130" rx="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+  <text x="72" y="96" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#2563EB">Prompt</text>
+  <text x="72" y="132" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#334155">Instructions, nguyên t¯c, Ënh d¡ng output cça l°ãt này</text>
+  <text x="72" y="162" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#64748B">N±m trong harness, không thay th¿ harness hay runtime</text>
+
+  <rect x="48" y="204" width="864" height="130" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+  <text x="72" y="244" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#2563EB">Harness</text>
+  <text x="72" y="280" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#334155">Context, chÍn tool, vòng l·p, iÃm dëng</text>
+  <text x="72" y="310" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#64748B">Theo Cloudflare: model call, xây prompt, memory strategy</text>
+
+  <rect x="48" y="352" width="864" height="150" rx="16" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3"/>
+  <text x="72" y="392" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#1D4ED8">Runtime</text>
+  <text x="72" y="428" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#334155">State, session, routing, scheduling, thñc thi bÁn vïng</text>
+  <text x="72" y="458" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#64748B">Observability: agent sÑng lâu h¡n mÙt request</text>
+</svg>

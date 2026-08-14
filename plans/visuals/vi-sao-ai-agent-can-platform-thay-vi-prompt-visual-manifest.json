@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "vi-sao-ai-agent-can-platform-thay-vi-prompt",
+    "path": "src/content/blog/ai/2026-08-04-vi-sao-ai-agent-can-platform-thay-vi-prompt.md"
+  },
+  "decisions": [
+    {
+      "id": "prompt-harness-runtime",
+      "section": "Platform là gì: prompt, harness và runtime",
+      "role": "explain",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": ["https://developers.cloudflare.com/agents/harnesses/"]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba lớp xếp chồng: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.",
+        "caption": "Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi.",
+        "longDescriptionRequired": true,
+        "longDescription": "The owning section lists the same three layers and quotes Cloudflare's harness versus runtime split: harness owns model call, prompt construction, tool selection and memory strategy; runtime supplies state, session, routing, scheduling, durable execution and observability."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://developers.cloudflare.com/agents/harnesses/",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Labels follow Cloudflare vocabulary as scoped in the article, not a universal standard.",
+        "SVG is not used as ogImage; social cards keep the generated OG fallback."
+      ]
+    },
+    {
+      "id": "refund-durable-flow",
+      "section": "1. Trạng thái bền vững và idempotency",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The refund checkpoint, approval wait, and idempotency lock are already named in the section prose. An unlabeled raster would overclaim those steps."
+    },
+    {
+      "id": "bounded-agent-loop",
+      "section": "3. Orchestration có giới hạn",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The five runtime limits are a parallel list in the section. A separate diagram would repeat that list without adding topology."
+    },
+    {
+      "id": "agent-trace-anatomy",
+      "section": "5. Observability và trace",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The trace fields are already an exhaustive list in the section. Pixel-only icons cannot carry those field names."
+    },
+    {
+      "id": "three-platform-levels",
+      "section": "Ba mức trưởng thành",
+      "role": "compare",
+      "status": "no-visual",
+      "reason": "The three maturity levels are an original decision frame, not a sourced topology. H3s and surrounding prose already compare the levels."
+    }
+  ]
+}
