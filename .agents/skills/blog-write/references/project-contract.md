@@ -10,6 +10,24 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Author biography
+
+Facts Nguyên stated. Use them exactly in articles when relevant. Do not upgrade, and do not paste the third-person “chàng trai đam mê” intro into article prose.
+
+- Education: Công nghệ thông tin, ngành Mạng máy tính và Truyền thông dữ liệu (Computer Network and Data Communication), Trường Đại học Công nghệ Thông tin, Đại học Quốc gia TP.HCM.
+- Past role: Manager of a marketing team of 20 people, selling trend goods in four Southeast Asian markets: Thái Lan, Philippines, Indonesia, Malaysia. Nguyên wrote `Phillippin`; published prose uses `Philippines`.
+- Past work also includes selling websites and SEO services.
+- Current role: Fullstack Digital Marketing Freelancer.
+- Topics he writes about: Digital Marketing generally; SEO and AI Automation specifically.
+- Forbidden upgrades: still a 20-person manager, “chuyên gia”, invented years/revenue/outcomes, or implying the SEA operation is current unless Nguyên says so.
+
+## Stated article manner
+
+Nguyên’s labels for article manner: dễ hiểu, chân thành, mộc mạc, giản dị, hài hước. These describe tone, not structure.
+
+- In articles, use `mình` / `bạn`, not the third-person intro. `hài hước` means dry, specific, self-aware humour from the field posts. It does not license emoji rhythm, `Bro` / `mày`, `too bad`, or a joke that weakens Trust.
+- Do not open an article with “Nguyên chàng trai đam mê công nghệ.” That is profile copy, not article voice.
+
 ## Author relationships
 
 Record only roles Nguyên has stated and that the repository can point to. Do not upgrade a role in prose.
