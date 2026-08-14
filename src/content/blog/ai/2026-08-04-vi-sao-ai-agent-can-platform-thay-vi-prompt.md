@@ -300,4 +300,4 @@ Prompt trả lời câu hỏi “agent nên suy nghĩ và hành xử thế nào�
 
 Khi chỉ cần tạo một output để con người xem lại, hãy bắt đầu bằng prompt. Khi model bắt đầu tự chọn bước, gọi tool và tạo tác động thật, hãy coi nó như một hệ thống phần mềm: có runtime, state, policy, observability và evals.
 
-Bạn có thể tiếp tục xem các bài về [ứng dụng AI thực tế](/ai) tại NguyenNLT. Điểm khởi đầu không phải là chọn một platform lớn nhất, mà là xác định failure mode đầu tiên prompt không thể tự giải quyết — rồi thêm đúng lớp hệ thống để kiểm soát nó.
+Bạn có thể tiếp tục xem các bài về [ứng dụng AI thực tế](/ai) tại nguyennlt.com. Điểm khởi đầu không phải là chọn một platform lớn nhất, mà là xác định failure mode đầu tiên prompt không thể tự giải quyết — rồi thêm đúng lớp hệ thống để kiểm soát nó.

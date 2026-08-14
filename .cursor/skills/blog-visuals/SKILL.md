@@ -64,7 +64,7 @@ State what the reader would lose if the visual were removed. If the answer is on
 
 For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
 
-Keep NguyenNLT core constants across the article: live blue accent `#2563EB`, semantic contrast, technical-but-friendly tone. Do not create category identities without new evidence.
+Keep nguyennlt core constants across the article: live blue accent `#2563EB`, semantic contrast, technical-but-friendly tone. Do not create category identities without new evidence.
 
 ### 4. Produce by route
 

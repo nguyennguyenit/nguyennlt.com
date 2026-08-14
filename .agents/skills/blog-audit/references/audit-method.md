@@ -162,7 +162,7 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
-- Attribute every first-hand statement to real evidence from Nguyên NLT.
+- Attribute every first-hand statement to real evidence from Nguyên.
 - Compare target length with actual length and explain material deviation. Google
   does not prescribe a preferred word count; length is an editorial decision.
 
