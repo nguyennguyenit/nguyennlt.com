@@ -16,9 +16,9 @@ Record only roles Nguyên has stated and that the repository can point to. Do no
 
 ### GoClaw
 
-- Nguyên is a **contributor** to [GoClaw](https://github.com/nextlevelbuilder/goclaw) (`nextlevelbuilder/goclaw`), on the project lead’s team. Public handle: `nguyennguyenit`.
-- Allowed wording: `contributor`, `đóng góp`, `làm trong team của project lead`.
-- Forbidden upgrades: author, creator, maintainer, team lead, owner, “tự viết GoClaw”, or implying the article is an official project statement.
+- Nguyên is a **contributor** to [GoClaw](https://github.com/nextlevelbuilder/goclaw) (`nextlevelbuilder/goclaw`), **trong team leader của GoClaw**. Public handle: `nguyennguyenit`.
+- Allowed wording: `contributor`, `đóng góp`, `trong team leader của GoClaw`.
+- Forbidden upgrades: author, creator, maintainer, owner, “là team leader của GoClaw”, “tự viết GoClaw”, or implying the article is an official project statement. Do not replace `trong team leader của GoClaw` with `làm trong team của project lead`.
 - When a page evaluates, recommends, or tells a build story about GoClaw, disclose this relationship near the start. Contributor status strengthens Experience and Authoritativeness only if Trust also shows the relationship.
 - The relationship licenses first-hand statements about work Nguyên actually did or saw. It does not license unsourced claims about product intent, other people’s motives, or production outcomes he did not witness.
 - Do not write as an unaffiliated reviewer of public docs while omitting the relationship. A “đối chiếu tài liệu công khai” note may still be true for the method of a given article; it must not hide the contributor role.

@@ -284,9 +284,9 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
   against the audience promise.
 - **Authoritativeness:** verify byline, author/About information, and source
   suitability without overstating credentials or consensus. For GoClaw, the
-  allowed identity is contributor on the project lead’s team, as recorded in
+  allowed identity is contributor trong team leader của GoClaw, as recorded in
   the blog-write `project-contract.md`. Missing that disclosure, or upgrading
-  it to author/maintainer/owner, is a finding.
+  it to author/maintainer/owner or “là team leader”, is a finding.
 - **Trustworthiness:** verify material claims, dates, disclosures, limitations,
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
   Using GoClaw insider insight while sounding unaffiliated is a Trust failure.
