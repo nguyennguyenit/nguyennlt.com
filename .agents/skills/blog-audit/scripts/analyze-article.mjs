@@ -76,9 +76,19 @@ function analyzeOpeningSummary(body) {
   const firstBlock = body.trimStart().split(/\r?\n(?:[ \t]*\r?\n)+/)[0]?.trim() ?? "";
   const present = /^(?:>[ \t]*)+\*\*Tóm tắt ngắn:\*\*/.test(firstBlock);
   const labelElsewhere = /\*\*Tóm tắt ngắn:\*\*/.test(body);
+  const headingAsSummary = [
+    ...body.matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm),
+  ]
+    .map((match) => match[2].trim())
+    .filter((text) =>
+      /^(tóm tắt(?: ngắn| nhanh)?|câu trả lời ngắn|trả lời nhanh|tl;?dr|quick summary)\b/i.test(
+        text,
+      ),
+    );
   return {
     present,
     misplaced: !present && labelElsewhere,
+    headingAsSummary,
     preview: firstBlock.slice(0, 160),
   };
 }
@@ -483,6 +493,11 @@ function analyze(file) {
         : "Opening is not a Tóm tắt ngắn blockquote",
     );
   }
+  if (openingSummary.headingAsSummary.length > 0) {
+    warnings.push(
+      `Lead summary written as a heading instead of the Tóm tắt ngắn box (${openingSummary.headingAsSummary.join("; ")})`,
+    );
+  }
 
   return {
     path: file.resolved,
@@ -664,7 +679,7 @@ function renderMarkdown(report) {
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
-    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

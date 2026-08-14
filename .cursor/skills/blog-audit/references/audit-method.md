@@ -38,6 +38,9 @@ material.
 - Is the first body element after frontmatter a `> **Tóm tắt ngắn:**`
   Markdown blockquote (rendered as the framed lead box), before any H2, image,
   video, italic disclosure, or ordinary paragraph?
+- Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
+  tắt`, `## TL;DR`)? That is MAJOR on a new draft or rewrite: it is not a
+  section heading and must not appear in the table of contents.
 - Does that box answer the primary intent in 2–4 sentences, keep the bold
   label on the same line as the first sentence, and avoid greeting, profile
   intro, or “trong bài này bạn sẽ”?
@@ -178,8 +181,10 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 ## 7. Structure and scanability
 
 - On a new draft or a requested rewrite, a missing, misplaced, or unlabeled
-  lead box is MAJOR. Do not fail a live page solely for lacking the box unless
-  this audit is bringing that page up to the current opening format.
+  lead box is MAJOR. Writing the lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm
+  tắt`, `TL;DR`) is the same class of defect: it is not a section and must not
+  enter the table of contents. Do not fail a live page solely for lacking the
+  box unless this audit is bringing that page up to the current opening format.
 - Use one H1 and a logical H2/H3 hierarchy without skipped levels.
 - Use semantic headings instead of bold-only pseudo-headings.
 - Keep each heading distinct and descriptive.

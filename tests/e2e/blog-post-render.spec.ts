@@ -86,6 +86,9 @@ test('published AI Agent vs chatbot article renders its metadata and editorial i
     .toBe(1536);
   await expect(page.getByRole('img', { name: /Ba trục phân biệt chatbot và agent/ })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn/ })).toHaveCount(0);
+  await expect(page.locator('[data-quick-summary]')).toContainText('Tóm tắt ngắn:');
+  await expect(page.getByRole('navigation', { name: 'Mục lục' }).getByRole('link', { name: /Câu trả lời ngắn/ })).toHaveCount(0);
   await expect(page.locator('[data-image-caption]')).toHaveCount(2);
 });
 

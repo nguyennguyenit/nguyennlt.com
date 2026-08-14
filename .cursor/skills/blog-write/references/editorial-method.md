@@ -62,6 +62,8 @@ Accept an outline only when:
 - the first body element is `> **Tóm tắt ngắn:**` followed by 2–4 sentences
   that satisfy the primary intent, placed at the top of the article before any
   H2, image, video, or ordinary paragraph;
+- that lead is a framed box, never an H2/H3 (`## Câu trả lời ngắn`, `## Tóm
+  tắt`, `## TL;DR`, and the like) and never a TOC entry;
 - that lead box is not duplicated later as a second **Trả lời nhanh** or
   **Tóm tắt nhanh** with the same text;
 - each H2 answers a distinct reader question;

@@ -9,17 +9,12 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
+modDatetime: 2026-08-14T19:20:00.000Z
 ---
 
-Cùng một khung chat có thể chứa hai loại hệ thống rất khác nhau. Chatbot nhận một câu hỏi và trả về một câu trả lời. AI Agent nhận một mục tiêu, tự chọn bước đi, gọi tool, đọc kết quả thật rồi quyết định làm tiếp hay dừng lại.
-
-Ranh giới vì vậy không nằm ở giao diện. Nó nằm ở chỗ hệ thống được phép làm gì sau khi sinh ra văn bản. Ba trục quyết định điều đó: tool, memory (bộ nhớ) và quyền hành động.
+> **Tóm tắt ngắn:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
 
 Bài viết mô tả ranh giới này dựa trên tài liệu chính thức của IBM, Anthropic, AWS, OpenAI và Microsoft, tra cứu ngày 14/08/2026. Mục tiêu là giúp bạn phân loại đúng một sản phẩm hoặc một use case trước khi đặt kỳ vọng và trước khi chọn kiến trúc.
-
-## Câu trả lời ngắn: khác ở quyền hành động, không ở giao diện chat
-
-AI Agent khác chatbot ở chỗ nó được phép hành động chứ không chỉ phản hồi. Chatbot nhận input là văn bản và trả output là văn bản, mỗi lượt gần như độc lập. Agent lập kế hoạch, gọi tool, giữ state, quan sát kết quả trả về, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
 
 [IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. Cũng theo IBM, chatbot không agentic thường không có tool, memory hay suy luận: chúng phục vụ mục tiêu ngắn, không lập kế hoạch trước và cần người dùng nhập tiếp ở từng lượt. [AWS mô tả theo cùng hướng](https://aws.amazon.com/what-is/ai-agents/): con người đặt mục tiêu, còn agent tự chọn những hành động cần làm để đạt mục tiêu đó.
 

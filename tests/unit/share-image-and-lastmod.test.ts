@@ -47,7 +47,7 @@ describe('loadSitemapLastmods', () => {
 
   it('stamps the homepage from the newest published post', () => {
     expect(map.get('/')?.toISOString()).toBe(
-      new Date('2026-08-14T16:06:03.000Z').toISOString(),
+      new Date('2026-08-14T19:20:00.000Z').toISOString(),
     );
   });
 });
