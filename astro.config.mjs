@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-import { sitemapFilter, sitemapSerialize } from './src/lib/seo/sitemap-config.ts';
+import { sitemapFilter, createSitemapSerialize } from './src/lib/seo/sitemap-config.ts';
 import { llmsTxtIntegration } from './src/lib/ai-search/llms-integration.ts';
 import { pagefindIntegration } from './src/lib/ai-search/pagefind-integration.ts';
 
@@ -24,7 +24,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: sitemapFilter,
-      serialize: sitemapSerialize,
+      serialize: createSitemapSerialize(),
       entryLimit: 45000,
     }),
     llmsTxtIntegration({ siteUrl: 'https://nguyennlt.com' }),

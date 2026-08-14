@@ -6,7 +6,7 @@ Use this reference to build `VisualAssetManifest`, select routes and styles, wri
 
 1. [Decision order](#decision-order)
 2. [Route matrix](#route-matrix)
-3. [NguyenNLT brand constants](#nguyennlt-brand-constants)
+3. [nguyennlt brand constants](#nguyennlt-brand-constants)
 4. [Style families](#style-families)
 5. [Layout](#layout)
 6. [Visual rhythm](#visual-rhythm)
@@ -40,7 +40,7 @@ Choose `no-visual` whenever removal costs the reader nothing beyond decoration. 
 
 Raster generation is unsuitable for **evidence** (UI, code, tables, quantitative values). Explainer sketchnote may carry **short labels** that repeat ground truth; the caption still owns the claim. If labels must be pixel-perfect or selectable, use a deterministic route.
 
-## NguyenNLT brand constants
+## nguyennlt brand constants
 
 Treat `docs/design-guidelines.md` and `src/styles/tokens.css` in the live repository as authority.
 
@@ -115,7 +115,7 @@ Subject and verified relationship/action:
 Medium/style family:
 Composition, perspective, focal point:
 Lighting, palette, material, texture:
-NguyenNLT brand constants:
+nguyennlt brand constants:
 Text policy (explainer-sketchnote: short factual labels OK; no paragraphs, no invented numbers):
 Ground-truth constraints:
 Aspect ratio, safe area, intended crops:

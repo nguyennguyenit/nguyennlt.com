@@ -11,7 +11,7 @@ Canonical copy: `.agents/skills/blog-write/` (Codex). Editing this skill still r
 bash scripts/sync-agent-skills.sh
 ```
 
-Produce a useful, original article whose structure follows reader intent rather than keyword density. Keep Nguyên NLT responsible for final editorial approval and merge.
+Produce a useful, original article whose structure follows reader intent rather than keyword density. Keep Nguyên responsible for final editorial approval and merge.
 
 Split responsibilities strictly: the primary agent owns the brief, web research, source verification, outline, repository context, and final audit; Claude Opus 5 writes the complete article draft from the primary agent’s research packet.
 
@@ -30,7 +30,7 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 - Keep the article `draft: true` during research and drafting. Change it to `draft: false` only when it is ready for a human preview.
 - Before drafting the article, use Claude CLI outside the sandbox with Opus 5. Do not substitute another model or have the primary agent write the initial full draft.
 - Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass.
-- Never merge a PR or deploy production. Nguyên NLT approves and merges. After merge, verify deployment and the live URL.
+- Never merge a PR or deploy production. Nguyên approves and merges. After merge, verify deployment and the live URL.
 
 ## Workflow
 
@@ -42,7 +42,7 @@ Capture or infer:
 - intended Vietnamese audience and their level;
 - business goal and funnel stage;
 - language, category, and desired depth;
-- known first-hand evidence Nguyên NLT can legitimately add;
+- known first-hand evidence Nguyên can legitimately add;
 - topic risk, including whether it is YMYL or could materially affect health, finances, safety, or well-being;
 - relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository.
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
@@ -83,18 +83,18 @@ Prepare a self-contained writing packet for Opus 5 containing the audience, inte
 
 Add an E-E-A-T evidence map to the packet:
 
-- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên NLT; mark missing experience rather than simulating it.
+- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên; mark missing experience rather than simulating it.
 - **Expertise:** map the concepts, methods, caveats, and current authoritative sources needed to explain the topic accurately at the promised depth.
 - **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims.
 - **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement.
 
 Define the content’s **Who, How, and Why**: who created or reviewed it, how its evidence or first-hand material was produced when that context helps readers, and why the page exists for the reader. Use only repository-verified identity and biography details. Do not invent credentials or add process disclosures unsupported by the actual workflow.
 
-Make the differentiator explicit. Flag any section that needs Nguyên NLT’s real experience as `[CẦN NGUYÊN NLT BỔ SUNG]`; do not simulate it.
+Make the differentiator explicit. Flag any section that needs Nguyên’s real experience as `[CẦN NGUYÊN BỔ SUNG]`; do not simulate it.
 
 ### 4. Draft the article
 
-Invoke Claude CLI from an unsandboxed execution context with `claude -p --model opus --effort high --tools "" --no-session-persistence`, passing the complete writing packet through stdin. Require the `opus` alias to resolve to Opus 5. Ask Opus 5 to return only the complete publication-format Markdown article, including valid frontmatter with `draft: true`, source links beside supported claims, and explicit `[CẦN NGUYÊN NLT BỔ SUNG]` markers wherever first-hand evidence is missing.
+Invoke Claude CLI from an unsandboxed execution context with `claude -p --model opus --effort high --tools "" --no-session-persistence`, passing the complete writing packet through stdin. Require the `opus` alias to resolve to Opus 5. Ask Opus 5 to return only the complete publication-format Markdown article, including valid frontmatter with `draft: true`, source links beside supported claims, and explicit `[CẦN NGUYÊN BỔ SUNG]` markers wherever first-hand evidence is missing.
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
@@ -114,7 +114,7 @@ Instruct Opus 5 to use dấu gạch chéo `/` for short alternatives (`nam/nữ`
 
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
 
-Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên NLT’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
+Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
 
 When AEO applies, require a direct qualified answer near the start of each owning section without turning the draft into disconnected snippet bait. When GEO applies, require consistent entities, important information in text, precise claim-sized passages, and authoritative sources beside consequential claims. Never add FAQ, schema, citations, quotations, statistics, or repetitive entities solely to manipulate answer or generative engines.
 
@@ -152,7 +152,7 @@ Audit content correctness before editorial or SEO polish:
 - Compare the draft with the original research notes and claim-to-source mapping. Detect contradictions, overgeneralization, missing qualifiers, obsolete information, mistranslation, invented examples, and facts introduced by Opus 5 that were absent from the research packet.
 - Recalculate arithmetic, percentages, units, and comparisons. For technical instructions, commands, configuration, or code, verify against current official documentation and run a safe focused check when practical.
 - Distinguish verified fact from analysis, opinion, estimate, and recommendation. Rewrite or label each category clearly so inference is not presented as sourced fact.
-- Correct claims when authoritative evidence supports a precise correction. Remove or qualify unsupported claims. Preserve or add `[CẦN NGUYÊN NLT BỔ SUNG]` when validity depends on Nguyên NLT’s first-hand evidence.
+- Correct claims when authoritative evidence supports a precise correction. Remove or qualify unsupported claims. Preserve or add `[CẦN NGUYÊN BỔ SUNG]` when validity depends on Nguyên’s first-hand evidence.
 
 Record a compact audit ledger with the claim or section, source, status (`verified`, `corrected`, `removed`, or `needs human evidence`), and action taken. Keep `draft: true` while any material claim remains unresolved.
 
@@ -162,7 +162,7 @@ Confirm the AEO/GEO applicability decisions still fit the finished article. Audi
 
 Audit E-E-A-T with evidence rather than assigning a numeric score:
 
-- **Experience:** confirm every first-hand statement is attributable to real material from Nguyên NLT and that no generated anecdote, test, screenshot, outcome, or implied product use remains.
+- **Experience:** confirm every first-hand statement is attributable to real material from Nguyên and that no generated anecdote, test, screenshot, outcome, or implied product use remains.
 - **Expertise:** confirm the reasoning is technically correct, sufficiently deep for the audience, current, scoped, and explicit about important limitations or alternatives.
 - **Authoritativeness:** confirm byline and author/About links use real repository data, citations are appropriate to the topic, and neither the article nor metadata overstates credentials, recognition, or consensus.
 - **Trustworthiness:** confirm each material claim is verifiable, sources are visible and accurately represented, dates and disclosures are clear, advice cannot reasonably mislead the reader, and higher-risk or YMYL claims receive stronger authoritative support. Trust overrides the other dimensions.
@@ -190,9 +190,9 @@ Do not claim that Cloudflare created a preview unless a live check succeeds. If 
 
 ### 8. Request human approval
 
-Stop before merge. Give Nguyên NLT the Draft PR/preview and a short checklist covering facts, personal voice, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
+Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, personal voice, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
 
-Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask Nguyên NLT to merge the PR.
+Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask Nguyên to merge the PR.
 
 ### 9. Verify publication
 

@@ -1,4 +1,5 @@
 import { categoryUrl, postUrl, type Category } from '../category';
+import { canonicalUrl } from '../seo/canonical';
 
 export interface LlmsPostInput {
   title: string;
@@ -25,7 +26,7 @@ const CATEGORY_LABELS: Record<Category, string> = {
 export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
   const siteName = opts.siteName ?? 'nguyennlt';
   const nowIso = new Date().toISOString().slice(0, 10);
-  const origin = opts.siteUrl.replace(/\/+$/, '');
+  const origin = opts.siteUrl;
 
   const sorted = [...posts].sort(
     (a, b) => b.pubDatetime.getTime() - a.pubDatetime.getTime(),
@@ -41,7 +42,9 @@ export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string 
   const categorySection = [
     '## Categories',
     '',
-    ...CATEGORIES.map((c) => `- [${CATEGORY_LABELS[c]}](${origin}${categoryUrl(c)})`),
+    ...CATEGORIES.map(
+      (c) => `- [${CATEGORY_LABELS[c]}](${canonicalUrl(categoryUrl(c), origin)})`,
+    ),
     '',
   ].join('\n');
 
@@ -50,7 +53,7 @@ export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string 
     '',
     ...sorted.map(
       (p) =>
-        `- [${p.title}](${origin}${postUrl(p.category, p.slug)}) — ${p.description}`,
+        `- [${p.title}](${canonicalUrl(postUrl(p.category, p.slug), origin)}) — ${p.description}`,
     ),
     '',
   ].join('\n');
@@ -63,7 +66,7 @@ export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string 
 export function buildLlmsFullTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {
   const siteName = opts.siteName ?? 'nguyennlt';
   const nowIso = new Date().toISOString().slice(0, 10);
-  const origin = opts.siteUrl.replace(/\/+$/, '');
+  const origin = opts.siteUrl;
 
   const sorted = [...posts].sort(
     (a, b) => b.pubDatetime.getTime() - a.pubDatetime.getTime(),
@@ -75,7 +78,7 @@ export function buildLlmsFullTxt(posts: LlmsPostInput[], opts: LlmsOptions): str
     parts.push(
       `## ${p.title}`,
       '',
-      `URL: ${origin}${postUrl(p.category, p.slug)}`,
+      `URL: ${canonicalUrl(postUrl(p.category, p.slug), origin)}`,
       `Category: ${CATEGORY_LABELS[p.category]}`,
       `Published: ${p.pubDatetime.toISOString().slice(0, 10)}`,
       '',

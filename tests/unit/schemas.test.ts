@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
+  buildCollectionPageSchema,
   buildPersonSchema,
   buildWebsiteSchema,
   buildOrganizationSchema,
@@ -34,14 +35,16 @@ describe('buildBlogPostingSchema', () => {
     expect('dateModified' in s).toBe(false);
   });
 
-  it('includes image + dateModified when provided', () => {
+  it('includes image + dateModified + author url when provided', () => {
     const s = buildBlogPostingSchema({
       ...base,
       image: 'https://x/og.png',
       dateModified: '2026-05-01',
+      authorUrl: 'https://x/',
     }) as Record<string, unknown>;
     expect(s.image).toBe('https://x/og.png');
     expect(s.dateModified).toBe('2026-05-01');
+    expect((s.author as Record<string, unknown>).url).toBe('https://x/');
   });
 });
 
@@ -96,6 +99,19 @@ describe('buildOrganizationSchema', () => {
     >;
     expect(s['@type']).toBe('Organization');
     expect(s.name).toBe('X');
+  });
+});
+
+describe('buildCollectionPageSchema', () => {
+  it('emits CollectionPage with name, description, and url', () => {
+    const s = buildCollectionPageSchema({
+      name: 'AI',
+      description: 'Ứng dụng AI',
+      url: 'https://x/ai/',
+    }) as Record<string, unknown>;
+    expect(s['@type']).toBe('CollectionPage');
+    expect(s.name).toBe('AI');
+    expect(s.url).toBe('https://x/ai/');
   });
 });
 

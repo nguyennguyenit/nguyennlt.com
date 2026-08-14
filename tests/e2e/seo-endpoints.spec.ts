@@ -6,7 +6,22 @@ test('robots.txt exposes sitemap + allows AI crawlers', async ({ request }) => {
   const body = await res.text();
   expect(body).toContain('Sitemap:');
   expect(body).toMatch(/User-agent:\s*GPTBot/);
+  expect(body).toMatch(/User-agent:\s*OAI-SearchBot/);
   expect(body).toMatch(/User-agent:\s*ClaudeBot/);
+  expect(body).toMatch(/User-agent:\s*Claude-SearchBot/);
+  expect(body).toMatch(/User-agent:\s*PerplexityBot/);
+  expect(body).toMatch(/User-agent:\s*Google-Extended/);
+  expect(body).toContain('# llms.txt:');
+  expect(body).not.toContain('# BEGIN Cloudflare Managed content');
+});
+
+test('/preview is noindexed so it can stay out of search results', async ({ page }) => {
+  const response = await page.goto('/preview');
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, nofollow',
+  );
 });
 
 test('sitemap-index.xml lists urls', async ({ request }) => {
@@ -14,6 +29,23 @@ test('sitemap-index.xml lists urls', async ({ request }) => {
   expect(res.status()).toBe(200);
   const body = await res.text();
   expect(body).toContain('<sitemapindex');
+});
+
+test('sitemap stamps lastmod from content dates, not build time', async ({ request }) => {
+  const index = await request.get('/sitemap-index.xml');
+  const indexBody = await index.text();
+  const child = indexBody.match(/<loc>([^<]+sitemap-0\.xml)<\/loc>/)?.[1];
+  expect(child).toBeTruthy();
+  const sitemap = await request.get(new URL(child!).pathname);
+  const body = await sitemap.text();
+  const blocks = [...body.matchAll(/<url>[\s\S]*?<\/url>/g)].map((match) => match[0]);
+
+  const goclaw = blocks.find((block) => block.includes('/ai/goclaw-la-gi'));
+  expect(goclaw).toMatch(/<lastmod>2026-08-12/);
+
+  const contact = blocks.find((block) => /\/contact\/?</.test(block));
+  expect(contact).toBeTruthy();
+  expect(contact).not.toContain('<lastmod>');
 });
 
 test('rss.xml is valid RSS 2.0', async ({ request }) => {
@@ -63,6 +95,18 @@ test('homepage emits one canonical Person, WebSite, and Organization', async ({ 
   });
   expect(JSON.stringify(people[0])).not.toContain('/about');
   expect(people[0]).not.toHaveProperty('jobTitle');
+
+  await expect(page).toHaveTitle(
+    'Viết về ứng dụng AI trong Digital Marketing — nguyennlt.com',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+  );
+  const org = entities.find((entity) => entity['@type'] === 'Organization');
+  expect(org).toMatchObject({
+    logo: 'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+  });
 });
 
 for (const path of ['/ai/', '/contact/', '/newsletter/']) {
@@ -74,5 +118,24 @@ for (const path of ['/ai/', '/contact/', '/newsletter/']) {
     const expected = `https://nguyennlt.com${path}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', expected);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', expected);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
+    );
   });
 }
+
+test('/ai/ emits CollectionPage plus BreadcrumbList', async ({ page }) => {
+  await page.goto('/ai/');
+  const types = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.map((script) => JSON.parse(script.textContent ?? '{}')['@type']),
+  );
+  expect(types).toEqual(['CollectionPage', 'BreadcrumbList']);
+});
+
+test('/contact description does not repeat giờ after h', async ({ page }) => {
+  await page.goto('/contact/');
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(description).toBe('Email và mạng xã hội. Phản hồi trong 24–48 giờ làm việc.');
+  expect(description).not.toContain('h giờ');
+});

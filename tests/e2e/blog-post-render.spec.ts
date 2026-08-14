@@ -70,7 +70,14 @@ test('published AI agent platform article renders its metadata and editorial ima
   const schemas = await page
     .locator('script[type="application/ld+json"]')
     .evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent ?? '{}')));
-  expect(schemas.some((schema) => schema['@type'] === 'BlogPosting')).toBe(true);
+  const posting = schemas.find((schema) => schema['@type'] === 'BlogPosting');
+  expect(posting).toMatchObject({
+    author: {
+      '@type': 'Person',
+      name: 'Nguyễn Lê Thái Nguyên',
+      url: 'https://nguyennlt.com/',
+    },
+  });
 });
 
 for (const width of [375, 1280] as const) {

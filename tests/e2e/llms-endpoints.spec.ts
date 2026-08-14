@@ -7,6 +7,10 @@ test('/llms.txt is served without draft fixtures', async ({ request }) => {
   expect(body).toContain('# nguyennlt');
   expect(body).toContain('## Categories');
   expect(body).toContain('## Posts');
+  expect(body).toContain('https://nguyennlt.com/ai/');
+  expect(body).toContain('https://nguyennlt.com/seo/');
+  expect(body).toContain('https://nguyennlt.com/digital-marketing/');
+  expect(body).not.toContain('(https://nguyennlt.com/ai)');
   expect(body).not.toContain('/ai/sample-ai-trends-2026');
 });
 

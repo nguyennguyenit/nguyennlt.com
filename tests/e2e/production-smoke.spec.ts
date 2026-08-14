@@ -53,6 +53,29 @@ for (const path of ['/about', '/about/', '/projects', '/projects/']) {
   });
 }
 
+test('robots.txt is origin-controlled, not Cloudflare-managed', async ({ request }) => {
+  const res = await request.get('/robots.txt');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(
+    body,
+    'Disable Cloudflare managed robots.txt / Content Signals Policy so origin Allow rules are not prepended with Disallow: / for GPTBot, ClaudeBot, and Google-Extended. Dashboard: Security Settings → Bot traffic → Set your preference to block training in robots.txt → Off. Docs: https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/',
+  ).not.toContain('# BEGIN Cloudflare Managed content');
+  expect(body).toMatch(/User-agent:\s*OAI-SearchBot/);
+  expect(body).toMatch(/User-agent:\s*Claude-SearchBot/);
+});
+
+test('AI search crawlers are not blocked at the edge', async ({ request }) => {
+  const userAgents = ['GPTBot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'];
+  for (const ua of userAgents) {
+    const res = await request.get('/', { headers: { 'User-Agent': ua } });
+    expect(
+      res.status(),
+      `${ua} received ${res.status()}. Set Security Settings → Configure AI bot policies → Allow (do not block) for Search (and Training if origin robots.txt allows GPTBot/ClaudeBot). Docs: https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/`,
+    ).not.toBe(403);
+  }
+});
+
 test('/blog returns 404 (V7 URL restructure)', async ({ request }) => {
   const res = await request.get('/blog', { maxRedirects: 0 });
   expect([404, 410]).toContain(res.status());

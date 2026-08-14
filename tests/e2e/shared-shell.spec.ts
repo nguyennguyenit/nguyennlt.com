@@ -22,7 +22,7 @@ test.describe('shared NameThatUI shell', () => {
       page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link').last(),
     ).toHaveText('Giới thiệu');
     await expect(header.locator('a[href="/about"], a[href="/projects"]')).toHaveCount(0);
-    await expect(header.getByRole('link', { name: 'nguyen nlt blog', exact: true })).toBeAttached();
+    await expect(header.getByRole('link', { name: 'nguyennlt blog', exact: true })).toBeAttached();
     const navList = page.getByRole('navigation', { name: 'Điều hướng chính' }).locator('ul');
     await expect(navList).toHaveCSS('column-gap', '22px');
     const navLink = navList.getByRole('link').first();

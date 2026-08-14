@@ -4,10 +4,11 @@ Read the live files before every run because the repository can change. Treat th
 
 ## Brand identity
 
-- Brand name: `NguyenNLT`
+- Brand name: `nguyennlt`
 - Technical author ID and handle: `nguyennlt`
-- Short display name: `Nguyên NLT`
-- Do not use any other accent or spelling variant.
+- Short display name: `nguyennlt`
+- Byline / legal name: `Nguyễn Lê Thái Nguyên`
+- Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
 ## Repository and content
 
@@ -66,7 +67,7 @@ The approved project decision is repository-native authoring with human-controll
 2. Research, write, add links and images, and validate.
 3. Switch to `draft: false` for the publication candidate.
 4. Open a GitHub Draft PR and provide a verified preview when available.
-5. Nguyên NLT reviews and merges.
+5. Nguyên reviews and merges.
 6. A main-branch workflow deploys to Cloudflare Pages.
 7. Verify production; do not equate merge success with deploy success.
 
