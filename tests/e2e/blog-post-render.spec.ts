@@ -101,6 +101,25 @@ test('published AI agent platform article renders its metadata and editorial ima
   });
 });
 
+test('article section headings fill the line instead of balancing early', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/ai/goclaw-la-gi');
+  await page.evaluate(() => document.fonts.ready);
+
+  const heading = page.getByRole('heading', {
+    level: 2,
+    name: 'Khi nào GoClaw là lựa chọn hợp lý?',
+  });
+  await expect(heading).toHaveCSS('text-wrap', 'wrap');
+  expect(
+    await heading.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getClientRects().length;
+    }),
+  ).toBe(1);
+});
+
 for (const width of [375, 1280] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test(`published article fits at ${width}px in ${theme} mode`, async ({ page }) => {
