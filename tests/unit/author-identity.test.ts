@@ -18,6 +18,5 @@ describe('loadAuthorIdentity', () => {
     expect(identity.voice.reader).toBe('bạn');
     expect(identity.voice.rules.some((rule) => rule.includes('mình/bạn'))).toBe(true);
     expect(identity.voice.rules.some((rule) => rule.includes('tự trào'))).toBe(true);
-    expect(identity.voice.rules.some((rule) => rule.includes('3–5'))).toBe(true);
   });
 });

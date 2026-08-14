@@ -45,7 +45,7 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 ## Originality and voice
 
-House voice (address, manner, humour, ending CTA, internal-link quota) is **site-specific**. Read the current site’s identity source (`src/content/pages/author-identity.yaml` on this site, `voice` plus `manner`). If that source is missing or this skill is used on another site, ask the user for writing voice and record it in that site’s identity file before drafting. Do not reuse another site’s voice.
+House voice (address, manner, humour, ending CTA) is **site-specific**. Read the current site’s identity source (`src/content/pages/author-identity.yaml` on this site, `voice` plus `manner`). If that source is missing or this skill is used on another site, ask the user for writing voice and record it in that site’s identity file before drafting. Do not reuse another site’s voice. Internal-link count and the scan-then-choose method belong to this skill, not to the site voice file.
 
 Craft rules below still apply: evidence, originality, punctuation, and terminology. They are not a substitute for the site voice file.
 
@@ -89,6 +89,8 @@ For each link, ask:
 - Is the claim still accurate as of the final review?
 
 Keep research-source records in the PR body even when not every analyzed competitor becomes a public link.
+
+After inventorying live non-draft posts and pillars, include **3–5 internal links** that each survive the questions above. Do not pad to 3 with a weak destination. Report a shortfall instead.
 
 ## Image quality gate
 

@@ -120,16 +120,16 @@ When AEO applies, require a direct qualified answer near the start of each ownin
 
 ### 5. Add links deliberately
 
-Inventory the current non-draft blog posts, pillar pages, and durable site pages before inserting internal links. Validate every route in the live repository.
+Inventory the current non-draft blog posts, pillar pages, and durable site pages before inserting internal links. Validate every route in the live repository. Choose destinations from that inventory; do not guess from memory.
 
-- Add contextual internal links only where they advance the reader’s next question.
+- Target **3–5 internal links** per article, placed where they advance the reader’s next question. Spread them through the body rather than dumping them in one list.
 - Prefer specific, natural anchors; avoid repeated exact-match anchors.
-- Do not link to draft, fixture, deleted, redirected, or nonexistent pages.
+- Do not link to draft, fixture, deleted, redirected, or nonexistent pages. Do not link to the article itself or use the homepage merely to fill a slot.
+- Use a URL at most once per article unless a later passage truly needs it again.
+- If fewer than 3 genuinely relevant live destinations exist, say so and do not pad with off-topic pages.
 - Link externally to primary sources, official documentation, original research, or clearly authoritative references.
 - Do not add a competitor link merely because it ranked. Link it only when it is the proper source for a claim.
 - Reopen time-sensitive sources immediately before final review.
-
-There is no mandatory link count. Report when the site lacks a genuinely relevant internal destination rather than forcing one.
 
 ### 6. Create editorial images
 

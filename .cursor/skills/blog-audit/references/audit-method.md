@@ -87,10 +87,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 ## 6. Editorial quality and originality
 
-Audit address, manner, humour, ending, and internal-link pattern against the
-current site’s identity/voice file. On this site that is
+Audit address, manner, humour, and ending against the current site’s
+identity/voice file. On this site that is
 `src/content/pages/author-identity.yaml`. Do not require another site’s voice.
 If that file is missing, ask rather than importing a default house style.
+Internal-link count is a skill rule, not a site-voice rule: after a live
+inventory, expect 3–5 relevant internal links, and do not require padding.
 
 - Lead with the answer or practical payoff when the intent supports it.
 - Keep one main idea per paragraph and explain necessary transitions.
@@ -193,6 +195,9 @@ If that file is missing, ask rather than importing a default house style.
 - Verify title, description, canonical URL, slug stability, publish/update dates,
   author, language, and indexability.
 - Validate contextual internal links and authoritative external sources.
+  After a live inventory, 3–5 relevant internal links is the expected range.
+  Fewer than 3 with unused relevant destinations is a finding. Padding with
+  off-topic or draft links is a finding.
 - Ensure important information is present as text, not only in images.
 - Verify structured data is valid and matches visible content.
 - Confirm robots, CDN/WAF, canonical, sitemap, and snippet controls support the
