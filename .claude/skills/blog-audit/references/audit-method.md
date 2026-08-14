@@ -283,9 +283,13 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
 - **Expertise:** check technical depth, correctness, alternatives, and caveats
   against the audience promise.
 - **Authoritativeness:** verify byline, author/About information, and source
-  suitability without overstating credentials or consensus.
+  suitability without overstating credentials or consensus. For GoClaw, the
+  allowed identity is contributor on the project lead’s team, as recorded in
+  the blog-write `project-contract.md`. Missing that disclosure, or upgrading
+  it to author/maintainer/owner, is a finding.
 - **Trustworthiness:** verify material claims, dates, disclosures, limitations,
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
+  Using GoClaw insider insight while sounding unaffiliated is a Trust failure.
 - **Who/How/Why:** identify who is responsible, how evidence was produced when
   material, and why the page exists for the reader.
 

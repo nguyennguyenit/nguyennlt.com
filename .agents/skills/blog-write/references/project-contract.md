@@ -10,6 +10,19 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Author relationships
+
+Record only roles Nguyên has stated and that the repository can point to. Do not upgrade a role in prose.
+
+### GoClaw
+
+- Nguyên is a **contributor** to [GoClaw](https://github.com/nextlevelbuilder/goclaw) (`nextlevelbuilder/goclaw`), on the project lead’s team. Public handle: `nguyennguyenit`.
+- Allowed wording: `contributor`, `đóng góp`, `làm trong team của project lead`.
+- Forbidden upgrades: author, creator, maintainer, team lead, owner, “tự viết GoClaw”, or implying the article is an official project statement.
+- When a page evaluates, recommends, or tells a build story about GoClaw, disclose this relationship near the start. Contributor status strengthens Experience and Authoritativeness only if Trust also shows the relationship.
+- The relationship licenses first-hand statements about work Nguyên actually did or saw. It does not license unsourced claims about product intent, other people’s motives, or production outcomes he did not witness.
+- Do not write as an unaffiliated reviewer of public docs while omitting the relationship. A “đối chiếu tài liệu công khai” note may still be true for the method of a given article; it must not hide the contributor role.
+
 ## Repository and content
 
 - Repository: `/Users/plateau/Project/nguyennlt.com`

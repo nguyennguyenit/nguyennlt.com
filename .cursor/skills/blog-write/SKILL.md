@@ -85,8 +85,8 @@ Add an E-E-A-T evidence map to the packet:
 
 - **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên; mark missing experience rather than simulating it.
 - **Expertise:** map the concepts, methods, caveats, and current authoritative sources needed to explain the topic accurately at the promised depth.
-- **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims.
-- **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement.
+- **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims. For GoClaw topics, include the contributor relationship from [references/project-contract.md](references/project-contract.md); do not omit it and do not upgrade it.
+- **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement. A GoClaw page that uses insider insight without disclosing the contributor role is a Trust failure.
 
 Define the content’s **Who, How, and Why**: who created or reviewed it, how its evidence or first-hand material was produced when that context helps readers, and why the page exists for the reader. Use only repository-verified identity and biography details. Do not invent credentials or add process disclosures unsupported by the actual workflow.
 
