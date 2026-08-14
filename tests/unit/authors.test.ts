@@ -9,7 +9,7 @@ describe('author profile', () => {
     expect(author.fullName).toBe('Nguyễn Lê Thái Nguyên');
     expect(author.email).toBe('nguyennlt.ncc@gmail.com');
     expect(author.bio).toBe(
-      'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
+      'Solo-builder. 10+ năm kinh nghiệm trong lĩnh vực Digital Marketing. Đam mê nghiên cứu AI & Automation, ứng dụng AI vào ngành.',
     );
     expect(author.homepagePositioning).toEqual({
       lead: 'AI + SEO + Digital Marketing.',

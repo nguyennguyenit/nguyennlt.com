@@ -89,6 +89,8 @@ test('homepage emits one canonical Person, WebSite, and Organization', async ({ 
     name: 'Nguyễn Lê Thái Nguyên',
     alternateName: 'nguyennlt',
     url: 'https://nguyennlt.com/',
+    description:
+      'Solo-builder. 10+ năm kinh nghiệm trong lĩnh vực Digital Marketing. Đam mê nghiên cứu AI & Automation, ứng dụng AI vào ngành.',
     image: 'https://nguyennlt.com/images/profile/nguyen-nlt.webp',
     sameAs: [
       'https://facebook.com/nguyennguyen.uit',

@@ -35,7 +35,7 @@ const AUTHORS: Record<string, Author> = {
     name: 'nguyennlt',
     fullName: 'Nguyễn Lê Thái Nguyên',
     email: 'nguyennlt.ncc@gmail.com',
-    bio: 'AI + SEO + Digital Marketing. Viết về tech và growth cho thị trường Việt Nam.',
+    bio: 'Solo-builder. 10+ năm kinh nghiệm trong lĩnh vực Digital Marketing. Đam mê nghiên cứu AI & Automation, ứng dụng AI vào ngành.',
     homepagePositioning: {
       lead: 'AI + SEO + Digital Marketing.',
       emphasis: 'Viết về ứng dụng AI trong Digital Marketing',
