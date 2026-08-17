@@ -133,7 +133,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Do definitions remain stable throughout the article?
 - Does each conclusion follow from the stated evidence?
 - Does each later H2 follow as the next question from the previous answer, or
-  is it a new glossary that could swap order with its neighbors?
+  is it a new glossary that could swap order with its neighbors? If a joints
+  map exists in the brief or outline, the draft must follow it. A heading
+  list that was accepted as an outline without that map is a finding on a
+  new draft.
+- When an H2 has H3s, does a grouping criterion hold the children together,
+  or does an H3 restate the parent / wander into a second topic?
 - Are necessary conditions presented as sufficient conditions?
 - Are correlation, recommendation, and causal effect separated?
 - Do examples preserve the same actors, constraints, and failure conditions?
@@ -276,6 +281,10 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   định thế nào`. A FAQ H2 (`Câu hỏi thường gặp`) as the last H2 is MAJOR on a
   new draft or rewrite: the close is missing. Analyzer “last H2 is a FAQ” is
   evidence, not an automatic verdict.
+- On a new draft or rewrite, H2 joints must already have been checked at
+  outline: each later H2 is the next question from the previous answer, and
+  each H2 with H3s has a grouping criterion. A draft whose H2s could swap, or
+  that dumped a glossary H2, is MAJOR even if the headings look complete.
 - On a new draft or rewrite of a “là gì” / terminology / TOFU explainer, missing
   `## Câu hỏi thường gặp` when leftover genuine questions remain is MAJOR.
   Analyzer “là gì title/slug with no FAQ H2” is evidence, not a verdict. Do not

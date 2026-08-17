@@ -240,8 +240,14 @@ Accept an outline only when:
 - that callout is not duplicated later with the same text;
 - each H2 answers a distinct reader question, and each later H2 is the next
   question that follows from the previous answer (see H2 joints below);
+- the outline handoff includes a joints map: one previous-answer → next-question
+  line for every later H2, plus one grouping-criterion sentence for every H2
+  that has H3s. A heading list without that map is not an outline;
 - when an H2 has H3 children, one 2–3 sentence bridge sits under the H2
-  before the first H3 (orientation, not a brand CTA and not a jump to H3);
+  before the first H3 (orientation, not a brand CTA and not a jump to H3).
+  At outline, that bridge is the grouping-criterion sentence; each H3 is a
+  part of that group, not a restatement of the parent and not its own
+  unrelated H2;
 - the article representative image sits after the sapo and before the
   first H2; further explainers sit after that H2 lead-in or after an H3
   opening answer; one image per 500–600 chữ is the minimum, with extras
@@ -268,11 +274,15 @@ to imitate answer-engine or generative-engine signals.
 
 ## H2 joints
 
+Run this check when building the outline, before the writing packet. Do not
+defer it to the draft.
+
 Each later H2 is the next question the previous answer raises. The reader
 should not feel a channel change into a new glossary.
 
 - After an H2 answers, ask what the reader would naturally ask next. That
-  question is the next H2.
+  question is the next H2. Record it as one line: previous answer → this
+  question.
 - One consequence sentence is enough to make the joint, either under the
   previous answer or at the start of the next H2. Do not lock a stem such as
   `Vì vậy`, `Từ đó`, or `Vậy thì`.
@@ -281,6 +291,16 @@ should not feel a channel change into a new glossary.
   glossary after a working definition already exists.
 - A named loop, capability list, or vendor two-layer model belongs only
   when it continues the prior claim. Do not paste it as a new encyclopedia.
+
+H2 → H3 is part of the same outline check:
+
+- If an H2 will have H3s, name the grouping criterion in one sentence before
+  listing the H3s. That sentence becomes the 2–3 sentence bridge in the draft.
+- Each H3 is a part of that group. Fail an H3 that restates the parent H2 or
+  that could stand as its own unrelated H2.
+- Do not require H3s to form a next-question chain the way H2s do. They are
+  siblings under one criterion.
+- If the H2 has no H3s, skip the bridge.
 
 ## Close and FAQ
 

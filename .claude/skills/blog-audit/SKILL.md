@@ -92,7 +92,9 @@ a missing
 H2-to-H3 bridge, a last H2 that is a FAQ (missing close), a “là gì” /
 terminology / TOFU explainer with leftover questions but no FAQ H2, related
 live cluster members that never link back to the new page, an H2 that dumps a
-new glossary instead of the next reader question, a lead summary written as
+new glossary instead of the next reader question, an outline that listed
+headings without a joints map, an H3 that restates its parent H2 or leaves the
+grouping criterion, a lead summary written as
 an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
