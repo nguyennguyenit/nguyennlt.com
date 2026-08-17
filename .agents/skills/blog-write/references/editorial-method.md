@@ -241,6 +241,8 @@ Accept an outline only when:
 - each H2 answers a distinct reader question;
 - when an H2 has H3 children, one 2–3 sentence bridge sits under the H2
   before the first H3 (orientation, not a brand CTA and not a jump to H3);
+- images sit after that H2 lead-in or after an H3 opening answer, never
+  after the sapo, at about one image per 500–600 chữ;
 - prerequisites precede advanced steps;
 - comparisons use explicit criteria;
 - evidence is mapped to claims;
@@ -277,10 +279,16 @@ Keep research-source records in the PR body even when not every analyzed competi
 
 Every image must have a job: orient, explain, compare, demonstrate, or summarize. The initial outline owns the reader need, section, evidence, and prohibited fabrications; `blog-visuals` owns necessity, route, style, production, inspection, accessibility, provenance, and the completed manifest. Require:
 
-- the first image after the sapo, if any, is an article overview of the
-  information the piece covers (`summarize` or `orient`), not a decorative
-  hero and not a later-H2 detail; when the confirmed audience is non-tech,
-  that overview is a simple map of ideas, not an architecture dump;
+- image count follows body word count: about one image per 500–600 chữ
+  (`target = round(words / 550)`); each image sits after an H2 lead-in
+  (before the first H3), after an H3 opening answer, or after an H2
+  opening answer when that H2 has no H3; never in `Trả lời nhanh` or
+  after the sapo;
+- the first image, if any, is an article overview of the information the
+  piece covers (`summarize` or `orient`) in that first licensed slot, not
+  a decorative hero and not a later-H2 detail; when the confirmed
+  audience is non-tech, that overview is a simple map of ideas, not an
+  architecture dump;
 - captions and alt text follow the user-confirmed Voice card;
 - readable content at article width and on mobile;
 - for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
@@ -291,4 +299,4 @@ Every image must have a job: orient, explain, compare, demonstrate, or summarize
 - no fabricated UI, evidence, performance data, pie-as-score, or personal scene;
 - concise alt text describing information, not visual decoration.
 
-There is no minimum image count, density, or style count. If a candidate adds no editorial value, record `no visual needed`, retain the site fallback, and state why. For complete illustrated-article requests, do not skip the visual decision or call a raster generator directly; pass the initial `VisualBrief` collection through the visual skill once, then pass its completed private manifest to the independent editorial audit.
+Hit the 500–600-chữ density; do not add a style-count quota. If one candidate adds no editorial value, record `no visual needed` for that slot and state why, then use another licensed H2/H3 slot rather than dropping below the range on a long article. Do not invent decoration to pad the count. For complete illustrated-article requests, do not skip the visual decision or call a raster generator directly; pass the initial `VisualBrief` collection through the visual skill once, then pass its completed private manifest to the independent editorial audit.

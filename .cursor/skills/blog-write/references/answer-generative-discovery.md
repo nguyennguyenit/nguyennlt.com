@@ -134,8 +134,9 @@ citations, borrowed quotations, or irrelevant numbers.
 - Do not change publication dates without a substantive update.
 - Do not force answer blocks into content where they damage comprehension or
   voice.
-- Do not use word count, heading count, citation count, or image density as a
-  standalone pass condition.
+- Do not use word count, heading count, citation count, or extra images as an
+  AEO/GEO pass condition. Editorial image count (one per 500–600 chữ, in
+  licensed H2/H3 slots) is a visual-skill rule, not an engine-ranking tactic.
 - Do not report a citation as proof of ranking, authority, factual absorption,
   traffic, or conversion.
 

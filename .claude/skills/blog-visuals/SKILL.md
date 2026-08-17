@@ -40,24 +40,38 @@ Require one `VisualBrief` per candidate visual:
   "id": "article-overview",
   "articlePath": "src/content/blog/ai/2026-08-12-example.md",
   "articleSlug": "example",
-  "section": "after sapo",
+  "section": "first H2 lead-in",
   "readerNeed": "See the two ideas this article compares at a glance",
   "role": "summarize",
   "groundTruth": ["Chatbot answers one message", "AI agent can take a sequence of steps"],
   "evidence": ["https://official.example/definition"],
   "prohibited": ["invented dashboard", "unverified architecture"],
-  "placement": "after the sapo, before the first H2",
+  "placement": "after the H2 bridge, before the first H3",
   "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
 }
 ```
 
-Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image after the sapo, when one exists, must be an article overview (`summarize` or `orient`): it shows the information the article covers, not a mood hero and not a later-section detail. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Treat format/style preferences as suggestions.
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image, when one exists, must be an article overview (`summarize` or `orient`) in the first licensed slot: after the first H2’s lead-in, or after the first H3’s opening answer. It shows the information the article covers, not a mood hero and not a later-section detail. Do not place it after the sapo. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Treat format/style preferences as suggestions.
 
 ## Workflow
 
-### 1. Decide whether a visual is useful
+### 1. Decide count, slots, and whether each visual is useful
 
-State what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not enforce an image count, word-count ratio, or style quota.
+Count Vietnamese words in the article body after frontmatter (Unicode letter/number tokens; exclude fenced code and image markdown). Create about **one image per 500–600 words**:
+
+- `target = round(words / 550)`
+- accepted range is `round(words / 600)` through `round(words / 500)`
+- below 500 words: 0 or 1 image, only if a licensed slot has a reader job
+
+Place every accepted image in a licensed slot:
+
+1. After the H2 lead-in (the 2–3 sentence bridge), before that H2’s first H3.
+2. After an H3’s opening answer paragraph, still under that H3.
+3. If the H2 has no H3: after that H2’s opening direct-answer paragraph.
+
+Never place an image in `Trả lời nhanh`, in the sapo, or immediately after a heading with no intro prose. Do not jump H2 → image → H3.
+
+If the outline has more licensed slots than the target, keep the highest-value briefs. If it has too few slots, restructure H2/H3 rather than stuffing the sapo. Each kept brief still needs a reader job: state what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not invent filler to hit the number, and do not skip the range on a long illustrated article without a recorded reason. Do not enforce a style-family quota.
 
 ### 2. Route by accuracy requirement
 

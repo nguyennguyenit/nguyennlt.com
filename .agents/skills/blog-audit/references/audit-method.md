@@ -383,12 +383,8 @@ Do not score the four dimensions or require all of them equally.
 - Validate every destination and reject links to draft, deleted, redirected, or
   irrelevant pages unless the redirect is intentional.
 - When visuals exist, require the private `VisualAssetManifest` and reproduce its validator result. Trace each initial brief to one completed asset, justified `no-visual` decision, or truthful unresolved `blocked` decision. A blocked decision stops publication readiness; never relabel it merely to make validation pass. Then trace each completed asset path to the actual file and rendered placement.
-- Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Never require a minimum image or style count.
-- If a first image sits after the sapo, it must be an article overview of the
-  information the piece covers (`summarize` or `orient`). Fail a decorative
-  hero or a detail that belongs to a later H2 in that slot. When the confirmed
-  audience is non-tech, fail an architecture dump in that slot. Caption and
-  alt must follow the Voice card.
+- Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Require about one image per 500–600 chữ (`target = round(words / 550)`; accepted range `round(words / 600)` through `round(words / 500)`; below 500 words, 0 or 1). Fail a long illustrated article that skips the range without a recorded reason. Fail decoration added only to hit the number.
+- Fail an image in `Trả lời nhanh`, after the sapo, before the first H2, or immediately after an H2/H3 with no intro prose. Licensed slots: after the H2 lead-in before its first H3; after an H3 opening answer; after an H2 opening answer when that H2 has no H3. The first image, if any, must be an article overview (`summarize` or `orient`) in that first licensed slot. Fail a decorative hero or a later-H2 detail there. When the confirmed audience is non-tech, fail an architecture dump in that slot. Caption and alt must follow the Voice card.
 - For terminology/system explainers, require the sketchnote drawing language and a catalog layout that fits the information. Reject paper-cut, clay, liquid glass, isometric diorama, cinematic, and identical ribbon-banner composition across a set of explainers.
 - Check factual accuracy, provenance, mobile readability, contrast, file size,
   dimensions, path, caption, and informative alt text.
