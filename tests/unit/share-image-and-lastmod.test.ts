@@ -45,9 +45,15 @@ describe('loadSitemapLastmods', () => {
     expect(map.get('/privacy/')?.toISOString().startsWith('2026-04-22')).toBe(true);
   });
 
+  it('uses modDatetime for the published harness post', () => {
+    expect(map.get('/ai/harness-engineering-la-gi/')?.toISOString()).toBe(
+      new Date('2026-08-17T13:55:00Z').toISOString(),
+    );
+  });
+
   it('stamps the homepage from the newest published post', () => {
     expect(map.get('/')?.toISOString()).toBe(
-      new Date('2026-08-17T11:40:00Z').toISOString(),
+      new Date('2026-08-17T13:55:00Z').toISOString(),
     );
   });
 });

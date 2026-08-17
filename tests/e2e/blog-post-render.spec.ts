@@ -111,6 +111,49 @@ test('published AI Agent vs chatbot article renders its metadata and editorial i
   await expect(page.locator('[data-image-caption]')).toHaveCount(2);
 });
 
+test('published Harness Engineering article renders its metadata and editorial images', async ({
+  page,
+}) => {
+  const response = await page.goto('/ai/harness-engineering-la-gi');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/harness-engineering-la-gi/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/harness-engineering-la-gi/model-plus-harness.webp',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+  const overview = page.getByRole('img', { name: /Ba khối sketchnote/ });
+  await expect(overview).toBeVisible();
+  await expect
+    .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('img', { name: /Model như thực tập viết nhanh/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Cùng câu hỏi hoàn tiền/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Bốn bước: Model nghĩ/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /context window là bàn đầy/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba khung lồng nhau/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Hai cột: Harness gồm dựng prompt/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(7);
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
+  const harnessLead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(harnessLead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.locator('[data-prose]')).toContainText('Khi mình đọc các bài khoe AI Agent');
+  await expect(page.locator('[data-prose]')).toContainText('Mình tách lớp đó ra ngay dưới đây');
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {
