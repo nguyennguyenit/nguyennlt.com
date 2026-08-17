@@ -25,6 +25,9 @@ invent a different author persona.
   SME.
 - **Default voice (proposal):** chân thành, thân thiện, dễ hiểu, hài hước.
   Xưng hô `mình`–`bạn`. No inspirational slogans. No hype `!`. No brand CTA.
+- **Default article purpose:** help the confirmed reader know, decide, or do
+  the job in the article. Personal blog, not a funnel property. Do not plan
+  TOFU/MOFU/BOFU unless the user named a campaign.
 - Do not invent a company, boss, or internal platform team for the author.
   Examples may sit in the reader’s world; Nguyên stays outside it.
 

@@ -326,7 +326,7 @@ function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function loadFalseFriendMatchers() {
+function loadLexicon() {
   const starts = [process.cwd(), path.dirname(fileURLToPath(import.meta.url))];
   for (const start of starts) {
     let dir = path.resolve(start);
@@ -334,10 +334,9 @@ function loadFalseFriendMatchers() {
       const file = path.join(dir, "data/editorial-terminology.json");
       if (fs.existsSync(file)) {
         try {
-          const lexicon = JSON.parse(fs.readFileSync(file, "utf8"));
-          return falseFriendMatchersFromLexicon(lexicon);
+          return JSON.parse(fs.readFileSync(file, "utf8"));
         } catch {
-          return [];
+          return { terms: [] };
         }
       }
       const parent = path.dirname(dir);
@@ -345,7 +344,7 @@ function loadFalseFriendMatchers() {
       dir = parent;
     }
   }
-  return [];
+  return { terms: [] };
 }
 
 function falseFriendMatchersFromLexicon(lexicon) {
@@ -373,7 +372,7 @@ function analyzeTerminology(proseBody) {
   const withoutUrls = proseBody.replace(/https?:\/\/[^\s)]+/g, " ");
   const falseFriendExcerpts = [];
 
-  for (const item of loadFalseFriendMatchers()) {
+  for (const item of falseFriendMatchersFromLexicon(loadLexicon())) {
     for (const match of withoutUrls.matchAll(item.pattern)) {
       falseFriendExcerpts.push(`${item.label}: ${excerptAround(withoutUrls, match.index)}`);
     }
@@ -409,6 +408,48 @@ function analyzeTerminology(proseBody) {
     repeatedGlossExcerpts: repeatedGlosses.slice(0, 5).map(
       (item) => `${item.english} (${item.gloss}) ×${item.count}: ${item.excerpt}`,
     ),
+  };
+}
+
+function analyzeVoiceProxies(proseBody) {
+  const withoutCode = proseBody.replace(/`[^`]*`/g, " ");
+  const withoutUrls = withoutCode.replace(/https?:\/\/[^\s)]+/gi, " ");
+  const minhMatches = [...withoutUrls.matchAll(/\bmình\b/gi)];
+  const banMatches = [...withoutUrls.matchAll(/\bbạn\b/gi)];
+  const theaterMatchers = [
+    ["Sếp hỏi giữa buổi họp", /sếp hỏi giữa buổi họp/gi],
+    ["công ty mình", /công ty mình/gi],
+    ["bên kỹ thuật", /bên kỹ thuật/gi],
+    ["đội nền tảng của công ty", /đội nền tảng của công ty/gi],
+  ];
+  const companyTheaterExcerpts = [];
+  for (const [label, pattern] of theaterMatchers) {
+    for (const match of withoutUrls.matchAll(pattern)) {
+      companyTheaterExcerpts.push(`${label}: ${excerptAround(withoutUrls, match.index)}`);
+    }
+  }
+  const brandCtaMatches = [...withoutUrls.matchAll(/cùng\s+nguyennlt(?:\.com)?/gi)];
+  const unglossedInitialisms = [];
+  for (const term of loadLexicon().terms ?? []) {
+    if (term.bucket !== "keep-english") continue;
+    const working = String(term.workingTerm ?? "");
+    if (!/^[A-Z]{2,6}$/.test(working)) continue;
+    const pattern = new RegExp(`\\b${escapeRegExp(working)}\\b`);
+    const match = pattern.exec(withoutUrls);
+    if (!match) continue;
+    const after = withoutUrls.slice(match.index + match[0].length, match.index + match[0].length + 80);
+    if (/^\s*\(/.test(after) || /^\s*,\s*tức\b/i.test(after)) continue;
+    unglossedInitialisms.push(working);
+  }
+
+  return {
+    minhCount: minhMatches.length,
+    banCount: banMatches.length,
+    companyTheaterCount: companyTheaterExcerpts.length,
+    companyTheaterExcerpts: companyTheaterExcerpts.slice(0, 5),
+    brandCtaCount: brandCtaMatches.length,
+    unglossedInitialisms,
+    unglossedInitialismCount: unglossedInitialisms.length,
   };
 }
 
@@ -469,6 +510,7 @@ function analyze(file) {
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const terminology = analyzeTerminology(proseBody);
   const openingSummary = analyzeOpeningSummary(proseBody);
+  const voiceProxies = analyzeVoiceProxies(proseBody);
   const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
   const warnings = [];
 
@@ -605,6 +647,22 @@ function analyze(file) {
       "Sapo repeats bài này then bài viết dưới đây in the same paragraph",
     );
   }
+  if (voiceProxies.minhCount === 0) {
+    warnings.push("No first-person mình detected; site Voice card default uses mình–bạn");
+  }
+  if (voiceProxies.companyTheaterCount > 0) {
+    warnings.push(
+      `In-house company theater phrasing detected (${voiceProxies.companyTheaterCount})`,
+    );
+  }
+  if (voiceProxies.brandCtaCount > 0) {
+    warnings.push(`Brand CTA (Cùng nguyennlt) detected (${voiceProxies.brandCtaCount})`);
+  }
+  if (voiceProxies.unglossedInitialismCount > 0) {
+    warnings.push(
+      `Keep-English initialism without first-use gloss (${voiceProxies.unglossedInitialisms.join(", ")}); material for a non-tech audience`,
+    );
+  }
   if (openingSummary.headingAsSummary.length > 0) {
     warnings.push(
       `Lead summary written as a heading instead of a Trả lời nhanh blockquote (${openingSummary.headingAsSummary.join("; ")})`,
@@ -649,6 +707,7 @@ function analyze(file) {
     sentencePunctuation,
     terminology,
     openingSummary,
+    voiceProxies,
     missingH2H3Bridges,
     warnings,
   };
@@ -685,6 +744,13 @@ function delta(candidate, base) {
     "slashStackCount",
   ];
   const terminologyFields = ["falseFriendGlossCount", "repeatedGlossPairCount"];
+  const voiceFields = [
+    "minhCount",
+    "banCount",
+    "companyTheaterCount",
+    "brandCtaCount",
+    "unglossedInitialismCount",
+  ];
   const result = {};
 
   for (const field of numericFields) {
@@ -762,6 +828,19 @@ function delta(candidate, base) {
     };
   }
 
+  result.voiceProxies = {};
+  for (const field of voiceFields) {
+    const baseValue = base.voiceProxies[field];
+    const candidateValue = candidate.voiceProxies[field];
+    const difference = candidateValue - baseValue;
+    result.voiceProxies[field] = {
+      base: baseValue,
+      candidate: candidateValue,
+      difference,
+      percent: baseValue === 0 ? null : Number(((difference / baseValue) * 100).toFixed(1)),
+    };
+  }
+
   result.headingCounts = {};
   for (const level of Object.keys(candidate.headingCounts)) {
     result.headingCounts[level] = {
@@ -797,6 +876,7 @@ function renderMarkdown(report) {
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
+    `- Voice proxies: mình=${candidate.voiceProxies.minhCount}, bạn=${candidate.voiceProxies.banCount}, company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
   ];
@@ -832,6 +912,9 @@ function renderMarkdown(report) {
     );
     lines.push(
       `- Terminology: false-friend glosses ${formatChange(comparison.terminology.falseFriendGlossCount)}; repeated gloss pairs ${formatChange(comparison.terminology.repeatedGlossPairCount)}`,
+    );
+    lines.push(
+      `- Voice proxies: mình ${formatChange(comparison.voiceProxies.minhCount)}; bạn ${formatChange(comparison.voiceProxies.banCount)}; company theater ${formatChange(comparison.voiceProxies.companyTheaterCount)}; unglossed initialisms ${formatChange(comparison.voiceProxies.unglossedInitialismCount)}`,
     );
   }
 
@@ -903,6 +986,13 @@ function renderMarkdown(report) {
   if (candidate.terminology.repeatedGlossExcerpts.length > 0) {
     lines.push("", "## Repeated bilingual glosses", "");
     for (const excerpt of candidate.terminology.repeatedGlossExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.voiceProxies.companyTheaterExcerpts.length > 0) {
+    lines.push("", "## Company-theater excerpts", "");
+    for (const excerpt of candidate.voiceProxies.companyTheaterExcerpts) {
       lines.push(`- ${excerpt}`);
     }
   }

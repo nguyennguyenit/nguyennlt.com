@@ -85,8 +85,9 @@ an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
-spaced slashes, repeated bilingual glosses, or a false-friend gloss from the
-terminology lexicon.
+spaced slashes, repeated bilingual glosses, a false-friend gloss from the
+terminology lexicon, missing first-person `mình`, in-house company theater,
+a brand CTA, or keep-English initialisms without a first-use gloss.
 
 When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
 

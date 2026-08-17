@@ -219,6 +219,16 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   card allows it. When the confirmed audience is non-tech, unexplained
   specialist terms after first use, or passages that assume an engineering
   background, are findings.
+- Use analyzer **voice proxies** as evidence, not a humor score and not an
+  automatic verdict: `mình`/`bạn` counts, in-house theater phrases, brand CTA,
+  keep-English initialisms without a first-use `(` gloss. Humor is qualitative.
+  Fail a joke that replaces **Trả lời nhanh**, a punchline-only title, or a
+  joke about unverified claims or the reader’s competence. Do not fail a
+  useful page for “not funny enough.”
+- When the confirmed audience is non-tech, an unglossed-initialism analyzer
+  warning is usually at least `MINOR`; repeated unexplained initialisms that
+  assume an engineering background are `MAJOR`. For a confirmed practitioner
+  audience, the same warning is usually not a finding.
 - Attribute every first-hand statement to real evidence from Nguyên.
 - Compare target length with actual length and explain material deviation. Google
   does not prescribe a preferred word count; length is an editorial decision.

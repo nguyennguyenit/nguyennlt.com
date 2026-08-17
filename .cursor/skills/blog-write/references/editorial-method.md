@@ -87,6 +87,12 @@ Record only after they confirm or edit:
 - **Level:** beginner, practitioner, or decision-maker;
 - **Job-to-be-done:** what they should know, decide, or complete.
 
+This site’s default **article purpose** is that job on a personal blog, not a
+lead-gen funnel. State it at the Research checkpoint. Do not interview the
+user for TOFU/MOFU/BOFU. Ask a commercial goal only when they named a
+campaign, affiliate, newsletter push, or a buying comparison that would
+change the piece.
+
 Do not proceed on skip. Do not interview them for a blank persona if a
 proposal is ready.
 

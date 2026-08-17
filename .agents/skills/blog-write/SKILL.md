@@ -39,7 +39,7 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 Capture or infer:
 
 - seed keyword or topic;
-- business goal and funnel stage;
+- reader job (know, decide, or do). This site’s default purpose is a personal-blog explanation, not a marketing funnel. Do not ask TOFU/MOFU/BOFU. Ask a business goal only when the user named a campaign, affiliate, lead magnet, or a buying decision that would change the article;
 - language, category, and desired depth;
 - known first-hand evidence Nguyên can legitimately add;
 - topic risk, including whether it is YMYL or could materially affect health, finances, safety, or well-being;
@@ -238,7 +238,7 @@ Report one of: `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED`, 
 Keep each handoff compact:
 
 1. **Audience & voice:** propose default non-tech + chân thành/thân thiện/dễ hiểu/hài hước/`mình`–`bạn`, or a stated departure from content; stop until the user confirms or edits both.
-2. **Research:** user-confirmed audience and Voice card, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
+2. **Research:** user-confirmed audience and Voice card, article purpose (default: personal-blog job-to-be-done, not a funnel), intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
 3. **Outline:** user-confirmed audience, Voice card, proposed metadata, hierarchy, evidence, links, image brief.
 4. **Review candidate:** changed files, validation results, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
