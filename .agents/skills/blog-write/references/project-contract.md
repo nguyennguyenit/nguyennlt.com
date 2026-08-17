@@ -24,9 +24,9 @@ author persona.
 - Do not invent a company, boss, or internal platform team for the author.
   Examples may sit in the reader’s world; Nguyên stays outside it.
 
-This is the seed for the per-article Voice card in
-`editorial-method.md`. It is not a substitute for asking who the article is
-for.
+This is the seed for the Voice card **proposal** in `editorial-method.md`.
+It is not a lock. Audience and voice ship only after the user confirms or
+edits them.
 
 ## Repository and content
 

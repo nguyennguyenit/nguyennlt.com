@@ -45,42 +45,53 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 
 ## Audience and voice
 
-Audience is user-owned. Voice is agent-owned.
+Both are **user-owned**. The agent proposes; the user decides. Do not lock
+either on skip, silence, or “proceed unless they override.”
 
 ### Audience
 
-Do not silently infer a persona from the keyword. If the user already named
-who the article is for (role, level, context), lock that and do not re-ask.
-Otherwise ask **once**, in Vietnamese, **before SERP research**:
+Propose who the article is for from **the article’s own content**, not from
+the keyword alone and not from a silent site default:
 
-> Bài này viết cho ai? Gồm vai trò, mức (mới bắt đầu / đang làm nghề /
-> quyết định), và ngữ cảnh (SME, freelancer, in-house SEO, …).
+- existing draft or live article: who the prose currently teaches, the
+  assumed level, and the situation world in the examples;
+- new brief: seed topic, working title, category, outline, and the job the
+  piece would help someone finish.
 
-That question is material. Do not proceed to the 10-result matrix until they
-answer or skip. If they skip, lock the site default from `src/lib/authors.ts`
-(Vietnamese practitioners in AI / SEO / Digital Marketing for SME) and state
-that assumption in the Research checkpoint.
+The site topic world in `src/lib/authors.ts` is a prior, not a lock. Give a
+short reason tied to that content (one or two sentences).
 
-Record:
+If the user already named the audience in the request, treat that as their
+decision and do not re-ask. Otherwise show the proposal in Vietnamese
+**before** the 10-result matrix, outline, or draft, and **stop**:
+
+> Đề xuất độc giả: [vai trò / mức / ngữ cảnh]. Lý do từ nội dung: […].
+> Bạn chốt giúp: giữ, sửa, hay đổi hướng?
+
+Record only after they confirm or edit:
 
 - **Who:** role and context;
 - **Level:** beginner, practitioner, or decision-maker;
 - **Job-to-be-done:** what they should know, decide, or complete.
 
-Do not ask them to pick a voice, tone, or writing style.
+Do not proceed on skip. Do not interview them for a blank persona if a
+content-based proposal is ready.
 
 ### Voice card
 
-After audience is known, **propose** a Voice card. Show it at the Research
-checkpoint. Lock it into the writing packet. Proceed unless they override.
-Do not interview them about register, pronouns, or humor.
+After audience is user-confirmed, **propose** a Voice card from the standing
+author identity in `project-contract.md` / `src/lib/authors.ts`, adjusted to
+that audience. Show it in Vietnamese and **stop** until they confirm or
+edit. Do not ask them to invent a voice from scratch. Do not lock the
+proposal because they did not object.
 
-Start from the standing author identity in `project-contract.md` /
-`src/lib/authors.ts`, then adjust depth and example-world to the named
-audience. The author stance does not change when the reader works in-house:
-Nguyên remains a solo-builder looking in.
+If audience still needs a decision, propose audience and voice together in
+one handoff, then wait for both.
 
-Voice card fields:
+The author stance does not change when the reader works in-house: Nguyên
+remains a solo-builder looking in.
+
+Voice card fields (proposal defaults; user may change any field):
 
 - **Stance:** solo-builder / freelancer; first-person `mình`; not an employee.
 - **Address:** `bạn` for the reader.
@@ -97,12 +108,13 @@ Voice card fields:
 
 YMYL or high-impact topics: cooler register, more qualification, less humor.
 
-Write the callout, sapo, body, captions, and alt text in this Voice card. A
-user override replaces the proposal; do not silently revert it.
+Write the callout, sapo, body, captions, and alt text in the
+**user-confirmed** Voice card. A later user edit replaces it; do not
+silently revert to the proposal.
 
 ## Originality
 
-- Write for the locked audience in the Voice card, in plain, direct Vietnamese.
+- Write for the user-confirmed audience in the user-confirmed Voice card, in plain, direct Vietnamese.
 - Lead with the answer or practical payoff.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.

@@ -46,13 +46,13 @@ Capture or infer:
 - relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository.
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
 
-**Audience is user-owned.** Follow the Audience section in [references/editorial-method.md](references/editorial-method.md). If the request already names who the article is for, lock that. Otherwise ask once in Vietnamese before SERP research, then stop until they answer or skip. Do not silently infer a persona from the keyword.
+**Audience and voice are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). Propose the audience from the article’s own content (existing draft/live page, or topic/title/outline for a new brief). Propose a Voice card from [references/project-contract.md](references/project-contract.md) and `src/lib/authors.ts`, adjusted to that audience. Show both proposals in Vietnamese and **stop** until the user confirms or edits them. If the request already named the audience, treat that as their audience decision; still propose voice and wait. Do not lock either on skip, and do not invent a persona from the keyword alone.
 
-**Voice is agent-owned.** Do not ask the user to design the voice. After audience is known, propose a Voice card from the standing identity in [references/project-contract.md](references/project-contract.md) and `src/lib/authors.ts`, adjusted to that audience. Show the card at the Research checkpoint and proceed unless they override.
-
-Ask only when a missing answer other than audience materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
+Ask only when a missing answer other than unconfirmed audience or voice materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
 
 ### 2. Discover search intent and analyze 10 results
+
+Do not start this step until audience and voice are user-confirmed.
 
 Search from a Vietnamese-user perspective and inspect the pages themselves, not only snippets. Use query variants when one SERP does not yield 10 comparable pages.
 
@@ -82,7 +82,7 @@ Assign specialist concepts to keep-English, gloss-once, or Vietnamese-working be
 node scripts/terminology.mjs packet <term> [<term> ...]
 ```
 
-Prepare a self-contained writing packet for Opus 5 containing the locked audience, the Voice card, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout plus two sapo paragraphs, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
+Prepare a self-contained writing packet for Opus 5 containing the user-confirmed audience, the user-confirmed Voice card, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout plus two sapo paragraphs, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Do not draft until both are confirmed. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
 
 Add an E-E-A-T evidence map to the packet:
 
@@ -101,7 +101,7 @@ Invoke Claude CLI from an unsandboxed execution context with `claude -p --model 
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
-Instruct Opus 5 to write to the locked audience and follow the Voice card: first-person `mình`, address `bạn`, spoken explanatory Vietnamese, no second persona, no in-house author theater, no slogans. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
+Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card (do not fall back to a default persona). Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
 
 Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
 
@@ -115,7 +115,7 @@ Instruct Opus 5 to open the body, immediately after frontmatter, in this order a
 ## <first real section question>
 ```
 
-The callout renders as the site’s left-accent quote (italic body, bold label), not as a heading and not as a separate framed box. Keep the bold label on the same line as the first sentence. Write the callout, sapo, body, captions, and alt text in the Voice card.
+The callout renders as the site’s left-accent quote (italic body, bold label), not as a heading and not as a separate framed box. Keep the bold label on the same line as the first sentence. Write the callout, sapo, body, captions, and alt text in the user-confirmed Voice card.
 
 Sapo rules: exactly two paragraphs; each 2–3 sentences. Paragraph 1 is context or consequence, not a restatement of the callout. Paragraph 2 poses the questions the coming H2s will answer. Do not greet, paste a profile intro, preview the outline as “trong bài này bạn sẽ”, write “Cùng [brand] tìm hiểu… nhé”, or invent client-volume claims. An optional italic Trust disclosure and the first orient image may sit after the two sapo paragraphs and before the first H2; do not add a third sapo paragraph. Evidence, definitions, and IBM-style citations belong in the first H2, not in the sapo.
 
@@ -207,7 +207,7 @@ Change `draft` to `false` only when the article is a publication candidate. Run 
 
 Create a focused `post/<slug>` branch and Draft PR when GitHub access is available. The PR body must contain:
 
-- keyword, intent, locked audience, Voice card, and differentiator;
+- keyword, intent, user-confirmed audience, user-confirmed Voice card, and differentiator;
 - concise research summary and source list;
 - content-correctness audit summary and every unresolved claim;
 - E-E-A-T evidence summary, including Who/How/Why and any unresolved Trust or YMYL issue;
@@ -223,7 +223,7 @@ Do not claim that Cloudflare created a preview unless a live check succeeds. If 
 
 ### 8. Request human approval
 
-Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, audience fit, Voice card, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
+Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, user-confirmed audience, user-confirmed Voice card, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
 
 Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask Nguyên to merge the PR.
 
@@ -237,9 +237,10 @@ Report one of: `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED`, 
 
 Keep each handoff compact:
 
-1. **Research:** locked audience, proposed Voice card, intent synthesis, 10-page matrix, content gap.
-2. **Outline:** locked audience, Voice card, proposed metadata, hierarchy, evidence, links, image brief.
-3. **Review candidate:** changed files, validation results, preview, approval checklist.
-4. **Publication:** merge/deployment/live verification status.
+1. **Audience & voice:** content-based audience proposal and Voice card proposal; stop until the user confirms or edits both.
+2. **Research:** user-confirmed audience and Voice card, intent synthesis, 10-page matrix, content gap.
+3. **Outline:** user-confirmed audience, Voice card, proposed metadata, hierarchy, evidence, links, image brief.
+4. **Review candidate:** changed files, validation results, preview, approval checklist.
+5. **Publication:** merge/deployment/live verification status.
 
 Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint.
