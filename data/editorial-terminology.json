@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-14",
+  "updated": "2026-08-17",
   "terms": [
     {
       "id": "aeo",
@@ -62,6 +62,24 @@
       "firstUse": "agent",
       "beginnerClause": "tức chương trình tự gọi tool và lặp bước để hoàn thành một việc",
       "notes": "Do not use đặc vụ or đại lý as the working term."
+    },
+    {
+      "id": "agents-md",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "AGENTS.md",
+      "english": [
+        "AGENTS.md"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": null,
+      "notes": "Instruction filename. Never translate. Mention as an example of an instruction file, not as a setup tutorial."
     },
     {
       "id": "api",
@@ -179,6 +197,24 @@
       "expansion": "Continuous Integration/Continuous Delivery"
     },
     {
+      "id": "claude-md",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "CLAUDE.md",
+      "english": [
+        "CLAUDE.md"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": null,
+      "notes": "Claude Code instruction filename. Never translate."
+    },
+    {
       "id": "cognitive-load",
       "bucket": "keep-english-gloss-once",
       "domains": [
@@ -196,6 +232,24 @@
       "firstUse": "cognitive load (tải nhận thức)",
       "beginnerClause": "tức lượng thứ một kỹ sư phải nhớ và tự lo",
       "notes": "Platform Engineering term. Gloss once, then keep English."
+    },
+    {
+      "id": "context-engineering",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "context engineering",
+      "english": [
+        "context engineering"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "kỹ thuật chọn thông tin model được nhìn thấy",
+      "firstUse": "context engineering (kỹ thuật chọn thông tin model được nhìn thấy)",
+      "beginnerClause": null,
+      "notes": "Nested inside harness engineering, not a competing replacement. Do not calque as kỹ nghệ ngữ cảnh."
     },
     {
       "id": "context-window",
@@ -589,6 +643,25 @@
       "firstUse": "harness (lớp điều khiển hành vi agent)",
       "beginnerClause": null,
       "notes": "Prompt vs harness vs runtime split. Do not use khai thác or bộ dây."
+    },
+    {
+      "id": "harness-engineering",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Harness Engineering",
+      "english": [
+        "Harness Engineering",
+        "harness engineering"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "kỷ luật thiết kế lớp điều khiển hành vi quanh model",
+      "firstUse": "Harness Engineering (kỷ luật thiết kế lớp điều khiển hành vi quanh model)",
+      "beginnerClause": null,
+      "notes": "Discipline name. After first use, Harness Engineering in headings/title and harness engineering in running prose are both the working term; do not invent a Vietnamese calque. Distinct from the CI/CD product Harness.io."
     },
     {
       "id": "hook",
@@ -1175,6 +1248,24 @@
       "notes": "Do not use lời nhắc as the working term."
     },
     {
+      "id": "prompt-engineering",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "prompt engineering",
+      "english": [
+        "prompt engineering"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "kỹ thuật tối ưu câu lệnh gửi vào model",
+      "firstUse": "prompt engineering (kỹ thuật tối ưu câu lệnh gửi vào model)",
+      "beginnerClause": null,
+      "notes": "Discipline nested inside harness engineering. Do not calque as kỹ nghệ lời nhắc."
+    },
+    {
       "id": "prompt-injection",
       "bucket": "keep-english",
       "domains": [
@@ -1623,6 +1714,25 @@
       "firstUse": "session",
       "beginnerClause": null,
       "notes": "Keep session for agent conversation/run grouping."
+    },
+    {
+      "id": "skill",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "skill",
+      "english": [
+        "skill",
+        "skills"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "tức gói hướng dẫn tái sử dụng cho một việc cụ thể",
+      "notes": "Agent skill files, not human job skill. Avoid unless needed; non-tech readers do not need a setup tutorial."
     },
     {
       "id": "sla",
