@@ -2,7 +2,7 @@
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
 description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
-modDatetime: 2026-08-17T11:40:00Z
+modDatetime: 2026-08-17T18:20:00.000Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
 ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp
@@ -78,7 +78,7 @@ Một cách tách ba lớp dễ nhớ:
 - **Harness** (lớp điều khiển hành vi agent): nạp context nào, cho phép tool nào, chạy vòng lặp ra sao, khi nào dừng.
 - **Runtime** duy trì hoạt động: agent chạy ở đâu, giữ trạng thái thế nào, phục hồi ra sao, được quan sát bằng gì.
 
-Ranh giới giữa harness và runtime lấy từ [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/): harness lo model call, xây dựng prompt, chọn tool và chiến lược memory; runtime cung cấp state, session, routing, scheduling, thực thi bền vững và observability. Đây là cách phân lớp của Cloudflare, không nên xem là một chuẩn thuật ngữ phổ quát. Giá trị của cách chia này nằm ở việc nó buộc bạn hỏi phần này thuộc lớp nào, chứ không nằm ở bản thân từ ngữ.
+Ranh giới giữa harness và runtime lấy từ [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/): harness lo model call, xây dựng prompt, chọn tool và chiến lược memory; runtime cung cấp state, session, routing, scheduling, thực thi bền vững và observability. Đây là cách phân lớp của Cloudflare, không nên xem là một chuẩn thuật ngữ phổ quát. Giá trị của cách chia này nằm ở việc nó buộc bạn hỏi phần này thuộc lớp nào, chứ không nằm ở bản thân từ ngữ. Mình tách riêng lớp hành vi quanh model trong [Harness Engineering là gì](/ai/harness-engineering-la-gi), vì nó hay bị nhầm với việc chọn model mạnh hơn.
 
 ![Ba lớp lồng nhau: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.webp)
 

@@ -9,7 +9,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-17T09:53:00.000Z
+modDatetime: 2026-08-17T18:20:00.000Z
 ---
 
 > **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
@@ -153,4 +153,4 @@ Thường là không. Microsoft khuyến nghị chỉ chuyển sang nhiều agen
 
 Cách phân loại gọn nhất là bỏ qua giao diện và hỏi ba câu: hệ thống có gọi được tool thật không, nó giữ state ở đâu ngoài context window, và nó được phép tạo ra thay đổi nào mà không cần người bấm nút. Trả lời không cho cả ba thì bạn đang có chatbot, và trong nhiều trường hợp như vậy là đủ. Trả lời có cho cả ba thì bạn đang có một hệ thống phần mềm có quyền hành động, cần được thiết kế và vận hành như phần mềm.
 
-Nếu use case của bạn đã rơi vào nhóm thứ hai, bước tiếp theo không phải chọn framework mà là dựng phần hạ tầng quanh model: nơi giữ state, nơi khai báo tool và quyền, giới hạn vòng lặp, cổng phê duyệt và khả năng truy vết. Bài [Vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt) đi sâu vào đúng phần này, kèm mức tối thiểu hợp lý cho một team nhỏ. Nếu bạn muốn xem một ví dụ kiến trúc cụ thể về cách tách prompt, tool, memory và tracing thành các lớp riêng, [GoClaw](/ai/goclaw-la-gi) là một tham chiếu mã nguồn mở để đọc, không phải một stack cần bê nguyên.
+Nếu use case của bạn đã rơi vào nhóm thứ hai, bước tiếp theo không phải chọn framework mà là dựng lớp bọc quanh model. Bài [Harness Engineering là gì](/ai/harness-engineering-la-gi) tách lớp hành vi đó: tool, nhớ tiến độ, vòng lặp, kiểm tra và điểm dừng. Phần hạ tầng dùng chung, nơi giữ state, quyền, cổng phê duyệt và truy vết, nằm trong bài [Vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Nếu bạn muốn xem một ví dụ kiến trúc cụ thể về cách tách prompt, tool, memory và tracing thành các lớp riêng, [GoClaw](/ai/goclaw-la-gi) là một tham chiếu mã nguồn mở để đọc, không phải một stack cần bê nguyên.

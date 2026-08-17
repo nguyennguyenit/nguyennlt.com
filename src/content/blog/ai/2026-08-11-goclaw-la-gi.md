@@ -9,7 +9,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-17T16:55:00+07:00
+modDatetime: 2026-08-17T18:20:00.000Z
 ---
 
 > **Trả lời nhanh:** GoClaw là một gateway kiêm runtime tự host để chạy AI Agent theo một pipeline chung, với multi-tenancy, tool, memory, tracing, quota và các control bảo mật cấu hình được. Dưới góc Platform Engineering, nó phù hợp nhất ở **execution plane**. Nó không thay thế toàn bộ Internal Developer Platform (nền tảng cho developer nội bộ), vì identity của tổ chức, secret lifecycle, CI/CD, policy, SLO, eval trước release và quy trình vận hành vẫn cần platform team sở hữu.
@@ -72,7 +72,7 @@ Vài chi tiết đáng chú ý về mặt vận hành, cũng theo tài liệu n�
 
 Đây là những quyết định thiết kế có ý nghĩa thật với người vận hành: chúng ràng buộc mô hình concurrency và ảnh hưởng trực tiếp tới hành vi dưới tải.
 
-Nếu bạn chưa quen với cách phân tầng prompt / harness / runtime và vì sao agent nghiêm túc cần hạ tầng chứ không chỉ prompt tốt, bài [vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt) là nền tảng nên đọc trước. Ở đây, ta chỉ cần một kết luận từ đó: prompt là _nội dung_, runtime là _nơi nội dung được thực thi có kiểm soát_. GoClaw thuộc về vế thứ hai.
+Nếu bạn chưa quen với lớp bọc quanh model, [Harness Engineering là gì](/ai/harness-engineering-la-gi) tách harness khỏi việc chọn model. Cách phân tầng prompt / harness / runtime và vì sao agent nghiêm túc cần hạ tầng chứ không chỉ prompt tốt nằm trong bài [vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Ở đây, ta chỉ cần một kết luận từ đó: prompt là _nội dung_, runtime là _nơi nội dung được thực thi có kiểm soát_. GoClaw thuộc về vế thứ hai.
 
 ## Platform scorecard: GoClaw đã giải quyết sẵn những gì?
 
