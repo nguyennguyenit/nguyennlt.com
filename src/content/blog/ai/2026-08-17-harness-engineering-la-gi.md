@@ -35,9 +35,17 @@ Cái tên còn mới. Ngày 5/2/2026, [Mitchell Hashimoto viết](https://mitche
 
 Bỏ hết từ kỹ thuật thì thế này. Model là một bạn thực tập rất nhanh, viết gì cũng trôi chảy. Harness là bản mô tả việc, bộ chìa khóa bạn ấy được phép dùng, checklist phải chạy trước khi báo xong, và quy định rằng bạn ấy không được tự chuyển tiền hoàn cho khách nếu chưa có người duyệt. Thực tập giỏi hơn thì tốt, nhưng thiếu mấy thứ đó thì không ai dám giao việc thật.
 
+![Model như thực tập viết nhanh; Harness gồm mô tả việc, chìa khóa tool, checklist và điểm dừng. Thiếu harness thì không giao việc thật.](/images/blog/harness-engineering-la-gi/intern-vs-harness-kit.webp)
+
+_Model viết nhanh. Harness mới là bản mô tả việc, chìa khóa, checklist và lúc phải dừng._
+
 ## Vì sao một LLM chưa phải là AI Agent?
 
 Vì model không với tới thế giới bên ngoài: nó nhận chữ và ảnh, rồi trả về chữ. Vẫn theo [bài của LangChain](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness), một model tự nó không giữ được state bền (tiến độ đã lưu), không thực thi code và không truy cập được thông tin đang thay đổi ngoài kia. Ba việc đó nằm ở lớp bọc.
+
+![Cùng câu hỏi hoàn tiền: Model chỉ đoán rồi dừng; Agent trong harness mở đơn và đối chiếu chính sách thật rồi mới trả lời.](/images/blog/harness-engineering-la-gi/model-vs-agent-order.webp)
+
+_Model trả lời bằng chữ. Agent phải mở được hệ thống thật trước khi kết luận._
 
 Còn agent, tức chương trình tự gọi tool và lặp bước để hoàn thành một việc, thì phải làm được. [IBM định nghĩa AI agent](https://www.ibm.com/think/topics/ai-agents) là hệ thống tự động thực hiện tác vụ bằng cách tự thiết kế workflow với các tool sẵn có. [Hướng dẫn thực hành của OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) tách một agent thành ba thành phần: model, tools và instructions. Model nằm trong trọng số; tools và phần lớn vòng chạy quanh instructions nằm trong harness.
 
@@ -62,6 +70,10 @@ Model không tự gọi API (Application Programming Interface). Nó chỉ nói 
 ### Nhớ đúng thứ, đúng lúc
 
 Context window (cửa sổ ngữ cảnh) không phải memory: nó là lượng thông tin nhét được vào một lần gọi model. Memory (bộ nhớ) là các quyết định: lưu gì, lấy lại lúc nào, cho ai, giữ bao lâu. [Databricks mô tả](https://www.databricks.com/blog/ai-harness) đây là việc của lớp bọc: harness có thể ghi tiến độ ra file hoặc một kho riêng để model không phải đọc lại toàn bộ đoạn hội thoại ở mỗi lượt, một đoạn chỉ dài thêm và càng dài càng dễ trôi mất chi tiết.
+
+![Cột trái: context window là bàn đầy một cuộn hội thoại cho một lần gọi. Cột phải: memory là tủ hồ sơ với quyết định lưu gì và lấy lúc nào.](/images/blog/harness-engineering-la-gi/context-window-vs-memory.webp)
+
+_Context window là chỗ nhét một lần gọi. Memory là quyết định lưu gì và lấy lại lúc nào._
 
 ### Lặp bước và biết lúc dừng
 
@@ -96,6 +108,10 @@ Hai lớp trong không mất giá trị vì có harness; cả hai nằm bên tro
 ## Harness khác runtime và platform thế nào?
 
 Mình dùng cách tách ba lớp từ [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/), kèm lưu ý cũ: đây là phân lớp của một nhà cung cấp, không phải chuẩn phổ quát.
+
+![Ba cột: Prompt là làm gì lượt này; Harness nạp context, tool, vòng lặp và dừng; Runtime là chạy ở đâu, state sống và quan sát. Chú thích: một nhà cung cấp, không phải chuẩn phổ quát.](/images/blog/harness-engineering-la-gi/prompt-harness-runtime.webp)
+
+_Prompt lo lượt này. Harness lo hành vi. Runtime lo chỗ chạy. Đây là cách tách của một nhà cung cấp, không phải chuẩn phổ quát._
 
 - **Prompt:** Agent nên làm gì trong lượt này.
 - **Harness:** Nạp context nào, cho phép tool nào, vòng lặp chạy ra sao, khi nào dừng.

@@ -149,6 +149,184 @@
         "Generator delivered 3:2 (1536x1024) rather than 16:9.",
         "The inner Prompt bubble may contain a decorative minus mark; it is not a metric."
       ]
+    },
+    {
+      "id": "intern-vs-harness-kit",
+      "section": "Harness Engineering là gì, và harness khác model ở chỗ nào?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "assetPath": "public/images/blog/harness-engineering-la-gi/intern-vs-harness-kit.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Model như thực tập viết nhanh; Harness gồm mô tả việc, chìa khóa tool, checklist và điểm dừng. Thiếu harness thì không giao việc thật.",
+        "caption": "Model viết nhanh. Harness mới là bản mô tả việc, chìa khóa, checklist và lúc phải dừng.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9.",
+        "The intern figure may wear an extra INTERN nametag; it restates the article metaphor, not a product role."
+      ]
+    },
+    {
+      "id": "model-vs-agent-order",
+      "section": "Vì sao một LLM chưa phải là AI Agent?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "assetPath": "public/images/blog/harness-engineering-la-gi/model-vs-agent-order.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Cùng câu hỏi hoàn tiền: Model chỉ đoán rồi dừng; Agent trong harness mở đơn và đối chiếu chính sách thật rồi mới trả lời.",
+        "caption": "Model trả lời bằng chữ. Agent phải mở được hệ thống thật trước khi kết luận.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9."
+      ]
+    },
+    {
+      "id": "context-window-vs-memory",
+      "section": "Nhớ đúng thứ, đúng lúc",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "assetPath": "public/images/blog/harness-engineering-la-gi/context-window-vs-memory.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Cột trái: context window là bàn đầy một cuộn hội thoại cho một lần gọi. Cột phải: memory là tủ hồ sơ với quyết định lưu gì và lấy lúc nào.",
+        "caption": "Context window là chỗ nhét một lần gọi. Memory là quyết định lưu gì và lấy lại lúc nào.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9."
+      ]
+    },
+    {
+      "id": "prompt-harness-runtime",
+      "section": "Harness khác runtime và platform thế nào?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "aspectRatio": "3:2",
+      "assetPath": "public/images/blog/harness-engineering-la-gi/prompt-harness-runtime.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba cột: Prompt là làm gì lượt này; Harness nạp context, tool, vòng lặp và dừng; Runtime là chạy ở đâu, state sống và quan sát. Chú thích: một nhà cung cấp, không phải chuẩn phổ quát.",
+        "caption": "Prompt lo lượt này. Harness lo hành vi. Runtime lo chỗ chạy. Đây là cách tách của một nhà cung cấp, không phải chuẩn phổ quát.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9.",
+        "The Runtime column header may share blue with Harness instead of a third pastel; the three-column split remains readable."
+      ]
     }
   ]
 }
