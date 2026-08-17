@@ -10,9 +10,38 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Standing author, default audience, and default voice
+
+Confirm author identity against `src/lib/authors.ts` before each run. Do not
+invent a different author persona.
+
+- Working identity: solo-builder / freelancer. Digital Marketer applying AI.
+  Not an in-house employee.
+- **Default audience (proposal):** non-tech user. A person using the topic
+  without an engineering background. Do not assume they know the stack.
+  Content may justify proposing a more technical reader; that is a departure
+  from default, not a silent swap.
+- Default topic world: AI cho marketing, Technical SEO, Digital marketing cho
+  SME.
+- **Default voice (proposal):** chân thành, thân thiện, dễ hiểu, hài hước.
+  Xưng hô `mình`–`bạn`. No inspirational slogans. No hype `!`. No brand CTA.
+- **Default article purpose (proposal):** one funnel stage inferred from
+  the article content, then user-confirmed. TOFU = đầu phễu, mới biết
+  (“là gì”). MOFU = giữa phễu, đang cân nhắc (so sánh). BOFU = đáy phễu,
+  sắp quyết định (nên chọn gì). Personal blog: BOFU still helps the reader
+  decide; it is not a pitch unless the user confirms a commercial goal.
+- Do not invent a company, boss, or internal platform team for the author.
+  Examples may sit in the reader’s world; Nguyên stays outside it.
+
+These are the seeds for the audience, Voice card, and funnel **proposals** in
+`editorial-method.md`. They are not locks. Audience, voice, and funnel ship
+only after the user confirms or edits them. Homepage introduction lines in
+`src/lib/authors.ts` are identity, not a second article register.
+
 ## Repository and content
 
-- Repository: `/Users/plateau/Project/nguyennlt.com`
+- Repository: current checkout. The author’s usual path is
+  `/Users/plateau/Project/nguyennlt.com`.
 - Package manager: pnpm
 - Blog root: `src/content/blog/`
 - Categories and routes:

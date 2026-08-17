@@ -11,6 +11,9 @@ Classify intent along several dimensions instead of choosing one label:
 - **Goal:** learn, compare, choose, execute, troubleshoot, navigate, or transact.
 - **Expected content:** guide, definition, list, comparison, tool, template, case study, news, or product page.
 - **Audience state:** beginner, practitioner, decision-maker; awareness, consideration, or action.
+  Map the site default **non-tech user** to beginner unless the user confirmed
+  a practitioner or decision-maker departure.
+  Map funnel: TOFU ≈ awareness, MOFU ≈ consideration, BOFU ≈ action.
 - **Freshness:** evergreen, periodically updated, or time-sensitive.
 - **Success condition:** what the reader should know, decide, or complete after reading.
 
@@ -31,6 +34,11 @@ Add the query and access date above the table. If personalization, localization,
 
 Inspect each page sufficiently to support the entry. Search snippets alone are weak evidence. For inaccessible results, replace them with the next relevant organic page and note the replacement.
 
+After the matrix, compare each page’s likely audience with the user-confirmed
+audience. A SERP full of specialist engineering posts is not permission to
+write a specialist article when the user confirmed non-tech. Flag that
+mismatch before the outline.
+
 ## Evidence hierarchy
 
 Prefer sources in this order when appropriate:
@@ -43,17 +51,180 @@ Prefer sources in this order when appropriate:
 
 Use current sources for volatile topics. Cross-check consequential claims. Avoid statistics whose original methodology cannot be found.
 
-## Originality and voice
+## Audience, voice, and funnel
 
-- Write for Vietnamese readers in plain, direct language.
+Audience, voice, and funnel stage are **user-owned**. The agent proposes; the
+user decides. Do not lock any of them on skip, silence, or “proceed unless
+they override.” Propose all three in **one** Vietnamese handoff, then stop.
+
+### Audience
+
+The **default proposal** is a **non-tech user**: someone using the topic
+without an engineering background. Start there.
+
+Then check **the article’s own content** and say whether you are keeping the
+default or departing from it:
+
+- existing draft or live article: who the prose currently teaches, the
+  assumed level, and the situation world in the examples;
+- new brief: seed topic, working title, category, outline, and the job the
+  piece would help someone finish.
+
+If the content clearly teaches a technical specialist, propose that as a
+**departure from default** and say why. Do not silently swap in a developer
+or practitioner audience because the keyword is technical. Give a short
+reason (one or two sentences).
+
+If the user already named the audience in the request, treat that as their
+decision and do not re-ask. Otherwise include the audience line in the one
+handoff below and **stop**.
+
+Record only after they confirm or edit:
+
+- **Who:** role and context (default: non-tech user);
+- **Level:** beginner, practitioner, or decision-maker;
+- **Job-to-be-done:** what they should know, decide, or complete.
+
+Do not proceed on skip. Do not interview them for a blank persona if a
+proposal is ready.
+
+### Funnel / article purpose
+
+Propose one stage, with the Vietnamese meaning in the same line. Do not
+ask the user to invent a funnel from scratch.
+
+| Stage | Meaning | Typical article |
+|---|---|---|
+| **TOFU** | Đầu phễu: mới biết vấn đề | “Là gì”, giải thích, nhận diện |
+| **MOFU** | Giữa phễu: đang cân nhắc | So sánh, khác nhau chỗ nào, checklist |
+| **BOFU** | Đáy phễu: sắp quyết định | Nên chọn gì, có dùng không, bước tiếp |
+
+Read the topic, title, and existing draft. Default from content:
+
+- definition / explainer → **TOFU**;
+- comparison / trade-off / “khác nhau” → **MOFU**;
+- pick a tool, buy, sign up, or “nên dùng” → **BOFU**.
+
+This is still a personal blog. Even BOFU means **help the reader decide**,
+not a lead-gen CTA, unless the user confirms a commercial goal (campaign,
+affiliate, newsletter push). Do not silently turn the article into a pitch.
+
+If the request already named the stage or a commercial goal, treat that as
+their decision. Otherwise include the funnel line in the same handoff.
+
+### Voice card
+
+**Propose** a Voice card from the standing defaults in `project-contract.md`,
+adjusted only as the proposed audience requires. Do not ask them to invent
+a voice from scratch. Include it in the same handoff as audience and funnel.
+
+The author stance does not change when the reader works in-house: Nguyên
+remains a solo-builder looking in.
+
+Voice card fields (**site defaults**; user may change any field):
+
+- **Stance:** solo-builder / freelancer; chân thành; first-person `mình`;
+  not an employee.
+- **Address:** `bạn`. Always xưng hô `mình`–`bạn` unless the user confirms
+  a different pair.
+- **Register:** thân thiện, dễ hiểu, hài hước. Spoken Vietnamese. Explain
+  like a friend, not a whitepaper. Humor is welcome when it makes the point
+  stick; do not force a joke in every paragraph. No slogans, no hype `!`,
+  no brand CTA.
+- **Depth:** default non-tech. Do not assume an engineering background.
+  Gloss specialist terms on first use. Prefer a concrete situation over a
+  stack diagram unless the user confirmed a technical audience.
+  Practitioner (if confirmed): keep working terms, gloss only the
+  unfamiliar. Decision-maker (if confirmed): criteria and trade-offs
+  before mechanism.
+- **Situation world:** examples live in the reader’s everyday work. Do not
+  put Nguyên in a fake office (`Sếp hỏi giữa buổi họp`, `công ty mình`,
+  `đội nền tảng của công ty`).
+- **Forbidden:** invented experience, jargon-only passages, cold corporate
+  register, client-volume claims, inspirational filler, a second author
+  persona.
+
+YMYL or high-impact topics: keep chân thành and dễ hiểu; quiet the humor;
+add qualification. Do not switch to a cold corporate voice.
+
+Write the callout, sapo, body, captions, and alt text in the
+**user-confirmed** Voice card. A later user edit replaces it; do not
+silently revert to the proposal.
+
+### Handoff (one stop)
+
+Show this **before** the 10-result matrix, outline, or draft, then stop:
+
+> Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
+> Lý do từ nội dung: […].
+> Đề xuất giọng: chân thành, thân thiện, dễ hiểu, hài hước, mình–bạn /
+> [lệch default: …].
+> Đề xuất mục đích bài: TOFU — đầu phễu, mới biết / MOFU — giữa phễu, đang
+> cân nhắc / BOFU — đáy phễu, sắp quyết định. Lý do từ nội dung: […].
+> BOFU ở đây là giúp bạn quyết, không phải bài bán, trừ khi bạn chốt
+> mục tiêu thương mại.
+> Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, hay đổi hướng?
+
+Do not proceed until the user confirms or edits all three. A later user
+edit of funnel, audience, or voice replaces the proposal.
+
+## Originality
+
+- Write for the user-confirmed audience in the user-confirmed Voice card, in plain, direct Vietnamese.
 - Lead with the answer or practical payoff.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.
 - Do not manufacture Nguyên’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based.
+- Do not joke about unverified claims, the reader’s competence, or a limitation. Do not use humor in **Trả lời nhanh**. Homepage asides in `src/lib/authors.ts` are not a second article voice unless the user confirmed that register.
 - Remove AI clichés, repetitive summaries, inflated adjectives, fake certainty, and keyword stuffing.
 - Punctuate in Vietnamese. Do not use the English em dash (`—`) or a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) for linked names, ranges, or a rare enclosed aside; keep dấu gạch nối (`-`) unspaced in loanwords, compact dates, and Markdown lists. Use dấu ngoặc kép only for verbatim speech or sourced wording, a work title, or a rare distanced term; do not quote ordinary terms for emphasis. Write gạch đầu dòng as Markdown `- `, never `•`; capitalize the first letter of every item (`- Xin chào`, not `- xin chào`); keep list items parallel and punctuate fragments and sentences as two separate list types. Use `;` for parallel clauses, `?` for real questions, `!` rarely, and `…` only for unfinished enumeration or omitted quoted matter. Use `/` for short alternatives, combination, compact dates, fractions, verse-line breaks, and technical paths. Follow [vietnamese-punctuation.md](vietnamese-punctuation.md).
 - Keep one working term per concept. Look up decided terms with `node scripts/terminology.mjs search` or `packet`; do not grow word lists in this file. Classify unmatched terms with [vietnamese-terminology.md](vietnamese-terminology.md), then add them to `data/editorial-terminology.json`. Abbreviations expand their English meaning once (`SaaS (Software as a Service)`), then stay short.
 - Make limitations and uncertainty visible where they affect a decision.
+
+## Sapo
+
+The sapo sits after `Trả lời nhanh` and before the first H2. It opens the
+article for the reader. It is not a second summary of the callout, not a
+stakes lecture, and not a table of contents.
+
+It must read as one continuous thought:
+
+1. Open the live questions from the **author’s** viewpoint, with a
+   concrete situation they recognize as a personal-blog writer. Prefer
+   `khi mình đọc`, `khi mình đánh giá`, `khi mình nhìn` over invented
+   office theater.
+2. Introduce what this article is about and the one topic it focuses on.
+3. Close with a first-person invitation in `mình`.
+
+Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Write it in the
+**user-confirmed** Voice card. Site default: chân thành, thân thiện, dễ
+hiểu, hài hước, xưng hô `mình`–`bạn`. Prefer spoken Vietnamese over a
+formula. Humor is welcome when it makes the distinction stick; do not force
+a joke, a greeting, or the stems `Bạn đang thắc mắc…` and `Bài này nói
+về…, tập trung vào…`. Keep **Trả lời nhanh** as a straight answer; humor
+belongs in the sapo and body, not in the callout. If the sapo uses a
+specialist term the intended reader may not know, gloss it in the sapo.
+Do not wait for the first H2.
+
+nguyennlt is a freelancer (solo-builder), not a company employee. Fail
+scenes such as `Sếp hỏi giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty
+mình`, or `đội nền tảng của công ty`. Addressing the reader as `bạn` is
+fine. An Internal Developer Platform gloss may mention developer nội bộ
+as the meaning of the term; that is not a claim that Nguyên works in-house.
+
+Read the sapo aloud. The reader should hear what they are wondering, what
+this page will settle, and that the explanation starts now. Fail it if the
+paragraphs could be swapped without losing sense, if it only lists
+consequences, or if it enumerates upcoming H2s.
+
+The last sapo sentence invites in `mình`, naturally: `Mình tách đúng chỗ
+khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, `Hãy để mình giải
+thích rõ hơn ngay dưới đây`. Do not pair `Bài này` with `Bài viết dưới
+đây`. Do not use the brand name.
+
+Reject: restating **Trả lời nhanh**; `Phần dưới sẽ…`, `rồi lần lượt…`, or
+`trong bài này bạn sẽ`; `Cùng [brand] tìm hiểu`; a fourth sapo paragraph;
+greeting or profile intro; invented in-house company scenes.
 
 ## Outline quality gate
 
@@ -61,10 +232,8 @@ Accept an outline only when:
 
 - the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
   that satisfy the primary intent;
-- exactly two sapo paragraphs follow, each 2–3 sentences, then the first H2;
-  paragraph 1 is stakes or scene, paragraph 2 names the next questions;
-  no third sapo paragraph, no brand-CTA “cùng tìm hiểu… nhé”, no “trong bài
-  này bạn sẽ”;
+- 2 or 3 sapo paragraphs follow, then the first H2, and those paragraphs
+  pass the Sapo section above;
 - that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;
@@ -77,7 +246,14 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action rather than restating the article.
+- the ending gives a useful next action the reader can take at the confirmed
+  funnel stage, not a brand CTA (`Cùng [brand] tìm hiểu`) and not a restatement
+  of the article. TOFU: what to understand next. MOFU: which criterion to use.
+  BOFU: a decision the reader can make. A buy/sign-up close needs a confirmed
+  commercial goal;
+- the title and meta description state the topic promise in plain
+  Vietnamese; humor is allowed only if a scanning reader still knows the
+  job.
 
 When AEO is applicable, map each material question to one owning section and
 place a direct, qualified answer near its start. When GEO is applicable, map
@@ -101,6 +277,11 @@ Keep research-source records in the PR body even when not every analyzed competi
 
 Every image must have a job: orient, explain, compare, demonstrate, or summarize. The initial outline owns the reader need, section, evidence, and prohibited fabrications; `blog-visuals` owns necessity, route, style, production, inspection, accessibility, provenance, and the completed manifest. Require:
 
+- the first image after the sapo, if any, is an article overview of the
+  information the piece covers (`summarize` or `orient`), not a decorative
+  hero and not a later-H2 detail; when the confirmed audience is non-tech,
+  that overview is a simple map of ideas, not an architecture dump;
+- captions and alt text follow the user-confirmed Voice card;
 - readable content at article width and on mobile;
 - for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
 - no paper-cut, clay, liquid glass, isometric diorama, or cinematic treatment when the image must explain terms;

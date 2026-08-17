@@ -116,10 +116,16 @@ Then:
 | Q1 is yes and Q2 is no | Vietnamese working term. Optional English in parentheses once if readers also search the English. |
 | Otherwise | Keep English and gloss once. |
 
-Beginner briefs get more first-use Vietnamese glosses. Practitioner briefs keep
-more English working terms without a Vietnamese gloss. Abbreviations still
+Beginner briefs and the site-default **non-tech** audience get more first-use
+Vietnamese glosses and clause explanations. Do not leave an English working
+term unexplained because practitioners already say it, if Q4 is no for this
+reader. Practitioner briefs (only when the user confirmed that departure)
+keep more English working terms without a Vietnamese gloss. Abbreviations still
 expand their English meaning once (`SaaS (Software as a Service)`), even for a
 practitioner audience.
+
+Q1–Q3 decide the **working term** from the domain. Q4 and the user-confirmed
+audience decide whether to **gloss**.
 
 ## First-use format
 

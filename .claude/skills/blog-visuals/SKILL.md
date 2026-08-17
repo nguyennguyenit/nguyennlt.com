@@ -19,7 +19,7 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 
 ## Boundaries
 
-- Accept writing-owned `VisualBrief` objects and verified claim/source evidence.
+- Accept writing-owned `VisualBrief` objects, the user-confirmed audience and Voice card when supplied, and verified claim/source evidence.
 - Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
 - Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
 - Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
@@ -27,25 +27,31 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 
 ## Input contract
 
+Require writing-owned `VisualBrief` objects plus, when the authoring
+workflow has them, the **user-confirmed audience** and **Voice card**.
+Reject or return incomplete briefs when factual relationships lack evidence.
+When audience is non-tech, do not encode unexplained stack jargon on the
+image; put the claim in caption and alt in the Voice card.
+
 Require one `VisualBrief` per candidate visual:
 
 ```json
 {
-  "id": "architecture-overview",
+  "id": "article-overview",
   "articlePath": "src/content/blog/ai/2026-08-12-example.md",
   "articleSlug": "example",
-  "section": "Kiến trúc tổng thể",
-  "readerNeed": "Understand how the layers exchange state",
-  "role": "explain",
-  "groundTruth": ["Gateway routes requests to agents", "PostgreSQL stores durable state"],
-  "evidence": ["https://official.example/architecture"],
-  "prohibited": ["invented dashboard", "unverified direction"],
-  "placement": "after the two sapo paragraphs",
+  "section": "after sapo",
+  "readerNeed": "See the two ideas this article compares at a glance",
+  "role": "summarize",
+  "groundTruth": ["Chatbot answers one message", "AI agent can take a sequence of steps"],
+  "evidence": ["https://official.example/definition"],
+  "prohibited": ["invented dashboard", "unverified architecture"],
+  "placement": "after the sapo, before the first H2",
   "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
 }
 ```
 
-Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. Treat format/style preferences as suggestions. Reject or return incomplete briefs when factual relationships lack evidence.
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image after the sapo, when one exists, must be an article overview (`summarize` or `orient`): it shows the information the article covers, not a mood hero and not a later-section detail. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Treat format/style preferences as suggestions.
 
 ## Workflow
 
@@ -64,7 +70,7 @@ State what the reader would lose if the visual were removed. If the answer is on
 
 For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
 
-Keep nguyennlt core constants across the article: live blue accent `#2563EB`, semantic contrast, technical-but-friendly tone. Do not create category identities without new evidence.
+Keep nguyennlt core constants across the article: live blue accent `#2563EB`, semantic contrast, and a tone that matches the article Voice card (site default: chân thành, thân thiện, dễ hiểu — not a whitepaper). Do not create category identities without new evidence.
 
 ### 4. Produce by route
 
@@ -78,7 +84,7 @@ Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes th
 
 - Inspect factual fidelity, composition, small-screen legibility, light/dark contrast, brand fit, unwanted text/logos/UI, and crop safety.
 - Optimize production assets, strip unnecessary metadata, and use descriptive kebab-case paths under `public/images/blog/<slug>/`.
-- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument.
+- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card.
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 

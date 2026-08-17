@@ -50,7 +50,7 @@ word list in this skill.
 Collect or infer:
 
 - candidate article or live URL;
-- brief, audience, primary intent, promised outcome, and non-goals;
+- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
 - completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;
@@ -74,14 +74,20 @@ node scripts/terminology.mjs check <candidate>
 Use the reports as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, unusually long paragraphs, a missing Trả lời nhanh
-callout or one that is not the first body element, a sapo that is not exactly
-two short paragraphs, a missing H2-to-H3 bridge, a lead summary written as
+callout or one that is not the first body element, a sapo that is not
+2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
+scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
+mình`), dumps upcoming H2s, or skips what this article is about and its one
+topic focus, a missing first-person sapo invitation close, a first image
+after the sapo that is not an article overview, a missing
+H2-to-H3 bridge, a lead summary written as
 an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
-spaced slashes, repeated bilingual glosses, or a false-friend gloss from the
-terminology lexicon.
+spaced slashes, repeated bilingual glosses, a false-friend gloss from the
+terminology lexicon, missing first-person `mình`, in-house company theater,
+a brand CTA, or keep-English initialisms without a first-use gloss.
 
 When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
 
@@ -95,7 +101,7 @@ version.
 
 Follow the complete checks in `references/audit-method.md`:
 
-1. brief, intent, and reader outcome;
+1. brief, user-confirmed audience, Voice card, funnel stage, intent, and reader outcome;
 2. factual correctness and source fidelity;
 3. logic, completeness, and internal consistency;
 4. originality, voice, editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;

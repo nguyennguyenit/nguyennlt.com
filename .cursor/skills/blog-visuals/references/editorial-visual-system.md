@@ -46,7 +46,9 @@ Treat `docs/design-guidelines.md` and `src/styles/tokens.css` in the live reposi
 
 - Accent: `#2563EB` in light contexts and `#4C8DFF` in dark contexts.
 - Typography added after generation: Be Vietnam Pro; use system mono only for technical labels when the design contract calls for it.
-- Tone: clear, technical, practical, friendly; avoid generic corporate gloss and sci-fi hologram clichés.
+- Tone: match the article Voice card. Site default is chân thành, thân thiện,
+  dễ hiểu, hài hước; avoid generic corporate gloss, sci-fi hologram clichés,
+  and unexplained engineering labels on a non-tech overview.
 - Geometry: restrained shapes, consistent line weight/radius, generous negative space, one obvious focal hierarchy.
 - Contrast: semantic ink/muted colors; never put meaningful copy in faint/decorative color.
 - Consistency: keep drawing language stable across an article. Vary **layout** (see catalog), not medium. Do not hop paper-cut → clay → isometric to look diverse.
@@ -100,7 +102,15 @@ Title is chosen per layout (none, small, column headers, pill, ribbon). Cloning 
 A long article may use a hero, overview, mechanism, evidence, and summary, but this is a menu—not a quota. Ask for every candidate: “If this disappears, what does the reader lose?”
 
 - Never place a visual before the article’s `Trả lời nhanh` callout or before
-  the two sapo paragraphs. The first image, if any, comes after that sapo.
+  the sapo. The first image, if any, comes after that sapo and before the
+  first H2. Its job is an **article overview**: one picture of the
+  information the article will cover (the core model, comparison, map, or
+  stack), not a decorative hero and not a detail that belongs to a later H2.
+  Role is `summarize` or `orient`. Pick a layout from the catalog that
+  matches that overview (compare, flow, two-band, three-blocks, taxonomy).
+  For a non-tech audience, prefer compare / three-blocks / simple flow over
+  a control-plane architecture dump. Caption and alt must state the same
+  overview in text, in the user-confirmed Voice card.
 - Avoid adjacent visuals with identical **layout** (same ribbon, same box grid) even when the drawing language matches.
 - Prefer layout-catalog variety over switching illustration families.
 - Explainer sketchnote may include short labels; still no fake metrics, logos, or UI.
