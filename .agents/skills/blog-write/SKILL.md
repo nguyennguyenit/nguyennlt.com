@@ -71,7 +71,7 @@ Show the synthesis and compact 10-page matrix to the user. After the matrix, com
 
 ### 3. Build the outline
 
-Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. After frontmatter, the opening is only: (1) `> **Trả lời nhanh:**`, (2) 2 or 3 sapo paragraphs that pass the Sapo section in [references/editorial-method.md](references/editorial-method.md), then the first H2. Nothing else precedes the callout. Do not write that answer as an H2 such as `Câu trả lời ngắn`. Include only sections that help the reader complete the job. Add a proposed title, slug, meta description, category, tags, target internal links, and evidence needed.
+Create one H1 and a logical H2/H3 hierarchy that answers the primary intent early. After frontmatter, the opening is only: (1) `> **Trả lời nhanh:**`, (2) 2 or 3 sapo paragraphs that pass the Sapo section in [references/editorial-method.md](references/editorial-method.md), then the first H2. Nothing else precedes the callout. Do not write that answer as an H2 such as `Câu trả lời ngắn`. Include only sections that help the reader complete the job. Each later H2 is the next question the previous answer raises, not a new glossary; follow H2 joints in that file. The last H2 closes the confirmed funnel job (title is not locked to `Kết luận`). If a FAQ is needed, it sits before that close. For a “là gì” / terminology / TOFU explainer, include `## Câu hỏi thường gặp` when leftover genuine questions remain. Add a proposed title, slug, meta description, category, tags, target internal links, the related live posts that must link back, and evidence needed.
 
 For each candidate visual, create an initial `VisualBrief` with a unique ID, article path/slug, owning section, reader need, role (`orient`, `explain`, `compare`, `demonstrate`, or `summarize`), ground-truth relationships, claim/source evidence, prohibited fabrications, placement, and optional format/style preference. One image per 500–600 chữ is the **minimum** (`min = round(words / 600)`; `target = max(min, round(words / 550))`; illustrated articles below 500 words still get the representative image). Add more than the minimum when a passage is hard to understand. The first brief is the article representative (`ảnh đại diện`): after the sapo and before the first H2; role `summarize` or `orient`; a map of the article’s main information, not a decorative hero and not a later H2 detail. Further explainers sit after the H2 lead-in and before its first H3, after an H3’s opening answer, or after an H2’s opening answer when that H2 has no H3. Do not place an image in `Trả lời nhanh` or stack a second image between sapo and the first H2. For terminology, architecture, scorecard, checklist, or comparison explainers, set `styleFamily` to `explainer-sketchnote` and name a layout pattern from the visual skill's layout catalog that matches the information type. Do not prefer paper-cut, clay, liquid glass, isometric, or cinematic. A complete illustrated-article request requires hitting that minimum; `no visual needed` is valid for one extra candidate when justified, not a way to skip the floor or the representative image.
 
@@ -81,7 +81,7 @@ Assign specialist concepts to keep-English, gloss-once, or Vietnamese-working be
 node scripts/terminology.mjs packet <term> [<term> ...]
 ```
 
-Prepare a self-contained writing packet for Opus 5 containing the user-confirmed audience, the user-confirmed Voice card, the user-confirmed funnel stage (TOFU / MOFU / BOFU) and whether a commercial goal was confirmed, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout, a one-sentence statement of what this article is about and which single topic it focuses on, 2 or 3 sapo paragraphs that follow the Sapo section in `references/editorial-method.md`, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Do not draft until audience, voice, and funnel are confirmed. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
+Prepare a self-contained writing packet for Opus 5 containing the user-confirmed audience, the user-confirmed Voice card, the user-confirmed funnel stage (TOFU / MOFU / BOFU) and whether a commercial goal was confirmed, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout, a one-sentence statement of what this article is about and which single topic it focuses on, 2 or 3 sapo paragraphs that follow the Sapo section in `references/editorial-method.md`, verified research synthesis, claim-to-source URL mapping, allowed internal links plus owed reverse-link targets on related live posts, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Do not draft until audience, voice, and funnel are confirmed. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
 
 Add an E-E-A-T evidence map to the packet:
 
@@ -100,7 +100,7 @@ Invoke Claude CLI from an unsandboxed execution context with `claude -p --model 
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
-Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Match the user-confirmed funnel: TOFU explains; MOFU compares and gives criteria; BOFU helps the reader decide. Do not add a sales CTA unless they confirmed a commercial goal. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
+Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Match the user-confirmed funnel: TOFU explains; MOFU compares and gives criteria; BOFU helps the reader decide. Do not add a sales CTA unless they confirmed a commercial goal. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, or checklists only when they improve comprehension. Add a FAQ on a “là gì” / terminology / TOFU explainer when leftover genuine questions remain; do not add FAQ to every genre or to chase schema.
 
 Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
 
@@ -134,6 +134,10 @@ Thị trường có nhiều tool, nhưng chúng không thay thế nhau. Chọn t
 
 The bridge orients the group: what the H3s cover, how they differ, or which criterion to read them by. It must not jump H2 → H3 with only an image, list, or heading. It must not answer the first H3 in full, preview with “trong mục này bạn sẽ”, close with “Cùng [brand] tìm hiểu… nhé”, or reuse the sapo invitation (`Cùng mình tìm hiểu nhé`). After the representative image in the sapo slot, further explainers may follow this bridge before the first H3, or follow an H3’s opening answer paragraph, especially when the passage is hard to understand. If the H2 has no H3, skip this bridge, open the section with a direct answer, and place an explainer after that opening paragraph when the minimum density or a hard passage needs it.
 
+Instruct Opus 5 to join H2s as next questions, not as a glossary dump. After each H2 answers, the next H2 is what the reader would ask next. One consequence sentence is enough; do not lock a stem. Do not insert a vendor or Wikipedia H2 that could swap order with its neighbors.
+
+Instruct Opus 5 to make the **last H2** close the funnel job: TOFU what to take away, MOFU which criterion, BOFU what to decide. The heading is not locked to `Kết luận`; live patterns include `Kết luận: …`, `Việc nên làm tiếp theo`, and `Quyết định thế nào`. Do not bury the next action inside a prior H2 such as “Khi nào chưa cần…”. If leftover genuine questions remain on a “là gì” / terminology / TOFU explainer, add `## Câu hỏi thường gặp` with H3 questions and an H2-to-H3 bridge **before** the close. Do not repeat **Trả lời nhanh**. Do not add FAQ schema.
+
 Instruct Opus 5 to treat English specialist terms as a terminology decision, not a translation default. Use only the terminology map in this packet, looked up from `data/editorial-terminology.json`. Do not invent a fourth translation for a mapped term. For unmatched terms, follow the bucket rules in `references/vietnamese-terminology.md`. On first mention of an abbreviation, expand the English meaning once in parentheses (`SaaS (Software as a Service)`), then use only the short form. Do not wrap terms in ngoặc kép, do not repeat a gloss, do not mix forms, and do not translate product names, code, or UI strings.
 
 Instruct Opus 5 to punctuate for Vietnamese, not English-blog rhythm. Forbid the em dash (`—`) in original Vietnamese title, description, headings, body, captions, and alt text. Do not use a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) only for linked names, number/time ranges, or a rare enclosed aside with spaces on both sides. Keep dấu gạch nối (`-`) unspaced in loanword transcription, compact dates, and Markdown list markers. If a dash feels necessary, rewrite the sentence rather than swapping glyph.
@@ -146,7 +150,7 @@ Instruct Opus 5 to use dấu chấm phẩy between parallel independent clauses 
 
 Instruct Opus 5 to use dấu gạch chéo `/` for short alternatives (`nam/nữ`), combination (`cha/mẹ`, `và/hoặc`), compact dates (`25/12/2026`), fractions (`3/4`), joined verse lines with a space on both sides, and technical paths or set initialisms such as `CI/CD`. Do not space `/` in ordinary prose (`SEO / GEO`), and do not stack a long topic path. Never paste `•` as a list marker or inline separator.
 
-Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count or add generic conclusions.
+Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count. The last H2 must close the funnel job; do not add a generic restatement of the article or a brand CTA.
 
 Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
 
@@ -154,7 +158,7 @@ When AEO applies, require a direct qualified answer near the start of each ownin
 
 ### 5. Add links deliberately
 
-Inventory the current non-draft blog posts, pillar pages, and durable site pages before inserting internal links. Validate every route in the live repository.
+Inventory the current non-draft blog posts, pillar pages, and durable site pages before inserting internal links. Validate every route in the live repository. Follow the Topic cluster section in [references/editorial-method.md](references/editorial-method.md).
 
 - Add contextual internal links only where they advance the reader’s next question.
 - Prefer specific, natural anchors; avoid repeated exact-match anchors.
@@ -163,7 +167,9 @@ Inventory the current non-draft blog posts, pillar pages, and durable site pages
 - Do not add a competitor link merely because it ranked. Link it only when it is the proper source for a claim.
 - Reopen time-sensitive sources immediately before final review.
 
-There is no mandatory link count. Report when the site lacks a genuinely relevant internal destination rather than forcing one.
+A new article in a topic cluster must link **out** to related live posts **and** edit those older live posts to link **back** in a contextual sentence. Outbound-only inventory leaves the new page as an inbound orphan. Put sibling edits in the same article PR when those files are live and otherwise untouched; if a sibling is in an open rewrite, record the owed reverse link.
+
+There is no mandatory link count. Report when the site lacks a genuinely relevant internal destination rather than forcing one. Do not force a reverse link from an unrelated live post.
 
 ### 6. Create editorial images
 
@@ -190,7 +196,7 @@ Audit content correctness before editorial or SEO polish:
 
 Record a compact audit ledger with the claim or section, source, status (`verified`, `corrected`, `removed`, or `needs human evidence`), and action taken. Keep `draft: true` while any material claim remains unresolved.
 
-After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, Vietnamese punctuation (no em-dash voice; dashes, ngoặc kép, and gạch đầu dòng used only for licensed jobs), Vietnamese/English terminology against `node scripts/terminology.mjs check <article>` (one working term per concept; first-use gloss only when the lexicon says so; no false-friend translations), link destinations, visual purpose and accessibility, dates, and accidental competitor imitation.
+After correctness passes, confirm the draft satisfies search intent and the approved outline. Check title/meta length, heading hierarchy, slug, frontmatter, Vietnamese clarity, Vietnamese punctuation (no em-dash voice; dashes, ngoặc kép, and gạch đầu dòng used only for licensed jobs), Vietnamese/English terminology against `node scripts/terminology.mjs check <article>` (one working term per concept; first-use gloss only when the lexicon says so; no false-friend translations), link destinations including reverse cluster links on related live posts, last-H2 close (FAQ is not last), FAQ on a “là gì” explainer when leftover questions remain, H2 joints, visual purpose and accessibility, dates, and accidental competitor imitation.
 
 Confirm the AEO/GEO applicability decisions still fit the finished article. Audit the applicable actions from `references/answer-generative-discovery.md`, crawler and preview controls, structured-data fidelity, and measurement plan. Do not fail a useful page merely because an engine did not select it, and do not claim compliance with a universal AEO/GEO standard.
 
@@ -214,7 +220,7 @@ Create a focused `post/<slug>` branch and Draft PR when GitHub access is availab
 - E-E-A-T evidence summary, including Who/How/Why and any unresolved Trust or YMYL issue;
 - AEO/GEO applicability, actions taken, crawler/preview-control findings, and measurement limits;
 - factual or first-hand items needing human attention;
-- internal/external link summary;
+- internal/external link summary, including reverse links added to related live posts or an explicit owed-link note;
 - image provenance and alt text;
 - commands run and results;
 - preview URL or an explicit statement that no remote preview exists;
@@ -240,7 +246,7 @@ Keep each handoff compact:
 
 1. **Audience, voice, and funnel:** propose non-tech + Voice card + TOFU/MOFU/BOFU (with Vietnamese meaning) from content; stop until the user confirms or edits all three.
 2. **Research:** user-confirmed audience, Voice card, and funnel stage, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
-3. **Outline:** user-confirmed audience, Voice card, funnel stage, proposed metadata, hierarchy, evidence, links, image brief.
+3. **Outline:** user-confirmed audience, Voice card, funnel stage, proposed metadata, hierarchy (H2 joints, last-H2 close, FAQ if needed), evidence, outbound and reverse-cluster links, image brief.
 4. **Review candidate:** changed files, validation results, production images shown in chat when visuals exist, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
 

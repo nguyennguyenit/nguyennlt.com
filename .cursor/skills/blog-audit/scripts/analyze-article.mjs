@@ -214,6 +214,33 @@ function analyzeH2H3Bridges(body) {
   return missing;
 }
 
+function isFaqH2(text) {
+  const normalized = text
+    .toLocaleLowerCase("vi")
+    .replace(/[:：].*$/, "")
+    .trim();
+  return /^(câu hỏi thường gặp|những câu hỏi thường gặp|faq)$/i.test(normalized);
+}
+
+function looksLikeLaGiExplainer(frontmatter, filePath) {
+  const title = String(frontmatter.title ?? "");
+  const slugBits = path.basename(filePath, path.extname(filePath));
+  return /là gì/i.test(title) || /(?:^|-)la-gi(?:-|$)/i.test(slugBits);
+}
+
+function analyzeCloseAndFaq(headings, frontmatter, filePath) {
+  const h2s = headings.filter((heading) => heading.level === 2);
+  const lastH2 = h2s.at(-1)?.text ?? null;
+  const faqH2s = h2s.filter((heading) => isFaqH2(heading.text)).map((heading) => heading.text);
+  return {
+    lastH2,
+    faqH2s,
+    lastH2IsFaq: lastH2 != null && isFaqH2(lastH2),
+    hasFaqH2: faqH2s.length > 0,
+    terminologyExplainer: looksLikeLaGiExplainer(frontmatter, filePath),
+  };
+}
+
 function analyzeOpeningSummary(body) {
   const blocks = body
     .trimStart()
@@ -615,6 +642,7 @@ function analyze(file) {
   const voiceProxies = analyzeVoiceProxies(proseBody);
   const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
   const imageRhythm = analyzeImageRhythm(proseBody, wordCount, images.length);
+  const closeAndFaq = analyzeCloseAndFaq(headings, frontmatter, file.resolved);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -778,6 +806,16 @@ function analyze(file) {
   }
   if (imageRhythm.densityIssue) warnings.push(imageRhythm.densityIssue);
   for (const issue of imageRhythm.placementIssues) warnings.push(issue);
+  if (closeAndFaq.lastH2IsFaq) {
+    warnings.push(
+      `Last H2 is a FAQ (missing a close section after FAQ): ${closeAndFaq.lastH2}`,
+    );
+  }
+  if (closeAndFaq.terminologyExplainer && !closeAndFaq.hasFaqH2) {
+    warnings.push(
+      "Title or slug looks like a là gì / terminology explainer but there is no FAQ H2",
+    );
+  }
 
   return {
     path: file.resolved,
@@ -815,6 +853,7 @@ function analyze(file) {
     voiceProxies,
     missingH2H3Bridges,
     imageRhythm,
+    closeAndFaq,
     warnings,
   };
 }
@@ -986,6 +1025,8 @@ function renderMarkdown(report) {
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
     `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
+    `- Last H2: ${candidate.closeAndFaq.lastH2 ?? "none"}${candidate.closeAndFaq.lastH2IsFaq ? "; last H2 is FAQ (missing close)" : ""}`,
+    `- FAQ H2: ${candidate.closeAndFaq.hasFaqH2 ? candidate.closeAndFaq.faqH2s.join("; ") : "none"}${candidate.closeAndFaq.terminologyExplainer && !candidate.closeAndFaq.hasFaqH2 ? "; là gì explainer with no FAQ" : ""}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

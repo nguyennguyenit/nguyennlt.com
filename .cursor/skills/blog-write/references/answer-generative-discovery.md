@@ -80,6 +80,9 @@ optimizing extraction.
   add evidence, nuance, examples, and exceptions.
 - Use semantic headings and a logical H2/H3 hierarchy. Do not substitute bold
   text for headings or flatten a long article into many peer H2 sections.
+- Join later H2s as the next reader question, not as a new glossary.
+- Close the job in the last H2. Put leftover genuine questions for a “là gì”
+  explainer in `Câu hỏi thường gặp` before that close; do not add FAQ schema.
 - Define important entities and specialist terms on first use. Keep one working
   term per concept so an extracted answer does not mix a keep-English term with
   its false friend, or drop a first-use gloss and later invent a new translation.
