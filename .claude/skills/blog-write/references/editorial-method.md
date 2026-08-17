@@ -238,9 +238,16 @@ Accept an outline only when:
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;
 - that callout is not duplicated later with the same text;
-- each H2 answers a distinct reader question;
+- each H2 answers a distinct reader question, and each later H2 is the next
+  question that follows from the previous answer (see H2 joints below);
+- the outline handoff includes a joints map: one previous-answer → next-question
+  line for every later H2, plus one grouping-criterion sentence for every H2
+  that has H3s. A heading list without that map is not an outline;
 - when an H2 has H3 children, one 2–3 sentence bridge sits under the H2
-  before the first H3 (orientation, not a brand CTA and not a jump to H3);
+  before the first H3 (orientation, not a brand CTA and not a jump to H3).
+  At outline, that bridge is the grouping-criterion sentence; each H3 is a
+  part of that group, not a restatement of the parent and not its own
+  unrelated H2;
 - the article representative image sits after the sapo and before the
   first H2; further explainers sit after that H2 lead-in or after an H3
   opening answer; one image per 500–600 chữ is the minimum, with extras
@@ -250,11 +257,11 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action the reader can take at the confirmed
-  funnel stage, not a brand CTA (`Cùng [brand] tìm hiểu`) and not a restatement
-  of the article. TOFU: what to understand next. MOFU: which criterion to use.
-  BOFU: a decision the reader can make. A buy/sign-up close needs a confirmed
-  commercial goal;
+- the **last H2** closes the job at the confirmed funnel stage (see Close
+  and FAQ below). FAQ, if present, sits before that close, never as the last
+  H2;
+- a “là gì” / terminology / TOFU explainer includes `## Câu hỏi thường gặp`
+  when leftover genuine reader questions remain after the body;
 - the title and meta description state the topic promise in plain
   Vietnamese; humor is allowed only if a scanning reader still knows the
   job.
@@ -264,6 +271,72 @@ place a direct, qualified answer near its start. When GEO is applicable, map
 discovery, retrieval, claim-level evidence, fidelity, and the desired downstream
 reader outcome. Do not add FAQ, citations, statistics, or repeated entities only
 to imitate answer-engine or generative-engine signals.
+
+## H2 joints
+
+Run this check when building the outline, before the writing packet. Do not
+defer it to the draft.
+
+Each later H2 is the next question the previous answer raises. The reader
+should not feel a channel change into a new glossary.
+
+- After an H2 answers, ask what the reader would naturally ask next. That
+  question is the next H2. Record it as one line: previous answer → this
+  question.
+- One consequence sentence is enough to make the joint, either under the
+  previous answer or at the start of the next H2. Do not lock a stem such as
+  `Vì vậy`, `Từ đó`, or `Vậy thì`.
+- Fail two adjacent H2s that could swap order without changing the argument.
+- Fail an H2 that only dumps a vendor page, Wikipedia definition, or second
+  glossary after a working definition already exists.
+- A named loop, capability list, or vendor two-layer model belongs only
+  when it continues the prior claim. Do not paste it as a new encyclopedia.
+
+H2 → H3 is part of the same outline check:
+
+- If an H2 will have H3s, name the grouping criterion in one sentence before
+  listing the H3s. That sentence becomes the 2–3 sentence bridge in the draft.
+- Each H3 is a part of that group. Fail an H3 that restates the parent H2 or
+  that could stand as its own unrelated H2.
+- Do not require H3s to form a next-question chain the way H2s do. They are
+  siblings under one criterion.
+- If the H2 has no H3s, skip the bridge.
+
+## Close and FAQ
+
+### Close
+
+The **last H2** finishes the job the funnel promised. It is not a restatement
+of **Trả lời nhanh**, not a brand CTA, and not a next-step paragraph buried
+inside a prior H2.
+
+- Title follows the confirmed funnel. It is **not locked** to `Kết luận`.
+  Live patterns on this site: `Kết luận: chọn theo việc hệ thống được phép
+  làm`, `Việc nên làm tiếp theo`, `Quyết định thế nào`. Another heading is
+  fine when it names the takeaway.
+- **TOFU:** what to take away or look at next.
+- **MOFU:** which criterion to use.
+- **BOFU:** a decision the reader can make. A buy/sign-up close needs a
+  confirmed commercial goal.
+- Do not end a prior H2 such as “Khi nào chưa cần…” with “đọc tiếp bài X”
+  and then stop. The close H2 owns the takeaway and the next internal links.
+- If a FAQ section exists, it comes **before** the close. A FAQ H2 must not
+  be last.
+
+### FAQ
+
+Add `## Câu hỏi thường gặp` on a “là gì” / terminology / TOFU explainer
+**when leftover genuine questions remain** after the body: disambiguation
+(product name vs practice), “is a stronger model already an agent?”, “does
+attaching tools already make an agent?”, “does this replace prompt
+engineering?”.
+
+- H3s are the questions. The H2 still needs a 2–3 sentence bridge before
+  the first H3.
+- Do not repeat **Trả lời nhanh**. Do not add FAQPage or other FAQ schema.
+- There is no FAQ quota and no required question count.
+- Skip FAQ on a narrative, announcement, or a piece whose leftover
+  questions are already answered in the body. Do not add FAQ to every genre.
 
 ## Linking quality gate
 
@@ -276,6 +349,30 @@ For each link, ask:
 - Is the claim still accurate as of the final review?
 
 Keep research-source records in the PR body even when not every analyzed competitor becomes a public link.
+
+There is no mandatory link count. Report when the site lacks a genuinely
+relevant internal destination rather than forcing one.
+
+### Topic cluster
+
+Inventory live related posts **and** plan reverse links in the same
+publishing job. Outbound-only inventory is not enough.
+
+A new article that belongs to a topic cluster must:
+
+1. link out to the older related **live** posts where they answer the
+   reader’s next question;
+2. edit those older live posts so they link **back**, in a contextual
+   sentence, when the new page is the natural next or sibling question.
+
+Do not leave the new page as an inbound orphan. Reverse links sit in the
+sibling’s natural section (the paragraph that now has a more specific
+page), not a dumped “Xem thêm” list unless that page already uses one.
+
+Do not force a reverse link from an unrelated live post. Put sibling edits
+in the same article PR when those files are live and otherwise untouched.
+If a sibling is itself in an open rewrite, record the owed reverse link
+rather than mixing unrelated drafts.
 
 ## Image quality gate
 

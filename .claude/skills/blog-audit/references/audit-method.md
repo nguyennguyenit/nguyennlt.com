@@ -132,10 +132,21 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 - Do definitions remain stable throughout the article?
 - Does each conclusion follow from the stated evidence?
+- Does each later H2 follow as the next question from the previous answer, or
+  is it a new glossary that could swap order with its neighbors? If a joints
+  map exists in the brief or outline, the draft must follow it. A heading
+  list that was accepted as an outline without that map is a finding on a
+  new draft.
+- When an H2 has H3s, does a grouping criterion hold the children together,
+  or does an H3 restate the parent / wander into a second topic?
 - Are necessary conditions presented as sufficient conditions?
 - Are correlation, recommendation, and causal effect separated?
 - Do examples preserve the same actors, constraints, and failure conditions?
-- Do framework, checklist, FAQ, and conclusion agree with the body?
+- Do framework, checklist, FAQ, and close agree with the body? FAQ answers
+  must not restate **Trả lời nhanh**.
+- Does the **last H2** close the confirmed funnel job (TOFU takeaway, MOFU
+  criterion, BOFU decision), or is the next action buried in a prior H2 such
+  as “Khi nào chưa cần…”?
 - Are arbitrary thresholds or absolutes presented as universal rules?
 - Are meaningful alternatives, exceptions, limitations, and trade-offs present?
 - Does the article advocate minimal scope while silently calling every layer
@@ -265,6 +276,19 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   An H2 that contains H3s still needs a 2–3 sentence bridge under the H2 before
   the first H3. Jumping H2 → H3 with no prose is a finding on a new draft or
   rewrite.
+- The last H2 must close the funnel job. Its title is not locked to `Kết luận`;
+  live patterns include `Kết luận: …`, `Việc nên làm tiếp theo`, and `Quyết
+  định thế nào`. A FAQ H2 (`Câu hỏi thường gặp`) as the last H2 is MAJOR on a
+  new draft or rewrite: the close is missing. Analyzer “last H2 is a FAQ” is
+  evidence, not an automatic verdict.
+- On a new draft or rewrite, H2 joints must already have been checked at
+  outline: each later H2 is the next question from the previous answer, and
+  each H2 with H3s has a grouping criterion. A draft whose H2s could swap, or
+  that dumped a glossary H2, is MAJOR even if the headings look complete.
+- On a new draft or rewrite of a “là gì” / terminology / TOFU explainer, missing
+  `## Câu hỏi thường gặp` when leftover genuine questions remain is MAJOR.
+  Analyzer “là gì title/slug with no FAQ H2” is evidence, not a verdict. Do not
+  require FAQ on every genre, a question quota, or FAQPage schema.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
 - Check long paragraphs, repeated headings, and dash/quote/list-punctuation
   warnings reported by the analysis script.
@@ -274,7 +298,11 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Match primary and necessary secondary search intent without keyword stuffing.
 - Verify title, description, canonical URL, slug stability, publish/update dates,
   author, language, and indexability.
-- Validate contextual internal links and authoritative external sources.
+- Validate contextual internal links and authoritative external sources. On a
+  new live article in a topic cluster, related older live posts must link back
+  in a contextual sentence. One-way outbound links that leave the new page as
+  an inbound orphan are a finding. There is no mandatory link count; do not
+  fail an unrelated live post for omitting the new URL.
 - Ensure important information is present as text, not only in images.
 - Verify structured data is valid and matches visible content.
 - Confirm robots, CDN/WAF, canonical, sitemap, and snippet controls support the
@@ -297,12 +325,15 @@ When applicable, verify:
 - entities and specialist terms are unambiguous;
 - steps, lists, and tables reflect the natural information structure;
 - the article remains coherent rather than becoming disconnected snippet bait;
-- FAQ content exists for readers, not to repeat keywords;
+- FAQ content exists for leftover genuine reader questions, not to repeat
+  keywords or restate **Trả lời nhanh**;
 - `nosnippet`, `data-nosnippet`, and `max-snippet` do not contradict the accepted
   answer-surface goal.
 
 Do not require a special answer schema. Google chooses featured snippets
 algorithmically, and ordinary publishers should not expect FAQ rich results.
+Do not require FAQPage schema. Do not fail a useful non-explainer solely for
+lacking a FAQ.
 
 ## 10. GEO audit
 

@@ -36,11 +36,14 @@ word list in this skill.
   many strengths.
 - Do not promise ranking, featured snippets, AI citations, traffic, or a stable
   AEO/GEO effect.
-- Do not require a fixed word count, heading count, source count, FAQ,
-  special AI schema, or `llms.txt` unless a verified project contract does.
-  Do require editorial image density: at least one image per 500–600 chữ,
-  with the article representative after the sapo and extras when a
-  passage is hard to understand.
+- Do not require a fixed word count, heading count, source count, FAQ quota,
+  FAQPage schema, special AI schema, or `llms.txt` unless a verified project
+  contract does. Do require editorial image density: at least one image per
+  500–600 chữ, with the article representative after the sapo and extras when a
+  passage is hard to understand. Do require the last H2 to close the funnel
+  job. Do require `## Câu hỏi thường gặp` on a “là gì” / terminology / TOFU
+  explainer when leftover genuine questions remain. Do require related live
+  posts in a topic cluster to link back to a new live article.
 - Separate observation, inference, recommendation, and user decision.
 - Preserve explicit user decisions. Present the trade-off and options before
   recommending their reversal.
@@ -86,7 +89,12 @@ after the sapo that is not an article overview, a second image between
 sapo and the first H2, an image immediately after a
 heading with no intro prose, an image count below one per 500–600 chữ,
 a missing
-H2-to-H3 bridge, a lead summary written as
+H2-to-H3 bridge, a last H2 that is a FAQ (missing close), a “là gì” /
+terminology / TOFU explainer with leftover questions but no FAQ H2, related
+live cluster members that never link back to the new page, an H2 that dumps a
+new glossary instead of the next reader question, an outline that listed
+headings without a joints map, an H3 that restates its parent H2 or leaves the
+grouping criterion, a lead summary written as
 an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
