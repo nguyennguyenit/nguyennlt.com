@@ -94,7 +94,7 @@
       "accessibility": {
         "decorative": false,
         "alt": "Bốn bước: Model nghĩ, Harness gọi tool, Harness kiểm kết quả, rồi dừng hoặc lặp. Mũi tên nét đứt quay về bước một, có dấu dừng khi chạm giới hạn.",
-        "caption": "Model nghĩ. Harness gọi tool rồi kiểm kết quả. Vòng lặp chạy tới khi xong hoặc bị dừng.",
+        "caption": "Đây là vòng nghĩ – hành – kiểm – dừng quanh model. Hai việc harness còn lại ở trên, nhớ và hàng rào an toàn, không nằm trên ảnh này.",
         "longDescriptionRequired": false
       },
       "homepage": {
@@ -102,7 +102,7 @@
       },
       "limitations": [
         "Generator delivered 3:2 (1536x1024) rather than 16:9.",
-        "The loop compresses five prose jobs into four visual steps so the diagram stays readable."
+        "The figure is the think–act–check–stop loop only. Memory and guardrail, two of the five H2 jobs, are not drawn."
       ]
     },
     {
@@ -284,18 +284,20 @@
       ]
     },
     {
-      "id": "prompt-harness-runtime",
+      "id": "harness-vs-runtime",
       "section": "Harness khác runtime và platform thế nào?",
-      "role": "explain",
+      "role": "compare",
       "status": "asset",
       "format": "raster",
       "route": "imagegen",
       "styleFamily": "explainer-sketchnote",
       "aspectRatio": "3:2",
-      "assetPath": "public/images/blog/harness-engineering-la-gi/prompt-harness-runtime.webp",
+      "assetPath": "public/images/blog/harness-engineering-la-gi/harness-vs-runtime.webp",
       "groundTruth": {
         "status": "not-applicable",
-        "evidence": []
+        "evidence": [
+          "https://developers.cloudflare.com/agents/harnesses/"
+        ]
       },
       "textPolicy": "short-factual-labels",
       "provenance": {
@@ -316,16 +318,16 @@
       },
       "accessibility": {
         "decorative": false,
-        "alt": "Ba cột: Prompt là làm gì lượt này; Harness nạp context, tool, vòng lặp và dừng; Runtime là chạy ở đâu, state sống và quan sát. Chú thích: một nhà cung cấp, không phải chuẩn phổ quát.",
-        "caption": "Prompt lo lượt này. Harness lo hành vi. Runtime lo chỗ chạy. Đây là cách tách của một nhà cung cấp, không phải chuẩn phổ quát.",
+        "alt": "Hai cột: Harness gồm dựng prompt, nạp context, tool, vòng lặp và dừng; Runtime gồm chỗ chạy, state sống và quan sát. Prompt nằm trong harness, không phải cột thứ ba. Chú thích: Cloudflare tách hai lớp, không phải chuẩn phổ quát.",
+        "caption": "Harness lo hành vi từng lượt, kể cả dựng prompt. Runtime lo chỗ chạy. Đây là hai lớp Cloudflare tách, không phải chuẩn phổ quát.",
         "longDescriptionRequired": false
       },
       "homepage": {
         "suitable": false
       },
       "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9.",
-        "The Runtime column header may share blue with Harness instead of a third pastel; the three-column split remains readable."
+        "Generator delivered 3:2 (1536x1024) rather than requested 16:9.",
+        "Prompt is shown as a nested note inside Harness, matching Cloudflare: prompt construction is a harness job, not a sibling layer."
       ]
     }
   ]

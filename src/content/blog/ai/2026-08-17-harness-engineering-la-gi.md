@@ -11,7 +11,7 @@ lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
 ---
 
-> **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. Công thức được nhắc nhiều trong tài liệu năm 2026: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
+> **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
 
 Khi mình đọc các bài khoe AI Agent, phần lớn nội dung là khoe model. Model này mới ra, model kia điểm cao hơn. Rồi mở sản phẩm ra thì nó trả lời xong là dừng: không tra được đơn hàng, không nhớ đã kiểm tới đâu, không biết lúc nào phải dừng lại và gọi người thật.
 
@@ -61,7 +61,7 @@ Năm mục dưới đây là các việc của lớp bọc, không phải năm s
 
 ![Bốn bước: Model nghĩ, Harness gọi tool, Harness kiểm kết quả, rồi dừng hoặc lặp. Mũi tên nét đứt quay về bước một, có dấu dừng khi chạm giới hạn.](/images/blog/harness-engineering-la-gi/think-act-check-stop.webp)
 
-_Model nghĩ. Harness gọi tool rồi kiểm kết quả. Vòng lặp chạy tới khi xong hoặc bị dừng._
+_Đây là vòng nghĩ – hành – kiểm – dừng quanh model. Hai việc harness còn lại ở trên, nhớ và hàng rào an toàn, không nằm trên ảnh này._
 
 ### Cho phép hành động, không chỉ trả lời
 
@@ -107,17 +107,18 @@ Hai lớp trong không mất giá trị vì có harness; cả hai nằm bên tro
 
 ## Harness khác runtime và platform thế nào?
 
-Mình dùng cách tách ba lớp từ [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/), kèm lưu ý cũ: đây là phân lớp của một nhà cung cấp, không phải chuẩn phổ quát.
+Mình lấy cách tách của [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/): hai lớp, harness và runtime. Đây là phân lớp của một nhà cung cấp, không phải chuẩn phổ quát.
 
-![Ba cột: Prompt là làm gì lượt này; Harness nạp context, tool, vòng lặp và dừng; Runtime là chạy ở đâu, state sống và quan sát. Chú thích: một nhà cung cấp, không phải chuẩn phổ quát.](/images/blog/harness-engineering-la-gi/prompt-harness-runtime.webp)
+Harness là vòng lặp hành vi quanh model: dựng prompt, nạp memory, chọn tool, xử lý kết quả, và quyết định chạy tiếp hay dừng. Runtime (môi trường chạy bền) là hạ tầng: agent chạy ở đâu, state sống sót qua sự cố thế nào, lịch chạy, và observability (khả năng quan sát hệ thống). Cloudflare nói gọn: runtime trả lời agent sống ở đâu; harness trả lời agent làm gì ở mỗi lượt.
 
-_Prompt lo lượt này. Harness lo hành vi. Runtime lo chỗ chạy. Đây là cách tách của một nhà cung cấp, không phải chuẩn phổ quát._
+Prompt không đứng ngang hàng harness trên tài liệu đó. Dựng prompt là việc của harness.
 
-- **Prompt:** Agent nên làm gì trong lượt này.
-- **Harness:** Nạp context nào, cho phép tool nào, vòng lặp chạy ra sao, khi nào dừng.
+![Hai cột: Harness gồm dựng prompt, nạp context, tool, vòng lặp và dừng; Runtime gồm chỗ chạy, state sống và quan sát. Prompt nằm trong harness, không phải cột thứ ba. Chú thích: Cloudflare tách hai lớp, không phải chuẩn phổ quát.](/images/blog/harness-engineering-la-gi/harness-vs-runtime.webp)
+
+_Harness lo hành vi từng lượt, kể cả dựng prompt. Runtime lo chỗ chạy. Đây là hai lớp Cloudflare tách, không phải chuẩn phổ quát._
+
+- **Harness:** Dựng prompt, nạp context, cho phép tool nào, vòng lặp chạy ra sao, khi nào dừng.
 - **Runtime:** Agent chạy ở đâu, state sống sót qua sự cố thế nào, quan sát bằng gì.
-
-Cloudflare chia dứt khoát: runtime lo hạ tầng bền vững gồm state, session, lịch chạy và observability (khả năng quan sát hệ thống); harness lo hành vi từng lượt gồm gọi model, dựng prompt, chọn tool, xử lý luồng trả về và chiến lược memory. Runtime trả lời agent sống ở đâu; harness trả lời agent làm gì.
 
 Còn platform, theo nghĩa mình dùng trên site này, là tập hợp năng lực dùng chung để agent tồn tại được bên ngoài một lần gọi model; harness là lớp hành vi ngồi trên đó. Muốn xem một runtime cụ thể, [GoClaw](/ai/goclaw-la-gi) là ví dụ để đọc.
 
