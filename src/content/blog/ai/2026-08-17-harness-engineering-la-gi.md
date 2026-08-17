@@ -8,6 +8,7 @@ draft: true
 featured: false
 author: nguyennlt
 lang: vi
+ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. Công thức được nhắc nhiều trong tài liệu năm 2026: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
@@ -20,7 +21,9 @@ Mình tách lớp đó ra ngay dưới đây.
 
 _Bài này là cách mình đọc tài liệu công khai tới ngày 17/8/2026, không phải kết quả đo từ hệ thống mình tự vận hành._
 
-<!-- visual-placeholder: article overview, model cộng harness bằng agent, dạng sơ đồ đơn giản, role summarize -->
+![Ba khối sketchnote: Model sinh chữ và nghĩ; Harness gồm tool, nhớ, kiểm và dừng; Agent hành động được và biết dừng. Dấu cộng và dấu bằng đọc thành Agent bằng Model cộng Harness.](/images/blog/harness-engineering-la-gi/model-plus-harness.webp)
+
+_Model sinh chữ. Harness cho phép hành động, nhớ, kiểm và dừng. Cộng hai thứ đó mới ra agent._
 
 ## Harness Engineering là gì, và harness khác model ở chỗ nào?
 
@@ -48,7 +51,9 @@ Giả sử bạn hỏi: đơn này có được hoàn tiền không? Một model
 
 Năm mục dưới đây là các việc của lớp bọc, không phải năm sản phẩm bạn phải mua. Mình liệt kê để bạn nhận ra hệ thống hụt ở đâu khi chạy nửa vời rồi đứng.
 
-<!-- visual-placeholder: vòng lặp nghĩ, hành động, kiểm tra, dừng -->
+![Bốn bước: Model nghĩ, Harness gọi tool, Harness kiểm kết quả, rồi dừng hoặc lặp. Mũi tên nét đứt quay về bước một, có dấu dừng khi chạm giới hạn.](/images/blog/harness-engineering-la-gi/think-act-check-stop.webp)
+
+_Model nghĩ. Harness gọi tool rồi kiểm kết quả. Vòng lặp chạy tới khi xong hoặc bị dừng._
 
 ### Cho phép hành động, không chỉ trả lời
 
@@ -76,7 +81,9 @@ Guardrail (hàng rào an toàn) khác hẳn một lời dặn. Prompt có thể 
 
 Chúng lồng vào nhau, không thay thế nhau. [Databricks xếp ba lớp](https://www.databricks.com/blog/ai-harness) theo phạm vi mở rộng dần: prompt engineering (kỹ thuật tối ưu câu lệnh gửi vào model) lo câu chữ một lượt; context engineering (kỹ thuật chọn thông tin model được nhìn thấy) lo model nhìn thấy gì; Harness Engineering lo cả môi trường quanh model.
 
-<!-- visual-placeholder: ba lớp lồng nhau, prompt trong context, context trong harness -->
+![Ba khung lồng nhau: Prompt nằm trong Context, Context nằm trong Harness Engineering. Chú thích viết tay: lồng nhau, không thay thế.](/images/blog/harness-engineering-la-gi/prompt-context-harness-nested.webp)
+
+_Prompt và context nằm trong harness. Chúng không thay thế nhau._
 
 | Kỷ luật | Tối ưu cái gì | Artifact chính |
 | --- | --- | --- |
