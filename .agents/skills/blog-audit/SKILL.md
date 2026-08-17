@@ -36,8 +36,11 @@ word list in this skill.
   many strengths.
 - Do not promise ranking, featured snippets, AI citations, traffic, or a stable
   AEO/GEO effect.
-- Do not require a fixed word count, heading count, source count, image density,
-  FAQ, special AI schema, or `llms.txt` unless a verified project contract does.
+- Do not require a fixed word count, heading count, source count, FAQ,
+  special AI schema, or `llms.txt` unless a verified project contract does.
+  Do require editorial image density: at least one image per 500–600 chữ,
+  with the article representative after the sapo and extras when a
+  passage is hard to understand.
 - Separate observation, inference, recommendation, and user decision.
 - Preserve explicit user decisions. Present the trade-off and options before
   recommending their reversal.
@@ -79,7 +82,10 @@ callout or one that is not the first body element, a sapo that is not
 scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
 mình`), dumps upcoming H2s, or skips what this article is about and its one
 topic focus, a missing first-person sapo invitation close, a first image
-after the sapo that is not an article overview, a missing
+after the sapo that is not an article overview, a second image between
+sapo and the first H2, an image immediately after a
+heading with no intro prose, an image count below one per 500–600 chữ,
+a missing
 H2-to-H3 bridge, a lead summary written as
 an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list

@@ -99,18 +99,39 @@ Title is chosen per layout (none, small, column headers, pill, ribbon). Cloning 
 
 ## Visual rhythm
 
-A long article may use a hero, overview, mechanism, evidence, and summary, but this is a menu—not a quota. Ask for every candidate: “If this disappears, what does the reader lose?”
+Count body words, then size the set. **One image per 500–600 chữ is the
+minimum**, not a cap (Vietnamese word tokens in the body after
+frontmatter, excluding fenced code and image markdown).
+`min = round(words / 600)` (at least 1 on an illustrated article);
+`target = max(min, round(words / 550))`. Below 500 words, keep the
+article representative. Add more than the minimum when a passage is hard
+to understand. Ask for every candidate: “If this disappears, what does
+the reader lose?” Extra explainers are allowed; decoration is not.
 
-- Never place a visual before the article’s `Trả lời nhanh` callout or before
-  the sapo. The first image, if any, comes after that sapo and before the
-  first H2. Its job is an **article overview**: one picture of the
-  information the article will cover (the core model, comparison, map, or
-  stack), not a decorative hero and not a detail that belongs to a later H2.
-  Role is `summarize` or `orient`. Pick a layout from the catalog that
-  matches that overview (compare, flow, two-band, three-blocks, taxonomy).
-  For a non-tech audience, prefer compare / three-blocks / simple flow over
-  a control-plane architecture dump. Caption and alt must state the same
+Licensed slots:
+
+- **Article representative** (`ảnh đại diện`): after the sapo, before
+  the first H2. One image only in this slot. Its job is an **article
+  overview**: one picture of the information the article will cover
+  (the core model, comparison, map, or stack), not a decorative hero
+  and not a detail that belongs to a later H2. Role is `summarize` or
+  `orient`. Pick a layout from the catalog that matches that overview
+  (compare, flow, two-band, three-blocks, taxonomy). For a non-tech
+  audience, prefer compare / three-blocks / simple flow over a
+  control-plane architecture dump. Caption and alt must state the same
   overview in text, in the user-confirmed Voice card.
+- After the H2 lead-in (2–3 sentence bridge), before the first H3 of
+  that H2.
+- After an H3’s opening answer paragraph, before the next heading.
+- If an H2 has no H3 children: after that H2’s opening direct-answer
+  paragraph.
+
+Never place a visual in `Trả lời nhanh`, before the sapo, or immediately
+after a heading with no intro prose. Do not jump H2 → image → H3. Do
+not stack a second image between sapo and the first H2.
+
+- If a hard section needs an explainer and no licensed H2/H3 slot
+  exists, add H2/H3 structure rather than a second lead image.
 - Avoid adjacent visuals with identical **layout** (same ribbon, same box grid) even when the drawing language matches.
 - Prefer layout-catalog variety over switching illustration families.
 - Explainer sketchnote may include short labels; still no fake metrics, logos, or UI.
@@ -260,5 +281,7 @@ Inspect at article width and approximately 390px, plus intended homepage/social 
 - style remains inside the shared brand system.
 
 For homepage suitability, require `16:9` or another crop-tested ratio plus normalized focal-point and safe-area values. If the cover fails, set `homepage.suitable: false` and do not set `ogImage`; use the site category-gradient fallback.
+
+After the shipped files exist, put each accepted production asset into the user-facing chat as a visible image (id, section, caption beside it) so Nguyên can review it there. In Cursor, read the image file so it renders. If the client cannot render WebP, show a PNG or JPEG review copy of the same asset. Do not finish with only paths, a generator preview of an unconverted raster, or a PR attachment. `no-visual` and `blocked` decisions are stated in chat without a fake image.
 
 Record limitations instead of hiding them. The independent editorial audit—not this skill—returns `PASS`, `REVISE`, or `BLOCK`.

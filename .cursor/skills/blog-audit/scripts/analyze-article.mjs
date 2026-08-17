@@ -80,6 +80,108 @@ function isSapoParagraph(block) {
   return true;
 }
 
+function isMarkdownImageBlock(block) {
+  return /^!\[[^\]]*\]\([^)]+\)/.test(block) || /^<img\b/i.test(block);
+}
+
+function imageDensityRange(wordCount) {
+  const min = wordCount < 500 ? 1 : Math.max(1, Math.round(wordCount / 600));
+  const target = Math.max(min, Math.round(wordCount / 550));
+  return { min, target };
+}
+
+function analyzeImageRhythm(body, wordCount, imageCount) {
+  const blocks = body
+    .trimStart()
+    .split(/\r?\n(?:[ \t]*\r?\n)+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  const placementIssues = [];
+  let seenCallout = false;
+  let seenSapo = false;
+  let seenFirstH2 = false;
+  let lastHeading = null;
+  let proseSinceHeading = false;
+  let imageIndex = 0;
+  let imagesBeforeFirstH2 = 0;
+
+  for (const block of blocks) {
+    if (
+      !seenCallout &&
+      /^(?:>[ \t]*)+\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(block)
+    ) {
+      seenCallout = true;
+      continue;
+    }
+    const h2 = block.match(/^##(?!#)\s+(.+)/);
+    if (h2) {
+      seenFirstH2 = true;
+      lastHeading = { level: 2, text: h2[1].trim() };
+      proseSinceHeading = false;
+      continue;
+    }
+    const h3 = block.match(/^###\s+(.+)/);
+    if (h3) {
+      lastHeading = { level: 3, text: h3[1].trim() };
+      proseSinceHeading = false;
+      continue;
+    }
+    if (isMarkdownImageBlock(block)) {
+      imageIndex += 1;
+      if (!seenFirstH2) {
+        if (!seenCallout) {
+          placementIssues.push(
+            `image ${imageIndex} sits before Trả lời nhanh`,
+          );
+        } else if (!seenSapo) {
+          placementIssues.push(
+            `image ${imageIndex} sits before the sapo; the article representative belongs after the sapo`,
+          );
+        } else {
+          imagesBeforeFirstH2 += 1;
+          if (imagesBeforeFirstH2 > 1) {
+            placementIssues.push(
+              `image ${imageIndex} is a second lead image; only the article representative belongs after the sapo`,
+            );
+          }
+        }
+      } else if (!lastHeading) {
+        placementIssues.push(`image ${imageIndex} has no owning H2 or H3`);
+      } else if (!proseSinceHeading) {
+        const level = lastHeading.level === 2 ? "H2" : "H3";
+        placementIssues.push(
+          `image ${imageIndex} follows ${level} “${lastHeading.text}” with no intro prose`,
+        );
+      }
+      continue;
+    }
+    if (!seenFirstH2 && isSapoParagraph(block)) seenSapo = true;
+    if (isSapoParagraph(block)) proseSinceHeading = true;
+  }
+
+  if (imageCount > 0 && imagesBeforeFirstH2 === 0) {
+    placementIssues.push(
+      "missing article-overview image after the sapo, before the first H2",
+    );
+  }
+
+  const density = imageDensityRange(wordCount);
+  const densityIssue =
+    imageCount > 0 && imageCount < density.min
+      ? `image count ${imageCount} is below the minimum ${density.min} for ${wordCount} words (at least one image per 500–600 words; extra explainers are allowed)`
+      : null;
+
+  return {
+    ...density,
+    wordCount,
+    imageCount,
+    imagesBeforeFirstH2,
+    placementIssues,
+    densityIssue,
+  };
+}
+
 function analyzeH2H3Bridges(body) {
   const lines = body.split(/\r?\n/);
   const missing = [];
@@ -512,6 +614,7 @@ function analyze(file) {
   const openingSummary = analyzeOpeningSummary(proseBody);
   const voiceProxies = analyzeVoiceProxies(proseBody);
   const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
+  const imageRhythm = analyzeImageRhythm(proseBody, wordCount, images.length);
   const warnings = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
@@ -673,6 +776,8 @@ function analyze(file) {
       `H2 jumps to H3 with no bridge paragraph (${missingH2H3Bridges.join("; ")})`,
     );
   }
+  if (imageRhythm.densityIssue) warnings.push(imageRhythm.densityIssue);
+  for (const issue of imageRhythm.placementIssues) warnings.push(issue);
 
   return {
     path: file.resolved,
@@ -709,6 +814,7 @@ function analyze(file) {
     openingSummary,
     voiceProxies,
     missingH2H3Bridges,
+    imageRhythm,
     warnings,
   };
 }
@@ -868,7 +974,7 @@ function renderMarkdown(report) {
     `- Words: ${candidate.wordCount}`,
     `- Paragraphs: ${candidate.paragraphs} (longest: ${candidate.longestParagraphWords} words)`,
     `- Headings: ${Object.entries(candidate.headingCounts).map(([level, count]) => `${level.toUpperCase()}=${count}`).join(", ")}`,
-    `- Images: ${candidate.images} (missing alt: ${candidate.imagesMissingAlt})`,
+    `- Images: ${candidate.images} (missing alt: ${candidate.imagesMissingAlt}; density min ${candidate.imageRhythm.min}, target ${candidate.imageRhythm.target})`,
     `- Links: internal=${candidate.internalLinks}, external=${candidate.externalLinks}`,
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
@@ -879,6 +985,7 @@ function renderMarkdown(report) {
     `- Voice proxies: mình=${candidate.voiceProxies.minhCount}, bạn=${candidate.voiceProxies.banCount}, company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
+    `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
   ];
 
   if (candidate.frontmatter.title !== null) {

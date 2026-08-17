@@ -51,13 +51,28 @@ Require one `VisualBrief` per candidate visual:
 }
 ```
 
-Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image after the sapo, when one exists, must be an article overview (`summarize` or `orient`): it shows the information the article covers, not a mood hero and not a later-section detail. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Treat format/style preferences as suggestions.
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image, when one exists, is the article representative (`ảnh đại diện`): place it after the sapo and before the first H2; role `summarize` or `orient`. It shows the information the article covers, not a mood hero and not a later-section detail. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Later explainers use the H2/H3 slots below. Treat format/style preferences as suggestions.
 
 ## Workflow
 
-### 1. Decide whether a visual is useful
+### 1. Decide count, slots, and whether each visual is useful
 
-State what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not enforce an image count, word-count ratio, or style quota.
+Count Vietnamese words in the article body after frontmatter (Unicode letter/number tokens; exclude fenced code and image markdown). **One image per 500–600 chữ is the minimum**, not a cap:
+
+- `min = round(words / 600)` (at least 1 on an illustrated article; below 500 words, the representative image still counts as that 1)
+- `target = max(min, round(words / 550))`
+- Add more than the minimum when a passage is hard to understand (term, mechanism, comparison, sequence). Do not invent decoration to pad, and do not treat extra explainers as a defect.
+
+Place every accepted image in a licensed slot:
+
+1. **Article representative** (`ảnh đại diện`): after the sapo, before the first H2. One image only in this slot.
+2. After the H2 lead-in (the 2–3 sentence bridge), before that H2’s first H3.
+3. After an H3’s opening answer paragraph, still under that H3.
+4. If the H2 has no H3: after that H2’s opening direct-answer paragraph.
+
+Never place an image in `Trả lời nhanh` or immediately after a heading with no intro prose. Do not jump H2 → image → H3. Do not put a second image between sapo and the first H2.
+
+If the outline has too few H2/H3 slots to hold needed explainers, restructure those sections rather than stacking extras after the sapo. Each kept brief still needs a reader job: state what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not skip the minimum on a long illustrated article without a recorded reason. Do not enforce a style-family quota.
 
 ### 2. Route by accuracy requirement
 
@@ -88,6 +103,8 @@ Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes th
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 
+**Show Nguyên every accepted production asset in the user-facing chat before validate or audit handoff.** For each `status: asset` decision, render the shipped file under `public/images/blog/<slug>/` as a visible image in the conversation, labeled with its id, owning section, and caption. In Cursor, read the image file so the client displays it. If the client cannot render the shipped format (for example WebP), also display a PNG or JPEG review copy of that same asset; the production file stays the shipped format. A path list, git status, PR file tree, or the image generator’s pre-conversion preview does not count. If every decision is `no-visual`, say so in chat with the reason. If `blocked`, name the missing input; do not show a filler image. Do not skip this because the run is a background or cloud agent: the chat message is the review surface.
+
 ### 6. Validate and hand off
 
 Store the full manifest outside `public/`, preferably under the active plan's reports directory or an isolated temporary path. Run:
@@ -113,3 +130,5 @@ Return one top-level `VisualAssetManifest`:
 ```
 
 Each decision is a justified `no-visual` record, a completed `asset` record, or a truthful `blocked` record naming its missing inputs. A blocked decision is a valid handoff shape but intentionally fails readiness validation until resolved. Report limitations explicitly; do not mislabel a required-but-missing visual as `no-visual`, and do not claim audit `PASS` yourself.
+
+The user-facing handoff must include those visible production images (or an explicit `no-visual` / `blocked` statement). Do not treat the manifest, a path list, or the PR as a substitute for showing the images in chat.
