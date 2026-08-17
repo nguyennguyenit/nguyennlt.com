@@ -99,38 +99,39 @@ Title is chosen per layout (none, small, column headers, pill, ribbon). Cloning 
 
 ## Visual rhythm
 
-Count body words, then size the set: about **one image per 500–600 chữ**
-(Vietnamese word tokens in the body after frontmatter, excluding fenced
-code and image markdown). `target = round(words / 550)`; keep the shipped
-count between `round(words / 600)` and `round(words / 500)`. Below 500
-words, use 0 or 1 image. Overview, mechanism, and summary are a menu of
-jobs inside that count, not extra quota. Ask for every candidate: “If
-this disappears, what does the reader lose?”
+Count body words, then size the set. **One image per 500–600 chữ is the
+minimum**, not a cap (Vietnamese word tokens in the body after
+frontmatter, excluding fenced code and image markdown).
+`min = round(words / 600)` (at least 1 on an illustrated article);
+`target = max(min, round(words / 550))`. Below 500 words, keep the
+article representative. Add more than the minimum when a passage is hard
+to understand. Ask for every candidate: “If this disappears, what does
+the reader lose?” Extra explainers are allowed; decoration is not.
 
-Licensed slots only:
+Licensed slots:
 
-- After the H2 lead-in (2–3 sentence bridge), before the first H3 of that
-  H2.
-- After an H3’s opening answer paragraph, before the next heading.
-- If an H2 has no H3 children: after that H2’s opening direct-answer
-  paragraph.
-
-Never place a visual in `Trả lời nhanh`, in the sapo, before the first
-H2, or immediately after a heading with no intro prose. Do not jump
-H2 → image → H3.
-
-- The first image, if any, sits in the first licensed slot. Its job is an
-  **article overview**: one picture of the information the article will
-  cover (the core model, comparison, map, or stack), not a decorative
-  hero and not a detail that belongs to a later H2. Role is `summarize`
-  or `orient`. Pick a layout from the catalog that matches that overview
+- **Article representative** (`ảnh đại diện`): after the sapo, before
+  the first H2. One image only in this slot. Its job is an **article
+  overview**: one picture of the information the article will cover
+  (the core model, comparison, map, or stack), not a decorative hero
+  and not a detail that belongs to a later H2. Role is `summarize` or
+  `orient`. Pick a layout from the catalog that matches that overview
   (compare, flow, two-band, three-blocks, taxonomy). For a non-tech
   audience, prefer compare / three-blocks / simple flow over a
   control-plane architecture dump. Caption and alt must state the same
   overview in text, in the user-confirmed Voice card.
-- If there are more licensed slots than the target, keep the highest-value
-  briefs. If there are too few, add H2/H3 structure rather than an image
-  after the sapo.
+- After the H2 lead-in (2–3 sentence bridge), before the first H3 of
+  that H2.
+- After an H3’s opening answer paragraph, before the next heading.
+- If an H2 has no H3 children: after that H2’s opening direct-answer
+  paragraph.
+
+Never place a visual in `Trả lời nhanh`, before the sapo, or immediately
+after a heading with no intro prose. Do not jump H2 → image → H3. Do
+not stack a second image between sapo and the first H2.
+
+- If a hard section needs an explainer and no licensed H2/H3 slot
+  exists, add H2/H3 structure rather than a second lead image.
 - Avoid adjacent visuals with identical **layout** (same ribbon, same box grid) even when the drawing language matches.
 - Prefer layout-catalog variety over switching illustration families.
 - Explainer sketchnote may include short labels; still no fake metrics, logos, or UI.

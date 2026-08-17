@@ -40,38 +40,39 @@ Require one `VisualBrief` per candidate visual:
   "id": "article-overview",
   "articlePath": "src/content/blog/ai/2026-08-12-example.md",
   "articleSlug": "example",
-  "section": "first H2 lead-in",
+  "section": "after sapo",
   "readerNeed": "See the two ideas this article compares at a glance",
   "role": "summarize",
   "groundTruth": ["Chatbot answers one message", "AI agent can take a sequence of steps"],
   "evidence": ["https://official.example/definition"],
   "prohibited": ["invented dashboard", "unverified architecture"],
-  "placement": "after the H2 bridge, before the first H3",
+  "placement": "after the sapo, before the first H2",
   "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
 }
 ```
 
-Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image, when one exists, must be an article overview (`summarize` or `orient`) in the first licensed slot: after the first H2’s lead-in, or after the first H3’s opening answer. It shows the information the article covers, not a mood hero and not a later-section detail. Do not place it after the sapo. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Treat format/style preferences as suggestions.
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image, when one exists, is the article representative (`ảnh đại diện`): place it after the sapo and before the first H2; role `summarize` or `orient`. It shows the information the article covers, not a mood hero and not a later-section detail. For a non-tech audience, that overview is a simple map of ideas, not an architecture dump. Later explainers use the H2/H3 slots below. Treat format/style preferences as suggestions.
 
 ## Workflow
 
 ### 1. Decide count, slots, and whether each visual is useful
 
-Count Vietnamese words in the article body after frontmatter (Unicode letter/number tokens; exclude fenced code and image markdown). Create about **one image per 500–600 words**:
+Count Vietnamese words in the article body after frontmatter (Unicode letter/number tokens; exclude fenced code and image markdown). **One image per 500–600 chữ is the minimum**, not a cap:
 
-- `target = round(words / 550)`
-- accepted range is `round(words / 600)` through `round(words / 500)`
-- below 500 words: 0 or 1 image, only if a licensed slot has a reader job
+- `min = round(words / 600)` (at least 1 on an illustrated article; below 500 words, the representative image still counts as that 1)
+- `target = max(min, round(words / 550))`
+- Add more than the minimum when a passage is hard to understand (term, mechanism, comparison, sequence). Do not invent decoration to pad, and do not treat extra explainers as a defect.
 
 Place every accepted image in a licensed slot:
 
-1. After the H2 lead-in (the 2–3 sentence bridge), before that H2’s first H3.
-2. After an H3’s opening answer paragraph, still under that H3.
-3. If the H2 has no H3: after that H2’s opening direct-answer paragraph.
+1. **Article representative** (`ảnh đại diện`): after the sapo, before the first H2. One image only in this slot.
+2. After the H2 lead-in (the 2–3 sentence bridge), before that H2’s first H3.
+3. After an H3’s opening answer paragraph, still under that H3.
+4. If the H2 has no H3: after that H2’s opening direct-answer paragraph.
 
-Never place an image in `Trả lời nhanh`, in the sapo, or immediately after a heading with no intro prose. Do not jump H2 → image → H3.
+Never place an image in `Trả lời nhanh` or immediately after a heading with no intro prose. Do not jump H2 → image → H3. Do not put a second image between sapo and the first H2.
 
-If the outline has more licensed slots than the target, keep the highest-value briefs. If it has too few slots, restructure H2/H3 rather than stuffing the sapo. Each kept brief still needs a reader job: state what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not invent filler to hit the number, and do not skip the range on a long illustrated article without a recorded reason. Do not enforce a style-family quota.
+If the outline has too few H2/H3 slots to hold needed explainers, restructure those sections rather than stacking extras after the sapo. Each kept brief still needs a reader job: state what the reader would lose if the visual were removed. If the answer is only decoration or spacing, record `status: no-visual` with a concrete reason. Do not skip the minimum on a long illustrated article without a recorded reason. Do not enforce a style-family quota.
 
 ### 2. Route by accuracy requirement
 

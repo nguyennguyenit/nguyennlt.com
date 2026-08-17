@@ -38,8 +38,9 @@ word list in this skill.
   AEO/GEO effect.
 - Do not require a fixed word count, heading count, source count, FAQ,
   special AI schema, or `llms.txt` unless a verified project contract does.
-  Do require editorial image density: about one image per 500–600 chữ,
-  placed after an H2 lead-in or after an H3, never after the sapo.
+  Do require editorial image density: at least one image per 500–600 chữ,
+  with the article representative after the sapo and extras when a
+  passage is hard to understand.
 - Separate observation, inference, recommendation, and user decision.
 - Preserve explicit user decisions. Present the trade-off and options before
   recommending their reversal.
@@ -80,9 +81,10 @@ callout or one that is not the first body element, a sapo that is not
 2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
 scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
 mình`), dumps upcoming H2s, or skips what this article is about and its one
-topic focus, a missing first-person sapo invitation close, an image
-after the sapo or before the first H2, an image immediately after a
-heading with no intro prose, an image count outside one per 500–600 chữ,
+topic focus, a missing first-person sapo invitation close, a first image
+after the sapo that is not an article overview, a second image between
+sapo and the first H2, an image immediately after a
+heading with no intro prose, an image count below one per 500–600 chữ,
 a missing
 H2-to-H3 bridge, a lead summary written as
 an H2, a jump in em dashes,

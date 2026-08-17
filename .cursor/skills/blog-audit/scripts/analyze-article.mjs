@@ -85,13 +85,9 @@ function isMarkdownImageBlock(block) {
 }
 
 function imageDensityRange(wordCount) {
-  if (wordCount < 500) {
-    return { min: 0, target: 0, max: 1 };
-  }
-  const min = Math.max(1, Math.round(wordCount / 600));
-  const max = Math.max(min, Math.round(wordCount / 500));
-  const target = Math.min(max, Math.max(min, Math.round(wordCount / 550)));
-  return { min, target, max };
+  const min = wordCount < 500 ? 1 : Math.max(1, Math.round(wordCount / 600));
+  const target = Math.max(min, Math.round(wordCount / 550));
+  return { min, target };
 }
 
 function analyzeImageRhythm(body, wordCount, imageCount) {
@@ -102,12 +98,22 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
     .filter(Boolean);
 
   const placementIssues = [];
+  let seenCallout = false;
+  let seenSapo = false;
   let seenFirstH2 = false;
   let lastHeading = null;
   let proseSinceHeading = false;
   let imageIndex = 0;
+  let imagesBeforeFirstH2 = 0;
 
   for (const block of blocks) {
+    if (
+      !seenCallout &&
+      /^(?:>[ \t]*)+\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(block)
+    ) {
+      seenCallout = true;
+      continue;
+    }
     const h2 = block.match(/^##(?!#)\s+(.+)/);
     if (h2) {
       seenFirstH2 = true;
@@ -124,9 +130,22 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
     if (isMarkdownImageBlock(block)) {
       imageIndex += 1;
       if (!seenFirstH2) {
-        placementIssues.push(
-          `image ${imageIndex} sits before the first H2; licensed slots are after an H2 lead-in or after an H3`,
-        );
+        if (!seenCallout) {
+          placementIssues.push(
+            `image ${imageIndex} sits before Trả lời nhanh`,
+          );
+        } else if (!seenSapo) {
+          placementIssues.push(
+            `image ${imageIndex} sits before the sapo; the article representative belongs after the sapo`,
+          );
+        } else {
+          imagesBeforeFirstH2 += 1;
+          if (imagesBeforeFirstH2 > 1) {
+            placementIssues.push(
+              `image ${imageIndex} is a second lead image; only the article representative belongs after the sapo`,
+            );
+          }
+        }
       } else if (!lastHeading) {
         placementIssues.push(`image ${imageIndex} has no owning H2 or H3`);
       } else if (!proseSinceHeading) {
@@ -137,16 +156,30 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
       }
       continue;
     }
+    if (!seenFirstH2 && isSapoParagraph(block)) seenSapo = true;
     if (isSapoParagraph(block)) proseSinceHeading = true;
+  }
+
+  if (imageCount > 0 && imagesBeforeFirstH2 === 0) {
+    placementIssues.push(
+      "missing article-overview image after the sapo, before the first H2",
+    );
   }
 
   const density = imageDensityRange(wordCount);
   const densityIssue =
-    imageCount < density.min || imageCount > density.max
-      ? `image count ${imageCount} is outside ${density.min}–${density.max} for ${wordCount} words (about one image per 500–600 words; target ${density.target})`
+    imageCount > 0 && imageCount < density.min
+      ? `image count ${imageCount} is below the minimum ${density.min} for ${wordCount} words (at least one image per 500–600 words; extra explainers are allowed)`
       : null;
 
-  return { ...density, wordCount, imageCount, placementIssues, densityIssue };
+  return {
+    ...density,
+    wordCount,
+    imageCount,
+    imagesBeforeFirstH2,
+    placementIssues,
+    densityIssue,
+  };
 }
 
 function analyzeH2H3Bridges(body) {
@@ -941,7 +974,7 @@ function renderMarkdown(report) {
     `- Words: ${candidate.wordCount}`,
     `- Paragraphs: ${candidate.paragraphs} (longest: ${candidate.longestParagraphWords} words)`,
     `- Headings: ${Object.entries(candidate.headingCounts).map(([level, count]) => `${level.toUpperCase()}=${count}`).join(", ")}`,
-    `- Images: ${candidate.images} (missing alt: ${candidate.imagesMissingAlt}; density target ${candidate.imageRhythm.target}, range ${candidate.imageRhythm.min}–${candidate.imageRhythm.max})`,
+    `- Images: ${candidate.images} (missing alt: ${candidate.imagesMissingAlt}; density min ${candidate.imageRhythm.min}, target ${candidate.imageRhythm.target})`,
     `- Links: internal=${candidate.internalLinks}, external=${candidate.externalLinks}`,
     `- Table rows: ${candidate.tableRows}; list items: ${candidate.listItems}`,
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
