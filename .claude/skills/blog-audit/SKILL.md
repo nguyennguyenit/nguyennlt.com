@@ -50,7 +50,7 @@ word list in this skill.
 Collect or infer:
 
 - candidate article or live URL;
-- brief, audience, primary intent, promised outcome, and non-goals;
+- brief, locked audience, Voice card, primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
 - completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;
@@ -95,7 +95,7 @@ version.
 
 Follow the complete checks in `references/audit-method.md`:
 
-1. brief, intent, and reader outcome;
+1. brief, locked audience, Voice card, intent, and reader outcome;
 2. factual correctness and source fidelity;
 3. logic, completeness, and internal consistency;
 4. originality, voice, editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;

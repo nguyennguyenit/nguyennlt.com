@@ -6,8 +6,10 @@ comparison that supports the conclusion.
 
 ## 1. Inputs and independence
 
-- Obtain the candidate, brief, research packet, source map, and prior/live
-  version when available.
+- Obtain the candidate, brief, locked audience, Voice card, research packet,
+  source map, and prior/live version when available. If the packet has no Voice
+  card, reconstruct one from `blog-write/references/project-contract.md` and
+  `src/lib/authors.ts`; do not invent a different author persona.
 - Reconstruct missing recoverable context from the repository before asking.
 - Read repository instructions, content schema, templates, and owning render
   code before evaluating technical compliance.
@@ -54,7 +56,17 @@ material.
 - Is the same summary repeated later as a second **Trả lời nhanh**? That
   duplication is a finding.
 - Does the article deliver the title and description promise?
-- Is the audience level, vocabulary, depth, and assumed context correct?
+- Is the locked audience (role, level, context) the one in the brief, not a
+  silently inferred substitute? MAJOR on a new draft when the page teaches a
+  different person than the brief named.
+- Is the audience level, vocabulary, depth, and assumed context correct for
+  that locked audience?
+- Does the prose follow the Voice card (or the standing identity in
+  `blog-write/references/project-contract.md` if no card exists): `mình` /
+  `bạn`, solo-builder stance, spoken explanatory register, examples in the
+  reader’s world without putting Nguyên in a fake office (`Sếp hỏi giữa buổi
+  họp`, `công ty mình`, `đội nền tảng của công ty`)? A second author persona
+  or in-house theater is MAJOR on a new draft.
 - Is the desired reader outcome observable: know, decide, execute, troubleshoot,
   navigate, or transact?
 - Does every major section help that outcome or a necessary secondary intent?
@@ -180,6 +192,9 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
+- Confirm the Voice card holds through body, captions, and alt text, not only
+  the sapo. Flag a register switch (slogan, hype `!`, brand CTA, employee
+  theater) as a voice defect.
 - Attribute every first-hand statement to real evidence from Nguyên.
 - Compare target length with actual length and explain material deviation. Google
   does not prescribe a preferred word count; length is an editorial decision.

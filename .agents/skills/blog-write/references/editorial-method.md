@@ -43,9 +43,66 @@ Prefer sources in this order when appropriate:
 
 Use current sources for volatile topics. Cross-check consequential claims. Avoid statistics whose original methodology cannot be found.
 
-## Originality and voice
+## Audience and voice
 
-- Write for Vietnamese readers in plain, direct language.
+Audience is user-owned. Voice is agent-owned.
+
+### Audience
+
+Do not silently infer a persona from the keyword. If the user already named
+who the article is for (role, level, context), lock that and do not re-ask.
+Otherwise ask **once**, in Vietnamese, **before SERP research**:
+
+> Bài này viết cho ai? Gồm vai trò, mức (mới bắt đầu / đang làm nghề /
+> quyết định), và ngữ cảnh (SME, freelancer, in-house SEO, …).
+
+That question is material. Do not proceed to the 10-result matrix until they
+answer or skip. If they skip, lock the site default from `src/lib/authors.ts`
+(Vietnamese practitioners in AI / SEO / Digital Marketing for SME) and state
+that assumption in the Research checkpoint.
+
+Record:
+
+- **Who:** role and context;
+- **Level:** beginner, practitioner, or decision-maker;
+- **Job-to-be-done:** what they should know, decide, or complete.
+
+Do not ask them to pick a voice, tone, or writing style.
+
+### Voice card
+
+After audience is known, **propose** a Voice card. Show it at the Research
+checkpoint. Lock it into the writing packet. Proceed unless they override.
+Do not interview them about register, pronouns, or humor.
+
+Start from the standing author identity in `project-contract.md` /
+`src/lib/authors.ts`, then adjust depth and example-world to the named
+audience. The author stance does not change when the reader works in-house:
+Nguyên remains a solo-builder looking in.
+
+Voice card fields:
+
+- **Stance:** solo-builder / freelancer; first-person `mình`; not an employee.
+- **Address:** `bạn` for the reader.
+- **Register:** spoken Vietnamese, explanatory, nghề-talk. Dry humor only when
+  it makes a distinction specific. No slogans, no hype `!`, no brand CTA.
+- **Depth:** match the named audience. Beginner: gloss specialist terms on
+  first use. Practitioner: keep working terms, gloss only the unfamiliar.
+  Decision-maker: criteria and trade-offs before mechanism.
+- **Situation world:** examples live in the reader’s context. Do not put
+  Nguyên in a fake office (`Sếp hỏi giữa buổi họp`, `công ty mình`, `đội nền
+  tảng của công ty`).
+- **Forbidden:** invented experience, client-volume claims, inspirational
+  filler, a second author persona.
+
+YMYL or high-impact topics: cooler register, more qualification, less humor.
+
+Write the callout, sapo, body, captions, and alt text in this Voice card. A
+user override replaces the proposal; do not silently revert it.
+
+## Originality
+
+- Write for the locked audience in the Voice card, in plain, direct Vietnamese.
 - Lead with the answer or practical payoff.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.

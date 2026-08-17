@@ -10,6 +10,24 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Standing author and default voice
+
+Confirm against `src/lib/authors.ts` before each run. Do not invent a different
+author persona.
+
+- Working identity: solo-builder / freelancer. Digital Marketer applying AI.
+  Not an in-house employee.
+- Default topic world: AI cho marketing, Technical SEO, Digital marketing cho
+  SME.
+- Homepage seed: no inspirational slogans; nghề-talk; first-person `mình`;
+  address the reader as `bạn`.
+- Do not invent a company, boss, or internal platform team for the author.
+  Examples may sit in the reader’s world; Nguyên stays outside it.
+
+This is the seed for the per-article Voice card in
+`editorial-method.md`. It is not a substitute for asking who the article is
+for.
+
 ## Repository and content
 
 - Repository: `/Users/plateau/Project/nguyennlt.com`
