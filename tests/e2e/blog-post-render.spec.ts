@@ -150,6 +150,8 @@ test('published Harness Engineering article renders its metadata and editorial i
   const harnessLead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
   await expect(harnessLead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Kết luận: nhìn lớp bọc/ })).toBeVisible();
   await expect(page.locator('[data-prose]')).toContainText(
     'Nếu bạn đang xem sản phẩm gắn nhãn AI Agent',
   );

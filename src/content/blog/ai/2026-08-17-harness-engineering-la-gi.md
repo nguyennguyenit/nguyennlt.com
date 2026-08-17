@@ -9,7 +9,7 @@ featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
-modDatetime: 2026-08-17T14:37:00.000Z
+modDatetime: 2026-08-17T15:12:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
@@ -137,4 +137,32 @@ Nếu phần lớn câu trả lời là không, thứ bạn đang có là một 
 
 Khi việc chỉ gọn trong một lượt, chỉ đọc chứ không ghi, và luôn có người xem trước khi bất cứ điều gì xảy ra. Lúc đó thêm vòng lặp và bước kiểm tra chỉ làm chậm hơn. [Anthropic khuyên bắt đầu từ giải pháp đơn giản nhất](https://www.anthropic.com/engineering/building-effective-agents) và chỉ tăng độ phức tạp khi thật cần. [Microsoft xếp cùng ý tưởng thành một thang](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns) và nêu nguyên tắc chọn mức thấp nhất còn chạy được: nếu prompt engineering đã giải quyết xong bài toán thì bạn chưa cần agent. Nhiều nhu cầu nghe như cần agent thực ra chỉ cần một workflow có đường đi biết trước.
 
-Muốn đi tiếp thì mình gợi ý hai chặng: [ranh giới chatbot và AI Agent](/ai/ai-agent-khac-chatbot-o-diem-nao), chỗ nhãn sản phẩm sai nhiều nhất, rồi [phần platform](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt), nơi harness và runtime nằm cạnh nhau. Còn nếu bạn định thử một agent cho việc của mình, câu hỏi đầu tiên theo mình không phải chọn model nào, mà là ai có quyền dừng nó lại.
+## Câu hỏi thường gặp
+
+Năm câu dưới đây hay xuất hiện khi bạn đã nghe AI Agent nhưng chưa chắc đang thiếu lớp nào. Mỗi câu trả lời theo cơ chế, không theo nhãn sản phẩm.
+
+### Harness trong bài này có phải phần mềm Harness.io không?
+
+Không. Harness ở đây là lớp bọc quanh model: tool, nhớ, vòng lặp, kiểm tra và điểm dừng. Harness.io là sản phẩm khác, dùng trong triển khai code. Trùng tên, không cùng việc.
+
+### Chỉ cần model mạnh hơn thì đã có AI Agent chưa?
+
+Chưa. Model giỏi hơn thì chữ hay hơn, đoán khéo hơn. Nó vẫn không tự mở đơn hàng, không giữ tiến độ qua nhiều bước, và không tự dừng đúng lúc trừ khi lớp bọc quanh nó làm những việc đó. [LangChain viết](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) một model trần chưa phải agent.
+
+### Gắn thêm tool vào chatbot đã thành agent chưa?
+
+Chưa chắc. [IBM nói rõ](https://www.ibm.com/think/topics/ai-agents-vs-ai-assistants) khả năng gọi tool tự nó không biến một LLM thành agent. Còn thiếu chỗ hệ thống tự chọn tool nào, gọi khi nào, kết hợp ra sao, và theo đuổi mục tiêu qua nhiều bước thay vì chờ bạn ra lệnh từng lượt.
+
+### Harness Engineering có thay prompt engineering không?
+
+Không. Chúng lồng nhau. Prompt engineering lo câu chữ một lượt gửi vào model. Context engineering lo model được nhìn thấy thông tin nào. Harness Engineering lo cả môi trường quanh model. [Databricks xếp](https://www.databricks.com/blog/ai-harness) ba lớp theo phạm vi mở rộng dần, không phải ba thứ thay thế nhau.
+
+### Harness khác runtime chỗ nào?
+
+Theo [tài liệu Cloudflare Agents](https://developers.cloudflare.com/agents/harnesses/), harness lo hành vi từng lượt, kể cả dựng prompt; runtime lo chỗ agent chạy và state sống sót thế nào. Đây là cách tách của một nhà cung cấp, không phải chuẩn phổ quát. Prompt không đứng thành lớp ngang hàng harness trên tài liệu đó.
+
+## Kết luận: nhìn lớp bọc, không chỉ nhìn model
+
+Cách đọc gọn nhất: bỏ qua tên model trên banner, hỏi hệ thống có chạm được dữ liệu thật không, có nhớ đã làm tới đâu không, khi báo xong có bước kiểm không, và ai được quyền dừng. Thiếu mấy thứ đó thì bạn đang có chatbot. Chatbot tốt vẫn đáng dùng; chỉ đừng giao cho nó phần việc bạn tưởng nó tự làm xong.
+
+Nếu bạn định thử một agent cho việc của mình, câu hỏi đầu tiên theo mình không phải chọn model nào, mà là ai có quyền dừng nó lại. Muốn đi tiếp thì đọc [ranh giới chatbot và AI Agent](/ai/ai-agent-khac-chatbot-o-diem-nao), chỗ nhãn sản phẩm sai nhiều nhất, rồi [phần platform](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt), nơi harness và runtime nằm cạnh nhau.

@@ -47,13 +47,13 @@ describe('loadSitemapLastmods', () => {
 
   it('uses modDatetime for the published harness post', () => {
     expect(map.get('/ai/harness-engineering-la-gi/')?.toISOString()).toBe(
-      new Date('2026-08-17T14:37:00Z').toISOString(),
+      new Date('2026-08-17T15:12:00Z').toISOString(),
     );
   });
 
   it('stamps the homepage from the newest published post', () => {
     expect(map.get('/')?.toISOString()).toBe(
-      new Date('2026-08-17T14:37:00Z').toISOString(),
+      new Date('2026-08-17T15:12:00Z').toISOString(),
     );
   });
 });
