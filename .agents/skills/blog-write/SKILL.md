@@ -46,7 +46,7 @@ Capture or infer:
 - relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository.
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
 
-**Audience and voice are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). Propose the audience from the article’s own content (existing draft/live page, or topic/title/outline for a new brief). Propose a Voice card from [references/project-contract.md](references/project-contract.md) and `src/lib/authors.ts`, adjusted to that audience. Show both proposals in Vietnamese and **stop** until the user confirms or edits them. If the request already named the audience, treat that as their audience decision; still propose voice and wait. Do not lock either on skip, and do not invent a persona from the keyword alone.
+**Audience and voice are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). Default proposal: **non-tech user**; voice **chân thành, thân thiện, dễ hiểu, hài hước**, xưng hô `mình`–`bạn` (see [references/project-contract.md](references/project-contract.md)). Check the article’s own content and say if you are keeping those defaults or departing. Show both proposals in Vietnamese and **stop** until the user confirms or edits them. If the request already named the audience, treat that as their audience decision; still propose voice and wait. Do not lock either on skip. Do not swap in a developer audience just because the keyword is technical.
 
 Ask only when a missing answer other than unconfirmed audience or voice materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
 
@@ -101,7 +101,7 @@ Invoke Claude CLI from an unsandboxed execution context with `claude -p --model 
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
-Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card (do not fall back to a default persona). Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
+Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
 
 Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
 
@@ -237,7 +237,7 @@ Report one of: `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED`, 
 
 Keep each handoff compact:
 
-1. **Audience & voice:** content-based audience proposal and Voice card proposal; stop until the user confirms or edits both.
+1. **Audience & voice:** propose default non-tech + chân thành/thân thiện/dễ hiểu/hài hước/`mình`–`bạn`, or a stated departure from content; stop until the user confirms or edits both.
 2. **Research:** user-confirmed audience and Voice card, intent synthesis, 10-page matrix, content gap.
 3. **Outline:** user-confirmed audience, Voice card, proposed metadata, hierarchy, evidence, links, image brief.
 4. **Review candidate:** changed files, validation results, preview, approval checklist.

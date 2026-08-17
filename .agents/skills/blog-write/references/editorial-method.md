@@ -50,40 +50,46 @@ either on skip, silence, or “proceed unless they override.”
 
 ### Audience
 
-Propose who the article is for from **the article’s own content**, not from
-the keyword alone and not from a silent site default:
+The **default proposal** is a **non-tech user**: someone using the topic
+without an engineering background. Start there.
+
+Then check **the article’s own content** and say whether you are keeping the
+default or departing from it:
 
 - existing draft or live article: who the prose currently teaches, the
   assumed level, and the situation world in the examples;
 - new brief: seed topic, working title, category, outline, and the job the
   piece would help someone finish.
 
-The site topic world in `src/lib/authors.ts` is a prior, not a lock. Give a
-short reason tied to that content (one or two sentences).
+If the content clearly teaches a technical specialist, propose that as a
+**departure from default** and say why. Do not silently swap in a developer
+or practitioner audience because the keyword is technical. Give a short
+reason (one or two sentences).
 
 If the user already named the audience in the request, treat that as their
 decision and do not re-ask. Otherwise show the proposal in Vietnamese
 **before** the 10-result matrix, outline, or draft, and **stop**:
 
-> Đề xuất độc giả: [vai trò / mức / ngữ cảnh]. Lý do từ nội dung: […].
+> Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
+> Lý do từ nội dung: […].
 > Bạn chốt giúp: giữ, sửa, hay đổi hướng?
 
 Record only after they confirm or edit:
 
-- **Who:** role and context;
+- **Who:** role and context (default: non-tech user);
 - **Level:** beginner, practitioner, or decision-maker;
 - **Job-to-be-done:** what they should know, decide, or complete.
 
 Do not proceed on skip. Do not interview them for a blank persona if a
-content-based proposal is ready.
+proposal is ready.
 
 ### Voice card
 
 After audience is user-confirmed, **propose** a Voice card from the standing
-author identity in `project-contract.md` / `src/lib/authors.ts`, adjusted to
-that audience. Show it in Vietnamese and **stop** until they confirm or
-edit. Do not ask them to invent a voice from scratch. Do not lock the
-proposal because they did not object.
+defaults in `project-contract.md`, adjusted only as the confirmed audience
+requires. Show it in Vietnamese and **stop** until they confirm or edit. Do
+not ask them to invent a voice from scratch. Do not lock the proposal
+because they did not object.
 
 If audience still needs a decision, propose audience and voice together in
 one handoff, then wait for both.
@@ -91,22 +97,31 @@ one handoff, then wait for both.
 The author stance does not change when the reader works in-house: Nguyên
 remains a solo-builder looking in.
 
-Voice card fields (proposal defaults; user may change any field):
+Voice card fields (**site defaults**; user may change any field):
 
-- **Stance:** solo-builder / freelancer; first-person `mình`; not an employee.
-- **Address:** `bạn` for the reader.
-- **Register:** spoken Vietnamese, explanatory, nghề-talk. Dry humor only when
-  it makes a distinction specific. No slogans, no hype `!`, no brand CTA.
-- **Depth:** match the named audience. Beginner: gloss specialist terms on
-  first use. Practitioner: keep working terms, gloss only the unfamiliar.
-  Decision-maker: criteria and trade-offs before mechanism.
-- **Situation world:** examples live in the reader’s context. Do not put
-  Nguyên in a fake office (`Sếp hỏi giữa buổi họp`, `công ty mình`, `đội nền
-  tảng của công ty`).
-- **Forbidden:** invented experience, client-volume claims, inspirational
-  filler, a second author persona.
+- **Stance:** solo-builder / freelancer; chân thành; first-person `mình`;
+  not an employee.
+- **Address:** `bạn`. Always xưng hô `mình`–`bạn` unless the user confirms
+  a different pair.
+- **Register:** thân thiện, dễ hiểu, hài hước. Spoken Vietnamese. Explain
+  like a friend, not a whitepaper. Humor is welcome when it makes the point
+  stick; do not force a joke in every paragraph. No slogans, no hype `!`,
+  no brand CTA.
+- **Depth:** default non-tech. Do not assume an engineering background.
+  Gloss specialist terms on first use. Prefer a concrete situation over a
+  stack diagram unless the user confirmed a technical audience.
+  Practitioner (if confirmed): keep working terms, gloss only the
+  unfamiliar. Decision-maker (if confirmed): criteria and trade-offs
+  before mechanism.
+- **Situation world:** examples live in the reader’s everyday work. Do not
+  put Nguyên in a fake office (`Sếp hỏi giữa buổi họp`, `công ty mình`,
+  `đội nền tảng của công ty`).
+- **Forbidden:** invented experience, jargon-only passages, cold corporate
+  register, client-volume claims, inspirational filler, a second author
+  persona.
 
-YMYL or high-impact topics: cooler register, more qualification, less humor.
+YMYL or high-impact topics: keep chân thành and dễ hiểu; quiet the humor;
+add qualification. Do not switch to a cold corporate voice.
 
 Write the callout, sapo, body, captions, and alt text in the
 **user-confirmed** Voice card. A later user edit replaces it; do not

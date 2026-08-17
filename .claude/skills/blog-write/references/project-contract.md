@@ -10,23 +10,27 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
-## Standing author and default voice
+## Standing author, default audience, and default voice
 
-Confirm against `src/lib/authors.ts` before each run. Do not invent a different
-author persona.
+Confirm author identity against `src/lib/authors.ts` before each run. Do not
+invent a different author persona.
 
 - Working identity: solo-builder / freelancer. Digital Marketer applying AI.
   Not an in-house employee.
+- **Default audience (proposal):** non-tech user. A person using the topic
+  without an engineering background. Do not assume they know the stack.
+  Content may justify proposing a more technical reader; that is a departure
+  from default, not a silent swap.
 - Default topic world: AI cho marketing, Technical SEO, Digital marketing cho
   SME.
-- Homepage seed: no inspirational slogans; nghề-talk; first-person `mình`;
-  address the reader as `bạn`.
+- **Default voice (proposal):** chân thành, thân thiện, dễ hiểu, hài hước.
+  Xưng hô `mình`–`bạn`. No inspirational slogans. No hype `!`. No brand CTA.
 - Do not invent a company, boss, or internal platform team for the author.
   Examples may sit in the reader’s world; Nguyên stays outside it.
 
-This is the seed for the Voice card **proposal** in `editorial-method.md`.
-It is not a lock. Audience and voice ship only after the user confirms or
-edits them.
+These are the seeds for the audience and Voice card **proposals** in
+`editorial-method.md`. They are not locks. Audience and voice ship only after
+the user confirms or edits them.
 
 ## Repository and content
 
