@@ -88,6 +88,8 @@ Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes th
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 
+**Show Nguyên every accepted production asset in the user-facing chat before validate or audit handoff.** For each `status: asset` decision, render the shipped file under `public/images/blog/<slug>/` as a visible image in the conversation, labeled with its id, owning section, and caption. In Cursor, read the image file so the client displays it. A path list, git status, PR file tree, or the image generator’s pre-conversion preview does not count. If every decision is `no-visual`, say so in chat with the reason. If `blocked`, name the missing input; do not show a filler image. Do not skip this because the run is a background or cloud agent: the chat message is the review surface.
+
 ### 6. Validate and hand off
 
 Store the full manifest outside `public/`, preferably under the active plan's reports directory or an isolated temporary path. Run:
@@ -113,3 +115,5 @@ Return one top-level `VisualAssetManifest`:
 ```
 
 Each decision is a justified `no-visual` record, a completed `asset` record, or a truthful `blocked` record naming its missing inputs. A blocked decision is a valid handoff shape but intentionally fails readiness validation until resolved. Report limitations explicitly; do not mislabel a required-but-missing visual as `no-visual`, and do not claim audit `PASS` yourself.
+
+The user-facing handoff must include those visible production images (or an explicit `no-visual` / `blocked` statement). Do not treat the manifest, a path list, or the PR as a substitute for showing the images in chat.

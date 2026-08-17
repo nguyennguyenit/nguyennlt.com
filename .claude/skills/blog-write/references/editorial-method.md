@@ -246,8 +246,11 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action the reader can take, not a brand
-  CTA (`Cùng [brand] tìm hiểu`) and not a restatement of the article;
+- the ending gives a useful next action the reader can take at the confirmed
+  funnel stage, not a brand CTA (`Cùng [brand] tìm hiểu`) and not a restatement
+  of the article. TOFU: what to understand next. MOFU: which criterion to use.
+  BOFU: a decision the reader can make. A buy/sign-up close needs a confirmed
+  commercial goal;
 - the title and meta description state the topic promise in plain
   Vietnamese; humor is allowed only if a scanning reader still knows the
   job.

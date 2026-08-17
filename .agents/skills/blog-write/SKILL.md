@@ -167,7 +167,7 @@ There is no mandatory link count. Report when the site lacks a genuinely relevan
 
 Invoke `blog-visuals` exactly once with the article, initial `VisualBrief` objects, the user-confirmed audience and Voice card, evidence map, and repository design contract. Let that skill decide whether each visual is needed and select the accurate route before style or prompt work. The first image, if any, is an article overview readable for that confirmed audience: a non-tech overview is a simple map of ideas, not an architecture dump. Explainer images must use the sketchnote drawing language and a layout matched to the information type; titles and page structure may vary. Do not ask that skill for paper-cut, clay, liquid glass, isometric diorama, or cinematic families when the job is to explain terms.
 
-Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise.
+Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise. That skill must also put each accepted production image into the user-facing chat for Nguyên to review (visible image, not a path list) before audit. Do not continue as if visuals were reviewed when only filenames or a PR were reported.
 
 Do not bypass the visual skill by sending every brief directly to image generation. Opus 5 is mandatory for the final prompt of an AI raster route, but deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass that prompt pass. If Opus 5 is unavailable, block only AI-raster work; continue an accurate deterministic route when suitable or record the limitation. Never substitute fabricated evidence or decorative quota filler.
 
@@ -239,7 +239,7 @@ Keep each handoff compact:
 1. **Audience, voice, and funnel:** propose non-tech + Voice card + TOFU/MOFU/BOFU (with Vietnamese meaning) from content; stop until the user confirms or edits all three.
 2. **Research:** user-confirmed audience, Voice card, and funnel stage, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
 3. **Outline:** user-confirmed audience, Voice card, funnel stage, proposed metadata, hierarchy, evidence, links, image brief.
-4. **Review candidate:** changed files, validation results, preview, approval checklist.
+4. **Review candidate:** changed files, validation results, production images shown in chat when visuals exist, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
 
 Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Audience, voice, and funnel confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline.
