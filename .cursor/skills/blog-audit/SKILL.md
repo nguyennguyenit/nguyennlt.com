@@ -75,7 +75,12 @@ Use the reports as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, unusually long paragraphs, a missing Trả lời nhanh
 callout or one that is not the first body element, a sapo that is not exactly
-two short paragraphs, a missing H2-to-H3 bridge, a lead summary written as
+2 or 3 sapo paragraphs, a sapo that restates the callout, is only stakes or
+scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
+mình`), dumps upcoming H2s, or skips what this article is about and its one
+topic focus, a missing first-person sapo invitation close, a first image
+after the sapo that is not an article overview, a missing
+H2-to-H3 bridge, a lead summary written as
 an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked

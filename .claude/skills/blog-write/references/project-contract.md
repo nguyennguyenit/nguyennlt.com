@@ -9,6 +9,7 @@ Read the live files before every run because the repository can change. Treat th
 - Short display name: `nguyennlt`
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
+- Working identity: freelancer / solo-builder. Confirm against `src/lib/authors.ts` (`Solo-builder`). Nguyên does not write as an in-house employee. Do not invent a company, boss, or internal platform team for the author.
 
 ## Repository and content
 
