@@ -4,11 +4,12 @@ description: 'Harness Engineering là lớp bọc quanh LLM: tool, memory, vòng
 pubDatetime: 2026-08-17T11:48:07.000Z
 category: AI
 tags: [harness-engineering, ai-agent, llm, prompt-engineering, agent-platform]
-draft: true
+draft: false
 featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
+modDatetime: 2026-08-17T13:55:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.

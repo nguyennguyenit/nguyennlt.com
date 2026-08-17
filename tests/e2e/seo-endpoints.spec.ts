@@ -43,6 +43,9 @@ test('sitemap stamps lastmod from content dates, not build time', async ({ reque
   const goclaw = blocks.find((block) => block.includes('/ai/goclaw-la-gi'));
   expect(goclaw).toMatch(/<lastmod>2026-08-17/);
 
+  const harness = blocks.find((block) => block.includes('/ai/harness-engineering-la-gi'));
+  expect(harness).toMatch(/<lastmod>2026-08-17/);
+
   const contact = blocks.find((block) => /\/contact\/?</.test(block));
   expect(contact).toBeTruthy();
   expect(contact).not.toContain('<lastmod>');
@@ -62,6 +65,9 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
   );
   expect(body).toContain(
     'url="https://nguyennlt.com/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp"',
+  );
+  expect(body).toContain(
+    'url="https://nguyennlt.com/images/blog/harness-engineering-la-gi/model-plus-harness.webp"',
   );
   expect(body).toContain('type="image/webp"');
 });
