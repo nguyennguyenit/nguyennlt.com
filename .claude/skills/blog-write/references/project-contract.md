@@ -9,7 +9,6 @@ Read the live files before every run because the repository can change. Treat th
 - Short display name: `nguyennlt`
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
-- Working identity: freelancer / solo-builder. Confirm against `src/lib/authors.ts` (`Solo-builder`). Nguyên does not write as an in-house employee. Do not invent a company, boss, or internal platform team for the author.
 
 ## Standing author, default audience, and default voice
 
@@ -31,11 +30,13 @@ invent a different author persona.
 
 These are the seeds for the audience and Voice card **proposals** in
 `editorial-method.md`. They are not locks. Audience and voice ship only after
-the user confirms or edits them.
+the user confirms or edits them. Homepage introduction lines in
+`src/lib/authors.ts` are identity, not a second article register.
 
 ## Repository and content
 
-- Repository: `/Users/plateau/Project/nguyennlt.com`
+- Repository: current checkout. The author’s usual path is
+  `/Users/plateau/Project/nguyennlt.com`.
 - Package manager: pnpm
 - Blog root: `src/content/blog/`
 - Categories and routes:

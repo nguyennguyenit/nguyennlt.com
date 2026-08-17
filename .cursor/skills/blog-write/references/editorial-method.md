@@ -11,6 +11,8 @@ Classify intent along several dimensions instead of choosing one label:
 - **Goal:** learn, compare, choose, execute, troubleshoot, navigate, or transact.
 - **Expected content:** guide, definition, list, comparison, tool, template, case study, news, or product page.
 - **Audience state:** beginner, practitioner, decision-maker; awareness, consideration, or action.
+  Map the site default **non-tech user** to beginner unless the user confirmed
+  a practitioner or decision-maker departure.
 - **Freshness:** evergreen, periodically updated, or time-sensitive.
 - **Success condition:** what the reader should know, decide, or complete after reading.
 
@@ -30,6 +32,11 @@ Use a compact table with these columns:
 Add the query and access date above the table. If personalization, localization, blocked pages, paywalls, or result mixing affect the sample, say so. Do not call the sample an objective universal ranking.
 
 Inspect each page sufficiently to support the entry. Search snippets alone are weak evidence. For inaccessible results, replace them with the next relevant organic page and note the replacement.
+
+After the matrix, compare each page’s likely audience with the user-confirmed
+audience. A SERP full of specialist engineering posts is not permission to
+write a specialist article when the user confirmed non-tech. Flag that
+mismatch before the outline.
 
 ## Evidence hierarchy
 
@@ -134,6 +141,7 @@ silently revert to the proposal.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.
 - Do not manufacture Nguyên’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based.
+- Do not joke about unverified claims, the reader’s competence, or a limitation. Do not use humor in **Trả lời nhanh**. Homepage asides in `src/lib/authors.ts` are not a second article voice unless the user confirmed that register.
 - Remove AI clichés, repetitive summaries, inflated adjectives, fake certainty, and keyword stuffing.
 - Punctuate in Vietnamese. Do not use the English em dash (`—`) or a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) for linked names, ranges, or a rare enclosed aside; keep dấu gạch nối (`-`) unspaced in loanwords, compact dates, and Markdown lists. Use dấu ngoặc kép only for verbatim speech or sourced wording, a work title, or a rare distanced term; do not quote ordinary terms for emphasis. Write gạch đầu dòng as Markdown `- `, never `•`; capitalize the first letter of every item (`- Xin chào`, not `- xin chào`); keep list items parallel and punctuate fragments and sentences as two separate list types. Use `;` for parallel clauses, `?` for real questions, `!` rarely, and `…` only for unfinished enumeration or omitted quoted matter. Use `/` for short alternatives, combination, compact dates, fractions, verse-line breaks, and technical paths. Follow [vietnamese-punctuation.md](vietnamese-punctuation.md).
 - Keep one working term per concept. Look up decided terms with `node scripts/terminology.mjs search` or `packet`; do not grow word lists in this file. Classify unmatched terms with [vietnamese-terminology.md](vietnamese-terminology.md), then add them to `data/editorial-terminology.json`. Abbreviations expand their English meaning once (`SaaS (Software as a Service)`), then stay short.
@@ -154,10 +162,13 @@ It must read as one continuous thought:
 2. Introduce what this article is about and the one topic it focuses on.
 3. Close with a first-person invitation in `mình`.
 
-Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Prefer spoken
-Vietnamese over a formula. Dry humor is welcome when it makes the
-distinction specific. Do not force a joke, a greeting, or the stems `Bạn
-đang thắc mắc…` and `Bài này nói về…, tập trung vào…`. If the sapo uses a
+Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Write it in the
+**user-confirmed** Voice card. Site default: chân thành, thân thiện, dễ
+hiểu, hài hước, xưng hô `mình`–`bạn`. Prefer spoken Vietnamese over a
+formula. Humor is welcome when it makes the distinction stick; do not force
+a joke, a greeting, or the stems `Bạn đang thắc mắc…` and `Bài này nói
+về…, tập trung vào…`. Keep **Trả lời nhanh** as a straight answer; humor
+belongs in the sapo and body, not in the callout. If the sapo uses a
 specialist term the intended reader may not know, gloss it in the sapo.
 Do not wait for the first H2.
 
@@ -201,7 +212,11 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action rather than restating the article.
+- the ending gives a useful next action the reader can take, not a brand
+  CTA (`Cùng [brand] tìm hiểu`) and not a restatement of the article;
+- the title and meta description state the topic promise in plain
+  Vietnamese; humor is allowed only if a scanning reader still knows the
+  job.
 
 When AEO is applicable, map each material question to one owning section and
 place a direct, qualified answer near its start. When GEO is applicable, map
@@ -227,7 +242,9 @@ Every image must have a job: orient, explain, compare, demonstrate, or summarize
 
 - the first image after the sapo, if any, is an article overview of the
   information the piece covers (`summarize` or `orient`), not a decorative
-  hero and not a later-H2 detail;
+  hero and not a later-H2 detail; when the confirmed audience is non-tech,
+  that overview is a simple map of ideas, not an architecture dump;
+- captions and alt text follow the user-confirmed Voice card;
 - readable content at article width and on mobile;
 - for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
 - no paper-cut, clay, liquid glass, isometric diorama, or cinematic treatment when the image must explain terms;

@@ -74,8 +74,8 @@ node scripts/terminology.mjs check <candidate>
 Use the reports as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, unusually long paragraphs, a missing Trả lời nhanh
-callout or one that is not the first body element, a sapo that is not exactly
-2 or 3 sapo paragraphs, a sapo that restates the callout, is only stakes or
+callout or one that is not the first body element, a sapo that is not
+2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
 scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
 mình`), dumps upcoming H2s, or skips what this article is about and its one
 topic focus, a missing first-person sapo invitation close, a first image

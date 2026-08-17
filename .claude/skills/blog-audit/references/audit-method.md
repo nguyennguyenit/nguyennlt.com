@@ -11,7 +11,9 @@ comparison that supports the conclusion.
   reconstructed default from `blog-write/references/project-contract.md` or
   `src/lib/authors.ts` is not a substitute for user confirmation. On a new
   draft or requested rewrite, missing user confirmation of audience or voice
-  is MAJOR.
+  is MAJOR. On a live page or an unsolicited audit of an existing article,
+  do not MAJOR that absence; compare against the site default and report
+  drift.
 - Reconstruct missing recoverable context from the repository before asking.
 - Read repository instructions, content schema, templates, and owning render
   code before evaluating technical compliance.
@@ -66,10 +68,12 @@ material.
   contents.
 - Does that callout answer the primary intent in 2–4 sentences, keep the bold
   label on the same line as the first sentence, and avoid greeting, profile
-  intro, or an outline dump as “trong bài này bạn sẽ”?
+  intro, a joke that replaces the answer, or an outline dump as “trong bài
+  này bạn sẽ”?
 - Is the same summary repeated later as a second **Trả lời nhanh**? That
   duplication is a finding.
-- Does the article deliver the title and description promise?
+- Does the article deliver the title and description promise? A punchline-only
+  title that hides the topic is a finding.
 - Is the user-confirmed audience (role, level, context) the one in the brief,
   not a silently inferred or skip-locked substitute? MAJOR on a new draft when
   the page teaches a different person than the user named, or when audience
@@ -367,7 +371,9 @@ Do not score the four dimensions or require all of them equally.
 - Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Never require a minimum image or style count.
 - If a first image sits after the sapo, it must be an article overview of the
   information the piece covers (`summarize` or `orient`). Fail a decorative
-  hero or a detail that belongs to a later H2 in that slot.
+  hero or a detail that belongs to a later H2 in that slot. When the confirmed
+  audience is non-tech, fail an architecture dump in that slot. Caption and
+  alt must follow the Voice card.
 - For terminology/system explainers, require the sketchnote drawing language and a catalog layout that fits the information. Reject paper-cut, clay, liquid glass, isometric diorama, cinematic, and identical ribbon-banner composition across a set of explainers.
 - Check factual accuracy, provenance, mobile readability, contrast, file size,
   dimensions, path, caption, and informative alt text.
