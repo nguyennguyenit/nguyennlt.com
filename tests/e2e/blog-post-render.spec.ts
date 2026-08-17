@@ -60,6 +60,12 @@ test('published GoClaw article renders its metadata and editorial images', async
   await expect(goclawLead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
   await expect(page.getByRole('heading', { name: /Trả lời nhanh/ })).toHaveCount(0);
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Khi mình đọc tài liệu GoClaw',
+  );
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Mình nhìn GoClaw bằng góc Platform Engineering',
+  );
 });
 
 test('published AI Agent vs chatbot article renders its metadata and editorial images', async ({
@@ -95,6 +101,12 @@ test('published AI Agent vs chatbot article renders its metadata and editorial i
   await expect(lead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
   await expect(lead).toHaveCSS('border-left-style', 'solid');
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Khi mình nhìn một ô chat',
+  );
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Mình tách đúng chỗ khác nhau ngay dưới đây',
+  );
   await expect(page.getByRole('navigation', { name: 'Mục lục' }).getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
   await expect(page.locator('[data-image-caption]')).toHaveCount(2);
 });

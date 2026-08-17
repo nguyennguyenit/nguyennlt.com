@@ -9,14 +9,16 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-14T19:20:00.000Z
+modDatetime: 2026-08-17T09:53:00.000Z
 ---
 
 > **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
 
-Cùng một khung chat có thể chứa hai loại hệ thống rất khác nhau. Nếu bạn gắn nhãn agent cho một chatbot, team sẽ kỳ vọng nó tự làm xong việc rồi bỏ bớt người kiểm tra. Nếu bạn gắn nhãn chatbot cho một hệ thống đã có quyền ghi, rủi ro nằm ở dữ liệu và giao dịch thật, không chỉ ở một đoạn văn sai.
+Khi mình nhìn một ô chat, mình không hỏi trước "cái này có AI không". Mình hỏi hệ thống sau ô đó có tự đi làm nốt việc không, hay chỉ trả lời rồi dừng. Nhìn ô nhập liệu thì hai hệ thống giống nhau đến mức gọi cả hai là AI Agent cũng nghe xuôi.
 
-Vậy ranh giới nằm ở đâu nếu không phải giao diện? Chatbot, workflow và agent đứng trên phổ nào, và khi nào chatbot vẫn đủ? Phần dưới tách phổ đó, rồi lần lượt tool, memory và quyền hành động.
+Khác nhau hiện ra khi có việc thật. Một bên gõ "em đã ghi nhận yêu cầu hoàn tiền". Bên kia đã gọi cổng thanh toán. Tưởng nhầm thì bạn hoặc ngồi chờ máy tự xong, hoặc không thấy nó đã đụng đơn hàng, kho, hay tiền.
+
+Mình tách đúng chỗ khác nhau ngay dưới đây: hệ thống được phép làm gì, không phải khung chat trông ra sao.
 
 ![Sơ đồ so sánh: chatbot đi một chiều từ câu hỏi đến câu trả lời rồi kết thúc; agent chạy vòng lặp giữa model, tool và kết quả quan sát trước khi đạt mục tiêu hoặc dừng](/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp)
 
