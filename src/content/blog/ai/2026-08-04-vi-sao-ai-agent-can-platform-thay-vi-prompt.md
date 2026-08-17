@@ -2,7 +2,7 @@
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
 description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
-modDatetime: 2026-08-14T16:00:00Z
+modDatetime: 2026-08-17T11:40:00Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
 ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp
@@ -12,11 +12,11 @@ author: nguyennlt
 lang: vi
 ---
 
-Câu trả lời ngắn: prompt quyết định agent **nghĩ** gì, còn platform quyết định agent **làm được** gì, đi được bao xa, và chuyện gì xảy ra khi nó làm sai.
+> **Trả lời nhanh:** Prompt quyết định agent nghĩ gì. Platform quyết định agent làm được gì, đi được bao xa, và chuyện gì xảy ra khi nó làm sai. Prompt đủ khi tác vụ một lượt, chỉ đọc, có người duyệt. Cần runtime khi agent phải giữ state, gọi tool có rủi ro, hoặc phục hồi sau lỗi.
 
-Một prompt viết khéo có thể tạo ra câu trả lời rất tốt trong một lượt. Nhưng agent thì phải theo đuổi một mục tiêu qua nhiều bước: gọi công cụ, nhớ mình đã làm tới đâu, chờ người khác, xử lý lỗi, và dừng lại trước hành động không thể hoàn tác. Câu chữ không làm thay được những việc đó.
+Khi mình nhìn một agent hoàn tiền chạy ngoài production, chỗ hỏng hiếm khi nằm ở câu chữ trong prompt. Nó quên đã xác minh đơn, gọi API lần hai, hoặc không giải thích được vì sao hoàn sai.
 
-Bài viết này đi theo một ví dụ duy nhất: một agent xử lý yêu cầu hoàn tiền. Với mỗi kiểu hỏng cụ thể, bài chỉ ra lớp hệ thống tương ứng cần bổ sung. Mục tiêu không phải thuyết phục bạn xây platform, mà giúp bạn quyết định khi nào prompt là đủ, khi nào cần workflow tất định, và khi nào thật sự cần runtime.
+Vậy khi nào prompt còn đủ, khi nào nên dùng workflow tất định, và khi nào thật sự cần runtime? Mình tách từng kiểu hỏng của ca hoàn tiền ra đúng lớp hệ thống ngay dưới đây.
 
 ![Hai cột: Prompt nghĩ trong một lượt bằng câu chữ; Platform làm được việc, đặt giới hạn và xử lý khi sai.](/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp)
 
@@ -264,6 +264,8 @@ Trước khi viết dòng code đầu tiên, chạy qua sáu câu hỏi này:
 Câu trả lời không ở câu 1 và có ở bất kỳ câu nào từ 2 đến 6 đều chỉ tới một lớp hệ thống cụ thể cần bổ sung, không phải một prompt cần viết lại.
 
 ## Câu hỏi thường gặp
+
+Những câu dưới đây hay xuất hiện khi team đã có prompt khá ổn nhưng chưa chắc đang thiếu lớp nào. Trả lời ngắn, rồi mới quyết định có cần thêm harness hay runtime.
 
 ### Prompt engineering có còn quan trọng khi đã có platform không?
 

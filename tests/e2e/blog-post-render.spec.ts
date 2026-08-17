@@ -154,6 +154,13 @@ test('published AI agent platform article renders its metadata and editorial ima
   await expect(page.getByRole('img', { name: /Bảy thành phần mức 2/ })).toBeVisible();
   await expect(page.locator('[data-image-caption]')).toHaveCount(10);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
+  const platformLead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(platformLead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(
+    page.getByRole('navigation', { name: 'Mục lục' }).getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ }),
+  ).toHaveCount(0);
 
   const schemas = await page
     .locator('script[type="application/ld+json"]')
