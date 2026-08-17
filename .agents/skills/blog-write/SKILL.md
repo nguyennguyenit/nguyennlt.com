@@ -39,20 +39,19 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 Capture or infer:
 
 - seed keyword or topic;
-- reader job (know, decide, or do). This site’s default purpose is a personal-blog explanation, not a marketing funnel. Do not ask TOFU/MOFU/BOFU. Ask a business goal only when the user named a campaign, affiliate, lead magnet, or a buying decision that would change the article;
 - language, category, and desired depth;
 - known first-hand evidence Nguyên can legitimately add;
 - topic risk, including whether it is YMYL or could materially affect health, finances, safety, or well-being;
 - relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository.
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
 
-**Audience and voice are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). Default proposal: **non-tech user**; voice **chân thành, thân thiện, dễ hiểu, hài hước**, xưng hô `mình`–`bạn` (see [references/project-contract.md](references/project-contract.md)). Check the article’s own content and say if you are keeping those defaults or departing. Show both proposals in Vietnamese and **stop** until the user confirms or edits them. If the request already named the audience, treat that as their audience decision; still propose voice and wait. Do not lock either on skip. Do not swap in a developer audience just because the keyword is technical.
+**Audience, voice, and funnel are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). In one Vietnamese handoff, propose (1) audience, default **non-tech user**; (2) Voice card, default **chân thành, thân thiện, dễ hiểu, hài hước**, `mình`–`bạn`; (3) funnel stage with its meaning: **TOFU** đầu phễu / mới biết, **MOFU** giữa phễu / đang cân nhắc, **BOFU** đáy phễu / sắp quyết định, inferred from the article content. **Stop** until the user confirms or edits all three. If the request already named one of them, treat that item as decided and still propose the others. Do not lock on skip. Do not swap in a developer audience just because the keyword is technical. BOFU on this site still means help the reader decide, not a sales CTA, unless they confirm a commercial goal.
 
-Ask only when a missing answer other than unconfirmed audience or voice materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
+Ask only when a missing answer other than unconfirmed audience, voice, or funnel materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
 
 ### 2. Discover search intent and analyze 10 results
 
-Do not start this step until audience and voice are user-confirmed.
+Do not start this step until audience, voice, and funnel stage are user-confirmed.
 
 Search from a Vietnamese-user perspective and inspect the pages themselves, not only snippets. Use query variants when one SERP does not yield 10 comparable pages.
 
@@ -82,7 +81,7 @@ Assign specialist concepts to keep-English, gloss-once, or Vietnamese-working be
 node scripts/terminology.mjs packet <term> [<term> ...]
 ```
 
-Prepare a self-contained writing packet for Opus 5 containing the user-confirmed audience, the user-confirmed Voice card, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout, a one-sentence statement of what this article is about and which single topic it focuses on, 2 or 3 sapo paragraphs that follow the Sapo section in `references/editorial-method.md`, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Do not draft until audience and voice are confirmed. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
+Prepare a self-contained writing packet for Opus 5 containing the user-confirmed audience, the user-confirmed Voice card, the user-confirmed funnel stage (TOFU / MOFU / BOFU) and whether a commercial goal was confirmed, intent, differentiator, approved metadata, target length, full outline, the required opening `> **Trả lời nhanh:**` callout, a one-sentence statement of what this article is about and which single topic it focuses on, 2 or 3 sapo paragraphs that follow the Sapo section in `references/editorial-method.md`, verified research synthesis, claim-to-source URL mapping, allowed internal links, candidate visual placements, live frontmatter requirements, Vietnamese editorial style, the punctuation rules from `references/vietnamese-punctuation.md`, the terminology map from `node scripts/terminology.mjs packet` (keep-English / gloss-once / Vietnamese-working, plus unmatched terms), and every factual or first-hand constraint. Do not draft until audience, voice, and funnel are confirmed. Include the AEO/GEO applicability decision, the questions that need direct answers, the claims that must retain subject/scope/date/version when quoted out of context, and the intended reader outcome after discovery. Do not pass unsupported competitor claims as facts.
 
 Add an E-E-A-T evidence map to the packet:
 
@@ -101,7 +100,7 @@ Invoke Claude CLI from an unsandboxed execution context with `claude -p --model 
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
-Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
+Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Match the user-confirmed funnel: TOFU explains; MOFU compares and gives criteria; BOFU helps the reader decide. Do not add a sales CTA unless they confirmed a commercial goal. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, FAQs, or checklists only when they improve comprehension.
 
 Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
 
@@ -176,7 +175,7 @@ Do not bypass the visual skill by sending every brief directly to image generati
 
 Return control to the primary agent after Opus 5 finishes the draft. The primary agent must perform the final audit independently and must not delegate it back to Opus 5 or treat the draft’s citations as proof by themselves.
 
-Invoke the installed `blog-audit` skill as the publication quality gate. Give it the raw candidate, brief, user-confirmed audience, user-confirmed Voice card, research packet, source map, completed private `VisualAssetManifest` and assets when visuals exist, and prior/live version when revising an existing article. Do not prime it with the PR's claimed improvements or prior pass result. Keep `draft: true` until the audit returns `PASS`; apply `REVISE` findings and rerun the affected writing or visual layers, and stop on `BLOCK` until the blocking evidence is resolved.
+Invoke the installed `blog-audit` skill as the publication quality gate. Give it the raw candidate, brief, user-confirmed audience, user-confirmed Voice card, user-confirmed funnel stage, research packet, source map, completed private `VisualAssetManifest` and assets when visuals exist, and prior/live version when revising an existing article. Do not prime it with the PR's claimed improvements or prior pass result. Keep `draft: true` until the audit returns `PASS`; apply `REVISE` findings and rerun the affected writing or visual layers, and stop on `BLOCK` until the blocking evidence is resolved.
 
 Audit content correctness before editorial or SEO polish:
 
@@ -207,7 +206,7 @@ Change `draft` to `false` only when the article is a publication candidate. Run 
 
 Create a focused `post/<slug>` branch and Draft PR when GitHub access is available. The PR body must contain:
 
-- keyword, intent, user-confirmed audience, user-confirmed Voice card, and differentiator;
+- keyword, intent, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), and differentiator;
 - concise research summary and source list;
 - content-correctness audit summary and every unresolved claim;
 - E-E-A-T evidence summary, including Who/How/Why and any unresolved Trust or YMYL issue;
@@ -223,7 +222,7 @@ Do not claim that Cloudflare created a preview unless a live check succeeds. If 
 
 ### 8. Request human approval
 
-Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, user-confirmed audience, user-confirmed Voice card, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
+Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, user-confirmed audience, Voice card, funnel stage, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
 
 Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask Nguyên to merge the PR.
 
@@ -237,10 +236,10 @@ Report one of: `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED`, 
 
 Keep each handoff compact:
 
-1. **Audience & voice:** propose default non-tech + chân thành/thân thiện/dễ hiểu/hài hước/`mình`–`bạn`, or a stated departure from content; stop until the user confirms or edits both.
-2. **Research:** user-confirmed audience and Voice card, article purpose (default: personal-blog job-to-be-done, not a funnel), intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
-3. **Outline:** user-confirmed audience, Voice card, proposed metadata, hierarchy, evidence, links, image brief.
+1. **Audience, voice, and funnel:** propose non-tech + Voice card + TOFU/MOFU/BOFU (with Vietnamese meaning) from content; stop until the user confirms or edits all three.
+2. **Research:** user-confirmed audience, Voice card, and funnel stage, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
+3. **Outline:** user-confirmed audience, Voice card, funnel stage, proposed metadata, hierarchy, evidence, links, image brief.
 4. **Review candidate:** changed files, validation results, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
 
-Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Audience and voice confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline.
+Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Audience, voice, and funnel confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline.

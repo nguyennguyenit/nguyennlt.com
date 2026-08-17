@@ -25,15 +25,17 @@ invent a different author persona.
   SME.
 - **Default voice (proposal):** chân thành, thân thiện, dễ hiểu, hài hước.
   Xưng hô `mình`–`bạn`. No inspirational slogans. No hype `!`. No brand CTA.
-- **Default article purpose:** help the confirmed reader know, decide, or do
-  the job in the article. Personal blog, not a funnel property. Do not plan
-  TOFU/MOFU/BOFU unless the user named a campaign.
+- **Default article purpose (proposal):** one funnel stage inferred from
+  the article content, then user-confirmed. TOFU = đầu phễu, mới biết
+  (“là gì”). MOFU = giữa phễu, đang cân nhắc (so sánh). BOFU = đáy phễu,
+  sắp quyết định (nên chọn gì). Personal blog: BOFU still helps the reader
+  decide; it is not a pitch unless the user confirms a commercial goal.
 - Do not invent a company, boss, or internal platform team for the author.
   Examples may sit in the reader’s world; Nguyên stays outside it.
 
-These are the seeds for the audience and Voice card **proposals** in
-`editorial-method.md`. They are not locks. Audience and voice ship only after
-the user confirms or edits them. Homepage introduction lines in
+These are the seeds for the audience, Voice card, and funnel **proposals** in
+`editorial-method.md`. They are not locks. Audience, voice, and funnel ship
+only after the user confirms or edits them. Homepage introduction lines in
 `src/lib/authors.ts` are identity, not a second article register.
 
 ## Repository and content

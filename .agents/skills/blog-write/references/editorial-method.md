@@ -13,6 +13,7 @@ Classify intent along several dimensions instead of choosing one label:
 - **Audience state:** beginner, practitioner, decision-maker; awareness, consideration, or action.
   Map the site default **non-tech user** to beginner unless the user confirmed
   a practitioner or decision-maker departure.
+  Map funnel: TOFU ≈ awareness, MOFU ≈ consideration, BOFU ≈ action.
 - **Freshness:** evergreen, periodically updated, or time-sensitive.
 - **Success condition:** what the reader should know, decide, or complete after reading.
 
@@ -50,10 +51,11 @@ Prefer sources in this order when appropriate:
 
 Use current sources for volatile topics. Cross-check consequential claims. Avoid statistics whose original methodology cannot be found.
 
-## Audience and voice
+## Audience, voice, and funnel
 
-Both are **user-owned**. The agent proposes; the user decides. Do not lock
-either on skip, silence, or “proceed unless they override.”
+Audience, voice, and funnel stage are **user-owned**. The agent proposes; the
+user decides. Do not lock any of them on skip, silence, or “proceed unless
+they override.” Propose all three in **one** Vietnamese handoff, then stop.
 
 ### Audience
 
@@ -74,12 +76,8 @@ or practitioner audience because the keyword is technical. Give a short
 reason (one or two sentences).
 
 If the user already named the audience in the request, treat that as their
-decision and do not re-ask. Otherwise show the proposal in Vietnamese
-**before** the 10-result matrix, outline, or draft, and **stop**:
-
-> Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
-> Lý do từ nội dung: […].
-> Bạn chốt giúp: giữ, sửa, hay đổi hướng?
+decision and do not re-ask. Otherwise include the audience line in the one
+handoff below and **stop**.
 
 Record only after they confirm or edit:
 
@@ -87,25 +85,38 @@ Record only after they confirm or edit:
 - **Level:** beginner, practitioner, or decision-maker;
 - **Job-to-be-done:** what they should know, decide, or complete.
 
-This site’s default **article purpose** is that job on a personal blog, not a
-lead-gen funnel. State it at the Research checkpoint. Do not interview the
-user for TOFU/MOFU/BOFU. Ask a commercial goal only when they named a
-campaign, affiliate, newsletter push, or a buying comparison that would
-change the piece.
-
 Do not proceed on skip. Do not interview them for a blank persona if a
 proposal is ready.
 
+### Funnel / article purpose
+
+Propose one stage, with the Vietnamese meaning in the same line. Do not
+ask the user to invent a funnel from scratch.
+
+| Stage | Meaning | Typical article |
+|---|---|---|
+| **TOFU** | Đầu phễu: mới biết vấn đề | “Là gì”, giải thích, nhận diện |
+| **MOFU** | Giữa phễu: đang cân nhắc | So sánh, khác nhau chỗ nào, checklist |
+| **BOFU** | Đáy phễu: sắp quyết định | Nên chọn gì, có dùng không, bước tiếp |
+
+Read the topic, title, and existing draft. Default from content:
+
+- definition / explainer → **TOFU**;
+- comparison / trade-off / “khác nhau” → **MOFU**;
+- pick a tool, buy, sign up, or “nên dùng” → **BOFU**.
+
+This is still a personal blog. Even BOFU means **help the reader decide**,
+not a lead-gen CTA, unless the user confirms a commercial goal (campaign,
+affiliate, newsletter push). Do not silently turn the article into a pitch.
+
+If the request already named the stage or a commercial goal, treat that as
+their decision. Otherwise include the funnel line in the same handoff.
+
 ### Voice card
 
-After audience is user-confirmed, **propose** a Voice card from the standing
-defaults in `project-contract.md`, adjusted only as the confirmed audience
-requires. Show it in Vietnamese and **stop** until they confirm or edit. Do
-not ask them to invent a voice from scratch. Do not lock the proposal
-because they did not object.
-
-If audience still needs a decision, propose audience and voice together in
-one handoff, then wait for both.
+**Propose** a Voice card from the standing defaults in `project-contract.md`,
+adjusted only as the proposed audience requires. Do not ask them to invent
+a voice from scratch. Include it in the same handoff as audience and funnel.
 
 The author stance does not change when the reader works in-house: Nguyên
 remains a solo-builder looking in.
@@ -139,6 +150,23 @@ add qualification. Do not switch to a cold corporate voice.
 Write the callout, sapo, body, captions, and alt text in the
 **user-confirmed** Voice card. A later user edit replaces it; do not
 silently revert to the proposal.
+
+### Handoff (one stop)
+
+Show this **before** the 10-result matrix, outline, or draft, then stop:
+
+> Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
+> Lý do từ nội dung: […].
+> Đề xuất giọng: chân thành, thân thiện, dễ hiểu, hài hước, mình–bạn /
+> [lệch default: …].
+> Đề xuất mục đích bài: TOFU — đầu phễu, mới biết / MOFU — giữa phễu, đang
+> cân nhắc / BOFU — đáy phễu, sắp quyết định. Lý do từ nội dung: […].
+> BOFU ở đây là giúp bạn quyết, không phải bài bán, trừ khi bạn chốt
+> mục tiêu thương mại.
+> Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, hay đổi hướng?
+
+Do not proceed until the user confirms or edits all three. A later user
+edit of funnel, audience, or voice replaces the proposal.
 
 ## Originality
 
@@ -218,8 +246,11 @@ Accept an outline only when:
 - evidence is mapped to claims;
 - the differentiator is visible in the structure;
 - no section exists solely to repeat the keyword;
-- the ending gives a useful next action the reader can take, not a brand
-  CTA (`Cùng [brand] tìm hiểu`) and not a restatement of the article;
+- the ending gives a useful next action the reader can take at the confirmed
+  funnel stage, not a brand CTA (`Cùng [brand] tìm hiểu`) and not a restatement
+  of the article. TOFU: what to understand next. MOFU: which criterion to use.
+  BOFU: a decision the reader can make. A buy/sign-up close needs a confirmed
+  commercial goal;
 - the title and meta description state the topic promise in plain
   Vietnamese; humor is allowed only if a scanning reader still knows the
   job.

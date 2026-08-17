@@ -7,13 +7,13 @@ comparison that supports the conclusion.
 ## 1. Inputs and independence
 
 - Obtain the candidate, brief, user-confirmed audience, user-confirmed Voice
-  card, research packet, source map, and prior/live version when available. A
-  reconstructed default from `blog-write/references/project-contract.md` or
-  `src/lib/authors.ts` is not a substitute for user confirmation. On a new
-  draft or requested rewrite, missing user confirmation of audience or voice
-  is MAJOR. On a live page or an unsolicited audit of an existing article,
-  do not MAJOR that absence; compare against the site default and report
-  drift.
+  card, user-confirmed funnel stage (TOFU / MOFU / BOFU), research packet,
+  source map, and prior/live version when available. A reconstructed default
+  from `blog-write/references/project-contract.md` or `src/lib/authors.ts` is
+  not a substitute for user confirmation. On a new draft or requested rewrite,
+  missing user confirmation of audience, voice, or funnel is MAJOR. On a live
+  page or an unsolicited audit of an existing article, do not MAJOR that
+  absence; compare against the site default and report drift.
 - Reconstruct missing recoverable context from the repository before asking.
 - Read repository instructions, content schema, templates, and owning render
   code before evaluating technical compliance.
@@ -88,6 +88,11 @@ material.
   engineers. A second author persona or in-house theater (`Sếp hỏi giữa buổi
   họp`, `công ty mình`, `đội nền tảng của công ty`) is MAJOR unless the
   confirmed Voice card explicitly allows it.
+- Does the article match the user-confirmed funnel stage? TOFU should teach
+  recognition, not close a sale. MOFU should compare with criteria, not dump
+  a buy CTA. BOFU should help a decision; a hard pitch is a finding unless
+  they confirmed a commercial goal. MAJOR on a new draft when the page is a
+  different stage than the user named, or when funnel was never confirmed.
 - Is the desired reader outcome observable: know, decide, execute, troubleshoot,
   navigate, or transact?
 - Does every major section help that outcome or a necessary secondary intent?
