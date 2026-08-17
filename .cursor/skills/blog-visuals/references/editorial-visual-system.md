@@ -261,6 +261,6 @@ Inspect at article width and approximately 390px, plus intended homepage/social 
 
 For homepage suitability, require `16:9` or another crop-tested ratio plus normalized focal-point and safe-area values. If the cover fails, set `homepage.suitable: false` and do not set `ogImage`; use the site category-gradient fallback.
 
-After the shipped files exist, put each accepted production asset into the user-facing chat as a visible image (id, section, caption beside it) so Nguyên can review it there. In Cursor, read the image file so it renders. Do not finish with only paths, a generator preview of an unconverted raster, or a PR attachment. `no-visual` and `blocked` decisions are stated in chat without a fake image.
+After the shipped files exist, put each accepted production asset into the user-facing chat as a visible image (id, section, caption beside it) so Nguyên can review it there. In Cursor, read the image file so it renders. If the client cannot render WebP, show a PNG or JPEG review copy of the same asset. Do not finish with only paths, a generator preview of an unconverted raster, or a PR attachment. `no-visual` and `blocked` decisions are stated in chat without a fake image.
 
 Record limitations instead of hiding them. The independent editorial audit—not this skill—returns `PASS`, `REVISE`, or `BLOCK`.
