@@ -139,16 +139,56 @@ silently revert to the proposal.
 - Keep one working term per concept. Look up decided terms with `node scripts/terminology.mjs search` or `packet`; do not grow word lists in this file. Classify unmatched terms with [vietnamese-terminology.md](vietnamese-terminology.md), then add them to `data/editorial-terminology.json`. Abbreviations expand their English meaning once (`SaaS (Software as a Service)`), then stay short.
 - Make limitations and uncertainty visible where they affect a decision.
 
+## Sapo
+
+The sapo sits after `Trả lời nhanh` and before the first H2. It opens the
+article for the reader. It is not a second summary of the callout, not a
+stakes lecture, and not a table of contents.
+
+It must read as one continuous thought:
+
+1. Open the live questions from the **author’s** viewpoint, with a
+   concrete situation they recognize as a personal-blog writer. Prefer
+   `khi mình đọc`, `khi mình đánh giá`, `khi mình nhìn` over invented
+   office theater.
+2. Introduce what this article is about and the one topic it focuses on.
+3. Close with a first-person invitation in `mình`.
+
+Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Prefer spoken
+Vietnamese over a formula. Dry humor is welcome when it makes the
+distinction specific. Do not force a joke, a greeting, or the stems `Bạn
+đang thắc mắc…` and `Bài này nói về…, tập trung vào…`. If the sapo uses a
+specialist term the intended reader may not know, gloss it in the sapo.
+Do not wait for the first H2.
+
+nguyennlt is a freelancer (solo-builder), not a company employee. Fail
+scenes such as `Sếp hỏi giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty
+mình`, or `đội nền tảng của công ty`. Addressing the reader as `bạn` is
+fine. An Internal Developer Platform gloss may mention developer nội bộ
+as the meaning of the term; that is not a claim that Nguyên works in-house.
+
+Read the sapo aloud. The reader should hear what they are wondering, what
+this page will settle, and that the explanation starts now. Fail it if the
+paragraphs could be swapped without losing sense, if it only lists
+consequences, or if it enumerates upcoming H2s.
+
+The last sapo sentence invites in `mình`, naturally: `Mình tách đúng chỗ
+khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, `Hãy để mình giải
+thích rõ hơn ngay dưới đây`. Do not pair `Bài này` with `Bài viết dưới
+đây`. Do not use the brand name.
+
+Reject: restating **Trả lời nhanh**; `Phần dưới sẽ…`, `rồi lần lượt…`, or
+`trong bài này bạn sẽ`; `Cùng [brand] tìm hiểu`; a fourth sapo paragraph;
+greeting or profile intro; invented in-house company scenes.
+
 ## Outline quality gate
 
 Accept an outline only when:
 
 - the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
   that satisfy the primary intent;
-- exactly two sapo paragraphs follow, each 2–3 sentences, then the first H2;
-  paragraph 1 is stakes or scene, paragraph 2 names the next questions;
-  no third sapo paragraph, no brand-CTA “cùng tìm hiểu… nhé”, no “trong bài
-  này bạn sẽ”;
+- 2 or 3 sapo paragraphs follow, then the first H2, and those paragraphs
+  pass the Sapo section above;
 - that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;
@@ -185,6 +225,9 @@ Keep research-source records in the PR body even when not every analyzed competi
 
 Every image must have a job: orient, explain, compare, demonstrate, or summarize. The initial outline owns the reader need, section, evidence, and prohibited fabrications; `blog-visuals` owns necessity, route, style, production, inspection, accessibility, provenance, and the completed manifest. Require:
 
+- the first image after the sapo, if any, is an article overview of the
+  information the piece covers (`summarize` or `orient`), not a decorative
+  hero and not a later-H2 detail;
 - readable content at article width and on mobile;
 - for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
 - no paper-cut, clay, liquid glass, isometric diorama, or cinematic treatment when the image must explain terms;

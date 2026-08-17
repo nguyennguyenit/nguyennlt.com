@@ -31,21 +31,21 @@ Require one `VisualBrief` per candidate visual:
 
 ```json
 {
-  "id": "architecture-overview",
+  "id": "article-overview",
   "articlePath": "src/content/blog/ai/2026-08-12-example.md",
   "articleSlug": "example",
-  "section": "Kiến trúc tổng thể",
-  "readerNeed": "Understand how the layers exchange state",
-  "role": "explain",
+  "section": "after sapo",
+  "readerNeed": "See the article’s main information at a glance",
+  "role": "summarize",
   "groundTruth": ["Gateway routes requests to agents", "PostgreSQL stores durable state"],
   "evidence": ["https://official.example/architecture"],
   "prohibited": ["invented dashboard", "unverified direction"],
-  "placement": "after the two sapo paragraphs",
+  "placement": "after the sapo, before the first H2",
   "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
 }
 ```
 
-Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. Treat format/style preferences as suggestions. Reject or return incomplete briefs when factual relationships lack evidence.
+Allowed roles are `orient`, `explain`, `compare`, `demonstrate`, and `summarize`. The first image after the sapo, when one exists, must be an article overview (`summarize` or `orient`): it shows the information the article covers, not a mood hero and not a later-section detail. Treat format/style preferences as suggestions. Reject or return incomplete briefs when factual relationships lack evidence.
 
 ## Workflow
 

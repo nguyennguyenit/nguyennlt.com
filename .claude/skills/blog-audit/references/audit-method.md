@@ -43,18 +43,30 @@ material.
   Markdown blockquote, before any paragraph, italic disclosure, H2, image, or
   video? It must render as the site’s left-accent quote, not as a heading or a
   separate framed box.
-- Do exactly two sapo paragraphs follow (2–3 sentences each) before the first
-  H2? Paragraph 1 should set stakes or scene; paragraph 2 should name the next
-  questions. A third sapo paragraph, a brand-CTA close, or “trong bài này bạn
-  sẽ” is a finding. An italic Trust note and the first figure after those two
-  paragraphs are allowed.
+- Do 2 or 3 sapo paragraphs follow before the first H2? Apply the Sapo
+  section in `blog-write/references/editorial-method.md`. The sapo must open
+  the live questions from the author’s viewpoint, with a concrete situation
+  a personal-blog freelancer would actually meet (`khi mình đọc`, `khi mình
+  đánh giá`, `khi mình nhìn`). Say what this article is about and which topic
+  it focuses on, then close with a first-person invitation in `mình`. Formula
+  stems are not required. A specialist term in the sapo that the intended
+  reader may not know must be glossed there. nguyennlt is a freelancer, not
+  an in-house employee. Fail invented office scenes (`Sếp hỏi giữa buổi họp`,
+  `bên kỹ thuật gật đầu`, `công ty mình`, `đội nền tảng của công ty`).
+  Addressing the reader as `bạn` is fine.
+  Fail a sapo that does
+  not flow as one thought, that is only stakes or scene, that enumerates H2s
+  (`Phần dưới sẽ…`, `rồi lần lượt…`), that uses “Cùng [brand] tìm hiểu”, that
+  dumps the outline as “trong bài này bạn sẽ”, or that pairs `Bài này` with
+  `Bài viết dưới đây`. An italic Trust note and the first figure after the
+  sapo are allowed.
 - Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
   tắt`, `## Trả lời nhanh`, `## TL;DR`)? That is MAJOR on a new draft or
   rewrite: it is not a section heading and must not appear in the table of
   contents.
 - Does that callout answer the primary intent in 2–4 sentences, keep the bold
   label on the same line as the first sentence, and avoid greeting, profile
-  intro, or “trong bài này bạn sẽ”?
+  intro, or an outline dump as “trong bài này bạn sẽ”?
 - Is the same summary repeated later as a second **Trả lời nhanh**? That
   duplication is a finding.
 - Does the article deliver the title and description promise?
@@ -211,7 +223,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 
 - On a new draft or a requested rewrite, a missing lead callout, a
   **Trả lời nhanh** that is not the first body element, or a sapo that is not
-  exactly two short paragraphs before the first H2, is MAJOR. Writing the
+  2 or 3 paragraphs before the first H2, is MAJOR. The same class
+  of defect: a sapo that restates the callout, is only stakes or scene, invents
+  in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty mình`), dumps
+  the H2 outline (`Phần dưới`, `rồi lần lượt`), skips what this article is
+  about or its one topic focus, does not flow as one thought, or lacks a
+  first-person invitation close. Writing the
   lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm tắt`, `Trả lời nhanh`) is the same
   class of defect: it is not a section and must not enter the table of contents.
   Do not fail a live page solely for lacking the callout unless this audit is
@@ -348,6 +365,9 @@ Do not score the four dimensions or require all of them equally.
   irrelevant pages unless the redirect is intentional.
 - When visuals exist, require the private `VisualAssetManifest` and reproduce its validator result. Trace each initial brief to one completed asset, justified `no-visual` decision, or truthful unresolved `blocked` decision. A blocked decision stops publication readiness; never relabel it merely to make validation pass. Then trace each completed asset path to the actual file and rendered placement.
 - Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Never require a minimum image or style count.
+- If a first image sits after the sapo, it must be an article overview of the
+  information the piece covers (`summarize` or `orient`). Fail a decorative
+  hero or a detail that belongs to a later H2 in that slot.
 - For terminology/system explainers, require the sketchnote drawing language and a catalog layout that fits the information. Reject paper-cut, clay, liquid glass, isometric diorama, cinematic, and identical ribbon-banner composition across a set of explainers.
 - Check factual accuracy, provenance, mobile readability, contrast, file size,
   dimensions, path, caption, and informative alt text.
