@@ -33,6 +33,11 @@ describe('loadAuthorIdentity', () => {
     expect(identity.manner).toEqual(['dễ hiểu', 'chân thành', 'mộc mạc', 'giản dị', 'hài hước']);
   });
 
+  it('keeps the site-local default audience', () => {
+    expect(identity.defaultAudience.who).toBe('non-tech user');
+    expect(identity.defaultAudience.level).toBe('beginner');
+  });
+
   it('keeps the site-local article voice', () => {
     expect(identity.voice.writer).toBe('mình');
     expect(identity.voice.reader).toBe('bạn');
@@ -92,9 +97,13 @@ describe('portable skills stay free of site-private identity', () => {
       'utf-8',
     );
     const skill = readFileSync('.agents/skills/blog-write/SKILL.md', 'utf-8');
-    expect(editorial).toMatch(/If the file is missing, \*\*stop\*\*/);
-    expect(editorial).toContain('Ask for, then record:');
-    expect(skill).toMatch(/if that file is missing, \*\*stop\*\*/);
+    expect(editorial).toMatch(/If the file exists but some fields below are missing, \*\*stop\*\*/);
+    expect(editorial).toMatch(/assume `mình`/);
+    expect(editorial).toContain('bạn');
+    expect(editorial).toContain('Do not assume non-tech.');
+    expect(editorial).toMatch(/If missing, \*\*ask\*\*/);
+    expect(editorial).toMatch(/\*\*Propose\*\* a Voice card/);
+    expect(skill).toMatch(/if that file is missing \*\*or required fields are missing\*\*/);
     expect(skill).not.toContain('nguyennlt is a freelancer');
     expect(editorial).not.toContain('nguyennlt is a freelancer');
   });

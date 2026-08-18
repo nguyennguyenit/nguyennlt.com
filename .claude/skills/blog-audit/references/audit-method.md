@@ -10,8 +10,9 @@ comparison that supports the conclusion.
   card, user-confirmed funnel stage (TOFU / MOFU / BOFU), research packet,
   source map, and prior/live version when available. Load the site identity
   file named in `blog-write/references/project-contract.md`. If that file is
-  missing, **stop** and ask the user to declare identity; do not reconstruct
-  another site’s biography from this skill. A reconstructed default from
+  missing, **or required fields are missing**, **stop** and ask the user to
+  declare the missing identity; do not reconstruct another site’s biography
+  from this skill. Do not assume `mình`–`bạn` or a non-tech audience. A reconstructed default from
   `project-contract.md` or the public author record is
   not a substitute for user confirmation. On a new draft or requested rewrite,
   missing user confirmation of audience, voice, or funnel is MAJOR. On a live
@@ -52,7 +53,8 @@ material.
   section in `blog-write/references/editorial-method.md`. The sapo must open
   the live questions from the author’s viewpoint, with a concrete situation
   a personal-blog writer would actually meet. Prefer stems from the site
-  identity file (`khi mình đọc` when that file uses `mình`). Say what this
+  identity file (`khi mình đọc` when that file uses `mình`). If the writer
+  pronoun is missing, stop and ask; do not assume `mình`. Say what this
   article is about and which topic it focuses on, then close with a
   first-person invitation in the writer pronoun from that file. Formula
   stems are not required. A specialist term in the sapo that the intended
@@ -91,7 +93,7 @@ material.
   approval. When the confirmed card is the site default, flag a cold
   corporate register, a missing writer/reader pronoun pair from the identity
   file, or jargon-only passages aimed at
-  engineers. A second author persona or in-house theater (`Sếp hỏi giữa buổi
+  engineers. Do not assume `mình`–`bạn`. A second author persona or in-house theater (`Sếp hỏi giữa buổi
   họp`, `công ty mình`, `đội nền tảng của công ty`) is MAJOR unless the
   confirmed Voice card or identity file explicitly allows it.
 - Does the article match the user-confirmed funnel stage? TOFU should teach
@@ -242,7 +244,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   specialist terms after first use, or passages that assume an engineering
   background, are findings.
 - Use analyzer **voice proxies** as evidence, not a humor score and not an
-  automatic verdict: `mình`/`bạn` counts, in-house theater phrases, brand CTA,
+  automatic verdict: writer/reader pronoun counts from the identity file,
+  in-house theater phrases, brand CTA,
   keep-English initialisms without a first-use `(` gloss. Humor is qualitative.
   Fail a joke that replaces **Trả lời nhanh**, a punchline-only title, or a
   joke about unverified claims or the reader’s competence. Do not fail a

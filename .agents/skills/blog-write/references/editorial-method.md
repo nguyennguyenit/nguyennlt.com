@@ -11,8 +11,8 @@ Classify intent along several dimensions instead of choosing one label:
 - **Goal:** learn, compare, choose, execute, troubleshoot, navigate, or transact.
 - **Expected content:** guide, definition, list, comparison, tool, template, case study, news, or product page.
 - **Audience state:** beginner, practitioner, decision-maker; awareness, consideration, or action.
-  Map the site default **non-tech user** to beginner unless the user confirmed
-  a practitioner or decision-maker departure.
+  Map the site’s recorded `defaultAudience` unless the user confirmed a
+  departure.
   Map funnel: TOFU ≈ awareness, MOFU ≈ consideration, BOFU ≈ action.
 - **Freshness:** evergreen, periodically updated, or time-sensitive.
 - **Success condition:** what the reader should know, decide, or complete after reading.
@@ -36,8 +36,8 @@ Inspect each page sufficiently to support the entry. Search snippets alone are w
 
 After the matrix, compare each page’s likely audience with the user-confirmed
 audience. A SERP full of specialist engineering posts is not permission to
-write a specialist article when the user confirmed non-tech. Flag that
-mismatch before the outline.
+write a specialist article when the user confirmed a non-technical
+audience. Flag that mismatch before the outline.
 
 ## Evidence hierarchy
 
@@ -54,32 +54,40 @@ Use current sources for volatile topics. Cross-check consequential claims. Avoid
 ## Site identity source
 
 Skills in this package are portable. Author biography, recorded roles,
-product relationships, manner, and article-voice constraints are **site
-identity**. They do not belong in the skill.
+product relationships, manner, xưng hô, default audience, and article-voice
+constraints are **site identity**. They do not belong in the skill.
 
 The project contract names this website’s identity file. Load that file
 before the audience/voice/funnel handoff, research, outline, draft, or
 audit.
 
-- If the file exists, use it. Do not copy its facts into a skill file.
-  Do not reuse another site’s identity.
-- If the file is missing, **stop**. Do not propose a Voice card from
-  memory, from this skill, or from another site. Ask the user in
-  Vietnamese to declare identity, then write the answers into that
-  site’s identity source. Do not proceed on skip, and do not draft
-  until the file exists.
+- If the file exists, use the fields it has. Do not copy its facts into a
+  skill file. Do not reuse another site’s identity.
+- If the file is missing, **stop**. Ask the user in Vietnamese to declare
+  identity, then write the answers into that site’s identity source.
+- If the file exists but some fields below are missing, **stop** and ask
+  only for the missing fields, then write them into the same file. Do not
+  fill gaps from this skill or from another site.
+- Do not proceed on skip, and do not draft until the required fields exist.
 
-Ask for, then record:
+Ask for, then record, any item that is missing:
 
 1. Author name / byline / handle
 2. Current role
 3. Bio that may appear on the site vs copy that must not be pasted into
    an article lede
 4. Recorded product or org relationships: exact role wording, when to
-   disclose, forbidden upgrades
-5. Related products that must not be conflated, with canonical URLs
-6. Manner, xưng hô, humor, and ending CTA
-7. The path to save the file on that site
+   disclose, forbidden upgrades. Explicit “none” is allowed.
+5. Related products that must not be conflated, with canonical URLs.
+   Explicit “none” is allowed.
+6. Manner / giọng điệu. **Propose** a Voice card from the recorded manner
+   if present; if manner is missing, propose one from the article and the
+   site, then ask. Do not reuse another site’s giọng.
+7. Xưng hô: writer pronoun and reader pronoun. If missing, **ask**. Do not
+   assume `mình`–`bạn`.
+8. Default audience seed for this site (who, level). If missing, **propose**
+   from the article content, then ask. Do not assume non-tech.
+9. Humor, ending CTA, and the path to save the file on that site
 
 This website’s path is in `project-contract.md`. Other sites must name
 and create their own file.
@@ -89,25 +97,27 @@ and create their own file.
 Audience, voice, and funnel stage are **user-owned**. The agent proposes; the
 user decides. Do not lock any of them on skip, silence, or “proceed unless
 they override.” Propose all three in **one** Vietnamese handoff, then stop.
-Do not start this handoff until the site identity file exists.
+Do not start this handoff until the site identity file exists and the
+required fields above are recorded.
 
 ### Audience
 
-The **default proposal** is a **non-tech user**: someone using the topic
-without an engineering background. Start there.
+**Propose** the default audience recorded in the site identity file
+(`defaultAudience`). That seed is per site; do not assume non-tech.
 
-Then check **the article’s own content** and say whether you are keeping the
-default or departing from it:
+Then check **the article’s own content** and say whether you are keeping
+that site default or departing from it:
 
 - existing draft or live article: who the prose currently teaches, the
   assumed level, and the situation world in the examples;
 - new brief: seed topic, working title, category, outline, and the job the
   piece would help someone finish.
 
-If the content clearly teaches a technical specialist, propose that as a
-**departure from default** and say why. Do not silently swap in a developer
-or practitioner audience because the keyword is technical. Give a short
-reason (one or two sentences).
+If the identity file has no `defaultAudience`, propose one from the
+article content and ask. If the content clearly teaches a different person
+than the recorded default, propose that as a **departure** and say why.
+Do not silently swap audience because the keyword is technical. Give a
+short reason (one or two sentences).
 
 If the user already named the audience in the request, treat that as their
 decision and do not re-ask. Otherwise include the audience line in the one
@@ -115,7 +125,7 @@ handoff below and **stop**.
 
 Record only after they confirm or edit:
 
-- **Who:** role and context (default: non-tech user);
+- **Who:** role and context (start from the site identity `defaultAudience`);
 - **Level:** beginner, practitioner, or decision-maker;
 - **Job-to-be-done:** what they should know, decide, or complete.
 
@@ -148,30 +158,35 @@ their decision. Otherwise include the funnel line in the same handoff.
 
 ### Voice card
 
-**Propose** a Voice card from the current site’s identity file and the
-standing defaults in `project-contract.md`, adjusted only as the proposed
-audience requires. Fill the field values from those site files. Do not
-invent a voice from this skill, and do not reuse another site’s identity.
-Include the card in the same handoff as audience and funnel.
+**Propose** a Voice card from the current site’s identity file (`manner`,
+xưng hô, humor). Giọng điệu is per site: **propose** it, then stop for
+confirmation. Do not invent a voice from this skill, and do not reuse
+another site’s identity. If xưng hô is missing, **ask**; do not assume
+`mình`–`bạn` and do not fill a pronoun pair from this skill. If manner is
+missing, **propose** a giọng from the article and the site, then ask.
+Record answers in the identity file before drafting. Include the card in
+the same handoff as audience and funnel.
 
 The author stance does not change when the reader works in-house: keep
 the working identity recorded in the site identity file. Do not put the
 author in a job that file does not record.
 
 Voice card fields (portable schema; **values** come from the site identity
-file and project-contract, and the user may change any field):
+file, and the user may change any field):
 
 - **Stance:** working identity and first-person pronoun from the identity
-  file.
-- **Address:** reader pronoun from the identity file. Do not switch the
-  pair unless the user confirms a different one.
-- **Register:** manner from the identity file. Spoken Vietnamese. Explain
-  like a friend, not a whitepaper. Humor is welcome when it makes the point
-  stick; do not force a joke in every paragraph. No slogans, no hype `!`,
-  no brand CTA unless the identity file records one.
-- **Depth:** default non-tech unless the user confirmed a departure. Do
-  not assume an engineering background. Gloss specialist terms on first
-  use. Prefer a concrete situation over a stack diagram unless the user
+  file. If the writer pronoun is missing, ask.
+- **Address:** reader pronoun from the identity file. If missing, ask. Do
+  not assume `mình`–`bạn`.
+- **Register:** manner from the identity file. If missing, propose and
+  ask. Spoken Vietnamese. Explain like a friend, not a whitepaper. Humor
+  is welcome when it makes the point stick; do not force a joke in every
+  paragraph. No slogans, no hype `!`, no brand CTA unless the identity
+  file records one.
+- **Depth:** follow the confirmed audience. The site’s recorded default
+  audience is the starting depth; do not assume non-tech. Gloss specialist
+  terms on first use unless the confirmed audience already knows them.
+  Prefer a concrete situation over a stack diagram unless the user
   confirmed a technical audience. Practitioner (if confirmed): keep
   working terms, gloss only the unfamiliar. Decision-maker (if confirmed):
   criteria and trade-offs before mechanism.
@@ -194,9 +209,12 @@ silently revert to the proposal.
 
 Show this **before** the 10-result matrix, outline, or draft, then stop:
 
-> Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
+> Đề xuất độc giả: [defaultAudience trong identity file] / [lệch default: …].
 > Lý do từ nội dung: […].
-> Đề xuất giọng: [manner + xưng hô từ identity file] / [lệch default: …].
+> Đề xuất giọng: [manner từ identity file, hoặc đề xuất nếu thiếu] /
+> [lệch default: …].
+> Xưng hô: [writer/reader từ identity file] / [hỏi nếu thiếu; không mặc
+> định mình–bạn].
 > Đề xuất mục đích bài: TOFU — đầu phễu, mới biết / MOFU — giữa phễu, đang
 > cân nhắc / BOFU — đáy phễu, sắp quyết định. Lý do từ nội dung: […].
 > BOFU ở đây là giúp bạn quyết, không phải bài bán, trừ khi bạn chốt
@@ -229,10 +247,12 @@ It must read as one continuous thought:
 
 1. Open the live questions from the **author’s** viewpoint, with a
    concrete situation they recognize as a personal-blog writer. Prefer
-   `khi mình đọc`, `khi mình đánh giá`, `khi mình nhìn` over invented
-   office theater.
+   stems that use the writer pronoun from the identity file. If that
+   file uses `mình`, `khi mình đọc` / `khi mình đánh giá` / `khi mình
+   nhìn` are valid. If the writer pronoun is missing, stop and ask.
 2. Introduce what this article is about and the one topic it focuses on.
-3. Close with a first-person invitation in `mình`.
+3. Close with a first-person invitation in the writer pronoun from the
+   identity file. Do not assume `mình`.
 
 Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Write it in the
 **user-confirmed** Voice card, whose values came from the site identity
@@ -256,8 +276,9 @@ this page will settle, and that the explanation starts now. Fail it if the
 paragraphs could be swapped without losing sense, if it only lists
 consequences, or if it enumerates upcoming H2s.
 
-The last sapo sentence invites in `mình`, naturally: `Mình tách đúng chỗ
-khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, `Hãy để mình giải
+The last sapo sentence invites in the writer pronoun from the identity
+file. When that pronoun is `mình`, natural closes include `Mình tách đúng
+chỗ khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, `Hãy để mình giải
 thích rõ hơn ngay dưới đây`. Do not pair `Bài này` with `Bài viết dưới
 đây`. Do not use the brand name.
 

@@ -43,6 +43,11 @@ export const authorIdentitySchema = z.object({
   past: z.array(z.string().trim().min(1)).min(1),
   current: z.string().trim().min(1),
   writingTopics: z.array(z.string().trim().min(1)).min(1),
+  defaultAudience: z.object({
+    who: z.string().trim().min(1),
+    level: z.string().trim().min(1),
+    notes: z.string().trim().min(1),
+  }),
   manner: z.array(z.string().trim().min(1)).min(1),
   voice: z.object({
     writer: z.string().trim().min(1),

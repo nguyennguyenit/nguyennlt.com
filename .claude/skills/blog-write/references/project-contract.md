@@ -12,14 +12,18 @@ Read the live files before every run because the repository can change. Treat th
 
 ## Site identity source
 
-Author biography, recorded roles, product relationships, stated manner, and
-article-voice constraints for **this website** live in
-`src/content/pages/author-identity.yaml`. They are not part of the portable
-skill. Public byline copy still comes from `src/lib/authors.ts`.
+Author biography, recorded roles, product relationships, stated manner,
+xưng hô, default audience, and article-voice constraints for **this
+website** live in `src/content/pages/author-identity.yaml`. They are not
+part of the portable skill. Public byline copy still comes from
+`src/lib/authors.ts`.
 
 If that YAML is missing, the portable skill must **stop** and ask the user
 to declare identity, then write the answers into this path (or into another
-path the user names for a different site). Do not reuse another site’s
+path the user names for a different site). If the file exists but required
+fields are missing, stop and ask only for those fields: **ask** xưng hô
+(do not assume `mình`–`bạn`); **propose** giọng and default audience, then
+ask. Write the answers into the same file. Do not reuse another site’s
 identity file. Do not draft from the skill’s standing examples.
 
 Missing first-hand evidence marker for this site: `[CẦN NGUYÊN BỔ SUNG]`.
@@ -35,28 +39,25 @@ Confirm public author copy against `src/lib/authors.ts` and writing identity
 against `src/content/pages/author-identity.yaml` before each run. Do not
 invent a different author persona.
 
-- Working identity: solo-builder / freelancer. Digital Marketer applying AI.
-  Not an in-house employee.
-- **Default audience (proposal):** non-tech user. A person using the topic
-  without an engineering background. Do not assume they know the stack.
-  Content may justify proposing a more technical reader; that is a departure
-  from default, not a silent swap.
-- Default topic world: AI cho marketing, Technical SEO, Digital marketing cho
-  SME.
-- **Default voice (proposal):** chân thành, thân thiện, dễ hiểu, hài hước.
-  Xưng hô `mình`–`bạn`. No inspirational slogans. No hype `!`. No brand CTA.
+Working identity, manner, xưng hô, and **default audience** live in the
+identity file, not as portable skill defaults. Propose those recorded
+values, then stop for confirmation. If xưng hô is missing, **ask** (do
+not assume `mình`–`bạn`). If giọng or default audience is missing,
+**propose** then ask. Do not fill gaps from this contract.
+
 - **Default article purpose (proposal):** one funnel stage inferred from
   the article content, then user-confirmed. TOFU = đầu phễu, mới biết
   (“là gì”). MOFU = giữa phễu, đang cân nhắc (so sánh). BOFU = đáy phễu,
   sắp quyết định (nên chọn gì). Personal blog: BOFU still helps the reader
   decide; it is not a pitch unless the user confirms a commercial goal.
-- Do not invent a company, boss, or internal platform team for the author.
-  Examples may sit in the reader’s world; Nguyên stays outside it.
+- Do not invent a company, boss, or internal platform team for the author
+  unless the identity file records that employment. Examples may sit in
+  the reader’s world; the author stays outside it.
 
-These are the seeds for the audience, Voice card, and funnel **proposals** in
-`editorial-method.md`. They are not locks. Audience, voice, and funnel ship
-only after the user confirms or edits them. Homepage introduction lines in
-`src/lib/authors.ts` are identity, not a second article register.
+These are the seeds for the audience, Voice card, and funnel **proposals**
+in `editorial-method.md`. They are not locks. Audience, voice, and funnel
+ship only after the user confirms or edits them. Homepage introduction
+lines in `src/lib/authors.ts` are identity, not a second article register.
 
 ## Repository and content
 

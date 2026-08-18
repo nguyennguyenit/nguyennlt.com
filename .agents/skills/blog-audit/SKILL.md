@@ -32,8 +32,10 @@ word list in this skill.
   as claims to verify.
 - Ask only for a missing business decision that materially changes the verdict.
   Infer recoverable context from the repository or live page first. If the
-  site identity file named in the project contract is missing, stop and ask
-  the user to declare it; do not import another site’s identity.
+  site identity file named in the project contract is missing, or required
+  identity fields are missing, stop and ask the user to declare them; do
+  not import another site’s identity. Do not assume `mình`–`bạn` or a
+  non-tech audience.
 - Do not use a numeric quality score. One material Trust failure can outweigh
   many strengths.
 - Do not promise ranking, featured snippets, AI citations, traffic, or a stable
@@ -102,7 +104,8 @@ dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
 spaced slashes, repeated bilingual glosses, a false-friend gloss from the
-terminology lexicon, missing first-person `mình`, in-house company theater,
+terminology lexicon, missing first-person writer pronoun from the identity
+file, in-house company theater,
 a brand CTA, or keep-English initialisms without a first-use gloss.
 
 When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.

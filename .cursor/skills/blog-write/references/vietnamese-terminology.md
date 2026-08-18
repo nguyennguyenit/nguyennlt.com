@@ -116,7 +116,7 @@ Then:
 | Q1 is yes and Q2 is no | Vietnamese working term. Optional English in parentheses once if readers also search the English. |
 | Otherwise | Keep English and gloss once. |
 
-Beginner briefs and the site-default **non-tech** audience get more first-use
+Beginner briefs and a confirmed non-technical audience get more first-use
 Vietnamese glosses and clause explanations. Do not leave an English working
 term unexplained because practitioners already say it, if Q4 is no for this
 reader. Practitioner briefs (only when the user confirmed that departure)
