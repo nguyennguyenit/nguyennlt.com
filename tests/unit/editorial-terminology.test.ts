@@ -7,7 +7,12 @@ import {
   validateLexicon,
 } from '../../scripts/lib/editorial-terminology.mjs';
 
-type TermRecord = { id: string; bucket?: string; expansion?: string | null; firstUse?: string | null };
+type TermRecord = {
+  id: string;
+  bucket?: string;
+  expansion?: string | null;
+  firstUse?: string | null;
+};
 type GlossHit = { label: string };
 
 const lexicon = loadLexicon();
@@ -32,7 +37,12 @@ describe('editorial terminology lexicon', () => {
   });
 
   it('builds a packet with hits and unmatched terms', () => {
-    const result = packetForTerms(lexicon, ['model', 'domain knowledge', 'công cụ tìm kiếm', 'xyzzy']);
+    const result = packetForTerms(lexicon, [
+      'model',
+      'domain knowledge',
+      'công cụ tìm kiếm',
+      'xyzzy',
+    ]);
     expect(result.matched.map((term: TermRecord) => term.id)).toEqual([
       'model-ml',
       'domain-knowledge',
@@ -53,7 +63,9 @@ Lần đầu: domain knowledge (kiến thức chuyên môn).
     const result = checkArticle(lexicon, markdown);
     expect(result.hits.some((term: TermRecord) => term.id === 'model-ml')).toBe(true);
     expect(result.hits.some((term: TermRecord) => term.id === 'domain-knowledge')).toBe(true);
-    expect(result.falseFriendGlosses.some((item: GlossHit) => item.label.startsWith('model'))).toBe(true);
+    expect(result.falseFriendGlosses.some((item: GlossHit) => item.label.startsWith('model'))).toBe(
+      true,
+    );
   });
 
   it('does not treat a licensed first-use gloss as a false friend', () => {
@@ -78,5 +90,12 @@ Lần đầu: domain knowledge (kiến thức chuyên môn).
       'GoClaw có chế độ SaaS (Software as a Service). Sau đó chỉ viết SaaS.',
     );
     expect(expanded.missingExpansions.some((item: TermRecord) => item.id === 'saas')).toBe(false);
+  });
+
+  it('keeps Dewee as a keep-english product name', () => {
+    const dewee = searchTerms(lexicon, 'Dewee')[0];
+    expect(dewee?.id).toBe('dewee');
+    expect(dewee?.bucket).toBe('keep-english');
+    expect(dewee?.firstUse).toBe('Dewee');
   });
 });

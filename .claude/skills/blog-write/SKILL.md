@@ -15,7 +15,7 @@ Produce a useful, original article whose structure follows reader intent rather 
 
 Split responsibilities strictly: the primary agent owns the brief, web research, source verification, outline, repository context, and final audit; Claude Opus 5 writes the complete article draft from the primary agent’s research packet.
 
-Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/vietnamese-punctuation.md](references/vietnamese-punctuation.md) and [references/vietnamese-terminology.md](references/vietnamese-terminology.md) before instructing Opus 5 or writing Vietnamese article prose. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope. Use the installed `blog-visuals` skill whenever the request includes a complete illustrated article, visual planning/production, or visual revision.
+Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Author biography, recorded roles, product relationships, and site-local manner live in this website’s identity file, not in this skill. On this site that file is `src/content/pages/author-identity.yaml`; load it before drafting or auditing. If this skill is applied to another site, do not reuse that file: ask the user for author identity and writing constraints, then record them in that site’s identity source. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/vietnamese-punctuation.md](references/vietnamese-punctuation.md) and [references/vietnamese-terminology.md](references/vietnamese-terminology.md) before instructing Opus 5 or writing Vietnamese article prose. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope. Use the installed `blog-visuals` skill whenever the request includes a complete illustrated article, visual planning/production, or visual revision.
 
 ## Operating rules
 
@@ -42,7 +42,7 @@ Capture or infer:
 - language, category, and desired depth;
 - known first-hand evidence Nguyên can legitimately add;
 - topic risk, including whether it is YMYL or could materially affect health, finances, safety, or well-being;
-- relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository.
+- relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository, including the current site’s identity file (`src/content/pages/author-identity.yaml` on this site).
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
 
 **Audience, voice, and funnel are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). In one Vietnamese handoff, propose (1) audience, default **non-tech user**; (2) Voice card, default **chân thành, thân thiện, dễ hiểu, hài hước**, `mình`–`bạn`; (3) funnel stage with its meaning: **TOFU** đầu phễu / mới biết, **MOFU** giữa phễu / đang cân nhắc, **BOFU** đáy phễu / sắp quyết định, inferred from the article content. **Stop** until the user confirms or edits all three. If the request already named one of them, treat that item as decided and still propose the others. Do not lock on skip. Do not swap in a developer audience just because the keyword is technical. BOFU on this site still means help the reader decide, not a sales CTA, unless they confirm a commercial goal.
@@ -91,10 +91,10 @@ Prepare a self-contained writing packet for Opus 5 containing the user-confirmed
 
 Add an E-E-A-T evidence map to the packet:
 
-- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên; mark missing experience rather than simulating it.
+- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên; mark missing experience rather than simulating it. Biography and recorded relationships come from the current site’s identity file, never from another site’s copy.
 - **Expertise:** map the concepts, methods, caveats, and current authoritative sources needed to explain the topic accurately at the promised depth.
-- **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims.
-- **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement.
+- **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims. Represent recorded roles exactly as the site identity file states them; do not upgrade or omit a required disclosure.
+- **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement. Writing as an unaffiliated reviewer while using insider insight recorded in the site identity file is a Trust failure.
 
 Define the content’s **Who, How, and Why**: who created or reviewed it, how its evidence or first-hand material was produced when that context helps readers, and why the page exists for the reader. Use only repository-verified identity and biography details. Do not invent credentials or add process disclosures unsupported by the actual workflow.
 
@@ -158,7 +158,7 @@ Instruct Opus 5 to use dấu gạch chéo `/` for short alternatives (`nam/nữ`
 
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count. The last H2 must close the funnel job; do not add a generic restatement of the article or a brand CTA.
 
-Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên’s role and experience exactly, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
+Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên’s role and experience exactly as recorded in the current site’s identity file, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
 
 When AEO applies, require a direct qualified answer near the start of each owning section without turning the draft into disconnected snippet bait. When GEO applies, require consistent entities, important information in text, precise claim-sized passages, and authoritative sources beside consequential claims. Never add FAQ, schema, citations, quotations, statistics, or repetitive entities solely to manipulate answer or generative engines.
 

@@ -9,7 +9,8 @@ comparison that supports the conclusion.
 - Obtain the candidate, brief, user-confirmed audience, user-confirmed Voice
   card, user-confirmed funnel stage (TOFU / MOFU / BOFU), research packet,
   source map, and prior/live version when available. A reconstructed default
-  from `blog-write/references/project-contract.md` or `src/lib/authors.ts` is
+  from `blog-write/references/project-contract.md`, `src/lib/authors.ts`, or
+  `src/content/pages/author-identity.yaml` is
   not a substitute for user confirmation. On a new draft or requested rewrite,
   missing user confirmation of audience, voice, or funnel is MAJOR. On a live
   page or an unsolicited audit of an existing article, do not MAJOR that
@@ -401,9 +402,17 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
 - **Expertise:** check technical depth, correctness, alternatives, and caveats
   against the audience promise.
 - **Authoritativeness:** verify byline, author/About information, and source
-  suitability without overstating credentials or consensus.
+  suitability without overstating credentials or consensus. Audit recorded
+  roles against the current site’s identity file
+  (`src/content/pages/author-identity.yaml` on this site). Missing a required
+  disclosure, upgrading a recorded role, or importing another site’s
+  biography is a finding.
 - **Trustworthiness:** verify material claims, dates, disclosures, limitations,
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
+  Using insider insight recorded in the site identity file while sounding
+  unaffiliated is a Trust failure. Attributing one recorded product’s
+  features or security claims to another product in that file, or inventing
+  capabilities the file forbids inventing, is a finding.
 - **Who/How/Why:** identify who is responsible, how evidence was produced when
   material, and why the page exists for the reader.
 
