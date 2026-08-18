@@ -241,7 +241,33 @@ function analyzeCloseAndFaq(headings, frontmatter, filePath) {
   };
 }
 
-function analyzeOpeningSummary(body) {
+function loadIdentityVoice() {
+  const file = path.resolve(process.cwd(), "src/content/pages/author-identity.yaml");
+  if (!fs.existsSync(file)) return { writer: null, reader: null };
+  const text = fs.readFileSync(file, "utf8");
+  const writer = text.match(/^\s*writer:\s*['"]?([^\s'"]+)/m)?.[1] ?? null;
+  const reader = text.match(/^\s*reader:\s*['"]?([^\s'"]+)/m)?.[1] ?? null;
+  return { writer, reader };
+}
+
+function pronounCount(text, pronoun) {
+  if (!pronoun) return 0;
+  const pattern = new RegExp(`\\b${escapeRegExp(pronoun)}\\b`, "gi");
+  return [...text.matchAll(pattern)].length;
+}
+
+function hasSapoInvitationClose(lastSapo, writer) {
+  if (!writer) return true;
+  if (!new RegExp(`\\b${escapeRegExp(writer)}\\b`, "i").test(lastSapo)) return false;
+  if (/^mình$/i.test(writer)) {
+    return /(?:hãy để mình giải thích|cùng mình tìm hiểu|bài viết dưới đây mình sẽ nói rõ|mình (?:sẽ )?(?:giải thích|nói rõ|tách|nhìn))/i.test(
+      lastSapo,
+    );
+  }
+  return true;
+}
+
+function analyzeOpeningSummary(body, writer) {
   const blocks = body
     .trimStart()
     .split(/\r?\n(?:[ \t]*\r?\n)+/)
@@ -260,10 +286,7 @@ function analyzeOpeningSummary(body) {
   const sapoStart = present ? 1 : 0;
   const sapoParagraphs = preHeadingBlocks.slice(sapoStart).filter(isSapoParagraph);
   const lastSapo = sapoParagraphs.at(-1) ?? "";
-  const sapoInvitationClose =
-    /(?:hãy để mình giải thích|cùng mình tìm hiểu|bài viết dưới đây mình sẽ nói rõ|mình (?:sẽ )?(?:giải thích|nói rõ|tách|nhìn))/i.test(
-      lastSapo,
-    );
+  const sapoInvitationClose = hasSapoInvitationClose(lastSapo, writer);
   const sapoBrandCta = /cùng\s+nguyennlt(?:\.com)?\s+tìm hiểu/i.test(
     sapoParagraphs.join("\n"),
   );
@@ -540,9 +563,13 @@ function analyzeTerminology(proseBody) {
   };
 }
 
-function analyzeVoiceProxies(proseBody) {
+function analyzeVoiceProxies(proseBody, voice) {
   const withoutCode = proseBody.replace(/`[^`]*`/g, " ");
   const withoutUrls = withoutCode.replace(/https?:\/\/[^\s)]+/gi, " ");
+  const writer = voice?.writer ?? null;
+  const reader = voice?.reader ?? null;
+  const writerCount = pronounCount(withoutUrls, writer);
+  const readerCount = pronounCount(withoutUrls, reader);
   const minhMatches = [...withoutUrls.matchAll(/\bmình\b/gi)];
   const banMatches = [...withoutUrls.matchAll(/\bbạn\b/gi)];
   const theaterMatchers = [
@@ -572,6 +599,10 @@ function analyzeVoiceProxies(proseBody) {
   }
 
   return {
+    writer,
+    reader,
+    writerCount,
+    readerCount,
     minhCount: minhMatches.length,
     banCount: banMatches.length,
     companyTheaterCount: companyTheaterExcerpts.length,
@@ -638,8 +669,9 @@ function analyze(file) {
   const listPunctuation = analyzeListPunctuation(proseBody);
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const terminology = analyzeTerminology(proseBody);
-  const openingSummary = analyzeOpeningSummary(proseBody);
-  const voiceProxies = analyzeVoiceProxies(proseBody);
+  const identityVoice = loadIdentityVoice();
+  const openingSummary = analyzeOpeningSummary(proseBody, identityVoice.writer);
+  const voiceProxies = analyzeVoiceProxies(proseBody, identityVoice);
   const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
   const imageRhythm = analyzeImageRhythm(proseBody, wordCount, images.length);
   const closeAndFaq = analyzeCloseAndFaq(headings, frontmatter, file.resolved);
@@ -757,12 +789,12 @@ function analyze(file) {
     !openingSummary.sapoInvitationClose
   ) {
     warnings.push(
-      "Sapo is missing a first-person invitation close (mình giải thích / cùng mình tìm hiểu / bài viết dưới đây mình sẽ nói rõ)",
+      `Sapo is missing a first-person invitation close (writer pronoun from identity file: ${identityVoice.writer ?? "not recorded"})`,
     );
   }
   if (openingSummary.sapoBrandCta) {
     warnings.push(
-      "Sapo uses a brand CTA (Cùng nguyennlt tìm hiểu) instead of first-person mình",
+      "Sapo uses a brand CTA (Cùng [brand] tìm hiểu) instead of a first-person invitation",
     );
   }
   if (openingSummary.sapoOutlineDump) {
@@ -778,8 +810,10 @@ function analyze(file) {
       "Sapo repeats bài này then bài viết dưới đây in the same paragraph",
     );
   }
-  if (voiceProxies.minhCount === 0) {
-    warnings.push("No first-person mình detected; site Voice card default uses mình–bạn");
+  if (identityVoice.writer && voiceProxies.writerCount === 0) {
+    warnings.push(
+      `No first-person ${identityVoice.writer} detected; identity file records ${identityVoice.writer}–${identityVoice.reader ?? "?"}`,
+    );
   }
   if (voiceProxies.companyTheaterCount > 0) {
     warnings.push(
@@ -1021,7 +1055,7 @@ function renderMarkdown(report) {
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
-    `- Voice proxies: mình=${candidate.voiceProxies.minhCount}, bạn=${candidate.voiceProxies.banCount}, company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
+    `- Voice proxies: writer=${candidate.voiceProxies.writer ?? "unrecorded"} (${candidate.voiceProxies.writerCount ?? candidate.voiceProxies.minhCount}), reader=${candidate.voiceProxies.reader ?? "unrecorded"} (${candidate.voiceProxies.readerCount ?? candidate.voiceProxies.banCount}), company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
     `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,

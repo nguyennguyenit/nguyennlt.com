@@ -11,15 +11,15 @@ Canonical copy: `.agents/skills/blog-write/` (Codex). Editing this skill still r
 bash scripts/sync-agent-skills.sh
 ```
 
-Produce a useful, original article whose structure follows reader intent rather than keyword density. Keep Nguyên responsible for final editorial approval and merge.
+Produce a useful, original article whose structure follows reader intent rather than keyword density. The human named in the project contract is responsible for final editorial approval and merge.
 
 Split responsibilities strictly: the primary agent owns the brief, web research, source verification, outline, repository context, and final audit; Claude Opus 5 writes the complete article draft from the primary agent’s research packet.
 
-Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Author biography, recorded roles, product relationships, and site-local manner live in this website’s identity file, not in this skill. On this site that file is `src/content/pages/author-identity.yaml`; load it before drafting or auditing. If this skill is applied to another site, do not reuse that file: ask the user for author identity and writing constraints, then record them in that site’s identity source. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/vietnamese-punctuation.md](references/vietnamese-punctuation.md) and [references/vietnamese-terminology.md](references/vietnamese-terminology.md) before instructing Opus 5 or writing Vietnamese article prose. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope. Use the installed `blog-visuals` skill whenever the request includes a complete illustrated article, visual planning/production, or visual revision.
+Read [references/project-contract.md](references/project-contract.md) before modifying the repository. Author biography, recorded roles, product relationships, and site-local manner are **site identity**, not this skill. Follow the Site identity source section in [references/editorial-method.md](references/editorial-method.md): load the identity file named in the project contract; if that file is missing **or required fields are missing**, **stop**, ask the user to declare the missing identity, and record it in that site’s identity source before research or drafting. Do not reuse another site’s identity. Read [references/editorial-method.md](references/editorial-method.md) before SERP research or drafting. Read [references/vietnamese-punctuation.md](references/vietnamese-punctuation.md) and [references/vietnamese-terminology.md](references/vietnamese-terminology.md) before instructing Opus 5 or writing Vietnamese article prose. Read [references/answer-generative-discovery.md](references/answer-generative-discovery.md) whenever AEO, GEO, AI search, answer surfaces, or generative citations are in scope. Use the installed `blog-visuals` skill whenever the request includes a complete illustrated article, visual planning/production, or visual revision.
 
 ## Operating rules
 
-- Work in the current repository checkout. The author’s usual path is `/Users/plateau/Project/nguyennlt.com` when they supply no other checkout.
+- Work in the current repository checkout. Use the author’s usual path from the project contract when they supply no other checkout.
 - Browse the current web for every SERP, factual, product, statistic, or recommendation claim. Record the research date, query, locale, and any result-access limitations.
 - Treat “top 10” as 10 distinct, relevant organic pages surfaced for the target intent, not as a permanent ranking claim. Exclude ads and obvious duplicates. Explain substitutions.
 - Use competitor pages to understand intent, coverage, and gaps. Never copy their language, examples, tables, or outline mechanically.
@@ -30,7 +30,7 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 - Keep the article `draft: true` during research and drafting. Change it to `draft: false` only when it is ready for a human preview.
 - Before drafting the article, use Claude CLI outside the sandbox with Opus 5. Do not substitute another model or have the primary agent write the initial full draft.
 - Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass.
-- Never merge a PR or deploy production. Nguyên approves and merges. After merge, verify deployment and the live URL.
+- Never merge a PR or deploy production. The human named in the project contract approves and merges. After merge, verify deployment and the live URL.
 
 ## Workflow
 
@@ -40,14 +40,14 @@ Capture or infer:
 
 - seed keyword or topic;
 - language, category, and desired depth;
-- known first-hand evidence Nguyên can legitimately add;
+- known first-hand evidence the site author can legitimately add;
 - topic risk, including whether it is YMYL or could materially affect health, finances, safety, or well-being;
-- relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository, including the current site’s identity file (`src/content/pages/author-identity.yaml` on this site).
+- relevant author expertise, experience, disclosures, and existing author/About pages that can be verified in the repository, including the site identity file named in the project contract. If that file is missing **or required fields are missing**, stop here and follow the Site identity source section in [references/editorial-method.md](references/editorial-method.md). Do not draft from this skill’s memory or from another site.
 - AEO and GEO applicability (`HIGH`, `MEDIUM`, `LOW`, or `NOT_APPLICABLE`) with a reason and the intended human outcome after discovery.
 
-**Audience, voice, and funnel are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). In one Vietnamese handoff, propose (1) audience, default **non-tech user**; (2) Voice card, default **chân thành, thân thiện, dễ hiểu, hài hước**, `mình`–`bạn`; (3) funnel stage with its meaning: **TOFU** đầu phễu / mới biết, **MOFU** giữa phễu / đang cân nhắc, **BOFU** đáy phễu / sắp quyết định, inferred from the article content. **Stop** until the user confirms or edits all three. If the request already named one of them, treat that item as decided and still propose the others. Do not lock on skip. Do not swap in a developer audience just because the keyword is technical. BOFU on this site still means help the reader decide, not a sales CTA, unless they confirm a commercial goal.
+**Audience, voice, and funnel are user-owned.** Follow [references/editorial-method.md](references/editorial-method.md). Do not start the handoff until the site identity file exists and required fields are recorded. In one Vietnamese handoff, propose (1) audience, from the site identity `defaultAudience` or a proposal from the article if that field is missing; (2) Voice card, proposed from the site identity file (ask xưng hô if missing; propose giọng if manner is missing); (3) funnel stage with its meaning: **TOFU** đầu phễu / mới biết, **MOFU** giữa phễu / đang cân nhắc, **BOFU** đáy phễu / sắp quyết định, inferred from the article content. **Stop** until the user confirms or edits all three. If the request already named one of them, treat that item as decided and still propose the others. Do not lock on skip. Do not swap audience just because the keyword is technical. BOFU on a personal blog still means help the reader decide, not a sales CTA, unless they confirm a commercial goal.
 
-Ask only when a missing answer other than unconfirmed audience, voice, or funnel materially changes the article. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
+Ask only when a missing answer other than unconfirmed audience, voice, funnel, or missing site identity fields materially changes the article. A missing identity file or missing required identity field is always a stop. Otherwise state assumptions and proceed. Derive a primary keyword, supporting queries, entities, and reader questions without promising search volume unless reliable data is available.
 
 ### 2. Discover search intent and analyze 10 results
 
@@ -64,10 +64,10 @@ Synthesize:
 - reader job-to-be-done and expected answer depth;
 - recurring questions, entities, examples, and decision criteria;
 - freshness requirements and risks;
-- gaps nguyennlt.com can fill with clearer Vietnamese context, original reasoning, practical steps, or better evidence.
+- gaps the current site can fill with clearer Vietnamese context, original reasoning, practical steps, or better evidence.
 - material answer questions, likely query fan-out subtopics, and discovery/citation opportunities when AEO or GEO is applicable; treat these as intent evidence, not a fixed engine recipe.
 
-Show the synthesis and compact 10-page matrix to the user. After the matrix, compare the competitors’ likely audience with the **user-confirmed** audience. If the SERP is written for specialists and the user confirmed non-tech (or the reverse), stop and show that conflict. Do not copy competitor depth, outline, or jargon into the outline. Continue to the outline only when intent and audience depth agree, or after the user picks a side.
+Show the synthesis and compact 10-page matrix to the user. After the matrix, compare the competitors’ likely audience with the **user-confirmed** audience. If the SERP is written for specialists and the user confirmed a non-technical audience (or the reverse), stop and show that conflict. Do not copy competitor depth, outline, or jargon into the outline. Continue to the outline only when intent and audience depth agree, or after the user picks a side.
 
 ### 3. Build the outline
 
@@ -91,38 +91,38 @@ Prepare a self-contained writing packet for Opus 5 containing the user-confirmed
 
 Add an E-E-A-T evidence map to the packet:
 
-- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by Nguyên; mark missing experience rather than simulating it. Biography and recorded relationships come from the current site’s identity file, never from another site’s copy.
+- **Experience:** identify only genuine first-hand observations, artifacts, tests, or examples supplied by the site author; mark missing experience rather than simulating it. Biography and recorded relationships come from the current site’s identity file, never from another site’s copy or from this skill.
 - **Expertise:** map the concepts, methods, caveats, and current authoritative sources needed to explain the topic accurately at the promised depth.
 - **Authoritativeness:** use accurate bylines, existing author/About information, appropriate primary citations, and relevant reputation evidence without making unsupported authority claims. Represent recorded roles exactly as the site identity file states them; do not upgrade or omit a required disclosure.
 - **Trustworthiness:** make sourcing, dates, limitations, uncertainty, conflicts of interest, affiliate or commercial relationships, and correction-sensitive claims transparent. Treat Trust as the controlling requirement. Writing as an unaffiliated reviewer while using insider insight recorded in the site identity file is a Trust failure.
 
 Define the content’s **Who, How, and Why**: who created or reviewed it, how its evidence or first-hand material was produced when that context helps readers, and why the page exists for the reader. Use only repository-verified identity and biography details. Do not invent credentials or add process disclosures unsupported by the actual workflow.
 
-Make the differentiator explicit. Flag any section that needs Nguyên’s real experience as `[CẦN NGUYÊN BỔ SUNG]`; do not simulate it.
+Make the differentiator explicit. Flag any section that needs the author’s real experience with the missing-evidence marker in the project contract; do not simulate it.
 
 ### 4. Draft the article
 
-Invoke Claude CLI from an unsandboxed execution context with `claude -p --model opus --effort high --tools "" --no-session-persistence`, passing the complete writing packet through stdin. Require the `opus` alias to resolve to Opus 5. Ask Opus 5 to return only the complete publication-format Markdown article, including valid frontmatter with `draft: true`, source links beside supported claims, and explicit `[CẦN NGUYÊN BỔ SUNG]` markers wherever first-hand evidence is missing.
+Invoke Claude CLI from an unsandboxed execution context with `claude -p --model opus --effort high --tools "" --no-session-persistence`, passing the complete writing packet through stdin. Require the `opus` alias to resolve to Opus 5. Ask Opus 5 to return only the complete publication-format Markdown article, including valid frontmatter with `draft: true`, source links beside supported claims, and explicit missing-evidence markers from the project contract wherever first-hand evidence is missing.
 
 Save the returned Opus 5 draft under `src/content/blog/<category>/YYYY-MM-DD-<slug>.md` using the live schema. Do not silently replace it with a primary-agent-written draft. If Claude CLI, unsandboxed execution, authentication, or Opus 5 is unavailable, stop drafting and report the blocker instead of falling back to another model.
 
-Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, write chân thành, thân thiện, dễ hiểu, hài hước, xưng hô `mình`–`bạn`, and gloss specialist terms for a non-tech reader. Do not fall back to a different persona. Match the user-confirmed funnel: TOFU explains; MOFU compares and gives criteria; BOFU helps the reader decide. Do not add a sales CTA unless they confirmed a commercial goal. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, or checklists only when they improve comprehension. Add a FAQ on a “là gì” / terminology / TOFU explainer when leftover genuine questions remain; do not add FAQ to every genre or to chase schema.
+Instruct Opus 5 to write to the user-confirmed audience and follow the user-confirmed Voice card. When that card is the site default, fill it from the site identity file: manner, xưng hô, and working identity. If xưng hô is missing, do not draft: ask. Gloss specialist terms unless the confirmed audience already knows them. Do not fall back to a different persona. Match the user-confirmed funnel: TOFU explains; MOFU compares and gives criteria; BOFU helps the reader decide. Do not add a sales CTA unless they confirmed a commercial goal. Keep **Trả lời nhanh** as a straight answer (no joke, no greeting). Put humor in the sapo and body, not in the callout. Title and meta description must name the topic in plain Vietnamese; humor is allowed only if a scanning reader still knows the promise. Do not joke about unverified claims, the reader’s competence, or a limitation. Use concise paragraphs, concrete examples, descriptive headings, and direct answers. Use the keyword only where natural. Add tables, steps, or checklists only when they improve comprehension. Add a FAQ on a “là gì” / terminology / TOFU explainer when leftover genuine questions remain; do not add FAQ to every genre or to chase schema.
 
 Instruct Opus 5 to open the body, immediately after frontmatter, in this order and nothing fuller:
 
 ```md
 > **Trả lời nhanh:** <2–4 sentences that answer the primary intent>
 
-<2 hoặc 3 đoạn sapo: góc nhìn tác giả (freelancer, blog cá nhân) mở thắc mắc, bài này về gì và tập trung chủ đề nào, câu cuối mời bằng mình.>
+<2 hoặc 3 đoạn sapo: góc nhìn tác giả (theo working identity trong file identity của site) mở thắc mắc, bài này về gì và tập trung chủ đề nào, câu cuối mời bằng đại từ người viết trong file đó.>
 
 ## <first real section question>
 ```
 
 The callout renders as the site’s left-accent quote (italic body, bold label), not as a heading and not as a separate framed box. Keep the bold label on the same line as the first sentence. Write the callout, sapo, body, captions, and alt text in the user-confirmed Voice card.
 
-Follow the Sapo section in [references/editorial-method.md](references/editorial-method.md). Write the sapo in the user-confirmed Voice card (site default: chân thành, thân thiện, dễ hiểu, hài hước, `mình`–`bạn`). The sapo must flow as one argument: open the question from the author’s viewpoint (`khi mình đọc`, `khi mình đánh giá`, `khi mình nhìn`), say what this article is about and which topic it focuses on, then invite. Use 2 or 3 paragraphs; each may be 2–4 sentences. Prefer spoken Vietnamese and specific detail. Humor is welcome when it makes the distinction stick; do not force a joke. This is a personal blog; nguyennlt is a freelancer, not an in-house employee. Do not invent `Sếp hỏi giữa buổi họp`, `bên kỹ thuật`, or `công ty mình`. If the sapo uses a specialist term the intended reader may not know, gloss it there. Do not require `Bạn đang thắc mắc…` or `Bài này nói về…, tập trung vào…`. Do not preview H2s with `Phần dưới sẽ…` or `rồi lần lượt`. The last sapo sentence invites in `mình`. If a paragraph already has `Bài này`, do not open the next sentence with `Bài viết dưới đây`.
+Follow the Sapo section in [references/editorial-method.md](references/editorial-method.md). Write the sapo in the user-confirmed Voice card, filled from the site identity file. The sapo must flow as one argument: open the question from the author’s viewpoint, say what this article is about and which topic it focuses on, then invite. Use 2 or 3 paragraphs; each may be 2–4 sentences. Prefer spoken Vietnamese and specific detail. Humor is welcome when it makes the distinction stick; do not force a joke. Do not invent an employer, boss, or office for the author unless the identity file records that job. Do not invent `Sếp hỏi giữa buổi họp`, `bên kỹ thuật`, or `công ty mình`. If the sapo uses a specialist term the intended reader may not know, gloss it there. Do not require `Bạn đang thắc mắc…` or `Bài này nói về…, tập trung vào…`. Do not preview H2s with `Phần dưới sẽ…` or `rồi lần lượt`. The last sapo sentence invites in the writer pronoun from the identity file. If a paragraph already has `Bài này`, do not open the next sentence with `Bài viết dưới đây`.
 
-Do not greet, paste a profile intro, dump the outline as “trong bài này bạn sẽ”, write “Cùng [brand] tìm hiểu… nhé”, or invent client-volume claims. The sapo close uses `mình`, not the brand name. An optional italic Trust disclosure and the article representative image (`ảnh đại diện`) sit after the sapo and before the first H2. That first image, if present, is an article overview of the information the piece covers. Do not add a second image in that slot. Do not add a fourth sapo paragraph. Evidence, definitions, and IBM-style citations belong in the first H2, not in the sapo.
+Do not greet, paste a profile intro, dump the outline as “trong bài này bạn sẽ”, write “Cùng [brand] tìm hiểu… nhé”, or invent client-volume claims. The sapo close uses the writer pronoun from the identity file, not the brand name. An optional italic Trust disclosure and the article representative image (`ảnh đại diện`) sit after the sapo and before the first H2. That first image, if present, is an article overview of the information the piece covers. Do not add a second image in that slot. Do not add a fourth sapo paragraph. Evidence, definitions, and IBM-style citations belong in the first H2, not in the sapo.
 
 It is not a heading: do not write `## Trả lời nhanh`, `## Tóm tắt`, `## Câu trả lời ngắn`, `## TL;DR`, or any other H2/H3 for the lead. A heading would enter the table of contents; the callout must not. The first H2 is the first real section question. Do not invent a second visual component for this lead. Do not repeat the same text later as a second callout.
 
@@ -158,7 +158,7 @@ Instruct Opus 5 to use dấu gạch chéo `/` for short alternatives (`nam/nữ`
 
 Require Opus 5 to link claims close to their evidence, paraphrase sources, respect copyright, and distinguish sourced facts from analysis. Do not pad word count. The last H2 must close the funnel job; do not add a generic restatement of the article or a brand CTA.
 
-Require Opus 5 to follow the E-E-A-T evidence map, represent Nguyên’s role and experience exactly as recorded in the current site’s identity file, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
+Require Opus 5 to follow the E-E-A-T evidence map, represent the site author’s role and experience exactly as recorded in the current site’s identity file, expose meaningful limitations or uncertainty, and optimize for reader usefulness rather than signals that merely imitate authority.
 
 When AEO applies, require a direct qualified answer near the start of each owning section without turning the draft into disconnected snippet bait. When GEO applies, require consistent entities, important information in text, precise claim-sized passages, and authoritative sources beside consequential claims. Never add FAQ, schema, citations, quotations, statistics, or repetitive entities solely to manipulate answer or generative engines.
 
@@ -179,9 +179,9 @@ There is no mandatory link count. Report when the site lacks a genuinely relevan
 
 ### 6. Create editorial images
 
-Invoke `blog-visuals` exactly once with the article, initial `VisualBrief` objects, the user-confirmed audience and Voice card, evidence map, and repository design contract. Pass the body word count and the **minimum** image count (one per 500–600 chữ, plus extras for hard passages). Let that skill confirm the representative sapo image, further H2/H3 explainers, whether each visual is needed, and the accurate route before style or prompt work. The first image is the article representative after the sapo, readable for that confirmed audience: a non-tech overview is a simple map of ideas, not an architecture dump. Explainer images must use the sketchnote drawing language and a layout matched to the information type; titles and page structure may vary. Do not ask that skill for paper-cut, clay, liquid glass, isometric diorama, or cinematic families when the job is to explain terms.
+Invoke `blog-visuals` exactly once with the article, initial `VisualBrief` objects, the user-confirmed audience and Voice card, evidence map, and repository design contract. Pass the body word count and the **minimum** image count (one per 500–600 chữ, plus extras for hard passages). Let that skill confirm the representative sapo image, further H2/H3 explainers, whether each visual is needed, and the accurate route before style or prompt work. The first image is the article representative after the sapo, readable for that confirmed audience: a non-technical overview is a simple map of ideas, not an architecture dump. Explainer images must use the sketchnote drawing language and a layout matched to the information type; titles and page structure may vary. Do not ask that skill for paper-cut, clay, liquid glass, isometric diorama, or cinematic families when the job is to explain terms.
 
-Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise. That skill must also put each accepted production image into the user-facing chat for Nguyên to review (visible image, not a path list) before audit. Do not continue as if visuals were reviewed when only filenames or a PR were reported.
+Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise. That skill must also put each accepted production image into the user-facing chat for the site owner to review (visible image, not a path list) before audit. Do not continue as if visuals were reviewed when only filenames or a PR were reported.
 
 Do not bypass the visual skill by sending every brief directly to image generation. Opus 5 is mandatory for the final prompt of an AI raster route, but deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass that prompt pass. If Opus 5 is unavailable, block only AI-raster work; continue an accurate deterministic route when suitable or record the limitation. Never substitute fabricated evidence or decorative quota filler.
 
@@ -198,7 +198,7 @@ Audit content correctness before editorial or SEO polish:
 - Compare the draft with the original research notes and claim-to-source mapping. Detect contradictions, overgeneralization, missing qualifiers, obsolete information, mistranslation, invented examples, and facts introduced by Opus 5 that were absent from the research packet.
 - Recalculate arithmetic, percentages, units, and comparisons. For technical instructions, commands, configuration, or code, verify against current official documentation and run a safe focused check when practical.
 - Distinguish verified fact from analysis, opinion, estimate, and recommendation. Rewrite or label each category clearly so inference is not presented as sourced fact.
-- Correct claims when authoritative evidence supports a precise correction. Remove or qualify unsupported claims. Preserve or add `[CẦN NGUYÊN BỔ SUNG]` when validity depends on Nguyên’s first-hand evidence.
+- Correct claims when authoritative evidence supports a precise correction. Remove or qualify unsupported claims. Preserve or add the project-contract missing-evidence marker when validity depends on the author’s first-hand evidence.
 
 Record a compact audit ledger with the claim or section, source, status (`verified`, `corrected`, `removed`, or `needs human evidence`), and action taken. Keep `draft: true` while any material claim remains unresolved.
 
@@ -208,7 +208,7 @@ Confirm the AEO/GEO applicability decisions still fit the finished article. Audi
 
 Audit E-E-A-T with evidence rather than assigning a numeric score:
 
-- **Experience:** confirm every first-hand statement is attributable to real material from Nguyên and that no generated anecdote, test, screenshot, outcome, or implied product use remains.
+- **Experience:** confirm every first-hand statement is attributable to real material from the site author and that no generated anecdote, test, screenshot, outcome, or implied product use remains.
 - **Expertise:** confirm the reasoning is technically correct, sufficiently deep for the audience, current, scoped, and explicit about important limitations or alternatives.
 - **Authoritativeness:** confirm byline and author/About links use real repository data, citations are appropriate to the topic, and neither the article nor metadata overstates credentials, recognition, or consensus.
 - **Trustworthiness:** confirm each material claim is verifiable, sources are visible and accurately represented, dates and disclosures are clear, advice cannot reasonably mislead the reader, and higher-risk or YMYL claims receive stronger authoritative support. Trust overrides the other dimensions.
@@ -236,9 +236,9 @@ Do not claim that Cloudflare created a preview unless a live check succeeds. If 
 
 ### 8. Request human approval
 
-Stop before merge. Give Nguyên the Draft PR/preview and a short checklist covering facts, user-confirmed audience, Voice card, funnel stage, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
+Stop before merge. Give the site owner named in the project contract the Draft PR/preview and a short checklist covering facts, user-confirmed audience, Voice card, funnel stage, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
 
-Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask Nguyên to merge the PR.
+Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask that human to merge the PR.
 
 ### 9. Verify publication
 
@@ -250,10 +250,10 @@ Report one of: `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED`, 
 
 Keep each handoff compact:
 
-1. **Audience, voice, and funnel:** propose non-tech + Voice card + TOFU/MOFU/BOFU (with Vietnamese meaning) from content; stop until the user confirms or edits all three.
+1. **Identity, then audience, voice, and funnel:** load the site identity file; stop and ask for any missing fields. Propose audience from that file (or from the article if `defaultAudience` is missing), propose the Voice card, propose TOFU/MOFU/BOFU from content; stop until the user confirms or edits all three.
 2. **Research:** user-confirmed audience, Voice card, and funnel stage, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
 3. **Outline:** user-confirmed audience, Voice card, funnel stage, proposed metadata, hierarchy, joints map (each later H2 as previous answer → next question; grouping criterion for each H2 that has H3s), last-H2 close, FAQ if needed, evidence, outbound and reverse-cluster links, image brief. Do not send a heading list without that map.
 4. **Review candidate:** changed files, validation results, production images shown in chat when visuals exist, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
 
-Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Audience, voice, and funnel confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline.
+Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Identity, then audience, voice, and funnel confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline.

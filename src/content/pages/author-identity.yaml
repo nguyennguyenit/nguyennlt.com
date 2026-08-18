@@ -25,6 +25,11 @@ writingTopics:
   - SEO
   - AI Automation
 
+defaultAudience:
+  who: non-tech user
+  level: beginner
+  notes: Người dùng chủ đề mà không có nền kỹ thuật. Không mặc định họ biết stack.
+
 manner:
   - dễ hiểu
   - chân thành
