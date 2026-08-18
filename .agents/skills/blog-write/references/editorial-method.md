@@ -51,11 +51,45 @@ Prefer sources in this order when appropriate:
 
 Use current sources for volatile topics. Cross-check consequential claims. Avoid statistics whose original methodology cannot be found.
 
+## Site identity source
+
+Skills in this package are portable. Author biography, recorded roles,
+product relationships, manner, and article-voice constraints are **site
+identity**. They do not belong in the skill.
+
+The project contract names this website’s identity file. Load that file
+before the audience/voice/funnel handoff, research, outline, draft, or
+audit.
+
+- If the file exists, use it. Do not copy its facts into a skill file.
+  Do not reuse another site’s identity.
+- If the file is missing, **stop**. Do not propose a Voice card from
+  memory, from this skill, or from another site. Ask the user in
+  Vietnamese to declare identity, then write the answers into that
+  site’s identity source. Do not proceed on skip, and do not draft
+  until the file exists.
+
+Ask for, then record:
+
+1. Author name / byline / handle
+2. Current role
+3. Bio that may appear on the site vs copy that must not be pasted into
+   an article lede
+4. Recorded product or org relationships: exact role wording, when to
+   disclose, forbidden upgrades
+5. Related products that must not be conflated, with canonical URLs
+6. Manner, xưng hô, humor, and ending CTA
+7. The path to save the file on that site
+
+This website’s path is in `project-contract.md`. Other sites must name
+and create their own file.
+
 ## Audience, voice, and funnel
 
 Audience, voice, and funnel stage are **user-owned**. The agent proposes; the
 user decides. Do not lock any of them on skip, silence, or “proceed unless
 they override.” Propose all three in **one** Vietnamese handoff, then stop.
+Do not start this handoff until the site identity file exists.
 
 ### Audience
 
@@ -114,42 +148,42 @@ their decision. Otherwise include the funnel line in the same handoff.
 
 ### Voice card
 
-**Propose** a Voice card from the standing defaults in `project-contract.md`,
-adjusted only as the proposed audience requires. Do not ask them to invent
-a voice from scratch. Include it in the same handoff as audience and funnel.
+**Propose** a Voice card from the current site’s identity file and the
+standing defaults in `project-contract.md`, adjusted only as the proposed
+audience requires. Fill the field values from those site files. Do not
+invent a voice from this skill, and do not reuse another site’s identity.
+Include the card in the same handoff as audience and funnel.
 
-On this site, also load `src/content/pages/author-identity.yaml` for
-recorded roles, disclosures, biography constraints, and manner. Those facts
-stay in that site file. Do not copy them into this skill. If the identity
-file is missing, ask rather than importing another site’s identity.
+The author stance does not change when the reader works in-house: keep
+the working identity recorded in the site identity file. Do not put the
+author in a job that file does not record.
 
-The author stance does not change when the reader works in-house: Nguyên
-remains a solo-builder looking in.
+Voice card fields (portable schema; **values** come from the site identity
+file and project-contract, and the user may change any field):
 
-Voice card fields (**site defaults**; user may change any field):
-
-- **Stance:** solo-builder / freelancer; chân thành; first-person `mình`;
-  not an employee.
-- **Address:** `bạn`. Always xưng hô `mình`–`bạn` unless the user confirms
-  a different pair.
-- **Register:** thân thiện, dễ hiểu, hài hước. Spoken Vietnamese. Explain
+- **Stance:** working identity and first-person pronoun from the identity
+  file.
+- **Address:** reader pronoun from the identity file. Do not switch the
+  pair unless the user confirms a different one.
+- **Register:** manner from the identity file. Spoken Vietnamese. Explain
   like a friend, not a whitepaper. Humor is welcome when it makes the point
   stick; do not force a joke in every paragraph. No slogans, no hype `!`,
-  no brand CTA.
-- **Depth:** default non-tech. Do not assume an engineering background.
-  Gloss specialist terms on first use. Prefer a concrete situation over a
-  stack diagram unless the user confirmed a technical audience.
-  Practitioner (if confirmed): keep working terms, gloss only the
-  unfamiliar. Decision-maker (if confirmed): criteria and trade-offs
-  before mechanism.
+  no brand CTA unless the identity file records one.
+- **Depth:** default non-tech unless the user confirmed a departure. Do
+  not assume an engineering background. Gloss specialist terms on first
+  use. Prefer a concrete situation over a stack diagram unless the user
+  confirmed a technical audience. Practitioner (if confirmed): keep
+  working terms, gloss only the unfamiliar. Decision-maker (if confirmed):
+  criteria and trade-offs before mechanism.
 - **Situation world:** examples live in the reader’s everyday work. Do not
-  put Nguyên in a fake office (`Sếp hỏi giữa buổi họp`, `công ty mình`,
-  `đội nền tảng của công ty`).
+  invent an office, boss, or company for the author (`Sếp hỏi giữa buổi
+  họp`, `công ty mình`, `đội nền tảng của công ty`) unless the identity
+  file records that employment.
 - **Forbidden:** invented experience, jargon-only passages, cold corporate
   register, client-volume claims, inspirational filler, a second author
-  persona.
+  persona, upgrading a recorded role, omitting a required disclosure.
 
-YMYL or high-impact topics: keep chân thành and dễ hiểu; quiet the humor;
+YMYL or high-impact topics: keep the identity-file manner; quiet the humor;
 add qualification. Do not switch to a cold corporate voice.
 
 Write the callout, sapo, body, captions, and alt text in the
@@ -162,8 +196,7 @@ Show this **before** the 10-result matrix, outline, or draft, then stop:
 
 > Đề xuất độc giả: non-tech user (mặc định site) / [lệch default: …].
 > Lý do từ nội dung: […].
-> Đề xuất giọng: chân thành, thân thiện, dễ hiểu, hài hước, mình–bạn /
-> [lệch default: …].
+> Đề xuất giọng: [manner + xưng hô từ identity file] / [lệch default: …].
 > Đề xuất mục đích bài: TOFU — đầu phễu, mới biết / MOFU — giữa phễu, đang
 > cân nhắc / BOFU — đáy phễu, sắp quyết định. Lý do từ nội dung: […].
 > BOFU ở đây là giúp bạn quyết, không phải bài bán, trừ khi bạn chốt
@@ -179,8 +212,8 @@ edit of funnel, audience, or voice replaces the proposal.
 - Lead with the answer or practical payoff.
 - Prefer specific examples and decision criteria over generic motivation.
 - Do not mimic a competitor’s sequence merely because it ranks.
-- Do not manufacture Nguyên’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based.
-- Do not joke about unverified claims, the reader’s competence, or a limitation. Do not use humor in **Trả lời nhanh**. Homepage asides in `src/lib/authors.ts` are not a second article voice unless the user confirmed that register.
+- Do not manufacture the author’s opinions or lived experience. Request the missing input or keep the passage neutral and evidence-based.
+- Do not joke about unverified claims, the reader’s competence, or a limitation. Do not use humor in **Trả lời nhanh**. Homepage asides in the public author record are not a second article voice unless the user confirmed that register.
 - Remove AI clichés, repetitive summaries, inflated adjectives, fake certainty, and keyword stuffing.
 - Punctuate in Vietnamese. Do not use the English em dash (`—`) or a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) for linked names, ranges, or a rare enclosed aside; keep dấu gạch nối (`-`) unspaced in loanwords, compact dates, and Markdown lists. Use dấu ngoặc kép only for verbatim speech or sourced wording, a work title, or a rare distanced term; do not quote ordinary terms for emphasis. Write gạch đầu dòng as Markdown `- `, never `•`; capitalize the first letter of every item (`- Xin chào`, not `- xin chào`); keep list items parallel and punctuate fragments and sentences as two separate list types. Use `;` for parallel clauses, `?` for real questions, `!` rarely, and `…` only for unfinished enumeration or omitted quoted matter. Use `/` for short alternatives, combination, compact dates, fractions, verse-line breaks, and technical paths. Follow [vietnamese-punctuation.md](vietnamese-punctuation.md).
 - Keep one working term per concept. Look up decided terms with `node scripts/terminology.mjs search` or `packet`; do not grow word lists in this file. Classify unmatched terms with [vietnamese-terminology.md](vietnamese-terminology.md), then add them to `data/editorial-terminology.json`. Abbreviations expand their English meaning once (`SaaS (Software as a Service)`), then stay short.
@@ -202,20 +235,21 @@ It must read as one continuous thought:
 3. Close with a first-person invitation in `mình`.
 
 Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Write it in the
-**user-confirmed** Voice card. Site default: chân thành, thân thiện, dễ
-hiểu, hài hước, xưng hô `mình`–`bạn`. Prefer spoken Vietnamese over a
-formula. Humor is welcome when it makes the distinction stick; do not force
-a joke, a greeting, or the stems `Bạn đang thắc mắc…` and `Bài này nói
-về…, tập trung vào…`. Keep **Trả lời nhanh** as a straight answer; humor
-belongs in the sapo and body, not in the callout. If the sapo uses a
-specialist term the intended reader may not know, gloss it in the sapo.
-Do not wait for the first H2.
+**user-confirmed** Voice card, whose values came from the site identity
+file. Prefer spoken Vietnamese over a formula. Humor is welcome when it
+makes the distinction stick; do not force a joke, a greeting, or the stems
+`Bạn đang thắc mắc…` and `Bài này nói về…, tập trung vào…`. Keep **Trả
+lời nhanh** as a straight answer; humor belongs in the sapo and body, not
+in the callout. If the sapo uses a specialist term the intended reader may
+not know, gloss it in the sapo. Do not wait for the first H2.
 
-nguyennlt is a freelancer (solo-builder), not a company employee. Fail
-scenes such as `Sếp hỏi giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty
-mình`, or `đội nền tảng của công ty`. Addressing the reader as `bạn` is
-fine. An Internal Developer Platform gloss may mention developer nội bộ
-as the meaning of the term; that is not a claim that Nguyên works in-house.
+Do not invent an employer, boss, or office for the author unless the site
+identity file records that job. Fail scenes such as `Sếp hỏi giữa buổi
+họp`, `bên kỹ thuật gật đầu`, `công ty mình`, or `đội nền tảng của công
+ty` when they contradict the recorded working identity. Addressing the
+reader with the pronoun in the identity file is fine. An Internal
+Developer Platform gloss may mention developer nội bộ as the meaning of
+the term; that is not a claim that the author works in-house.
 
 Read the sapo aloud. The reader should hear what they are wondering, what
 this page will settle, and that the explanation starts now. Fail it if the

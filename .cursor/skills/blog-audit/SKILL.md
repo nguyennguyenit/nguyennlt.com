@@ -31,7 +31,9 @@ word list in this skill.
   evidence. Treat a PR description, earlier approval, and author self-assessment
   as claims to verify.
 - Ask only for a missing business decision that materially changes the verdict.
-  Infer recoverable context from the repository or live page first.
+  Infer recoverable context from the repository or live page first. If the
+  site identity file named in the project contract is missing, stop and ask
+  the user to declare it; do not import another site’s identity.
 - Do not use a numeric quality score. One material Trust failure can outweigh
   many strengths.
 - Do not promise ranking, featured snippets, AI citations, traffic, or a stable

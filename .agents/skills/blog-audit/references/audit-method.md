@@ -8,9 +8,11 @@ comparison that supports the conclusion.
 
 - Obtain the candidate, brief, user-confirmed audience, user-confirmed Voice
   card, user-confirmed funnel stage (TOFU / MOFU / BOFU), research packet,
-  source map, and prior/live version when available. A reconstructed default
-  from `blog-write/references/project-contract.md`, `src/lib/authors.ts`, or
-  `src/content/pages/author-identity.yaml` is
+  source map, and prior/live version when available. Load the site identity
+  file named in `blog-write/references/project-contract.md`. If that file is
+  missing, **stop** and ask the user to declare identity; do not reconstruct
+  another site’s biography from this skill. A reconstructed default from
+  `project-contract.md` or the public author record is
   not a substitute for user confirmation. On a new draft or requested rewrite,
   missing user confirmation of audience, voice, or funnel is MAJOR. On a live
   page or an unsolicited audit of an existing article, do not MAJOR that
@@ -49,14 +51,16 @@ material.
 - Do 2 or 3 sapo paragraphs follow before the first H2? Apply the Sapo
   section in `blog-write/references/editorial-method.md`. The sapo must open
   the live questions from the author’s viewpoint, with a concrete situation
-  a personal-blog freelancer would actually meet (`khi mình đọc`, `khi mình
-  đánh giá`, `khi mình nhìn`). Say what this article is about and which topic
-  it focuses on, then close with a first-person invitation in `mình`. Formula
+  a personal-blog writer would actually meet. Prefer stems from the site
+  identity file (`khi mình đọc` when that file uses `mình`). Say what this
+  article is about and which topic it focuses on, then close with a
+  first-person invitation in the writer pronoun from that file. Formula
   stems are not required. A specialist term in the sapo that the intended
-  reader may not know must be glossed there. nguyennlt is a freelancer, not
-  an in-house employee. Fail invented office scenes (`Sếp hỏi giữa buổi họp`,
+  reader may not know must be glossed there. Do not invent an employer,
+  boss, or office for the author unless the identity file records that job.
+  Fail invented office scenes (`Sếp hỏi giữa buổi họp`,
   `bên kỹ thuật gật đầu`, `công ty mình`, `đội nền tảng của công ty`).
-  Addressing the reader as `bạn` is fine.
+  Addressing the reader with the pronoun in the identity file is fine.
   Fail a sapo that does
   not flow as one thought, that is only stakes or scene, that enumerates H2s
   (`Phần dưới sẽ…`, `rồi lần lượt…`), that uses “Cùng [brand] tìm hiểu”, that
@@ -85,10 +89,11 @@ material.
   register, and situation world they accepted? If no confirmation exists,
   that is MAJOR on a new draft. Do not treat a reconstructed default as
   approval. When the confirmed card is the site default, flag a cold
-  corporate register, missing `mình`–`bạn`, or jargon-only passages aimed at
+  corporate register, a missing writer/reader pronoun pair from the identity
+  file, or jargon-only passages aimed at
   engineers. A second author persona or in-house theater (`Sếp hỏi giữa buổi
   họp`, `công ty mình`, `đội nền tảng của công ty`) is MAJOR unless the
-  confirmed Voice card explicitly allows it.
+  confirmed Voice card or identity file explicitly allows it.
 - Does the article match the user-confirmed funnel stage? TOFU should teach
   recognition, not close a sale. MOFU should compare with criteria, not dump
   a buy CTA. BOFU should help a decision; a hard pitch is a finding unless
@@ -246,7 +251,7 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   warning is usually at least `MINOR`; repeated unexplained initialisms that
   assume an engineering background are `MAJOR`. For a confirmed practitioner
   audience, the same warning is usually not a finding.
-- Attribute every first-hand statement to real evidence from Nguyên.
+- Attribute every first-hand statement to real evidence from the site author.
 - Compare target length with actual length and explain material deviation. Google
   does not prescribe a preferred word count; length is an editorial decision.
 
@@ -403,10 +408,10 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
   against the audience promise.
 - **Authoritativeness:** verify byline, author/About information, and source
   suitability without overstating credentials or consensus. Audit recorded
-  roles against the current site’s identity file
-  (`src/content/pages/author-identity.yaml` on this site). Missing a required
-  disclosure, upgrading a recorded role, or importing another site’s
-  biography is a finding.
+  roles against the current site’s identity file named in the project
+  contract. If that file is missing, stop and ask rather than importing
+  another site’s biography. Missing a required disclosure, upgrading a
+  recorded role, or importing another site’s biography is a finding.
 - **Trustworthiness:** verify material claims, dates, disclosures, limitations,
   corrections, privacy, safety, and higher-risk advice. Trust controls verdict.
   Using insider insight recorded in the site identity file while sounding

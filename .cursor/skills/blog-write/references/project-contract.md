@@ -15,10 +15,15 @@ Read the live files before every run because the repository can change. Treat th
 Author biography, recorded roles, product relationships, stated manner, and
 article-voice constraints for **this website** live in
 `src/content/pages/author-identity.yaml`. They are not part of the portable
-skill. Public byline copy still comes from `src/lib/authors.ts`. If
-`blog-write` is used on another site, do not reuse that YAML. Ask the user
-for author name, bio, roles, manner, and writing constraints, then record
-them in that site’s identity source before drafting.
+skill. Public byline copy still comes from `src/lib/authors.ts`.
+
+If that YAML is missing, the portable skill must **stop** and ask the user
+to declare identity, then write the answers into this path (or into another
+path the user names for a different site). Do not reuse another site’s
+identity file. Do not draft from the skill’s standing examples.
+
+Missing first-hand evidence marker for this site: `[CẦN NGUYÊN BỔ SUNG]`.
+Approver for this site: Nguyên.
 
 Load the current site identity file before every run. Record only roles the
 file states. Do not upgrade a role in prose, omit a required disclosure, or
