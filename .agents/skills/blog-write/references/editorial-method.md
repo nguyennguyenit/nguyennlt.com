@@ -118,6 +118,11 @@ their decision. Otherwise include the funnel line in the same handoff.
 adjusted only as the proposed audience requires. Do not ask them to invent
 a voice from scratch. Include it in the same handoff as audience and funnel.
 
+On this site, also load `src/content/pages/author-identity.yaml` for
+recorded roles, disclosures, biography constraints, and manner. Those facts
+stay in that site file. Do not copy them into this skill. If the identity
+file is missing, ask rather than importing another site’s identity.
+
 The author stance does not change when the reader works in-house: Nguyên
 remains a solo-builder looking in.
 

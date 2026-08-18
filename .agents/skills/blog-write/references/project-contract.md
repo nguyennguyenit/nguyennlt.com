@@ -10,9 +10,24 @@ Read the live files before every run because the repository can change. Treat th
 - Byline / legal name: `Nguyễn Lê Thái Nguyên`
 - Write the brand as one word: `nguyennlt`. Do not write `Nguyen NLT`, `Nguyên NLT`, `nguyen nlt`, or `NguyenNLT`.
 
+## Site identity source
+
+Author biography, recorded roles, product relationships, stated manner, and
+article-voice constraints for **this website** live in
+`src/content/pages/author-identity.yaml`. They are not part of the portable
+skill. Public byline copy still comes from `src/lib/authors.ts`. If
+`blog-write` is used on another site, do not reuse that YAML. Ask the user
+for author name, bio, roles, manner, and writing constraints, then record
+them in that site’s identity source before drafting.
+
+Load the current site identity file before every run. Record only roles the
+file states. Do not upgrade a role in prose, omit a required disclosure, or
+copy another site’s identity.
+
 ## Standing author, default audience, and default voice
 
-Confirm author identity against `src/lib/authors.ts` before each run. Do not
+Confirm public author copy against `src/lib/authors.ts` and writing identity
+against `src/content/pages/author-identity.yaml` before each run. Do not
 invent a different author persona.
 
 - Working identity: solo-builder / freelancer. Digital Marketer applying AI.
@@ -58,6 +73,8 @@ Read these owners before editing:
 - `src/lib/content-schema.ts`
 - `src/content.config.ts`
 - `scripts/new-post.ts`
+- `src/content/pages/author-identity.yaml`
+- `src/lib/authors.ts`
 - `data/editorial-terminology.json`
 - `scripts/terminology.mjs`
 - `src/pages/[category]/[slug].astro`
