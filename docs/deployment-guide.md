@@ -15,10 +15,12 @@ GitHub (main branch)
 
 ## Current status
 
-- Pages production alias: `https://nguyennlt.pages.dev`
-- Custom domain: `nguyennlt.com` is **not** attached to the Pages project yet and still serves the
-  previous WordPress/LiteSpeed site. Production smoke against `https://nguyennlt.com` and the
-  newsletter smoke against `api.nguyennlt.com` stay blocked until the cutover below runs.
+- Production: `https://nguyennlt.com` and `https://www.nguyennlt.com` are attached to the Pages
+  project. DNS cutover from WordPress completed 2026-07-23; 22/22 production smoke checks passed.
+- Pages production alias: `https://nguyennlt.pages.dev` remains available for comparison.
+- Newsletter Worker: `https://api.nguyennlt.com/newsletter/subscribe` is live with exact-origin CORS
+  for `https://nguyennlt.com`. Production smoke against the custom domain and the newsletter route
+  is not blocked.
 
 ### Manual deploy (bypass GitHub Actions)
 
@@ -38,9 +40,9 @@ files or the platform secret store.
 
 ### Route verification
 
-The production alias must return `200` for live routes and generated endpoints. The consolidated
-profile routes declared in `public/_redirects` must return exact `301` to `/`: `/about`, `/about/`,
-`/projects`, `/projects/`.
+`https://nguyennlt.com` and the Pages production alias must return `200` for live routes and
+generated endpoints. The consolidated profile routes declared in `public/_redirects` must return
+exact `301` to `/`: `/about`, `/about/`, `/projects`, `/projects/`.
 
 ## One-time setup
 
@@ -169,7 +171,8 @@ CF Pages project → **Metrics → Web Analytics → Enable**. Zero-code beacon 
 
 ## DNS cutover timeline (WordPress → Cloudflare Pages)
 
-> Current domain is likely on WordPress host. This is the ONLY irreversible step. Do in off-peak window.
+> Completed 2026-07-23. Root and `www` resolve to Cloudflare Pages. Keep this sequence as the
+> rollback playbook; do not treat it as a pending launch step.
 
 - **T-48h:** Lower existing WP DNS A/CNAME **TTL to 300s** on current DNS provider.
 - **T-1h:** Deploy newsletter worker + verify reachable (`curl`).
