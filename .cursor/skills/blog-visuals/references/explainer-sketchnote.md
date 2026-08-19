@@ -21,6 +21,19 @@ Lock phần look (nét, màu, icon). **Không lock** title treatment hay một c
 - Icon metaphor phẳng: não = LLM, đám mây = memory/RAG, hộp dụng cụ = tools, phễu = lọc rule, kính lúp = inspect, bánh răng = process, chốt vuông/lỗ tròn = sai API.
 - Trang trí tối thiểu: sao nhỏ, sparkle, bánh răng góc — filler, không che chữ.
 
+### Biến thể: `colorful-hand-drawn-educational-infographic`
+
+Dùng tên này khi Nguyên muốn **poster học nhanh / visual learning poster** giống một trang ghi chú bằng marker: nhiều module nhưng vẫn có một đường đọc rõ. Đây là biến thể của `explainer-sketchnote`, không phải style family mới.
+
+- Chữ marker đậm, vui, hơi không đều; dùng màu nhấn cho từ khóa, không biến mọi dòng thành headline.
+- Section header là nét quệt highlighter, pill hoặc tab màu; panel bo góc có viền mực đen.
+- Icon doodle phẳng và mascot robot/nhân vật dễ thương dùng để dẫn mắt hoặc biểu đạt trạng thái, không thay thế dữ kiện.
+- Palette sáng, có kiểm soát: vàng cho headline/insight, xanh dương cho chủ thể hoặc process, xanh lá cho đúng/lợi ích, cam hoặc đỏ cho giới hạn/cảnh báo.
+- Cho phép bố cục `modular-page` dọc ở tỉ lệ `2:3` hoặc `4:5` khi ảnh là infographic đứng độc lập/social poster. Với ảnh nhúng hoặc ảnh đại diện blog, ưu tiên `16:9` và giảm số module để chữ còn đọc được trên mobile.
+- Giữ một câu chuyện xuyên suốt từ trên xuống: tiêu đề → mô hình/vấn đề → cơ chế hoặc ví dụ → kết luận. Không ghép các card rời chỉ để lấp trang.
+
+Cụm prompt nhận diện: `colorful hand-drawn educational infographic, visual learning poster, sketchnote style, bold marker lettering, highlighter section bars, black ink outlines, flat cute doodle mascot, modular panels, clear top-to-bottom reading order`.
+
 ## Title và cấu trúc — linh hoạt
 
 Đừng copy một “style title” (ribbon banner giữa top, all-caps, bánh răng hai bên) cho mọi ảnh. Đó là một option, không phải identity.
@@ -64,6 +77,12 @@ CONTENT (facts only, no invented metrics):
 
 NEGATIVE:
 no 3D, no isometric diorama, no layered paper-cut, no clay, no liquid glass, no glassmorphism, no bento glass UI, no cinematic lighting, no photoreal people, no fake dashboards, no vendor logos, no holograms, no neon cyberpunk, no pie charts, no progress rings as scores, no watermarks, no tiny unreadable paragraphs, no cloned ribbon-banner header if this diagram does not need one
+```
+
+### Ví dụ — poster giáo dục dọc nhiều module
+
+```text
+Colorful hand-drawn educational infographic / visual learning poster, still inside the explainer-sketchnote family. Portrait 2:3. Bold black marker lettering, yellow highlighter title area, blue/green/orange section tabs, rounded white panels with slightly wobbly black outlines, flat doodle icons, and one small friendly robot mascot used only as a reading guide. LAYOUT PATTERN: modular-page. READING ORDER: clear top-to-bottom story — core model, weakness, improved mechanism, concrete example, final takeaway. Keep every label short and factual; preserve generous gaps between modules. Accent #2563EB. No copied artist signature, no paragraphs, no fake UI, no invented metrics, no decorative card grid without narrative flow.
 ```
 
 ### Ví dụ — architecture (ít chữ, không page title)

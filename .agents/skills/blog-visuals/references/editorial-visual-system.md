@@ -63,6 +63,8 @@ Use for terminology, architecture-at-a-glance, scorecards, checklists, compariso
 
 Lock the **drawing language** (hand-drawn ink, white/grid paper, pastel fills, simple icons). Do not lock title treatment or one page template. Choose layout from [layout-catalog.md](layout-catalog.md) so the reader knows where to start.
 
+When the requested look is a colorful marker-drawn learning poster with bold lettering, highlighter section bars, modular panels, and a cute doodle mascot, use the `colorful-hand-drawn-educational-infographic` variant documented in [explainer-sketchnote.md](explainer-sketchnote.md). Keep it inside this family; use portrait `2:3`/`4:5` only for a standalone or social poster, and keep blog representatives mobile-safe at `16:9`.
+
 `styleFamily` value: `explainer-sketchnote` (replaces the old `whiteboard sketch` family for article explainers). Short handwritten labels are allowed when legible and factual. Labels must use the article’s working terms from `data/editorial-terminology.json` / `node scripts/terminology.mjs check`. Do not relabel a keep-English term into its false friend on the image. Do not cram a first-use gloss onto every label.
 
 ### Precise routes (not a competing illustration style)
