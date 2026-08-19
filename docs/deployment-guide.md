@@ -13,6 +13,35 @@ GitHub (main branch)
 - Newsletter: edge Worker at `api.nguyennlt.com/newsletter/subscribe`
 - Secrets: Worker-only (`wrangler secret put`). Pages receives only `PUBLIC_*` vars.
 
+## Current status
+
+- Pages production alias: `https://nguyennlt.pages.dev`
+- Custom domain: `nguyennlt.com` is **not** attached to the Pages project yet and still serves the
+  previous WordPress/LiteSpeed site. Production smoke against `https://nguyennlt.com` and the
+  newsletter smoke against `api.nguyennlt.com` stay blocked until the cutover below runs.
+
+### Manual deploy (bypass GitHub Actions)
+
+```bash
+PUBLIC_SITE_URL=https://nguyennlt.com \
+PUBLIC_NEWSLETTER_WORKER_URL=https://api.nguyennlt.com/newsletter \
+pnpm build
+
+wrangler pages deploy dist \
+  --project-name=nguyennlt \
+  --branch=main \
+  --commit-hash=<git-sha>
+```
+
+Only variable *names* belong in this document. Values and worker secrets stay in ignored local env
+files or the platform secret store.
+
+### Route verification
+
+The production alias must return `200` for live routes and generated endpoints. The consolidated
+profile routes declared in `public/_redirects` must return exact `301` to `/`: `/about`, `/about/`,
+`/projects`, `/projects/`.
+
 ## One-time setup
 
 ### 1. GitHub secrets
