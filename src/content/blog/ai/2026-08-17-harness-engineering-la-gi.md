@@ -78,6 +78,8 @@ _Context window là chỗ nhét một lần gọi. Memory là quyết định l�
 
 Vòng lặp cần đi kèm điểm dừng: số bước tối đa, thời gian tối đa, điều kiện được coi là xong. [Cloudflare mô tả](https://developers.cloudflare.com/agents/harnesses/) chính harness là nơi quyết định agent nên chạy tiếp hay dừng. Ngày 26/11/2025, [Anthropic viết về harness cho tác vụ chạy dài](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents): những việc kéo dài qua nhiều context window, và thiếu lớp bọc tử tế thì agent hay mắc hai lỗi, làm quá nhiều thứ cùng lúc và tuyên bố xong quá sớm. Cách họ xử lý gợi hình ảnh ca trước để lại giấy nhắn tiến độ cho ca sau.
 
+Muốn nhìn phần này theo từng nhịp thay vì theo danh sách năng lực, bài [Agent Loop là gì](/ai/agent-loop-la-gi) đi từ lúc nhận mục tiêu, gọi tool, cập nhật state tới các nhánh dừng của một lần chạy.
+
 ### Kiểm tra trước khi tuyên bố xong
 
 Ngày 2/4/2026, [Birgitta Böckeler viết trên trang của Martin Fowler](https://martinfowler.com/articles/harness-engineering.html) về hai loại cơ chế: loại định hướng trước khi agent hành động, và loại quan sát sau đó để nó tự sửa. Kiểm tra có thể do máy làm (chạy test, chạy công cụ soát lỗi) hoặc do một model khác đánh giá. Điểm cần nhớ: một dòng dặn trong prompt rằng hãy cẩn thận không phải bước kiểm tra; bước kiểm tra là thứ hệ thống thật sự chạy, và có thể kết luận là chưa đạt. Hashimoto nói cùng ý: hãy cho agent những tool nhanh để nó tự biết mình sai.

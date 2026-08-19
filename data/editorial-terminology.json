@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-18",
+  "updated": "2026-08-19",
   "terms": [
     {
       "id": "aeo",
@@ -64,6 +64,24 @@
       "notes": "Do not use đặc vụ or đại lý as the working term."
     },
     {
+      "id": "agent-loop",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Agent Loop",
+      "english": [
+        "agent loop"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "vòng lặp vận hành của agent",
+      "firstUse": "Agent Loop (vòng lặp vận hành của agent)",
+      "beginnerClause": null,
+      "notes": "Dùng Agent Loop theo tiêu đề và thuật ngữ tìm kiếm; sau lần đầu chỉ dùng Agent Loop."
+    },
+    {
       "id": "agents-md",
       "bucket": "keep-english",
       "domains": [
@@ -80,6 +98,24 @@
       "firstUse": null,
       "beginnerClause": null,
       "notes": "Instruction filename. Never translate. Mention as an example of an instruction file, not as a setup tutorial."
+    },
+    {
+      "id": "ai-agent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "AI Agent",
+      "english": [
+        "AI Agent"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu",
+      "notes": "Giữ cách viết AI Agent nhất quán với topic cluster hiện có."
     },
     {
       "id": "api",

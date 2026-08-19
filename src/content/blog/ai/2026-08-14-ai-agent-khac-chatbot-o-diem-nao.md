@@ -61,6 +61,8 @@ Tool cho phép model yêu cầu ứng dụng đọc dữ liệu hoặc thực hi
 
 Vòng này có thể lặp bao nhiêu lần tùy tác vụ. Đây chính là nơi một chatbot bắt đầu chạm vào hệ thống thật, và cũng là nơi trách nhiệm chuyển từ câu chữ sang phần mềm: ai kiểm tra tham số, ai kiểm tra quyền, ai chặn lệnh sai.
 
+Nếu bạn muốn theo dõi phần lặp đó từ lúc nhận mục tiêu tới khi trả kết quả, bài [Agent Loop là gì](/ai/agent-loop-la-gi) mổ riêng toàn bộ vòng đời của một lần chạy.
+
 Nhưng có tool chưa đủ để gọi là agent. [IBM nói thẳng trong bài so sánh agent và assistant](https://www.ibm.com/think/topics/ai-agents-vs-ai-assistants) rằng chỉ riêng khả năng gọi tool không biến một LLM thành agent; agent còn phải tự quyết định dùng tool nào, dùng khi nào và kết hợp chúng ra sao để đạt mục tiêu. Cùng bài đó phân biệt assistant mang tính phản ứng, làm việc khi được yêu cầu, với agent mang tính chủ động, tự lập kế hoạch và hành động hướng tới một mục tiêu bằng tool và quyền được cấp.
 
 ## Memory: context window không đồng nghĩa với trí nhớ
