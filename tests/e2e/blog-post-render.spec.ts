@@ -158,6 +158,51 @@ test('published Harness Engineering article renders its metadata and editorial i
   await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu tiếp nhé');
 });
 
+test('published Agent Loop article renders its metadata and editorial visuals', async ({ page }) => {
+  const response = await page.goto('/ai/agent-loop-la-gi');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/agent-loop-la-gi/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+  const overview = page.getByRole('img', { name: /Bản đồ vòng đời Agent Loop/ });
+  await expect(overview).toBeVisible();
+  await expect
+    .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1200);
+  await expect(overview).toHaveAttribute(
+    'src',
+    '/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
+  );
+  await expect(page.getByRole('img', { name: /Năm nhịp của một vòng/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Timeline nhiệm vụ mẫu/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Bốn lý do Agent Loop dừng/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Năm dấu hiệu Agent Loop/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(5);
+
+  const lead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(lead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Điều cần nhớ khi nhìn một AI Agent chạy thật' }),
+  ).toBeVisible();
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {

@@ -4,9 +4,9 @@ test('renders topic filters for the first live post', async ({ page }) => {
   await page.goto('/');
   const filters = page.getByRole('group', { name: 'Lọc bài viết theo chủ đề' });
   await expect(filters).toBeVisible();
-  await expect(filters.getByRole('button')).toHaveText(['Tất cả 4', 'AI 4']);
-  await expect(page.locator('[data-post-card]')).toHaveCount(4);
-  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 4 bài viết.');
+  await expect(filters.getByRole('button')).toHaveText(['Tất cả 5', 'AI 5']);
+  await expect(page.locator('[data-post-card]')).toHaveCount(5);
+  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 5 bài viết.');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
 });
 
@@ -15,7 +15,13 @@ test('the first live post remains visible without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
-  await expect(page.locator('[data-post-card]')).toHaveCount(4);
+  await expect(page.locator('[data-post-card]')).toHaveCount(5);
+  await expect(
+    page.getByRole('link', {
+      name: 'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByRole('link', {
       name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',

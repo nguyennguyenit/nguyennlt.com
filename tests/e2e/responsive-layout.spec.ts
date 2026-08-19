@@ -6,7 +6,7 @@ for (const width of [320, 768, 1280] as const) {
     await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('[data-post-grid]')).toBeVisible();
-    await expect(page.locator('[data-post-card]')).toHaveCount(4);
+    await expect(page.locator('[data-post-card]')).toHaveCount(5);
     await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   });
 }
