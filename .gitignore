@@ -33,7 +33,17 @@ coverage/
 
 # deferred automation artifacts
 internal-link-suggestions.md
-# Claude editor agent output; project skills stay tracked
+# Editor agent output; project skills and rules stay tracked
 .claude/*
 !.claude/skills/
 !.claude/skills/**
+.cursor/*
+!.cursor/skills/
+!.cursor/skills/**
+!.cursor/rules/
+!.cursor/rules/**
+
+# editorial visual scratch renders; final assets live in public/images/blog/
+plans/visuals/**/*.png
+plans/visuals/**/*.svg
+plans/visuals/**/*.html
