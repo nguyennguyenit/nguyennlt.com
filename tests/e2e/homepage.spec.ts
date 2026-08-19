@@ -102,16 +102,16 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const preview = profile.locator('[data-featured-post-preview]');
   await expect(preview).toBeVisible();
   await expect(preview).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
   );
   await expect(preview.getByRole('link')).toHaveAttribute(
     'href',
-    '/ai/harness-engineering-la-gi',
+    '/ai/agent-loop-la-gi',
   );
   const previewCover = preview.locator('[data-post-cover="image"] img');
   await expect(previewCover).toHaveAttribute(
     'src',
-    '/images/blog/harness-engineering-la-gi/model-plus-harness.webp',
+    '/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
   );
   await expect(previewCover).toHaveAttribute('alt', '');
   await expect(previewCover).toHaveAttribute('loading', 'lazy');
@@ -231,19 +231,22 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
   await expect(cards.nth(0)).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
   );
   await expect(cards.nth(1)).toContainText(
+    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+  );
+  await expect(cards.nth(2)).toContainText(
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
   );
-  await expect(cards.nth(2)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(3)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(cards.nth(3)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
+  await expect(cards.nth(4)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
   const cardCover = cards.nth(0).locator('[data-post-cover="image"] img');
   await expect(cardCover).toHaveAttribute(
     'src',
-    '/images/blog/harness-engineering-la-gi/model-plus-harness.webp',
+    '/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
   );
   await expect(cardCover).toHaveAttribute('alt', '');
   await expect(cardCover).toHaveAttribute('loading', 'lazy');

@@ -46,7 +46,7 @@ Trước khi vòng lặp quay vòng đầu tiên, hệ thống phải có một 
 | Điều kiện hoàn thành | Dấu hiệu để biết công việc được coi là xong | Agent không có căn cứ đáng tin để kết thúc |
 | Giới hạn | Số vòng tối đa, thời gian, chi phí, phạm vi dữ liệu | Vòng lặp có thể chạy dài vô ích |
 
-AWS mô tả agent tự chủ quanh một LLM (Large Language Model), tức model ngôn ngữ lớn, được bổ sung truy xuất dữ liệu, tool và memory (bộ nhớ), rồi được orchestration, tức lớp điều khiển bước, thử lại và điểm dừng, chạy trong vòng lặp tới khi gặp lý do dừng ([AWS Generative AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/agentic-ai.html)). Đây là mô tả kiến trúc của AWS, không phải chuẩn bắt buộc.
+AWS mô tả agent tự chủ quanh một LLM (Large Language Model), tức model ngôn ngữ lớn, được bổ sung truy xuất dữ liệu, tool và memory (bộ nhớ), rồi được orchestration, tức lớp điều khiển vòng chạy và điểm dừng, chạy trong vòng lặp tới khi gặp lý do dừng ([AWS Generative AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/agentic-ai.html)). Đây là mô tả kiến trúc của AWS, không phải chuẩn bắt buộc.
 
 State không phải memory. State mô tả tiến độ của một lần chạy, chẳng hạn kết quả tool vừa trả về và việc đã thử. Memory giữ và lấy lại thông tin qua nhiều lần chạy, chẳng hạn sở thích của người dùng. Một phần state có thể được lưu lâu hơn tùy thiết kế; agent vẫn có thể hoàn thành nhiều việc mà không cần memory dài hạn.
 
@@ -102,7 +102,7 @@ _Đường đi không được viết sẵn từng bước. Kết quả của m�
 
 **Trả kết quả cuối.** Đạt tiêu chí thì vòng lặp kết thúc; chưa đạt thì quay lại để sửa hoặc chuyển sang một nhánh dừng.
 
-Điều đáng để ý là bước tra cứu policy chỉ xuất hiện vì tool tra cứu trả về trạng thái trễ. Nếu đơn giao đúng hạn, đường đi có thể ngắn hơn. Đó là khác biệt cốt lõi giữa Agent Loop và một quy trình cố định.
+Điều đáng để ý là bước tra cứu policy chỉ xuất hiện vì tool tra cứu trả về trạng thái trễ. Nếu đơn giao đúng hạn, đường đi có thể ngắn hơn. Workflow cố định cũng có thể rẽ nhánh theo kết quả trung gian, nhưng các nhánh đã được code định trước. Trong Agent Loop, model tự chọn hành động hoặc tool tiếp theo từ thông tin mới, còn code giữ quyền thực thi và giới hạn.
 
 ## Agent biết khi nào phải dừng bằng cách nào?
 
@@ -164,13 +164,13 @@ Tracing ở đây là bằng chứng vận hành, ghi lại hành động và k�
 
 ## Khi nào bạn không cần Agent Loop?
 
-Câu trả lời thẳng: khi bạn đã biết trước đường đi. Nếu các bước cố định và không phụ thuộc vào kết quả trung gian, viết thẳng bằng code thường rẻ hơn, nhanh hơn và dễ đoán hơn.
+Câu trả lời thẳng: khi các đường đi và điều kiện rẽ nhánh đều có thể định trước. Viết chúng bằng code thường rẻ hơn, nhanh hơn và dễ đoán hơn, kể cả khi quy trình vẫn đọc kết quả trung gian để chọn một nhánh đã biết.
 
 | Cách làm | Ai quyết định bước tiếp theo | Hợp với việc |
 |---|---|---|
 | Chatbot hoặc một lần gọi model | Người dùng, qua từng lượt gõ | Hỏi đáp, tóm tắt, soạn nháp một lần |
-| Workflow cố định | Code, theo đường đi lập trình sẵn | Quy trình biết trước các bước và thứ tự |
-| Agent Loop | Model, dựa trên kết quả trung gian | Việc mà đường đi phụ thuộc vào dữ kiện phát sinh |
+| Workflow cố định | Code, theo đường đi và điều kiện rẽ nhánh lập trình sẵn | Quy trình có thể định trước các đường đi hợp lệ |
+| Agent Loop | Model, tự chọn hành động hoặc tool tiếp theo từ kết quả trung gian | Việc cần thay đổi đường đi theo dữ kiện phát sinh mà code chưa định sẵn từng nhánh |
 
 Cái giá phải trả cũng nên nói cho sòng phẳng. Agent Loop chạy nhiều vòng nên có thể cần nhiều lượt gọi model hơn một lần gọi đơn lẻ. Nó cũng có thể chậm hơn vì mỗi vòng phải đợi tool trả kết quả, và phức tạp hơn để vận hành vì phải lo thêm giới hạn, guardrail, tracing cùng điểm duyệt. Mức chênh lệch phụ thuộc vào nhiệm vụ và cách dựng hệ thống, nên một con số chung sẽ dễ gây hiểu sai.
 
