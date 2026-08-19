@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "vi-sao-ai-agent-can-platform-thay-vi-prompt",
+    "path": "src/content/blog/ai/2026-08-04-vi-sao-ai-agent-can-platform-thay-vi-prompt.md"
+  },
+  "decisions": [
+    {
+      "id": "prompt-agent-platform",
+      "section": "Platform ở đây thực sự là gì?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "isometric-system-map",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-agent-platform.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+          "https://developers.cloudflare.com/agents/harnesses/"
+        ]
+      },
+      "textPolicy": "no-generated-text",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Prompt nằm trong agent harness; platform bao quanh cung cấp state, tools, orchestration, bảo mật, quan sát và phê duyệt.",
+        "caption": "Prompt là lõi chỉ dẫn; harness và platform cung cấp các năng lực vận hành bao quanh.",
+        "longDescriptionRequired": true,
+        "longDescription": "The owning article section explains the prompt, harness, runtime, state, tool, orchestration, guardrail, observability, and evaluation layers in equivalent text."
+      },
+      "provenance": {
+        "tool": "legacy repository asset",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/nguyennlt.com/commit/ae702751443f49509ad77b567d6b63cace0e269e",
+        "publicSource": true,
+        "license": "owned repository asset",
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": true,
+        "focalPoint": { "x": 0.5, "y": 0.5 },
+        "safeArea": { "x": 0.08, "y": 0.08, "width": 0.84, "height": 0.84 }
+      },
+      "limitations": [
+        "Original production tool and prompt were not recorded before the manifest workflow was adopted."
+      ]
+    }
+  ]
+}
