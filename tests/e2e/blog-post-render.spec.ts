@@ -153,10 +153,10 @@ test('published Harness Engineering article renders its metadata and editorial i
   await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Kết luận: nhìn lớp bọc/ })).toBeVisible();
   await expect(page.locator('[data-prose]')).toContainText(
-    'Khi mình xem sản phẩm gắn nhãn AI Agent',
+    'Nếu bạn đang xem sản phẩm gắn nhãn AI Agent',
   );
   await expect(page.locator('[data-prose]')).toContainText(
-    'Hãy để mình tách lớp bọc quanh model ngay dưới đây',
+    'Cùng mình tìm hiểu lớp bọc đó tiếp nhé',
   );
 });
 

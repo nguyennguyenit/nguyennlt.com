@@ -9,16 +9,14 @@ featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
-modDatetime: 2026-08-20T15:50:00.000Z
+modDatetime: 2026-08-20T15:55:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
 
-Khi mình xem sản phẩm gắn nhãn AI Agent, bài giới thiệu thường chỉ khoe model. Model này mới ra, model kia điểm cao hơn. Mình mở thử thì nó trả lời lịch sự rồi đứng: không tra được đơn hàng, không nhớ đã kiểm tới đâu, không biết lúc nào phải gọi người thật.
+Nếu bạn đang xem sản phẩm gắn nhãn AI Agent, phần lớn bài quanh nó chỉ khoe model. Model này mới ra, model kia điểm cao hơn. Mở sản phẩm ra thì nó trả lời lịch sự rồi đứng: không tra được đơn hàng, không nhớ đã kiểm tới đâu, không biết lúc nào phải gọi người thật.
 
-Chỗ đứng đó dễ khiến mình tưởng model chưa đủ mạnh. Thường thì model không thiếu sức; hệ thống chưa được bọc để hành động, nhớ tiến độ, và biết lúc dừng. Lớp bọc đó gọi là Harness Engineering: phần quanh model, không phải bản thân model.
-
-Mình viết cho người không làm kỹ thuật, nên bài này không có đoạn cấu hình coding agent. Hãy để mình tách lớp bọc quanh model ngay dưới đây.
+Chỗ đứng đó dễ tưởng do model chưa đủ, nhưng thường không phải model yếu. Hệ thống chưa được bọc để làm những việc đó: hành động, nhớ tiến độ, và biết lúc dừng. Mình viết cho người không làm kỹ thuật, nên không có đoạn cấu hình coding agent. Cùng mình tìm hiểu lớp bọc đó tiếp nhé.
 
 _Bài này là cách mình đọc tài liệu công khai tới ngày 17/8/2026, không phải kết quả đo từ hệ thống mình tự vận hành._
 
