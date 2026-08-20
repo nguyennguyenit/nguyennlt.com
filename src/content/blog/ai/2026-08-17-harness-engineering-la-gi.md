@@ -9,7 +9,7 @@ featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
-modDatetime: 2026-08-20T18:00:00.000Z
+modDatetime: 2026-08-20T16:00:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.

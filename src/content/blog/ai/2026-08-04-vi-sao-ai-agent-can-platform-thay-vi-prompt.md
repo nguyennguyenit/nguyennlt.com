@@ -2,7 +2,7 @@
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
 description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
-modDatetime: 2026-08-20T18:00:00.000Z
+modDatetime: 2026-08-18T18:00:00.000Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
 ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp
