@@ -7,7 +7,9 @@ comparison that supports the conclusion.
 ## 1. Inputs and independence
 
 - Obtain the candidate, brief, user-confirmed audience, user-confirmed Voice
-  card, user-confirmed funnel stage (TOFU / MOFU / BOFU), research packet,
+  card, user-confirmed funnel stage (TOFU / MOFU / BOFU), running-example
+  decision when the article is terminology-heavy (`yes` with the scene, `no`,
+  or `not asked` on ordinary easy SEO), research packet,
   source map, and prior/live version when available. Load the site identity
   file named in `blog-write/references/project-contract.md`. If that file is
   missing, **or required fields are missing**, **stop** and ask the user to
@@ -45,6 +47,12 @@ material.
 ## 3. Brief and reader outcome
 
 - Does the opening satisfy the primary intent quickly?
+- If the brief confirmed a running example, does that one scene travel
+  through sapo and the body so the reader keeps the same picture? Fail a
+  hop to a new unrelated story each H2 (`MAJOR` on a new draft or rewrite).
+  A labeled minh họa is fine; presenting it as first-hand is a Trust
+  finding. If the brief said `no` or `not asked`, do not require a
+  through-line and do not fail an ordinary easy SEO page for lacking one.
 - Is the first body element after frontmatter a `> **Trả lời nhanh:**`
   Markdown blockquote, before any paragraph, italic disclosure, H2, image, or
   video? It must render as the site’s left-accent quote, not as a heading or a
@@ -191,8 +199,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Apply Complete thoughts in `blog-write/references/editorial-method.md` to the
   whole article, at the confirmed audience’s depth. Fail subject jumps,
   ambiguous `nó`, cut causes, invites with no object, fake completion (term-drop
-  or checklist stem that restates the callout), and one-line H3 dumps that name
-  a step then stop. Do not fail a reader-facing sapo for missing `khi mình` when
+  or checklist stem that restates the callout), one-line H3 dumps that name
+  a step then stop, and example hop when a running example was confirmed. Do not fail a reader-facing sapo for missing `khi mình` when
   the thought is complete. Do not treat `Cùng mình tìm hiểu nhé` as a defect
   when the previous sentence already named the job; still fail `Cùng [brand]
   tìm hiểu` and reuse of that invite as an H2→H3 bridge. Completeness that

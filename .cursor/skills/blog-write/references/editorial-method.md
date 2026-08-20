@@ -223,10 +223,38 @@ Show this **before** the 10-result matrix, outline, or draft, then stop:
 > cân nhắc / BOFU — đáy phễu, sắp quyết định. Lý do từ nội dung: […].
 > BOFU ở đây là giúp bạn quyết, không phải bài bán, trừ khi bạn chốt
 > mục tiêu thương mại.
-> Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, hay đổi hướng?
+> [Chỉ khi bài kỹ thuật / thuật ngữ nhiều:] Đề xuất ví dụ xuyên suốt:
+> [một cảnh cụ thể]. Một ví dụ đi suốt bài cho dễ hình dung. Bạn muốn
+> dùng ví dụ này, đổi ví dụ, hay không cần?
+> Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, [ví dụ
+> xuyên suốt nếu có đề xuất], hay đổi hướng?
 
-Do not proceed until the user confirms or edits all three. A later user
-edit of funnel, audience, or voice replaces the proposal.
+Do not proceed until the user confirms or edits all three. When a running
+example was proposed, wait for that choice too. A later user edit of
+funnel, audience, voice, or the running example replaces the proposal.
+
+### Running example
+
+Ask only when the article is **technical or terminology-heavy**: a “là gì”
+of a system, architecture, mechanism, or a topic whose working terms the
+confirmed audience may not live with yet. Propose one concrete situation
+that can travel through sapo, sections, and visuals so the reader keeps
+the same picture. Then **stop** for yes / a different example / no.
+
+Do **not** ask, and do not invent a through-line, when the piece is an
+ordinary easy SEO or marketing article: a concrete how-to, a short
+definition the reader already meets in daily work, news, or a list whose
+items do not share one scene. Say nothing extra in that handoff.
+
+A running example is user-owned. Do not lock one on skip. Do not swap
+examples every H2 once they said yes. Label a hypothetical as minh họa;
+do not present it as the author’s first-hand case. Keep it in the
+confirmed audience’s world (Situation world above). If they decline, write
+without a through-line; do not smuggle one in.
+
+If checkpoint 1 skipped the question because the brief looked like easy
+SEO, and the outline later shows a terminology explainer, ask then,
+before the writing packet.
 
 ## Originality
 
@@ -276,6 +304,8 @@ Fail cụt ý:
   stops before the reader sees what happens, what they would notice, or
   why the step exists. Lists and tables may be short; the lead-in around
   them must still finish the point.
+- **Example hop:** the user confirmed a running example, then a later
+  section switches to a new unrelated scene without a reason.
 
 Do not lock `Khi mình…`, `Vì vậy`, or a mandatory term-drop. Do not
 “complete” a non-tech thought with coding-agent configuration, and do

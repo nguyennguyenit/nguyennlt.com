@@ -29,9 +29,14 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 
 Require writing-owned `VisualBrief` objects plus, when the authoring
 workflow has them, the **user-confirmed audience** and **Voice card**.
+When the brief includes a confirmed running example, reuse that same
+scene in the representative image and later explainers; do not switch
+stories. Skip inventing a through-line when the brief said `no` or
+`not asked`.
 Reject or return incomplete briefs when factual relationships lack evidence.
 When audience is non-tech, do not encode unexplained stack jargon on the
-image; put the claim in caption and alt in the Voice card.
+image; put the claim in caption and alt in the Voice card. A confirmed
+running example is the same scene across assets, not a new story per image.
 
 Require one `VisualBrief` per candidate visual:
 
