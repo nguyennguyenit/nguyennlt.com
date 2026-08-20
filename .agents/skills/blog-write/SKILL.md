@@ -31,7 +31,6 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 - Before drafting the article, use the user-chosen draft model. On Cursor, use that model inside Cursor; never call Claude CLI from Cursor for the article draft. On Codex, if they chose Opus or Sonnet, call Claude CLI outside the sandbox; if they chose a non-Claude model Codex can run, use that Codex model. Do not silently swap models or have a different model write the initial full draft.
 - Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass.
 - Never merge a PR or deploy production. The human named in the project contract approves and merges. After merge, verify deployment and the live URL.
-- Deliver the article as Markdown in the repo and quote changed passages in chat. Do not use computer use, screenshots, or screen recordings as proof that prose, sapo, or layout works. Automated checks are enough. The site owner reads the copy. Showing `blog-visuals` production assets in chat is still required; that is not a rendered-page walkthrough.
 
 ## Workflow
 
@@ -224,7 +223,7 @@ Audit E-E-A-T with evidence rather than assigning a numeric score:
 
 Do not force all four dimensions equally when the topic does not require them. Keep `draft: true` for any material Trust failure, fabricated or unverifiable experience, misleading authorship, missing high-risk qualification, or unresolved YMYL claim.
 
-Change `draft` to `false` only when the article is a publication candidate. Run the narrow content checks, then the repository’s current type, test, build, and relevant automated browser checks. Do not inspect the rendered page by computer use, screenshot, or screen recording to prove copy. Quote the changed passages in chat; the site owner reads the article in the file or PR.
+Change `draft` to `false` only when the article is a publication candidate. Run the narrow content checks, then the repository’s current type, test, build, and relevant browser checks. Inspect the rendered article on desktop and mobile, including light/dark themes, the Trả lời nhanh blockquote as the first body element, table of contents, images, OG output, and broken links.
 
 Create a focused `post/<slug>` branch and Draft PR when GitHub access is available. The PR body must contain:
 
@@ -240,13 +239,13 @@ Create a focused `post/<slug>` branch and Draft PR when GitHub access is availab
 - preview URL or an explicit statement that no remote preview exists;
 - production URL expected after merge.
 
-Do not claim that Cloudflare created a preview unless a live check succeeds. If the repository lacks a PR-preview workflow, name the article path and Draft PR; do not substitute computer use, screenshots, or a screen recording as “verified local preview evidence.” Ask before creating any temporary remote deployment.
+Do not claim that Cloudflare created a preview unless a live check succeeds. If the repository lacks a PR-preview workflow, provide verified local preview evidence or ask for explicit authorization before creating any temporary remote deployment.
 
 ### 8. Request human approval
 
-Stop before merge. Give the site owner named in the project contract the Draft PR, the article path, and a short checklist covering facts, user-confirmed audience, Voice card, funnel stage, search intent, links, visuals, and title/meta. Quote changed passages in chat. Request an explicit approve/revise decision.
+Stop before merge. Give the site owner named in the project contract the Draft PR/preview and a short checklist covering facts, user-confirmed audience, Voice card, funnel stage, search intent, links, visuals, and title/meta. Request an explicit approve/revise decision.
 
-Apply requested revisions, rerun affected checks, and return the updated article. Approval does not authorize the agent to merge: ask that human to merge the PR.
+Apply requested revisions, rerun affected checks, and return the updated preview. Approval does not authorize the agent to merge: ask that human to merge the PR.
 
 ### 9. Verify publication
 
@@ -261,7 +260,7 @@ Keep each handoff compact:
 1. **Identity, then audience, voice, and funnel:** load the site identity file; stop and ask for any missing fields. Propose audience from that file (or from the article if `defaultAudience` is missing), propose the Voice card, propose TOFU/MOFU/BOFU from content; on a terminology-heavy article also propose one running example; always ask whether to add real first-hand experience and, if yes, for usable detail; always propose a draft model and stop for the choice; stop until the user confirms or edits those items. Skip the example question on an ordinary easy SEO or marketing piece.
 2. **Research:** user-confirmed audience, Voice card, and funnel stage, intent synthesis, 10-page matrix, SERP-vs-audience conflict if any, content gap.
 3. **Outline:** user-confirmed audience, Voice card, funnel stage, running-example decision when it applied, first-hand decision (`no` or `yes` with supplied detail), draft model, proposed metadata, hierarchy, joints map (each later H2 as previous answer → next question; grouping criterion for each H2 that has H3s), last-H2 close, FAQ if needed, evidence, outbound and reverse-cluster links, image brief. Do not send a heading list without that map.
-4. **Review candidate:** changed files, quoted passages, validation results, production images shown in chat when visuals exist, approval checklist.
+4. **Review candidate:** changed files, validation results, production images shown in chat when visuals exist, preview, approval checklist.
 5. **Publication:** merge/deployment/live verification status.
 
 Honor a narrower user request such as research-only, outline-only, or draft-only and stop at that checkpoint. Identity, then audience, voice, and funnel confirmation still comes first: do not skip checkpoint 1 to start SERP or an outline. A running-example ask, when the article is terminology-heavy, belongs in that same stop or at outline before the packet. The first-hand ask belongs in that same stop; do not draft lived scenes without usable author detail. The draft-model ask belongs in that same stop; Cursor uses the chosen model in Cursor, Codex uses Claude CLI only when they chose Opus or Sonnet.

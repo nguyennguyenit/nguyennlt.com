@@ -118,7 +118,7 @@ The approved project decision is repository-native authoring with human-controll
 1. Draft on a `post/<slug>` branch with `draft: true`.
 2. Research, write, add links and images, and validate.
 3. Switch to `draft: false` for the publication candidate.
-4. Open a GitHub Draft PR. Quote the changed passages in chat; do not use computer use, screenshots, or screen recordings as preview proof.
+4. Open a GitHub Draft PR and provide a verified preview when available.
 5. Nguyên reviews and merges.
 6. A main-branch workflow deploys to Cloudflare Pages.
 7. Verify production; do not equate merge success with deploy success.
