@@ -9,17 +9,16 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
+modDatetime: 2026-08-20T19:20:00.000Z
 ---
 
 > **Trả lời nhanh:** Context window (cửa sổ ngữ cảnh) là lượng token model được nhìn thấy trong một lần gọi, và giữa hai lần gọi thì model không tự giữ lại gì. Memory (bộ nhớ) là phần hệ thống quyết định lưu thông tin nào, lấy lại lúc nào, cho ai xem và giữ bao lâu, ở một chỗ nằm ngoài cửa sổ đó. Nới cửa sổ rộng thêm chỉ giúp model đọc nhiều hơn trong một lượt, chứ không tạo ra chỗ lưu nào. Vì vậy một AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu, cần cả hai thứ.
 
-Một tình huống minh họa cho dễ hình dung. Thứ Hai, khách nhắn vào kênh hỗ trợ: đã mua áo xanh, size M, giao về Hà Nội. Thứ Tư khách quay lại và gõ đúng một câu, đơn của mình tới đâu rồi.
+Context window giống như mặt bàn làm việc: rộng đến đâu thì bày được nhiều giấy tờ đến đó, nhưng hết giờ làm là dọn sạch. Memory lại giống tủ hồ sơ: cất giữ qua đêm, qua tuần, và quan trọng nhất là biết rút đúng tập hồ sơ khi cần. Hai thứ này khác nhau về bản chất, nhưng đang bị gọi chung bằng một chữ "nhớ".
 
-Nếu hệ thống chỉ nhét hội thoại vào cửa sổ của một lần gọi, phiên hôm Thứ Tư là một tờ giấy trắng và câu hỏi kia thành vô nghĩa. Chỗ này rất hay bị quy cho model chưa đủ thông minh. Thứ đang thiếu thật ra là một kho lưu nằm ngoài cửa sổ, cộng với quy tắc lấy lại đúng mảnh cần dùng.
+Sự nhầm lẫn đó có giá của nó. Ví dụ một đội xây chatbot chăm sóc khách hàng cứ nghĩ nâng model lên cửa sổ to hơn là bot sẽ nhớ khách lâu hơn, rồi ngạc nhiên khi khách quay lại sau hai ngày và bot hỏi lại từ đầu. Vấn đề không nằm ở model, mà ở chỗ hệ thống chưa có cái tủ hồ sơ.
 
-Trang này giải quyết đúng một câu hỏi: vì sao cửa sổ to hơn vẫn không thành memory, kể cả khi nhà cung cấp khoe con số token nghe rất oai. Mình viết cho người không làm kỹ thuật, nên bỏ phần cấu hình, chỉ giữ cơ chế và cách bạn tự nhận ra hệ thống đang hụt lớp nào. Cùng mình tìm hiểu nhé.
-
-_Bài này là cách mình đọc tài liệu công khai tới ngày 20/8/2026, không phải kết quả đo từ hệ thống mình tự vận hành._
+Trong bài viết này, mình sẽ giải thích vì sao mặt bàn to đến mấy cũng không thay được tủ hồ sơ. Mình sẽ viết về những lớp của một hệ thống memory thật sự, và cách bạn tự nhận ra chatbot đang hụt ở lớp nào, bằng ngôn ngữ dễ hiểu để bạn dễ hình dung. Cùng mình tìm hiểu ngay nhé!
 
 ![Hai cột so sánh. Cột trái là context window: một lần gọi model chỉ thấy đoạn hội thoại vừa được nhét vào, hết lượt là trắng. Cột phải là memory: một kho bên ngoài giữ thông tin đơn hàng áo xanh size M giao Hà Nội, kèm quy tắc lưu gì, lấy lại lúc nào, cho ai, giữ bao lâu.](/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp)
 
@@ -29,11 +28,11 @@ _Cửa sổ là chỗ model nhìn trong một lượt. Memory là kho bên ngoà
 
 Khác ở chỗ một cái là phạm vi nhìn, cái kia là một chuỗi quyết định. Context window là số token gửi vào một lần suy luận của LLM (Large Language Model), và [Machine Learning Mastery mô tả](https://machinelearningmastery.com/context-windows-are-not-memory-what-ai-agent-developers-need-to-understand/) gọn phần còn lại: model không giữ state giữa các lần gọi API (Application Programming Interface), mỗi lần gọi là một lần bắt đầu lại từ đầu. Memory là bốn quyết định của hệ thống quanh model, lưu gì, lấy lại lúc nào, ai được thấy, giữ bao lâu.
 
-Hình dung một cái bàn làm việc và một tủ hồ sơ. Bàn là cửa sổ: rộng bao nhiêu thì đặt được bấy nhiêu giấy cho một lượt, cuối lượt dọn sạch. Tủ là memory: giấy nằm đó qua nhiều ngày, có người quyết định hồ sơ nào đáng cất, ai được mở, bao lâu thì hủy. Bàn to gấp mười vẫn không thay được cái tủ.
+Đó cũng là lý do hình dung bàn làm việc và tủ hồ sơ hữu ích. Bàn là cửa sổ: rộng bao nhiêu thì đặt được bấy nhiêu giấy cho một lượt, cuối lượt dọn sạch. Tủ là memory: giấy nằm đó qua nhiều ngày, có người quyết định hồ sơ nào đáng cất, ai được mở, bao lâu thì hủy. Bàn to gấp mười vẫn không thay được cái tủ.
 
 Có một điểm dễ nhầm theo hướng ngược lại. [Letta viết](https://www.letta.com/blog/agent-memory/) rằng thứ agent nhớ ở bất kỳ thời điểm nào chính là thứ đang nằm trong context window, nên thiết kế memory thực chất là context engineering (kỹ thuật chọn thông tin model được nhìn thấy). Hai câu đó không chọi nhau: kho nằm ngoài cửa sổ, nhưng mảnh thông tin phải được kéo trở lại vào cửa sổ ở đúng lượt cần.
 
-Quay lại minh họa. Áo xanh, size M, Hà Nội là thứ đáng cất vào tủ vì Thứ Tư còn dùng tới, còn mấy dòng chào hỏi thì không. Hệ thống chỉ có cửa sổ thì giữ cả hai như nhau, rồi mất cả hai như nhau.
+Khách thường không hỏi lại từ đầu, vì họ tưởng hệ thống đã giữ những gì họ từng nói. Ví dụ chatbot hỗ trợ đơn hàng: Thứ Hai khách nhắn đã mua áo xanh, size M, giao về Hà Nội; Thứ Tư khách quay lại và hỏi đơn tới đâu rồi. Áo xanh, size M, Hà Nội là thứ đáng cất vào tủ vì Thứ Tư còn dùng tới, còn mấy dòng chào hỏi thì không. Hệ thống chỉ có cửa sổ thì giữ cả hai như nhau, rồi mất cả hai như nhau.
 
 ## Vì sao cửa sổ lớn hơn vẫn không thành memory?
 
@@ -47,7 +46,7 @@ _Nới cửa sổ chỉ đỡ được phần giữa của bức tranh này. Hai
 
 Vì model không giữ state giữa các lần gọi, mọi thứ nó tỏ ra là nhớ đều đến từ phần văn bản ứng dụng vừa nhét vào lượt này. Hết phiên, không ai chép lại thì không còn gì.
 
-[Tài liệu LangChain](https://docs.langchain.com/oss/python/concepts/memory) tách đúng ranh giới này: short-term memory (bộ nhớ ngắn hạn) là lịch sử tin nhắn trong phạm vi một luồng hội thoại, nằm trong state của agent; long-term memory (bộ nhớ dài hạn) là thứ đi xuyên nhiều luồng. Thứ Hai và Thứ Tư là hai luồng khác nhau, nên bộ nhớ ngắn hạn dù đầy đủ tới đâu cũng không bắc được cầu.
+[Tài liệu LangChain](https://docs.langchain.com/oss/python/concepts/memory) tách đúng ranh giới này: short-term memory (bộ nhớ ngắn hạn) là lịch sử tin nhắn trong phạm vi một luồng hội thoại, nằm trong state của agent; long-term memory (bộ nhớ dài hạn) là thứ đi xuyên nhiều luồng. Trong ví dụ chatbot hỗ trợ đơn hàng, Thứ Hai và Thứ Tư là hai luồng khác nhau, nên bộ nhớ ngắn hạn dù đầy đủ tới đâu cũng không bắc được cầu.
 
 ### Nó đắt và dễ bỏ sót chỗ giữa
 
@@ -67,7 +66,7 @@ Kiểu hỏng thứ ba khó thấy nhất, vì nó không báo lỗi. Một cử
 
 ## Agent thực sự nhớ bằng những lớp nào?
 
-Cách chia dễ dùng nhất cho người không làm kỹ thuật là chia theo thời gian sống của thông tin: sống trong một lần chạy, sống trong một phiên, hay sống qua nhiều phiên. Chia theo tên sản phẩm sẽ rối ngay khi bạn đổi nhà cung cấp. Ba lớp dưới đây đều nằm ngoài cửa sổ và đều phải được kéo vào cửa sổ khi cần dùng.
+Cách chia dễ hình dung nhất là theo thời gian sống của thông tin: sống trong một lần chạy, sống trong một phiên, hay sống qua nhiều phiên. Chia theo tên sản phẩm sẽ rối ngay khi bạn đổi nhà cung cấp. Ba lớp dưới đây đều nằm ngoài cửa sổ và đều phải được kéo vào cửa sổ khi cần dùng.
 
 ![Ba lớp memory xếp theo thời gian sống. Lớp một, state của lần chạy: đã tra đơn, đang chờ duyệt, chỉ sống trong một lần chạy. Lớp hai, lịch sử phiên: những gì khách nói hôm Thứ Hai, sống trong một phiên. Lớp ba, memory dài hạn: áo xanh size M giao Hà Nội, sống qua nhiều phiên, kèm phạm vi truy cập và thời hạn.](/images/blog/memory-trong-ai-agent-context-window/three-memory-layers.webp)
 
@@ -79,11 +78,11 @@ _Cùng một hệ thống, ba thời gian sống khác nhau. Hỏng lớp nào t
 
 ### Lịch sử phiên
 
-Đây là những gì khách đã nói trong phiên làm việc này, tức phần LangChain gọi là bộ nhớ ngắn hạn trong phạm vi một luồng. Nó đủ để agent không hỏi lại size ba lần trong cùng một buổi chat, nhưng không đủ cho Thứ Tư, vì phiên mới là một luồng mới. Lớp này cũng có giới hạn riêng: hội thoại dài lên là vướng đúng hai vấn đề ở mục trước, hóa đơn token và phần giữa bị đọc sót.
+Đây là những gì khách đã nói trong phiên làm việc này, tức phần LangChain gọi là bộ nhớ ngắn hạn trong phạm vi một luồng. Nó đủ để agent không hỏi lại size ba lần trong cùng một buổi chat. Trong ví dụ đơn hàng, lớp này không đủ cho Thứ Tư, vì phiên mới là một luồng mới. Lớp này cũng có giới hạn riêng: hội thoại dài lên là vướng đúng hai vấn đề ở mục trước, hóa đơn token và phần giữa bị đọc sót.
 
 ### Memory dài hạn
 
-Đây là lớp làm được việc mà hai lớp trên không làm, giữ thông tin qua nhiều phiên. LangChain xếp vào đây các dữ kiện, các lần đã trải qua và cả những chỉ dẫn về cách làm. Áo xanh size M giao Hà Nội là dữ kiện, và nó là thứ khiến câu hỏi hôm Thứ Tư trả lời được. Lớp này bắt buộc đi kèm phạm vi truy cập và thời hạn, không phải vì thủ tục mà vì nó chứa dữ liệu thật của người thật. Đây cũng là lớp mà [harness, tức lớp điều khiển hành vi agent](/ai/harness-engineering-la-gi), phải vận hành: quyết định ghi, quyết định lấy, quyết định xóa.
+Đây là lớp làm được việc mà hai lớp trên không làm, giữ thông tin qua nhiều phiên. LangChain xếp vào đây các dữ kiện, các lần đã trải qua và cả những chỉ dẫn về cách làm. Trong ví dụ đơn hàng, áo xanh size M giao Hà Nội là dữ kiện, và nó là thứ khiến câu hỏi hôm Thứ Tư trả lời được. Lớp này bắt buộc đi kèm phạm vi truy cập và thời hạn, không phải vì thủ tục mà vì nó chứa dữ liệu thật của người thật. Đây cũng là lớp mà [harness, tức lớp điều khiển hành vi agent](/ai/harness-engineering-la-gi), phải vận hành: quyết định ghi, quyết định lấy, quyết định xóa.
 
 Một chỗ cần tách cho rõ: RAG (Retrieval-Augmented Generation) trên tài liệu nội bộ không phải memory của khách. RAG đi tìm tri thức có sẵn ở đâu đó, ví dụ chính sách đổi trả, còn memory phải giữ trạng thái sinh ra từ tương tác, ví dụ khách này vừa đổi địa chỉ giao hàng. Letta nói gọn hơn mình: RAG là một tool phục vụ memory, không phải bản thân memory.
 
@@ -105,7 +104,7 @@ Khi hội thoại gần đầy cửa sổ, còn một nước nữa là compacti
 
 Chiều lấy chính là truy xuất (retrieval): tìm trong kho ra mảnh liên quan tới câu vừa hỏi rồi đặt vào cửa sổ trước khi gọi model. Anthropic đặt nguyên tắc chọn khá dứt khoát, tìm tập token nhỏ nhất mà vẫn nhiều tín hiệu nhất, chứ không phải nhồi càng nhiều càng an tâm. Cùng bài đó mô tả kiểu lấy just-in-time: hệ thống chỉ giữ những định danh nhẹ, ví dụ mã đơn, rồi dùng tool nạp dữ liệu thật vào đúng lúc cần.
 
-Đặt vào minh họa thì cả vòng chạy thế này. Thứ Tư, khách hỏi đơn tới đâu. Hệ thống tra ra khách này, lấy từ kho mã đơn cùng ba mảnh đã ghi, gọi tool kiểm tra trạng thái vận chuyển, rồi nhét đúng chỗ đó vào cửa sổ của lượt này. Model đọc một trang gọn thay vì cả tập hội thoại. Kho lưu và quy tắc lấy đều nằm ở lớp hệ thống, không nằm trong model, nên đổi sang model thông minh hơn thì phần này vẫn phải có người dựng.
+Hình dung kho đã giữ sẵn vài mảnh từ lần chat trước, còn lượt này khách chỉ hỏi một câu ngắn. Ví dụ chatbot hỗ trợ đơn hàng: Thứ Tư khách hỏi đơn tới đâu, hệ thống tra ra khách này, lấy từ kho mã đơn cùng ba mảnh đã ghi, gọi tool kiểm tra trạng thái vận chuyển, rồi nhét đúng chỗ đó vào cửa sổ của lượt này. Model đọc một trang gọn thay vì cả tập hội thoại. Kho lưu và quy tắc lấy đều nằm ở lớp hệ thống, không nằm trong model, nên đổi sang model thông minh hơn thì phần này vẫn phải có người dựng.
 
 ## Những nhầm lẫn thường gặp khi nghe AI nhớ bạn
 
@@ -125,7 +124,7 @@ Không. Cửa sổ dài hơn nghĩa là một lượt đọc được nhiều h�
 
 ### RAG tài liệu nội bộ chính là memory khách hàng
 
-Không, và đây là chỗ nhầm tốn tiền nhất, vì hai thứ này thường được bán chung một gói. RAG trả lời câu hỏi về tri thức có sẵn ở đâu đó, ví dụ chính sách đổi trả trong tài liệu nội bộ. Memory trả lời câu hỏi về trạng thái sinh ra từ tương tác, ví dụ khách này đã mua gì hôm Thứ Hai. Cách kiểm tra nhanh: hỏi hệ thống một câu chỉ có bạn với nó biết từ lần trước. Nếu nó trôi chảy về chính sách nhưng ngơ ngác về bạn, phần bạn đang mua là truy xuất tài liệu.
+Không, và đây là chỗ nhầm tốn tiền nhất, vì hai thứ này thường được bán chung một gói. RAG trả lời câu hỏi về tri thức có sẵn ở đâu đó, ví dụ chính sách đổi trả trong tài liệu nội bộ. Memory trả lời câu hỏi về trạng thái sinh ra từ tương tác. Quay lại ví dụ chatbot hỗ trợ đơn hàng: khách này đã mua gì hôm Thứ Hai là memory, không phải tài liệu nội bộ. Cách kiểm tra nhanh: hỏi hệ thống một câu chỉ có bạn với nó biết từ lần trước. Nếu nó trôi chảy về chính sách nhưng ngơ ngác về bạn, phần bạn đang mua là truy xuất tài liệu.
 
 ## Câu hỏi thường gặp
 
@@ -153,7 +152,7 @@ Không. Vector database (cơ sở dữ liệu vector) là một cách lưu và t
 
 ## Điều cần mang đi khi một sản phẩm nói nó nhớ bạn
 
-Bạn không cần đọc code mới đánh giá được phần này. Bốn câu hỏi dưới đây đủ để biết bên bán đang có memory thật hay chỉ có một cửa sổ rộng.
+Bốn câu hỏi dưới đây đủ để biết bên bán đang có memory thật hay chỉ có một cửa sổ rộng.
 
 ![Bốn câu hỏi kiểm tra khi một sản phẩm nói nó nhớ bạn: lưu ở đâu khi đóng phiên, chọn lưu cái gì, lượt sau lấy mảnh nào, ai xem và xóa ra sao.](/images/blog/memory-trong-ai-agent-context-window/four-questions-to-ask.webp)
 
