@@ -17,11 +17,10 @@ export function sortByDateDesc<T extends { data: { pubDatetime: Date } }>(
   );
 }
 
-export function selectFeaturedPost<
-  T extends { data: { draft?: boolean; featured?: boolean; pubDatetime: Date } },
->(items: readonly T[]): T | undefined {
-  const published = sortByDateDesc(filterNonDraft(items));
-  return published.find((item) => item.data.featured) ?? published[0];
+export function selectLatestPosts<
+  T extends { data: { draft?: boolean; pubDatetime: Date } },
+>(items: readonly T[], limit = 3): T[] {
+  return sortByDateDesc(filterNonDraft(items)).slice(0, limit);
 }
 
 export function byCategory<T extends { data: { category: Category } }>(

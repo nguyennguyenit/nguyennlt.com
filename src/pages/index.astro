@@ -6,7 +6,7 @@ import ProfileDashboard from '../components/home/profile-dashboard.astro';
 import FeaturedProjectGrid from '../components/projects/featured-project-grid.astro';
 import Schema from '../components/seo/schema.astro';
 import { buildWebsiteSchema, buildOrganizationSchema, buildPersonSchema } from '../lib/seo/schemas';
-import { filterNonDraft, selectFeaturedPost, sortByDateDesc } from '../lib/posts';
+import { filterNonDraft, selectLatestPosts, sortByDateDesc } from '../lib/posts';
 import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
 import { getAuthor } from '../lib/authors';
 import { loadFeaturedProjects } from '../lib/projects';
@@ -17,7 +17,7 @@ const siteName = 'nguyennlt.com';
 const description = 'AI, SEO và Digital Marketing cho thị trường Việt Nam.';
 const blogEntries = await getCollection('blog');
 const posts = sortByDateDesc(filterNonDraft(blogEntries));
-const featuredPost = selectFeaturedPost(posts);
+const featuredPosts = selectLatestPosts(posts);
 const author = getAuthor('nguyennlt');
 const projects = loadFeaturedProjects();
 const websiteSchema = buildWebsiteSchema({
@@ -55,7 +55,7 @@ const seo = {
     <Schema data={personSchema} />
   </Fragment>
 
-  <ProfileDashboard author={author} featuredPost={featuredPost} />
+  <ProfileDashboard author={author} featuredPosts={featuredPosts} />
 
   <FeaturedProjectGrid projects={projects} />
 

@@ -1,27 +1,13 @@
 ---
 import type { BlogEntry } from '../../lib/posts';
 import { postSlug } from '../../lib/posts';
-import { categoryLabel, postUrl } from '../../lib/category';
-import { resolvePostCover } from '../../lib/post-cover';
+import { postUrl } from '../../lib/category';
 
 interface Props {
-  entry: BlogEntry;
+  entries: BlogEntry[];
 }
 
-const { entry } = Astro.props;
-const { title, description, pubDatetime, category, ogImage } = entry.data;
-const href = postUrl(category, postSlug(entry.id));
-const cover = resolvePostCover(ogImage);
-const published = pubDatetime.toLocaleDateString('vi-VN', {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-});
-const gradients = {
-  AI: 'from-[var(--gradient-ai-from)] to-[var(--gradient-ai-to)]',
-  SEO: 'from-[var(--gradient-seo-from)] to-[var(--gradient-seo-to)]',
-  DigitalMarketing: 'from-[var(--gradient-marketing-from)] to-[var(--gradient-marketing-to)]',
-} as const;
+const { entries } = Astro.props;
 ---
 
 <section
@@ -30,55 +16,24 @@ const gradients = {
   class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
 >
   <h2 id="featured-post-heading" class="text-lg tracking-[-0.01em]">Bài viết nổi bật</h2>
-  <a href={href} class="group mt-5 block rounded-[var(--radius-md)] focus-visible:outline-offset-4">
+  <ul class="mt-5">
     {
-      cover.kind === 'image' ? (
-        <div
-          data-post-cover="image"
-          aria-hidden="true"
-          class="aspect-video overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)]"
-        >
-          <img
-            src={cover.src}
-            alt=""
-            width="1536"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover transition-transform duration-[var(--duration-control)] group-hover:scale-[1.015] motion-reduce:transform-none"
-          />
-        </div>
-      ) : (
-        <div
-          data-post-cover="fallback"
-          aria-hidden="true"
-          class:list={[
-            'aspect-video rounded-[var(--radius-md)] border border-[var(--color-border)] bg-gradient-to-br',
-            gradients[category],
-          ]}
-          style="background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 0), linear-gradient(135deg, var(--tw-gradient-from), var(--tw-gradient-to)); background-size: 16px 16px, auto;"
-        />
-      )
+      entries.map((entry) => {
+        const href = postUrl(entry.data.category, postSlug(entry.id));
+        return (
+          <li class="border-t border-[var(--color-border)] first:border-t-0">
+            <h3 class="text-base tracking-tight">
+              <a
+                href={href}
+                data-featured-post-link
+                class="flex min-h-11 items-center py-3 transition-colors duration-[var(--duration-control)] hover:text-[var(--color-accent)] focus-visible:outline-offset-4"
+              >
+                {entry.data.title}
+              </a>
+            </h3>
+          </li>
+        );
+      })
     }
-    <div
-      class:list={[
-        'flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--color-muted)]',
-        'mt-4',
-      ]}
-    >
-      <span
-        class="rounded-[var(--radius-pill)] border border-[var(--color-chip-border)] bg-[var(--color-chip)] px-2.5 py-1"
-      >
-        {categoryLabel(category)}
-      </span>
-      <time datetime={pubDatetime.toISOString()}>{published}</time>
-    </div>
-    <h3
-      class="mt-4 text-xl tracking-tight transition-colors group-hover:text-[var(--color-accent)]"
-    >
-      {title}
-    </h3>
-    <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{description}</p>
-    <p class="mt-4 break-all font-mono text-xs text-[var(--color-accent)]">{href}</p>
-  </a>
+  </ul>
 </section>

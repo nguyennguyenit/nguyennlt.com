@@ -7,7 +7,7 @@ import {
   paginate,
   uniqueTags,
   postSlug,
-  selectFeaturedPost,
+  selectLatestPosts,
 } from '@/lib/posts';
 
 type TestEntry = {
@@ -53,53 +53,73 @@ describe('sortByDateDesc', () => {
   });
 });
 
-describe('selectFeaturedPost', () => {
-  it('returns undefined for empty and all-draft collections', () => {
-    expect(selectFeaturedPost([])).toBeUndefined();
+describe('selectLatestPosts', () => {
+  it('returns an empty list for empty and all-draft collections', () => {
+    expect(selectLatestPosts([])).toEqual([]);
     expect(
-      selectFeaturedPost([make({ title: 'draft', draft: true, featured: true })]),
-    ).toBeUndefined();
+      selectLatestPosts([make({ title: 'draft', draft: true, featured: true })]),
+    ).toEqual([]);
   });
 
-  it('falls back to the newest non-draft post', () => {
-    const selected = selectFeaturedPost([
+  it('returns the newest published posts up to the limit', () => {
+    const selected = selectLatestPosts(
+      [
+        make({ title: 'old', pubDatetime: new Date('2026-01-01') }),
+        make({ title: 'mid', pubDatetime: new Date('2026-03-01') }),
+        make({ title: 'new', pubDatetime: new Date('2026-04-01') }),
+        make({ title: 'newest', pubDatetime: new Date('2026-05-01') }),
+        make({
+          title: 'draft newest',
+          draft: true,
+          pubDatetime: new Date('2026-06-01'),
+        }),
+      ],
+      3,
+    );
+
+    expect(selected.map((item) => item.data.title)).toEqual(['newest', 'new', 'mid']);
+  });
+
+  it('returns every published post when fewer than the limit exist', () => {
+    const selected = selectLatestPosts([
       make({ title: 'old', pubDatetime: new Date('2026-01-01') }),
       make({ title: 'new', pubDatetime: new Date('2026-04-01') }),
     ]);
 
-    expect(selected?.data.title).toBe('new');
+    expect(selected.map((item) => item.data.title)).toEqual(['new', 'old']);
   });
 
-  it('prefers the newest featured non-draft post over newer unfeatured posts', () => {
-    const selected = selectFeaturedPost([
-      make({ title: 'new unfeatured', pubDatetime: new Date('2026-05-01') }),
-      make({
-        title: 'old featured',
-        featured: true,
-        pubDatetime: new Date('2026-01-01'),
-      }),
-      make({
-        title: 'new featured',
-        featured: true,
-        pubDatetime: new Date('2026-04-01'),
-      }),
-      make({
-        title: 'draft featured',
-        draft: true,
-        featured: true,
-        pubDatetime: new Date('2026-06-01'),
-      }),
-    ]);
+  it('ignores the featured flag and still excludes drafts', () => {
+    const selected = selectLatestPosts(
+      [
+        make({ title: 'new unfeatured', pubDatetime: new Date('2026-05-01') }),
+        make({
+          title: 'old featured',
+          featured: true,
+          pubDatetime: new Date('2026-01-01'),
+        }),
+        make({
+          title: 'draft featured',
+          draft: true,
+          featured: true,
+          pubDatetime: new Date('2026-06-01'),
+        }),
+      ],
+      3,
+    );
 
-    expect(selected?.data.title).toBe('new featured');
+    expect(selected.map((item) => item.data.title)).toEqual([
+      'new unfeatured',
+      'old featured',
+    ]);
   });
 
   it('preserves input order for equal dates and does not mutate the input', () => {
-    const first = make({ title: 'first', featured: true });
-    const second = make({ title: 'second', featured: true });
+    const first = make({ title: 'first' });
+    const second = make({ title: 'second' });
     const input = [first, second] as const;
 
-    expect(selectFeaturedPost(input)).toBe(first);
+    expect(selectLatestPosts(input)).toEqual([first, second]);
     expect(input).toEqual([first, second]);
   });
 });
