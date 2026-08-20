@@ -256,15 +256,30 @@ function pronounCount(text, pronoun) {
   return [...text.matchAll(pattern)].length;
 }
 
+function inviteeMatchesSpeaker(invitee, writer) {
+  const cleaned = String(invitee ?? "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return false;
+  if (/^(mình|bạn|chúng ta|ta)$/i.test(cleaned)) return true;
+  if (writer && cleaned.toLowerCase() === String(writer).toLowerCase()) return true;
+  return false;
+}
+
+function collectForeignBrandInvites(text, writer) {
+  const found = [];
+  for (const match of String(text ?? "").matchAll(/cùng\s+(.+?)\s+tìm hiểu/gi)) {
+    const invitee = (match[1] ?? "").replace(/\s+/g, " ").trim();
+    if (!inviteeMatchesSpeaker(invitee, writer)) found.push(invitee);
+  }
+  return found;
+}
+
 function hasSapoInvitationClose(lastSapo, writer) {
   if (!writer) return true;
+  if (!lastSapo) return false;
   if (!new RegExp(`\\b${escapeRegExp(writer)}\\b`, "i").test(lastSapo)) return false;
-  if (/^mình$/i.test(writer)) {
-    return /(?:hãy để mình giải thích|cùng mình tìm hiểu|bài viết dưới đây mình sẽ nói rõ|mình (?:sẽ )?(?:giải thích|nói rõ|tách|nhìn))/i.test(
-      lastSapo,
-    );
-  }
-  return true;
+  return /(?:sẽ\b|cùng\s+\S[\s\S]{0,80}?\s+tìm hiểu|(?:giải thích|nói rõ|tách|nhìn|viết về)\b)/i.test(
+    lastSapo,
+  );
 }
 
 function analyzeOpeningSummary(body, writer) {
@@ -286,16 +301,20 @@ function analyzeOpeningSummary(body, writer) {
   const sapoStart = present ? 1 : 0;
   const sapoParagraphs = preHeadingBlocks.slice(sapoStart).filter(isSapoParagraph);
   const lastSapo = sapoParagraphs.at(-1) ?? "";
+  const sapoText = sapoParagraphs.join("\n");
   const sapoInvitationClose = hasSapoInvitationClose(lastSapo, writer);
-  const sapoBrandCta = /cùng\s+nguyennlt(?:\.com)?\s+tìm hiểu/i.test(
-    sapoParagraphs.join("\n"),
-  );
-  const sapoOutlineDump = /trong bài này bạn sẽ/i.test(sapoParagraphs.join("\n"));
+  const sapoBrandCta = collectForeignBrandInvites(sapoText, writer).length > 0;
+  const sapoOutlineDump = /trong bài này bạn sẽ/i.test(sapoText);
   const sapoTocHandoff =
-    /phần dưới|rồi lần lượt|từ việc .+ tới .+ và /i.test(
-      sapoParagraphs.join("\n"),
-    );
+    /phần dưới|rồi lần lượt|từ việc .+ tới .+ và /i.test(sapoText);
   const sapoRepeatedBai = /bài này[\s\S]*bài viết dưới đây/i.test(lastSapo);
+  const sapoAudienceAnnounce =
+    /dành cho người không làm kỹ thuật|mình viết cho người|bạn không cần (?:biết|đọc) (?:cấu hình|code)|không cần đọc code|không cần biết cấu hình/i.test(
+      sapoText,
+    );
+  const sapoEpochCliche = /trong kỷ nguyên số|tốc độ và sự chính xác/i.test(
+    sapoText,
+  );
   const headingAsSummary = [
     ...body.matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm),
   ]
@@ -314,6 +333,8 @@ function analyzeOpeningSummary(body, writer) {
     sapoOutlineDump,
     sapoTocHandoff,
     sapoRepeatedBai,
+    sapoAudienceAnnounce,
+    sapoEpochCliche,
     headingAsSummary,
     preview: firstBlock.slice(0, 160),
   };
@@ -584,7 +605,7 @@ function analyzeVoiceProxies(proseBody, voice) {
       companyTheaterExcerpts.push(`${label}: ${excerptAround(withoutUrls, match.index)}`);
     }
   }
-  const brandCtaMatches = [...withoutUrls.matchAll(/cùng\s+nguyennlt(?:\.com)?/gi)];
+  const brandCtaMatches = collectForeignBrandInvites(withoutUrls, writer);
   const unglossedInitialisms = [];
   for (const term of loadLexicon().terms ?? []) {
     if (term.bucket !== "keep-english") continue;
@@ -789,12 +810,12 @@ function analyze(file) {
     !openingSummary.sapoInvitationClose
   ) {
     warnings.push(
-      `Sapo is missing a first-person invitation close (writer pronoun from identity file: ${identityVoice.writer ?? "not recorded"})`,
+      `Sapo close is missing the identity speaker and a forward move into the piece (writer: ${identityVoice.writer ?? "not recorded"})`,
     );
   }
   if (openingSummary.sapoBrandCta) {
     warnings.push(
-      "Sapo uses a brand CTA (Cùng [brand] tìm hiểu) instead of a first-person invitation",
+      "Sapo invite uses a brand that is not the recorded identity speaker",
     );
   }
   if (openingSummary.sapoOutlineDump) {
@@ -810,6 +831,16 @@ function analyze(file) {
       "Sapo repeats bài này then bài viết dưới đây in the same paragraph",
     );
   }
+  if (openingSummary.sapoAudienceAnnounce) {
+    warnings.push(
+      "Sapo announces the audience or the skip instead of using easy language",
+    );
+  }
+  if (openingSummary.sapoEpochCliche) {
+    warnings.push(
+      "Sapo uses epoch/cliché stakes (Trong kỷ nguyên số / tốc độ và sự chính xác)",
+    );
+  }
   if (identityVoice.writer && voiceProxies.writerCount === 0) {
     warnings.push(
       `No first-person ${identityVoice.writer} detected; identity file records ${identityVoice.writer}–${identityVoice.reader ?? "?"}`,
@@ -821,7 +852,9 @@ function analyze(file) {
     );
   }
   if (voiceProxies.brandCtaCount > 0) {
-    warnings.push(`Brand CTA (Cùng nguyennlt) detected (${voiceProxies.brandCtaCount})`);
+    warnings.push(
+      `Invite uses a brand that is not the recorded identity speaker (${voiceProxies.brandCtaCount})`,
+    );
   }
   if (voiceProxies.unglossedInitialismCount > 0) {
     warnings.push(
@@ -1056,7 +1089,7 @@ function renderMarkdown(report) {
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
     `- Voice proxies: writer=${candidate.voiceProxies.writer ?? "unrecorded"} (${candidate.voiceProxies.writerCount ?? candidate.voiceProxies.minhCount}), reader=${candidate.voiceProxies.reader ?? "unrecorded"} (${candidate.voiceProxies.readerCount ?? candidate.voiceProxies.banCount}), company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
-    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand invite not identity speaker" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.sapoAudienceAnnounce ? "; sapo audience announce" : ""}${candidate.openingSummary.sapoEpochCliche ? "; sapo epoch cliché" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
     `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
     `- Last H2: ${candidate.closeAndFaq.lastH2 ?? "none"}${candidate.closeAndFaq.lastH2IsFaq ? "; last H2 is FAQ (missing close)" : ""}`,
