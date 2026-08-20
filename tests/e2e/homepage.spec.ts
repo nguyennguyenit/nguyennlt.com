@@ -104,9 +104,14 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(
     preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 }),
   ).toBeVisible();
+  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute(
+    'aria-hidden',
+    'true',
+  );
+  await expect(preview.locator('[data-featured-post-index]')).toHaveText(['01', '02', '03']);
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
-  await expect(previewLinks).toHaveText([
+  await expect(preview.locator('[data-featured-post-title]')).toHaveText([
     'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
     'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',

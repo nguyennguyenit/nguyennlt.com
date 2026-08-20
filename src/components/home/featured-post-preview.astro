@@ -15,25 +15,50 @@ const { entries } = Astro.props;
   aria-labelledby="featured-post-heading"
   class="rounded-[var(--radius-panel)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-6 sm:p-8"
 >
-  <h2 id="featured-post-heading" class="text-lg tracking-[-0.01em]">Bài viết nổi bật</h2>
-  <ul class="mt-5">
+  <h2
+    id="featured-post-heading"
+    class="flex items-center gap-2 text-lg tracking-[-0.01em]"
+  >
+    <svg
+      data-featured-post-icon
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      class="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+    >
+      <path
+        d="M4 5.5h12M4 10h12M4 14.5h8"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"></path>
+    </svg>
+    Bài viết nổi bật
+  </h2>
+  <ol class="mt-5 list-none p-0">
     {
-      entries.map((entry) => {
+      entries.map((entry, index) => {
         const href = postUrl(entry.data.category, postSlug(entry.id));
         return (
           <li class="border-t border-[var(--color-border)] first:border-t-0">
-            <h3 class="text-base tracking-tight">
+            <h3 class="font-normal tracking-normal">
               <a
                 href={href}
                 data-featured-post-link
-                class="flex min-h-11 items-center py-3 transition-colors duration-[var(--duration-control)] hover:text-[var(--color-accent)] focus-visible:outline-offset-4"
+                class="grid min-h-11 grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-3 py-3 text-sm font-normal leading-6 text-[var(--color-muted)] transition-colors duration-[var(--duration-control)] hover:text-[var(--color-accent)] focus-visible:outline-offset-4"
               >
-                {entry.data.title}
+                <span
+                  data-featured-post-index
+                  aria-hidden="true"
+                  class="self-center justify-self-center font-mono text-[11px] leading-none tabular-nums text-[var(--color-accent)]"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span data-featured-post-title>{entry.data.title}</span>
               </a>
             </h3>
           </li>
         );
       })
     }
-  </ul>
+  </ol>
 </section>
