@@ -69,6 +69,9 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
   expect(body).toContain(
     'url="https://nguyennlt.com/images/blog/harness-engineering-la-gi/model-plus-harness.webp"',
   );
+  expect(body).toContain(
+    'url="https://nguyennlt.com/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp"',
+  );
   expect(body).toContain('type="image/webp"');
 });
 
