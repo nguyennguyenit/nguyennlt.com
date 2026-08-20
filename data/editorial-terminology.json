@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-19",
+  "updated": "2026-08-20",
   "terms": [
     {
       "id": "aeo",
@@ -270,6 +270,26 @@
       "notes": "Platform Engineering term. Gloss once, then keep English."
     },
     {
+      "id": "compaction",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "compaction",
+      "english": [
+        "compaction"
+      ],
+      "vietnamese": [
+        "nén ngữ cảnh"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "nén ngữ cảnh",
+      "firstUse": "compaction (nén ngữ cảnh)",
+      "beginnerClause": null,
+      "notes": "Anthropic long-horizon context technique: summarize/clear history so the agent can continue. Not compression of files."
+    },
+    {
       "id": "context-engineering",
       "bucket": "keep-english-gloss-once",
       "domains": [
@@ -286,6 +306,24 @@
       "firstUse": "context engineering (kỹ thuật chọn thông tin model được nhìn thấy)",
       "beginnerClause": null,
       "notes": "Nested inside harness engineering, not a competing replacement. Do not calque as kỹ nghệ ngữ cảnh."
+    },
+    {
+      "id": "context-rot",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "context rot",
+      "english": [
+        "context rot"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "độ chính xác giảm khi context dài ra",
+      "firstUse": "context rot (độ chính xác giảm khi context dài ra)",
+      "beginnerClause": null,
+      "notes": "Anthropic Effective context engineering, 2025-09-29. Qualitative; do not invent a percentage."
     },
     {
       "id": "context-window",
@@ -489,6 +527,26 @@
       "firstUse": "domain knowledge (kiến thức chuyên môn)",
       "beginnerClause": null,
       "notes": "Vietnamese is broader than the RAG/agent sense. Keep English; gloss once."
+    },
+    {
+      "id": "embedding",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "embedding",
+      "english": [
+        "embedding"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "nhúng"
+      ],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "tức cách biến đoạn văn thành dãy số để máy so độ gần nghĩa",
+      "notes": "Keep English. Do not use nhúng as the working term."
     },
     {
       "id": "eval-llm",
@@ -869,6 +927,26 @@
       "notes": "Common Vietnamese SEO term. Optional English once."
     },
     {
+      "id": "knowledge-graph",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "knowledge graph",
+      "english": [
+        "knowledge graph"
+      ],
+      "vietnamese": [
+        "đồ thị tri thức"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "đồ thị tri thức",
+      "firstUse": "knowledge graph (đồ thị tri thức)",
+      "beginnerClause": null,
+      "notes": "Optional storage shape for relations. Not required for memory."
+    },
+    {
       "id": "kubernetes",
       "bucket": "keep-english",
       "domains": [
@@ -924,6 +1002,44 @@
       "beginnerClause": "tức model ngôn ngữ lớn",
       "notes": "Keep the initialism. Expand Large Language Model once. Do not replace it with mô hình ngôn ngữ lớn as the working term.",
       "expansion": "Large Language Model"
+    },
+    {
+      "id": "long-term-memory",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "long-term memory",
+      "english": [
+        "long-term memory"
+      ],
+      "vietnamese": [
+        "bộ nhớ dài hạn"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "bộ nhớ dài hạn",
+      "firstUse": "long-term memory (bộ nhớ dài hạn)",
+      "beginnerClause": null,
+      "notes": "Persistence across sessions. Working term memory still governs; use this phrase when contrasting duration."
+    },
+    {
+      "id": "lost-in-the-middle",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "lost in the middle",
+      "english": [
+        "lost in the middle"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "hiện tượng model bỏ sót thông tin nằm giữa đoạn context dài",
+      "firstUse": "lost in the middle (hiện tượng model bỏ sót thông tin nằm giữa đoạn context dài)",
+      "beginnerClause": null,
+      "notes": "Liu et al. TACL 2023/2024. Performance often highest at start/end of long context."
     },
     {
       "id": "mcp",
@@ -1507,6 +1623,26 @@
       "notes": "Catalog of agents or tools. Do not use đăng ký as the working term."
     },
     {
+      "id": "retrieval",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "truy xuất",
+      "english": [
+        "retrieval"
+      ],
+      "vietnamese": [
+        "truy xuất"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "truy xuất (retrieval)",
+      "beginnerClause": null,
+      "notes": "The act of fetching stored items back into the context window. RAG is one retrieval pattern, not a synonym for memory."
+    },
+    {
       "id": "rollback",
       "bucket": "keep-english",
       "domains": [
@@ -1630,6 +1766,26 @@
       "firstUse": "schema",
       "beginnerClause": null,
       "notes": "schema.org / structured data. Keep English."
+    },
+    {
+      "id": "scratchpad",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "scratchpad",
+      "english": [
+        "scratchpad"
+      ],
+      "vietnamese": [
+        "sổ ghi chú tạm"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "sổ ghi chú tạm",
+      "firstUse": "scratchpad (sổ ghi chú tạm)",
+      "beginnerClause": null,
+      "notes": "Agent-written notes for the current task. Not long-term memory."
     },
     {
       "id": "sdk",
@@ -1768,6 +1924,26 @@
       "firstUse": "session",
       "beginnerClause": null,
       "notes": "Keep session for agent conversation/run grouping."
+    },
+    {
+      "id": "short-term-memory",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "short-term memory",
+      "english": [
+        "short-term memory"
+      ],
+      "vietnamese": [
+        "bộ nhớ ngắn hạn"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "bộ nhớ ngắn hạn",
+      "firstUse": "short-term memory (bộ nhớ ngắn hạn)",
+      "beginnerClause": null,
+      "notes": "Often implemented as current-session context. Do not equate with the memory product layer."
     },
     {
       "id": "skill",
@@ -1919,6 +2095,26 @@
       "notes": "Keep English. Do not calque đặc vụ phụ."
     },
     {
+      "id": "summarization",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tóm tắt",
+      "english": [
+        "summarization"
+      ],
+      "vietnamese": [
+        "tóm tắt"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "tóm tắt (summarization)",
+      "beginnerClause": null,
+      "notes": "Ordinary Vietnamese working term for compressing older turns."
+    },
+    {
       "id": "telemetry",
       "bucket": "keep-english",
       "domains": [
@@ -2031,6 +2227,26 @@
       "notes": "Keep tracing/trace. Do not use dấu vết as the working term."
     },
     {
+      "id": "vector-database",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "vector database",
+      "english": [
+        "vector database"
+      ],
+      "vietnamese": [
+        "cơ sở dữ liệu vector"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "cơ sở dữ liệu vector",
+      "firstUse": "vector database (cơ sở dữ liệu vector)",
+      "beginnerClause": null,
+      "notes": "Storage for embeddings. Do not treat as a synonym for memory."
+    },
+    {
       "id": "webhook",
       "bucket": "keep-english",
       "domains": [
@@ -2067,6 +2283,26 @@
       "firstUse": "workflow",
       "beginnerClause": null,
       "notes": "Keep workflow in agent/platform articles. luồng công việc may explain once in a clause."
+    },
+    {
+      "id": "working-memory",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "working memory",
+      "english": [
+        "working memory"
+      ],
+      "vietnamese": [
+        "bộ nhớ làm việc"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "bộ nhớ làm việc",
+      "firstUse": "working memory (bộ nhớ làm việc)",
+      "beginnerClause": null,
+      "notes": "What is in the context window for the current inference. Distinct from the memory system."
     }
   ]
 }
