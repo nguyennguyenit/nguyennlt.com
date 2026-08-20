@@ -44,7 +44,7 @@ test('sitemap stamps lastmod from content dates, not build time', async ({ reque
   expect(goclaw).toMatch(/<lastmod>2026-08-17/);
 
   const harness = blocks.find((block) => block.includes('/ai/harness-engineering-la-gi'));
-  expect(harness).toMatch(/<lastmod>2026-08-17/);
+  expect(harness).toMatch(/<lastmod>2026-08-20/);
 
   const contact = blocks.find((block) => /\/contact\/?</.test(block));
   expect(contact).toBeTruthy();
