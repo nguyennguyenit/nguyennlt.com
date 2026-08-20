@@ -9,14 +9,16 @@ featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
-modDatetime: 2026-08-17T18:25:00.000Z
+modDatetime: 2026-08-20T16:00:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
 
-Nếu bạn đang xem sản phẩm gắn nhãn AI Agent, phần lớn bài chỉ khoe model. Model này mới ra, model kia điểm cao hơn. Mở ra thì nó trả lời lịch sự rồi đứng: không tra được đơn hàng, không nhớ đã kiểm tới đâu, không biết lúc nào phải gọi người thật.
+Nếu từng xem một sản phẩm được gắn nhãn “AI Agent”, bạn có thể nhận ra phần lớn nội dung giới thiệu chỉ tập trung vào model: model nào vừa ra mắt, model nào đạt điểm cao hơn. Nhưng khi dùng thử, sản phẩm thường chỉ trả lời rất lịch sự rồi dừng lại. Nó không thể tra cứu đơn hàng, không nhớ mình đã kiểm tra đến đâu, cũng không biết khi nào nên chuyển cuộc trò chuyện cho nhân viên hỗ trợ.
 
-Chỗ đó dễ tưởng do model chưa đủ. Thường là hệ thống chưa được bọc để hành động, nhớ tiến độ, và biết lúc dừng. Mình viết cho người không làm kỹ thuật, nên không có đoạn cấu hình coding agent. Cùng mình tìm hiểu tiếp nhé.
+Nhìn từ bên ngoài, chúng ta dễ cho rằng model chưa đủ thông minh. Nhưng nguyên nhân thường nằm ở phần hệ thống bao quanh: AI chưa được cung cấp công cụ để hành động, chưa có cơ chế ghi nhớ tiến độ và chưa được đặt ra giới hạn rõ ràng để biết lúc nào cần dừng lại.
+
+Bài viết này dành cho người không làm kỹ thuật, nên mình sẽ bỏ qua những đoạn cấu hình phức tạp và tập trung vào cách một AI Agent thực sự hoạt động. Cùng mình tìm hiểu nhé.
 
 _Bài này là cách mình đọc tài liệu công khai tới ngày 17/8/2026, không phải kết quả đo từ hệ thống mình tự vận hành._
 

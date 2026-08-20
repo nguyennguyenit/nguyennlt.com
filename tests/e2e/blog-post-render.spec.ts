@@ -153,9 +153,9 @@ test('published Harness Engineering article renders its metadata and editorial i
   await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Kết luận: nhìn lớp bọc/ })).toBeVisible();
   await expect(page.locator('[data-prose]')).toContainText(
-    'Nếu bạn đang xem sản phẩm gắn nhãn AI Agent',
+    'Nếu từng xem một sản phẩm được gắn nhãn',
   );
-  await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu tiếp nhé');
+  await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu nhé');
 });
 
 test('published Agent Loop article renders its metadata and editorial visuals', async ({ page }) => {
