@@ -1,6 +1,6 @@
 # Vietnamese / English terminology for editorial prose
 
-Use this file when drafting or instructing Opus 5. It governs **Vietnamese
+Use this file when drafting or instructing the draft model. It governs **Vietnamese
 article body, title, description, headings, captions, alt text, and list-item
 wording**. It does not rewrite English agent instructions, code fences, commands,
 or official product strings.
@@ -186,7 +186,7 @@ hand-write a parallel glossary.
 node scripts/terminology.mjs packet model prompt "domain knowledge" "search engine"
 ```
 
-Opus 5 must not add a fourth unofficial translation for any matched term.
+The draft model must not add a fourth unofficial translation for any matched term.
 Classify unmatched terms with the decision questions, add them to
 `data/editorial-terminology.json`, and re-run `packet`.
 

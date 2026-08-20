@@ -230,15 +230,18 @@ Show this **before** the 10-result matrix, outline, or draft, then stop:
 > Nếu có, hãy nói rõ mình đã làm, thấy, hoặc đo gì, trong hoàn cảnh nào,
 > giới hạn tới đâu. Mình sẽ lồng vào cho đúng, tăng phần chuyên gia. Không
 > có thì bài viết từ nguồn, không bịa.
+> Model viết bài: GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.5, Opus 5, Opus 4.8,
+> Grok 4.6, hoặc model khác bạn đặt tên. Đang chạy Cursor thì dùng model
+> đó trong Cursor. Đang chạy Codex mà chọn Opus thì gọi Claude CLI.
 > Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, [ví dụ
-> xuyên suốt nếu có đề xuất], trải nghiệm thật (có + kể rõ / không), hay
-> đổi hướng?
+> xuyên suốt nếu có đề xuất], trải nghiệm thật (có + kể rõ / không),
+> model viết bài, hay đổi hướng?
 
 Do not proceed until the user confirms or edits all three. When a running
 example was proposed, wait for that choice too. Wait for the first-hand
-choice: no, or yes plus enough detail to weave in. A later user edit of
-funnel, audience, voice, the running example, or first-hand material
-replaces the proposal.
+choice: no, or yes plus enough detail to weave in. Wait for the draft-model
+choice. A later user edit of funnel, audience, voice, the running example,
+first-hand material, or the draft model replaces the proposal.
 
 ### Running example
 
@@ -284,6 +287,33 @@ Ask in the same Vietnamese handoff whether the site author wants to add
 
 Do not lock yes on skip. A later “here is what I actually did” replaces
 the no.
+
+### Draft model
+
+The model that writes the article draft is **user-owned**. Ask in the same
+handoff. Named options include GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.5, Opus 5,
+Opus 4.8, and Grok 4.6. Another model they name is valid when the current
+host can run it. If they already named a model in the request, treat that
+as decided. Do not lock Opus 5 on skip. Propose one (Opus 5 is a fine
+default proposal), then **stop**. If they skip, ask again before the
+writing packet.
+
+Route by host:
+
+- **Cursor:** draft with that model **inside Cursor**. If the running
+  agent already is the chosen model, it writes the draft from the packet.
+  If not, invoke the matching Cursor model. Never call Claude CLI from
+  Cursor for the article draft.
+- **Codex:** if they chose Opus (Opus 5, Opus 4.8, or “Opus”), call
+  Claude CLI for that draft. If they chose a non-Opus model Codex can
+  run, use that Codex model. Do not call Claude CLI for GPT, Grok, or
+  other non-Opus choices.
+- If the named model is not available on this host, **stop**, list what
+  is available, and ask. Do not silently swap.
+
+Keep research, outline, and the final audit with the primary agent. The
+draft model only writes from the packet. It must not browse for new
+facts. Record the chosen model in the packet and the PR.
 
 ## Originality
 

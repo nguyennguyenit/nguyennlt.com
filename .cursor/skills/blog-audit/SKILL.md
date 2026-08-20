@@ -60,7 +60,7 @@ word list in this skill.
 Collect or infer:
 
 - candidate article or live URL;
-- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), running-example decision when it applied, first-hand decision when it applied, primary intent, promised outcome, and non-goals;
+- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), running-example decision when it applied, first-hand decision when it applied, draft model when it applied, primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
 - completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;
@@ -121,7 +121,7 @@ version.
 
 Follow the complete checks in `references/audit-method.md`:
 
-1. brief, user-confirmed audience, Voice card, funnel stage, running-example decision when it applied, intent, and reader outcome;
+1. brief, user-confirmed audience, Voice card, funnel stage, running-example decision when it applied, first-hand and draft-model decisions when they applied, intent, and reader outcome;
 2. factual correctness and source fidelity;
 3. logic, completeness, and internal consistency;
 4. originality, voice, editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;

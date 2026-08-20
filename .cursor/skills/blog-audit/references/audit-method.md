@@ -10,7 +10,8 @@ comparison that supports the conclusion.
   card, user-confirmed funnel stage (TOFU / MOFU / BOFU), running-example
   decision when the article is terminology-heavy (`yes` with the scene, `no`,
   or `not asked` on ordinary easy SEO), first-hand decision (`no`, or `yes`
-  with the author’s supplied experience), research packet,
+  with the author’s supplied experience), user-confirmed draft model when
+  recorded, research packet,
   source map, and prior/live version when available. Load the site identity
   file named in `blog-write/references/project-contract.md`. If that file is
   missing, **or required fields are missing**, **stop** and ask the user to
