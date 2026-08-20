@@ -23,7 +23,7 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 - Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
 - Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
 - Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
-- Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, quotes, code, or product behavior.
+- Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, quotes, code, or product behavior. Do not generate a first-hand screenshot or “what the author saw” raster; only a verified-screenshot route from an owned current source counts as lived visual evidence.
 
 ## Input contract
 

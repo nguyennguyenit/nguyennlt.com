@@ -226,12 +226,19 @@ Show this **before** the 10-result matrix, outline, or draft, then stop:
 > [Chỉ khi bài kỹ thuật / thuật ngữ nhiều:] Đề xuất ví dụ xuyên suốt:
 > [một cảnh cụ thể]. Một ví dụ đi suốt bài cho dễ hình dung. Bạn muốn
 > dùng ví dụ này, đổi ví dụ, hay không cần?
+> Trải nghiệm thật: bạn có muốn thêm trải nghiệm của mình vào bài không?
+> Nếu có, hãy nói rõ mình đã làm, thấy, hoặc đo gì, trong hoàn cảnh nào,
+> giới hạn tới đâu. Mình sẽ lồng vào cho đúng, tăng phần chuyên gia. Không
+> có thì bài viết từ nguồn, không bịa.
 > Bạn chốt giúp: giữ, sửa độc giả, sửa giọng, sửa tầng phễu, [ví dụ
-> xuyên suốt nếu có đề xuất], hay đổi hướng?
+> xuyên suốt nếu có đề xuất], trải nghiệm thật (có + kể rõ / không), hay
+> đổi hướng?
 
 Do not proceed until the user confirms or edits all three. When a running
-example was proposed, wait for that choice too. A later user edit of
-funnel, audience, voice, or the running example replaces the proposal.
+example was proposed, wait for that choice too. Wait for the first-hand
+choice: no, or yes plus enough detail to weave in. A later user edit of
+funnel, audience, voice, the running example, or first-hand material
+replaces the proposal.
 
 ### Running example
 
@@ -255,6 +262,28 @@ without a through-line; do not smuggle one in.
 If checkpoint 1 skipped the question because the brief looked like easy
 SEO, and the outline later shows a terminology explainer, ask then,
 before the writing packet.
+
+### First-hand experience
+
+Ask in the same Vietnamese handoff whether the site author wants to add
+**their real experience** to this article, to support genuine expertise
+(Experience in E-E-A-T), not a fake expert tone.
+
+- If **no**, or they skip: write from sources and analysis. Do not invent
+  a lived scene, test, screenshot, client outcome, or implied product use.
+  Where a claim would need first-hand evidence, keep the project-contract
+  missing-evidence marker instead of simulating it.
+- If **yes**: **stop** until they state the experience clearly enough to
+  weave in: what they did, saw, or measured; in what situation; with what
+  limits. Vague “mình từng làm” is not enough. Do not draft first-hand
+  from the public bio, homepage asides, or another article.
+- Weave only what they supplied, in the Voice card, at the point in the
+  article where it earns the claim. Do not paste a profile block as the
+  sapo. Do not upgrade a recorded role. Do not treat a confirmed running
+  example as first-hand; minh họa stays labeled minh họa.
+
+Do not lock yes on skip. A later “here is what I actually did” replaces
+the no.
 
 ## Originality
 

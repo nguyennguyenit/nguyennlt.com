@@ -60,7 +60,7 @@ word list in this skill.
 Collect or infer:
 
 - candidate article or live URL;
-- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), running-example decision when it applied, primary intent, promised outcome, and non-goals;
+- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), running-example decision when it applied, first-hand decision when it applied, primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
 - completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;

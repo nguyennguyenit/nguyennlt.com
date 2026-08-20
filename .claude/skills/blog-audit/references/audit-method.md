@@ -9,7 +9,8 @@ comparison that supports the conclusion.
 - Obtain the candidate, brief, user-confirmed audience, user-confirmed Voice
   card, user-confirmed funnel stage (TOFU / MOFU / BOFU), running-example
   decision when the article is terminology-heavy (`yes` with the scene, `no`,
-  or `not asked` on ordinary easy SEO), research packet,
+  or `not asked` on ordinary easy SEO), first-hand decision (`no`, or `yes`
+  with the author’s supplied experience), research packet,
   source map, and prior/live version when available. Load the site identity
   file named in `blog-write/references/project-contract.md`. If that file is
   missing, **or required fields are missing**, **stop** and ask the user to
@@ -434,7 +435,12 @@ downstream behavior. Report these scopes whenever recommending a GEO tactic.
 ## 11. E-E-A-T and Trust
 
 - **Experience:** verify real first-hand artifacts; reject generated anecdotes,
-  tests, screenshots, results, or implied product use.
+  tests, screenshots, results, or implied product use. If the brief said
+  first-hand `yes`, check that only the supplied experience was woven in, at
+  a claim it actually supports, and that minh họa is not labeled as lived.
+  If the brief said `no` or the author never gave usable detail, first-hand
+  prose is a Trust failure. Missing the first-hand ask on a new draft is
+  not itself MAJOR; inventing experience is.
 - **Expertise:** check technical depth, correctness, alternatives, and caveats
   against the audience promise.
 - **Authoritativeness:** verify byline, author/About information, and source
