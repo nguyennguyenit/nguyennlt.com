@@ -199,7 +199,7 @@ test('published memory article renders its metadata and editorial images', async
   await expect(
     page.getByRole('heading', { name: 'Điều cần mang đi khi một sản phẩm nói nó nhớ bạn' }),
   ).toBeVisible();
-  await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu nhé');
+  await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu ngay nhé');
 });
 
 test('published Agent Loop article renders its metadata and editorial visuals', async ({ page }) => {
