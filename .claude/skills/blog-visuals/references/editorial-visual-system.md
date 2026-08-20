@@ -121,7 +121,8 @@ Licensed slots:
   (compare, flow, two-band, three-blocks, taxonomy). For a non-tech
   audience, prefer compare / three-blocks / simple flow over a
   control-plane architecture dump. Caption and alt must state the same
-  overview in text, in the user-confirmed Voice card.
+  overview in text, in the user-confirmed Voice card, finished as a complete
+  claim the confirmed reader can use without the image (Complete thoughts).
 - After the H2 lead-in (2–3 sentence bridge), before the first H3 of
   that H2.
 - After an H3’s opening answer paragraph, before the next heading.

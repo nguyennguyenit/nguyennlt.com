@@ -60,7 +60,7 @@ word list in this skill.
 Collect or infer:
 
 - candidate article or live URL;
-- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), primary intent, promised outcome, and non-goals;
+- brief, user-confirmed audience, Voice card, funnel stage (TOFU/MOFU/BOFU), running-example decision when it applied, first-hand decision when it applied, draft model when it applied, primary intent, promised outcome, and non-goals;
 - research packet and claim-to-source mapping when available;
 - completed private `VisualAssetManifest`, original visual briefs, assets, and source material when visuals exist;
 - prior/live version when reviewing a revision;
@@ -88,7 +88,8 @@ callout or one that is not the first body element, a sapo that is not
 2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
 scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
 mình`), dumps upcoming H2s, or skips what this article is about and its one
-topic focus, a missing first-person sapo invitation close, a first image
+topic focus, a sapo or section that is cụt ý (subject jump, hanging `nó`, cut
+cause, invite with no object, fake completion), a missing first-person sapo invitation close, a first image
 after the sapo that is not an article overview, a second image between
 sapo and the first H2, an image immediately after a
 heading with no intro prose, an image count below one per 500–600 chữ,
@@ -120,7 +121,7 @@ version.
 
 Follow the complete checks in `references/audit-method.md`:
 
-1. brief, user-confirmed audience, Voice card, funnel stage, intent, and reader outcome;
+1. brief, user-confirmed audience, Voice card, funnel stage, running-example decision when it applied, first-hand and draft-model decisions when they applied, intent, and reader outcome;
 2. factual correctness and source fidelity;
 3. logic, completeness, and internal consistency;
 4. originality, voice, editorial clarity, Vietnamese punctuation, Vietnamese/English terminology, and scanability;

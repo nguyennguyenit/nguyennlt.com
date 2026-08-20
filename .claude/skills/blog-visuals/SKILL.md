@@ -23,15 +23,20 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 - Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
 - Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
 - Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
-- Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, quotes, code, or product behavior.
+- Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, quotes, code, or product behavior. Do not generate a first-hand screenshot or “what the author saw” raster; only a verified-screenshot route from an owned current source counts as lived visual evidence.
 
 ## Input contract
 
 Require writing-owned `VisualBrief` objects plus, when the authoring
 workflow has them, the **user-confirmed audience** and **Voice card**.
+When the brief includes a confirmed running example, reuse that same
+scene in the representative image and later explainers; do not switch
+stories. Skip inventing a through-line when the brief said `no` or
+`not asked`.
 Reject or return incomplete briefs when factual relationships lack evidence.
 When audience is non-tech, do not encode unexplained stack jargon on the
-image; put the claim in caption and alt in the Voice card.
+image; put the claim in caption and alt in the Voice card. A confirmed
+running example is the same scene across assets, not a new story per image.
 
 Require one `VisualBrief` per candidate visual:
 
@@ -99,7 +104,7 @@ Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes th
 
 - Inspect factual fidelity, composition, small-screen legibility, light/dark contrast, brand fit, unwanted text/logos/UI, and crop safety.
 - Optimize production assets, strip unnecessary metadata, and use descriptive kebab-case paths under `public/images/blog/<slug>/`.
-- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card.
+- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card and finish the claim in that audience’s register (Complete thoughts): a non-tech caption states the idea in plain language; a practitioner caption may keep working terms. Do not leave a caption that still needs the image to be understood.
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 
