@@ -88,7 +88,8 @@ callout or one that is not the first body element, a sapo that is not
 2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
 scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
 mình`), dumps upcoming H2s, or skips what this article is about and its one
-topic focus, a missing first-person sapo invitation close, a first image
+topic focus, a sapo or section that is cụt ý (subject jump, hanging `nó`, cut
+cause, invite with no object, fake completion), a missing first-person sapo invitation close, a first image
 after the sapo that is not an article overview, a second image between
 sapo and the first H2, an image immediately after a
 heading with no intro prose, an image count below one per 500–600 chữ,

@@ -50,24 +50,29 @@ material.
   video? It must render as the site’s left-accent quote, not as a heading or a
   separate framed box.
 - Do 2 or 3 sapo paragraphs follow before the first H2? Apply the Sapo
-  section in `blog-write/references/editorial-method.md`. The sapo must open
-  the live questions from the author’s viewpoint, with a concrete situation
-  a personal-blog writer would actually meet. Prefer stems from the site
-  identity file (`khi mình đọc` when that file uses `mình`). If the writer
-  pronoun is missing, stop and ask; do not assume `mình`. Say what this
-  article is about and which topic it focuses on, then close with a
-  first-person invitation in the writer pronoun from that file. Formula
-  stems are not required. A specialist term in the sapo that the intended
-  reader may not know must be glossed there. Do not invent an employer,
-  boss, or office for the author unless the identity file records that job.
-  Fail invented office scenes (`Sếp hỏi giữa buổi họp`,
-  `bên kỹ thuật gật đầu`, `công ty mình`, `đội nền tảng của công ty`).
-  Addressing the reader with the pronoun in the identity file is fine.
-  Fail a sapo that does
-  not flow as one thought, that is only stakes or scene, that enumerates H2s
-  (`Phần dưới sẽ…`, `rồi lần lượt…`), that uses “Cùng [brand] tìm hiểu”, that
-  dumps the outline as “trong bài này bạn sẽ”, or that pairs `Bài này` with
-  `Bài viết dưới đây`. An italic Trust note and the first figure after the
+  section and Complete thoughts in `blog-write/references/editorial-method.md`.
+  The sapo must open a live situation the confirmed reader recognizes, in
+  that audience’s register. Author-viewpoint stems (`khi mình đọc` when the
+  identity file uses `mình`) are valid; reader-facing stems (`Nếu từng xem…`)
+  are also valid when the thought is complete and the invite still uses the
+  writer pronoun. If the writer pronoun is missing, stop and ask; do not
+  assume `mình`. Say what this article is about and which topic it focuses
+  on, then close with a first-person invitation in the writer pronoun from
+  that file. Formula stems are not required. `Cùng mình tìm hiểu nhé` is
+  allowed when the previous sentence already named the job. Do not fail a
+  sapo for missing `khi mình` if Complete thoughts passes. A specialist term
+  in the sapo that the intended reader may not know must be glossed there;
+  do not require the specialist term if plain language already settles the
+  topic. Do not invent an employer, boss, or office for the author unless
+  the identity file records that job. Fail invented office scenes (`Sếp hỏi
+  giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty mình`, `đội nền tảng của
+  công ty`). Addressing the reader with the pronoun in the identity file is
+  fine. Fail a sapo that does not flow as one thought, that is only stakes
+  or scene, that enumerates H2s (`Phần dưới sẽ…`, `rồi lần lượt…`), that
+  uses “Cùng [brand] tìm hiểu”, that dumps the outline as “trong bài này bạn
+  sẽ”, that pairs `Bài này` with `Bài viết dưới đây`, or that fails Complete
+  thoughts (subject jump, ambiguous `nó`, cut cause, invite with no object,
+  fake completion). An italic Trust note and the first figure after the
   sapo are allowed.
 - Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
   tắt`, `## Trả lời nhanh`, `## TL;DR`)? That is MAJOR on a new draft or
@@ -183,6 +188,18 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   One first-use gloss or expansion is not a finding.
 - Remove duplicated claims, generic summaries, inflated adjectives, AI clichés,
   fake certainty, and padded conclusions.
+- Apply Complete thoughts in `blog-write/references/editorial-method.md` to the
+  whole article, at the confirmed audience’s depth. Fail subject jumps,
+  ambiguous `nó`, cut causes, invites with no object, fake completion (term-drop
+  or checklist stem that restates the callout), and one-line H3 dumps that name
+  a step then stop. Do not fail a reader-facing sapo for missing `khi mình` when
+  the thought is complete. Do not treat `Cùng mình tìm hiểu nhé` as a defect
+  when the previous sentence already named the job; still fail `Cùng [brand]
+  tìm hiểu` and reuse of that invite as an H2→H3 bridge. Completeness that
+  mismatches audience (SDK dump for non-tech, pep talk for practitioners) is
+  the same class of defect. On a new draft or requested rewrite this is
+  `MAJOR` when the sapo or a section that carries the primary intent is cụt;
+  a local hanging clause elsewhere is usually `MINOR` unless it repeats.
 - Punctuate for Vietnamese, not English-blog rhythm. Treat the em dash (`—`) in
   original Vietnamese title, description, headings, body, captions, or alt text
   as a voice defect. Treat a single dash used as a dramatic pause, fake colon, or
@@ -240,9 +257,11 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Confirm the user-confirmed Voice card holds through body, captions, and alt
   text, not only the sapo. Flag a register switch (slogan, hype `!`, brand CTA,
   employee theater, cold corporate tone) as a voice defect unless the confirmed
-  card allows it. When the confirmed audience is non-tech, unexplained
-  specialist terms after first use, or passages that assume an engineering
-  background, are findings.
+  card allows it. Completeness must match that same audience: a non-tech
+  section finished with an SDK dump, or a practitioner section finished with a
+  pep talk, is a voice/depth defect. When the confirmed audience is non-tech,
+  unexplained specialist terms after first use, or passages that assume an
+  engineering background, are findings.
 - Use analyzer **voice proxies** as evidence, not a humor score and not an
   automatic verdict: writer/reader pronoun counts from the identity file,
   in-house theater phrases, brand CTA,
@@ -266,8 +285,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   of defect: a sapo that restates the callout, is only stakes or scene, invents
   in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty mình`), dumps
   the H2 outline (`Phần dưới`, `rồi lần lượt`), skips what this article is
-  about or its one topic focus, does not flow as one thought, or lacks a
-  first-person invitation close. Writing the
+  about or its one topic focus, does not flow as one thought, fails Complete
+  thoughts, or lacks a first-person invitation close. Writing the
   lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm tắt`, `Trả lời nhanh`) is the same
   class of defect: it is not a section and must not enter the table of contents.
   Do not fail a live page solely for lacking the callout unless this audit is
@@ -281,10 +300,11 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Use lists for genuinely parallel items, not as a substitute for explanation.
   Check marker, parallelism, capitalization, and end-marks against the gạch đầu
   dòng rules in section 6.
-- Keep genuine FAQ questions as semantic subheadings when a FAQ section exists.
-  An H2 that contains H3s still needs a 2–3 sentence bridge under the H2 before
+- An H2 that contains H3s still needs a 2–3 sentence bridge under the H2 before
   the first H3. Jumping H2 → H3 with no prose is a finding on a new draft or
-  rewrite.
+  rewrite. On a new draft or rewrite, an H3 or H2 opening that names a step then
+  stops (cụt ý) is the same class of defect as a missing bridge when it blocks
+  the section’s job.
 - The last H2 must close the funnel job. Its title is not locked to `Kết luận`;
   live patterns include `Kết luận: …`, `Việc nên làm tiếp theo`, and `Quyết
   định thế nào`. A FAQ H2 (`Câu hỏi thường gặp`) as the last H2 is MAJOR on a
@@ -432,7 +452,7 @@ Do not score the four dimensions or require all of them equally.
   irrelevant pages unless the redirect is intentional.
 - When visuals exist, require the private `VisualAssetManifest` and reproduce its validator result. Trace each initial brief to one completed asset, justified `no-visual` decision, or truthful unresolved `blocked` decision. A blocked decision stops publication readiness; never relabel it merely to make validation pass. Then trace each completed asset path to the actual file and rendered placement.
 - Verify images orient, explain, compare, demonstrate, or summarize; remove decorative quota filler. Require a **minimum** of one image per 500–600 chữ (`min = round(words / 600)`; `target = max(min, round(words / 550))`; illustrated articles below 500 words still need the representative image). Extra explainers for hard passages are allowed and expected. Fail a long illustrated article that drops below the minimum without a recorded reason. Fail decoration added only to look busy. Do not fail a count above the minimum when each extra image has a reader job.
-- Fail an image in `Trả lời nhanh` or before the sapo. The first image after the sapo, before the first H2, must be the article representative (`summarize` or `orient`). Fail a decorative hero, a later-H2 detail, or a second image in that slot. Further images belong after the H2 lead-in before its first H3, after an H3 opening answer, or after an H2 opening answer when that H2 has no H3. Fail an image immediately after an H2/H3 with no intro prose. When the confirmed audience is non-tech, fail an architecture dump in the representative slot. Caption and alt must follow the Voice card.
+- Fail an image in `Trả lời nhanh` or before the sapo. The first image after the sapo, before the first H2, must be the article representative (`summarize` or `orient`). Fail a decorative hero, a later-H2 detail, or a second image in that slot. Further images belong after the H2 lead-in before its first H3, after an H3 opening answer, or after an H2 opening answer when that H2 has no H3. Fail an image immediately after an H2/H3 with no intro prose. When the confirmed audience is non-tech, fail an architecture dump in the representative slot. Caption and alt must follow the Voice card and Complete thoughts: finish the claim in the confirmed audience’s register, not a fragment that still needs the image to be understood.
 - For terminology/system explainers, require the sketchnote drawing language and a catalog layout that fits the information. Reject paper-cut, clay, liquid glass, isometric diorama, cinematic, and identical ribbon-banner composition across a set of explainers.
 - Check factual accuracy, provenance, mobile readability, contrast, file size,
   dimensions, path, caption, and informative alt text.

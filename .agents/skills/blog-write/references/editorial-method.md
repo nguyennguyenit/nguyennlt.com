@@ -189,7 +189,11 @@ file, and the user may change any field):
   Prefer a concrete situation over a stack diagram unless the user
   confirmed a technical audience. Practitioner (if confirmed): keep
   working terms, gloss only the unfamiliar. Decision-maker (if confirmed):
-  criteria and trade-offs before mechanism.
+  criteria and trade-offs before mechanism. Completeness follows that
+  same depth: finish the thought the confirmed reader needs, in their
+  register. Do not pad a practitioner section with a beginner pep talk,
+  and do not finish a non-tech section with an SDK dump, a term-drop, or
+  a configuration walkthrough they did not ask for.
 - **Situation world:** examples live in the reader’s everyday work. Do not
   invent an office, boss, or company for the author (`Sếp hỏi giữa buổi
   họp`, `công ty mình`, `đội nền tảng của công ty`) unless the identity
@@ -236,6 +240,49 @@ edit of funnel, audience, or voice replaces the proposal.
 - Punctuate in Vietnamese. Do not use the English em dash (`—`) or a single dash as a dramatic pause, fake colon, or comma substitute. Prefer a new sentence, dấu phẩy, dấu hai chấm, dấu chấm phẩy, or dấu ngoặc đơn. Keep dấu gạch ngang (`–`) for linked names, ranges, or a rare enclosed aside; keep dấu gạch nối (`-`) unspaced in loanwords, compact dates, and Markdown lists. Use dấu ngoặc kép only for verbatim speech or sourced wording, a work title, or a rare distanced term; do not quote ordinary terms for emphasis. Write gạch đầu dòng as Markdown `- `, never `•`; capitalize the first letter of every item (`- Xin chào`, not `- xin chào`); keep list items parallel and punctuate fragments and sentences as two separate list types. Use `;` for parallel clauses, `?` for real questions, `!` rarely, and `…` only for unfinished enumeration or omitted quoted matter. Use `/` for short alternatives, combination, compact dates, fractions, verse-line breaks, and technical paths. Follow [vietnamese-punctuation.md](vietnamese-punctuation.md).
 - Keep one working term per concept. Look up decided terms with `node scripts/terminology.mjs search` or `packet`; do not grow word lists in this file. Classify unmatched terms with [vietnamese-terminology.md](vietnamese-terminology.md), then add them to `data/editorial-terminology.json`. Abbreviations expand their English meaning once (`SaaS (Software as a Service)`), then stay short.
 - Make limitations and uncertainty visible where they affect a decision.
+- Finish every thought. Follow the Complete thoughts section for sapo,
+  body, FAQ, close, captions, and alt. Do not leave a subject, cause, or
+  invitation hanging, and do not fake completion with a checklist stem.
+
+## Complete thoughts
+
+Apply this to the **whole article**: sapo, H2/H3 prose, H2→H3 bridges,
+tables, lists, FAQ, the close, captions, and alt text. It is a
+readability fail-test, not a new outline template and not a locked
+stem.
+
+Write in the user-confirmed Voice card at the depth of the confirmed
+audience. A passage is complete when that reader can say who or what
+the subject is, what the claim is, and why it matters for the job of
+that section. Read it aloud. Prefer connecting tissue (a clear subject,
+`nhưng`, `thì`, a colon that explains) over a new formula.
+
+Fail cụt ý:
+
+- **Subject jump:** the noun changes without a link (`xem sản phẩm` then
+  `phần lớn bài` without saying that product’s intro copy).
+- **Ambiguous pointer:** `Mở ra thì nó` when “it” could be the article or
+  the product.
+- **Cut cause:** `dễ tưởng model chưa đủ` without saying enough at what,
+  or missing at what.
+- **Invite cliffhanger:** `Cùng mình tìm hiểu nhé` (or any invite) when
+  the previous sentence has not named what will be explained. The same
+  close is fine when that sentence already stated the job, for example
+  skip complex configuration and look at how an agent actually runs.
+- **Fake completion:** stuffing a specialist term, a vendor heading, or
+  `Hãy để mình tách…` only to satisfy a checklist, especially when it
+  restates **Trả lời nhanh**.
+- **One-line dump:** an H3 or short paragraph that names a step then
+  stops before the reader sees what happens, what they would notice, or
+  why the step exists. Lists and tables may be short; the lead-in around
+  them must still finish the point.
+
+Do not lock `Khi mình…`, `Vì vậy`, or a mandatory term-drop. Do not
+“complete” a non-tech thought with coding-agent configuration, and do
+not “complete” a practitioner thought with a pep talk. `Cùng [brand]
+tìm hiểu` stays rejected. `Cùng mình tìm hiểu nhé` is allowed only as a
+sapo close that follows a completed job sentence; do not reuse it as an
+H2→H3 bridge.
 
 ## Sapo
 
@@ -243,14 +290,20 @@ The sapo sits after `Trả lời nhanh` and before the first H2. It opens the
 article for the reader. It is not a second summary of the callout, not a
 stakes lecture, and not a table of contents.
 
-It must read as one continuous thought:
+It must read as one continuous thought, in the confirmed audience’s
+register, and it must pass Complete thoughts:
 
-1. Open the live questions from the **author’s** viewpoint, with a
-   concrete situation they recognize as a personal-blog writer. Prefer
-   stems that use the writer pronoun from the identity file. If that
-   file uses `mình`, `khi mình đọc` / `khi mình đánh giá` / `khi mình
-   nhìn` are valid. If the writer pronoun is missing, stop and ask.
-2. Introduce what this article is about and the one topic it focuses on.
+1. Open a live situation the reader recognizes. Author-viewpoint stems
+   (`khi mình đọc` / `khi mình đánh giá` / `khi mình nhìn` when the
+   identity file uses `mình`) are valid. Reader-facing stems (`Nếu từng
+   xem…`, `Khi bạn…`) are also valid when they match the Voice card and
+   finish the scene. Do not fail a sapo for missing `khi mình` if the
+   thought is complete and the invite still uses the writer pronoun from
+   the identity file. If that pronoun is missing, stop and ask.
+2. Say what this page will settle and which one topic it focuses on.
+   Plain description is enough; do not require the specialist term if
+   the distinction is already clear in language the confirmed audience
+   knows.
 3. Close with a first-person invitation in the writer pronoun from the
    identity file. Do not assume `mình`.
 
@@ -277,14 +330,16 @@ paragraphs could be swapped without losing sense, if it only lists
 consequences, or if it enumerates upcoming H2s.
 
 The last sapo sentence invites in the writer pronoun from the identity
-file. When that pronoun is `mình`, natural closes include `Mình tách đúng
-chỗ khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, `Hãy để mình giải
-thích rõ hơn ngay dưới đây`. Do not pair `Bài này` with `Bài viết dưới
-đây`. Do not use the brand name.
+file. When that pronoun is `mình`, natural closes include `Cùng mình tìm
+hiểu nhé` if the previous sentence already named the job, `Mình tách đúng
+chỗ khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, and `Hãy để mình
+giải thích rõ hơn ngay dưới đây`. These are examples, not a locked stem.
+Do not pair `Bài này` with `Bài viết dưới đây`. Do not use the brand name.
 
 Reject: restating **Trả lời nhanh**; `Phần dưới sẽ…`, `rồi lần lượt…`, or
 `trong bài này bạn sẽ`; `Cùng [brand] tìm hiểu`; a fourth sapo paragraph;
-greeting or profile intro; invented in-house company scenes.
+greeting or profile intro; invented in-house company scenes; a sapo that
+fails Complete thoughts.
 
 ## Outline quality gate
 
@@ -293,13 +348,14 @@ Accept an outline only when:
 - the first body element is `> **Trả lời nhanh:**` followed by 2–4 sentences
   that satisfy the primary intent;
 - 2 or 3 sapo paragraphs follow, then the first H2, and those paragraphs
-  pass the Sapo section above;
+  pass the Sapo section and Complete thoughts above;
 - that lead is the site’s left-accent blockquote, never an H2/H3 (`## Câu trả
   lời ngắn`, `## Tóm tắt`, `## Trả lời nhanh`, `## TL;DR`) and never a TOC
   entry;
 - that callout is not duplicated later with the same text;
 - each H2 answers a distinct reader question, and each later H2 is the next
   question that follows from the previous answer (see H2 joints below);
+  H2/H3 prose, bridges, FAQ, and the close must also pass Complete thoughts;
 - the outline handoff includes a joints map: one previous-answer → next-question
   line for every later H2, plus one grouping-criterion sentence for every H2
   that has H3s. A heading list without that map is not an outline;
@@ -349,6 +405,10 @@ should not feel a channel change into a new glossary.
 - Fail two adjacent H2s that could swap order without changing the argument.
 - Fail an H2 that only dumps a vendor page, Wikipedia definition, or second
   glossary after a working definition already exists.
+- Fail an H2 opening, H3, or bridge that is cụt ý under Complete thoughts
+  (names a step, then stops). Completeness is still audience-appropriate:
+  do not pad a practitioner section with a beginner pep talk, and do not
+  finish a non-tech section with an SDK dump.
 - A named loop, capability list, or vendor two-layer model belongs only
   when it continues the prior claim. Do not paste it as a new encyclopedia.
 
@@ -368,7 +428,9 @@ H2 → H3 is part of the same outline check:
 
 The **last H2** finishes the job the funnel promised. It is not a restatement
 of **Trả lời nhanh**, not a brand CTA, and not a next-step paragraph buried
-inside a prior H2.
+inside a prior H2. It must pass Complete thoughts: the reader leaves knowing
+what to take away, which criterion to use, or what to decide, without an
+invite that still has no object.
 
 - Title follows the confirmed funnel. It is **not locked** to `Kết luận`.
   Live patterns on this site: `Kết luận: chọn theo việc hệ thống được phép
@@ -450,7 +512,10 @@ Every image must have a job: orient, explain, compare, demonstrate, or summarize
 - further explainers sit after an H2 lead-in (before the first H3),
   after an H3 opening answer, or after an H2 opening answer when that
   H2 has no H3;
-- captions and alt text follow the user-confirmed Voice card;
+- captions and alt text follow the user-confirmed Voice card and pass
+  Complete thoughts: the caption finishes the claim the image is there
+  to make, in the confirmed audience’s register, not a label fragment
+  that still needs the image to be understood;
 - readable content at article width and on mobile;
 - for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
 - no paper-cut, clay, liquid glass, isometric diorama, or cinematic treatment when the image must explain terms;
