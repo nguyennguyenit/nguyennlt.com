@@ -14,10 +14,11 @@ describe('blog-write draft-model routing', () => {
 
     expect(skill).toContain('user-chosen draft model');
     expect(skill).toMatch(/Never call Claude CLI from Cursor for (the article|this) draft/);
-    expect(skill).toContain('Codex + Opus');
+    expect(skill).toContain('Codex + Opus or Sonnet');
     expect(skill).toContain('claude -p --model opus --effort high --tools "" --no-session-persistence');
-    expect(skill).toContain('Codex + a non-Opus model');
-    expect(skill).toContain('Do not call Claude CLI for GPT, Grok, or other non-Opus choices');
+    expect(skill).toContain('--model sonnet');
+    expect(skill).toContain('Codex + a non-Claude model');
+    expect(skill).toContain('Do not call Claude CLI for GPT, Grok, Fable, or other non-Claude choices');
     expect(skill).toContain('Do not silently swap');
     expect(skill).toContain('Before generating an AI raster editorial image, use Claude CLI');
     expect(skill).toContain('Opus 5 to produce the final image-generation prompt');
@@ -27,6 +28,8 @@ describe('blog-write draft-model routing', () => {
     expect(editorial).toContain('GPT 5.6 Terra');
     expect(editorial).toContain('GPT 5.5');
     expect(editorial).toContain('Opus 4.8');
+    expect(editorial).toContain('Sonnet 5');
+    expect(editorial).toContain('Fable 5');
     expect(editorial).toContain('Grok 4.6');
     expect(editorial).toContain('Do not lock Opus 5 on skip');
     expect(editorial).toMatch(/Never call Claude CLI from\s+Cursor for the article draft/);
