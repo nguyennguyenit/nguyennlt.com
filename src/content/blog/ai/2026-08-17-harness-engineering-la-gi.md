@@ -70,7 +70,7 @@ Model không tự gọi API (Application Programming Interface). Nó chỉ nói 
 
 ### Nhớ đúng thứ, đúng lúc
 
-Context window (cửa sổ ngữ cảnh) không phải memory: nó là lượng thông tin nhét được vào một lần gọi model. Memory (bộ nhớ) là các quyết định: lưu gì, lấy lại lúc nào, cho ai, giữ bao lâu. [Databricks mô tả](https://www.databricks.com/blog/ai-harness) đây là việc của lớp bọc: harness có thể ghi tiến độ ra file hoặc một kho riêng để model không phải đọc lại toàn bộ đoạn hội thoại ở mỗi lượt, một đoạn chỉ dài thêm và càng dài càng dễ trôi mất chi tiết.
+Context window (cửa sổ ngữ cảnh) không phải memory: nó là lượng thông tin nhét được vào một lần gọi model. Memory (bộ nhớ) là các quyết định: lưu gì, lấy lại lúc nào, cho ai, giữ bao lâu. [Databricks mô tả](https://www.databricks.com/blog/ai-harness) đây là việc của lớp bọc: harness có thể ghi tiến độ ra file hoặc một kho riêng để model không phải đọc lại toàn bộ đoạn hội thoại ở mỗi lượt, một đoạn chỉ dài thêm và càng dài càng dễ trôi mất chi tiết. Bài [Memory trong AI Agent](/ai/memory-trong-ai-agent-context-window) đi tiếp chỗ này: vì sao nới cửa sổ vẫn không thành memory, và ba lớp nhớ theo thời gian sống.
 
 ![Cột trái: context window là bàn đầy một cuộn hội thoại cho một lần gọi. Cột phải: memory là tủ hồ sơ với quyết định lưu gì và lấy lúc nào.](/images/blog/harness-engineering-la-gi/context-window-vs-memory.webp)
 

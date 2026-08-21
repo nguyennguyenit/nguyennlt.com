@@ -2,7 +2,7 @@
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
 description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
-modDatetime: 2026-08-17T18:20:00.000Z
+modDatetime: 2026-08-18T18:00:00.000Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
 ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp
@@ -102,7 +102,7 @@ Cũng nên tách rõ **context** và **memory**. Context window là dữ liệu 
 - **Lịch sử hội thoại**: lý do khách đưa ra. Cần giới hạn theo session và theo user.
 - **Memory dài hạn**: kênh liên lạc khách ưa dùng. Cần consent, thời hạn lưu và khả năng xoá.
 
-Nối tất cả lịch sử vào prompt là cách làm dễ nhất và tệ nhất: chi phí tăng, nhiễu tăng, quyền riêng tư khó kiểm soát.
+Nối tất cả lịch sử vào prompt là cách làm dễ nhất và tệ nhất: chi phí tăng, nhiễu tăng, quyền riêng tư khó kiểm soát. Bài [Memory trong AI Agent](/ai/memory-trong-ai-agent-context-window) giải thích vì sao cửa sổ lớn hơn vẫn không thành memory, và tách ba lớp đó theo thời gian sống.
 
 Phần khó nhất của lớp này là **idempotency** (chạy lại không tạo thêm một hành động). Không có nó, mọi cơ chế retry đều trở thành nguồn rủi ro: agent thử lại một lệnh hoàn tiền tưởng như thất bại, trong khi giao dịch đầu đã thành công.
 

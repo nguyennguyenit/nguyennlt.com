@@ -18,6 +18,12 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/memory-trong-ai-agent-context-window');
+  await expect(
+    page.getByRole('link', {
       name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
       exact: true,
     }),

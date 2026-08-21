@@ -50,40 +50,41 @@ material.
 
 - Does the opening satisfy the primary intent quickly?
 - If the brief confirmed a running example, does that one scene travel
-  through sapo and the body so the reader keeps the same picture? Fail a
-  hop to a new unrelated story each H2 (`MAJOR` on a new draft or rewrite).
-  A labeled minh họa is fine; presenting it as first-hand is a Trust
-  finding. If the brief said `no` or `not asked`, do not require a
-  through-line and do not fail an ordinary easy SEO page for lacking one.
+  through **Trả lời nhanh, body, and captions** so the reader keeps the
+  same picture? Fail a hop to a new unrelated story each H2 (`MAJOR` on a
+  new draft or rewrite). Fail dumping the through-line as sapo sentence 1;
+  a labeled preview after a visualize sentence is fine. A labeled minh họa
+  is fine; presenting it as first-hand is a Trust finding. If the brief
+  said `no` or `not asked`, do not require a through-line and do not fail
+  an ordinary easy SEO page for lacking one.
 - Is the first body element after frontmatter a `> **Trả lời nhanh:**`
   Markdown blockquote, before any paragraph, italic disclosure, H2, image, or
   video? It must render as the site’s left-accent quote, not as a heading or a
   separate framed box.
 - Do 2 or 3 sapo paragraphs follow before the first H2? Apply the Sapo
   section and Complete thoughts in `blog-write/references/editorial-method.md`.
-  The sapo must open a live situation the confirmed reader recognizes, in
-  that audience’s register. Author-viewpoint stems (`khi mình đọc` when the
-  identity file uses `mình`) are valid; reader-facing stems (`Nếu từng xem…`)
-  are also valid when the thought is complete and the invite still uses the
-  writer pronoun. If the writer pronoun is missing, stop and ask; do not
-  assume `mình`. Say what this article is about and which topic it focuses
-  on, then close with a first-person invitation in the writer pronoun from
-  that file. Formula stems are not required. `Cùng mình tìm hiểu nhé` is
-  allowed when the previous sentence already named the job. Do not fail a
-  sapo for missing `khi mình` if Complete thoughts passes. A specialist term
-  in the sapo that the intended reader may not know must be glossed there;
-  do not require the specialist term if plain language already settles the
-  topic. Do not invent an employer, boss, or office for the author unless
-  the identity file records that job. Fail invented office scenes (`Sếp hỏi
-  giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty mình`, `đội nền tảng của
-  công ty`). Addressing the reader with the pronoun in the identity file is
-  fine. Fail a sapo that does not flow as one thought, that is only stakes
-  or scene, that enumerates H2s (`Phần dưới sẽ…`, `rồi lần lượt…`), that
-  uses “Cùng [brand] tìm hiểu”, that dumps the outline as “trong bài này bạn
-  sẽ”, that pairs `Bài này` with `Bài viết dưới đây`, or that fails Complete
-  thoughts (subject jump, ambiguous `nó`, cut cause, invite with no object,
-  fake completion). An italic Trust note and the first figure after the
-  sapo are allowed.
+  Audit sapo as **prose that does three jobs** (hình dung, giá của sự
+  nhầm, hợp đồng đi tiếp) through the door named in the packet, not as a
+  3-beat stem-lock. Do not require `khi mình`, `Cùng mình tìm hiểu nhé`,
+  or a default ẩn dụ. `Trong bài viết này, mình sẽ…` is a pass when it
+  continues the chosen door. Fail restating **Trả lời nhanh**; announcing
+  the audience or the skip (`Mình viết cho người không làm kỹ thuật`,
+  `bạn không cần biết cấu hình`); H2 dump (`Phần dưới sẽ…`, `rồi lần
+  lượt…`, `trong bài này bạn sẽ`); example before picture or unlabeled
+  hypothetical; dumping the running example as sapo sentence 1; epoch /
+  cliché stakes; paragraphs that could swap order; greeting or profile
+  intro; invented office scenes (`Sếp hỏi giữa buổi họp`, `công ty mình`).
+  Close must use the identity speaker and move the reader into the
+  piece. Do **not** raise MAJOR solely for missing the exact phrase
+  `Cùng mình tìm hiểu nhé`. Fail a brand invite only when the speaker is
+  **not** the recorded identity speaker (personal blog writer `mình` +
+  `Cùng [brand]…` is a fail; branded site whose identity speaker *is*
+  the brand may use that brand). If the writer pronoun is missing, stop
+  and ask; do not assume `mình`. A specialist term in the sapo that the
+  intended reader may not know must be glossed there. Trust italic is
+  optional; if the brief says no first-hand, do not require a public-docs
+  disclaimer. An italic Trust note and the first figure after the sapo
+  are allowed.
 - Was the lead written as an H2/H3 instead (`## Câu trả lời ngắn`, `## Tóm
   tắt`, `## Trả lời nhanh`, `## TL;DR`)? That is MAJOR on a new draft or
   rewrite: it is not a section heading and must not appear in the table of
@@ -203,9 +204,11 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   ambiguous `nó`, cut causes, invites with no object, fake completion (term-drop
   or checklist stem that restates the callout), one-line H3 dumps that name
   a step then stop, and example hop when a running example was confirmed. Do not fail a reader-facing sapo for missing `khi mình` when
-  the thought is complete. Do not treat `Cùng mình tìm hiểu nhé` as a defect
-  when the previous sentence already named the job; still fail `Cùng [brand]
-  tìm hiểu` and reuse of that invite as an H2→H3 bridge. Completeness that
+  the thought is complete. Do not treat `Cùng mình tìm hiểu nhé` as a
+  required last line or as a defect when another close in the identity
+  speaker’s voice already moves the reader into the piece. Still fail an
+  invite that uses a brand **not** recorded as the speaker, and reuse of
+  any sapo invitation as an H2→H3 bridge. Completeness that
   mismatches audience (SDK dump for non-tech, pep talk for practitioners) is
   the same class of defect. On a new draft or requested rewrite this is
   `MAJOR` when the sapo or a section that carries the primary intent is cụt;
@@ -292,11 +295,15 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - On a new draft or a requested rewrite, a missing lead callout, a
   **Trả lời nhanh** that is not the first body element, or a sapo that is not
   2 or 3 paragraphs before the first H2, is MAJOR. The same class
-  of defect: a sapo that restates the callout, is only stakes or scene, invents
-  in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty mình`), dumps
-  the H2 outline (`Phần dưới`, `rồi lần lượt`), skips what this article is
-  about or its one topic focus, does not flow as one thought, fails Complete
-  thoughts, or lacks a first-person invitation close. Writing the
+  of defect: a sapo that restates the callout, announces the audience or
+  the skip, is only stakes or scene, invents in-house company theater
+  (`Sếp hỏi giữa buổi họp`, `công ty mình`), dumps the H2 outline (`Phần
+  dưới`, `rồi lần lượt`, `trong bài này bạn sẽ`), puts example before
+  picture or leaves a hypothetical unlabeled, uses epoch/cliché stakes,
+  skips the three jobs or the chosen door, does not flow as one thought,
+  fails Complete thoughts, or closes without the identity speaker and a
+  forward move into the piece. Do **not** raise MAJOR solely for missing
+  the exact phrase `Cùng mình tìm hiểu nhé`. Writing the
   lead as an H2/H3 (`Câu trả lời ngắn`, `Tóm tắt`, `Trả lời nhanh`) is the same
   class of defect: it is not a section and must not enter the table of contents.
   Do not fail a live page solely for lacking the callout unless this audit is

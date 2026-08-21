@@ -158,6 +158,50 @@ test('published Harness Engineering article renders its metadata and editorial i
   await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu nhé');
 });
 
+test('published memory article renders its metadata and editorial images', async ({ page }) => {
+  const response = await page.goto('/ai/memory-trong-ai-agent-context-window');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/memory-trong-ai-agent-context-window/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+  const overview = page.getByRole('img', { name: /Hai cột so sánh/ });
+  await expect(overview).toBeVisible();
+  await expect
+    .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1536);
+  await expect(page.getByRole('img', { name: /Ba khối lỗi khi coi cửa sổ là chỗ nhớ/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba lớp memory xếp theo thời gian sống/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Vòng ghi và lấy quanh một lần gọi model/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba nhầm lẫn xếp cạnh nhau/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Bốn câu hỏi kiểm tra/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(6);
+
+  const lead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(lead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Trả lời nhanh/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Điều cần mang đi khi một sản phẩm nói nó nhớ bạn' }),
+  ).toBeVisible();
+  await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu ngay nhé');
+});
+
 test('published Agent Loop article renders its metadata and editorial visuals', async ({ page }) => {
   const response = await page.goto('/ai/agent-loop-la-gi');
   expect(response?.status()).toBe(200);

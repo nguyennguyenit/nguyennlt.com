@@ -181,8 +181,9 @@ file, and the user may change any field):
 - **Register:** manner from the identity file. If missing, propose and
   ask. Spoken Vietnamese. Explain like a friend, not a whitepaper. Humor
   is welcome when it makes the point stick; do not force a joke in every
-  paragraph. No slogans, no hype `!`, no brand CTA unless the identity
-  file records one.
+  paragraph. No slogans, no hype `!`. The invitation speaker is whoever
+  `voice.writer` records: `mình` on a personal blog; the brand name only
+  when that file says the speaker *is* the brand.
 - **Depth:** follow the confirmed audience. The site’s recorded default
   audience is the starting depth; do not assume non-tech. Gloss specialist
   terms on first use unless the confirmed audience already knows them.
@@ -249,8 +250,11 @@ first-hand material, or the draft model replaces the proposal.
 Ask only when the article is **technical or terminology-heavy**: a “là gì”
 of a system, architecture, mechanism, or a topic whose working terms the
 confirmed audience may not live with yet. Propose one concrete situation
-that can travel through sapo, sections, and visuals so the reader keeps
-the same picture. Then **stop** for yes / a different example / no.
+that can travel through **Trả lời nhanh, body, captions, and visuals**
+so the reader keeps the same picture. Then **stop** for yes / a
+different example / no. Do **not** dump that through-line as sapo
+sentence 1. Sapo may preview the same scene **after** a picture, labeled
+`ví dụ` / `minh họa`. See [Sapo](#sapo).
 
 Do **not** ask, and do not invent a through-line, when the piece is an
 ordinary easy SEO or marketing article: a concrete how-to, a short
@@ -371,67 +375,112 @@ Fail cụt ý:
 
 Do not lock `Khi mình…`, `Vì vậy`, or a mandatory term-drop. Do not
 “complete” a non-tech thought with coding-agent configuration, and do
-not “complete” a practitioner thought with a pep talk. `Cùng [brand]
-tìm hiểu` stays rejected. `Cùng mình tìm hiểu nhé` is allowed only as a
-sapo close that follows a completed job sentence; do not reuse it as an
-H2→H3 bridge.
+not “complete” a practitioner thought with a pep talk. A sapo invite
+that uses a brand **not** recorded as the speaker stays rejected. `Cùng
+mình tìm hiểu nhé` is **one** sapo close, not a required last line; do
+not reuse any sapo invitation as an H2→H3 bridge.
 
 ## Sapo
 
-The sapo sits after `Trả lời nhanh` and before the first H2. It opens the
-article for the reader. It is not a second summary of the callout, not a
-stakes lecture, and not a table of contents.
+Sapo is **orientation**, not a table of contents and not a second
+inverted pyramid.
 
-It must read as one continuous thought, in the confirmed audience’s
-register, and it must pass Complete thoughts:
+`Trả lời nhanh` already does answer-first / nut-graf. Sapo must **not**
+redo that job in softer words. Its job is to put a picture in the
+reader’s head, show the cost of getting the picture wrong, and name what
+this page will settle — then invite them in.
 
-1. Open a live situation the reader recognizes. Author-viewpoint stems
-   (`khi mình đọc` / `khi mình đánh giá` / `khi mình nhìn` when the
-   identity file uses `mình`) are valid. Reader-facing stems (`Nếu từng
-   xem…`, `Khi bạn…`) are also valid when they match the Voice card and
-   finish the scene. Do not fail a sapo for missing `khi mình` if the
-   thought is complete and the invite still uses the writer pronoun from
-   the identity file. If that pronoun is missing, stop and ask.
-2. Say what this page will settle and which one topic it focuses on.
-   Plain description is enough; do not require the specialist term if
-   the distinction is already clear in language the confirmed audience
-   knows.
-3. Close with a first-person invitation in the writer pronoun from the
-   identity file. Do not assume `mình`.
+Those are **three jobs**, not three locked sentence stems, and not a
+3-beat template (`tình huống → topic focus → Cùng mình tìm hiểu nhé`).
 
-Use 2 or 3 paragraphs. Each paragraph may be 2–4 sentences. Write it in the
-**user-confirmed** Voice card, whose values came from the site identity
-file. Prefer spoken Vietnamese over a formula. Humor is welcome when it
-makes the distinction stick; do not force a joke, a greeting, or the stems
-`Bạn đang thắc mắc…` and `Bài này nói về…, tập trung vào…`. Keep **Trả
-lời nhanh** as a straight answer; humor belongs in the sapo and body, not
-in the callout. If the sapo uses a specialist term the intended reader may
-not know, gloss it in the sapo. Do not wait for the first H2.
+It sits after `Trả lời nhanh` and before the first H2. Write 2 or 3
+paragraphs, each 2–4 sentences, in the **user-confirmed** Voice card.
+Prefer spoken Vietnamese. Humor is welcome when it makes the distinction
+stick; do not force a joke, a greeting, or the stems `Bạn đang thắc
+mắc…` and `Bài này nói về…, tập trung vào…`. Keep **Trả lời nhanh** as a
+straight answer; humor belongs in the sapo and body, not in the callout.
+If the sapo uses a specialist term the intended reader may not know,
+gloss it there. Do not wait for the first H2. Do not invent an employer,
+boss, or office for the author unless the identity file records that
+job. Fail `Sếp hỏi giữa buổi họp`, `bên kỹ thuật gật đầu`, `công ty
+mình`, or `đội nền tảng của công ty` when they contradict recorded
+identity.
 
-Do not invent an employer, boss, or office for the author unless the site
-identity file records that job. Fail scenes such as `Sếp hỏi giữa buổi
-họp`, `bên kỹ thuật gật đầu`, `công ty mình`, or `đội nền tảng của công
-ty` when they contradict the recorded working identity. Addressing the
-reader with the pronoun in the identity file is fine. An Internal
-Developer Platform gloss may mention developer nội bộ as the meaning of
-the term; that is not a claim that the author works in-house.
+### The three jobs
 
-Read the sapo aloud. The reader should hear what they are wondering, what
-this page will settle, and that the explanation starts now. Fail it if the
-paragraphs could be swapped without losing sense, if it only lists
-consequences, or if it enumerates upcoming H2s.
+1. **Hình dung** — one picture the reader can hold. Not necessarily a
+   metaphor: a contrast, a concrete scene, a visible failure, or a
+   question you actually asked while reading the docs.
+2. **Giá của sự nhầm** — what breaks if they keep the wrong picture. If
+   this beat is hypothetical, **label it** (`ví dụ`, `minh họa`) and put
+   a visualize sentence **before** the scene. Do not hop into an
+   unlabeled anecdote as paragraph 1.
+3. **Hợp đồng đi tiếp** — what the piece will settle, in the **same
+   voice** as the opening picture. `Trong bài viết này, mình sẽ giải
+   thích vì sao mặt bàn không phải là cái tủ…` is a pass when it
+   continues the picture. `Phần dưới sẽ…` / `rồi lần lượt…` / `trong bài
+   này bạn sẽ` is an H2 dump — fail.
 
-The last sapo sentence invites in the writer pronoun from the identity
-file. When that pronoun is `mình`, natural closes include `Cùng mình tìm
-hiểu nhé` if the previous sentence already named the job, `Mình tách đúng
-chỗ khác nhau ngay dưới đây`, `Mình nhìn… để bạn biết…`, and `Hãy để mình
-giải thích rõ hơn ngay dưới đây`. These are examples, not a locked stem.
-Do not pair `Bài này` with `Bài viết dưới đây`. Do not use the brand name.
+Close in the writer’s voice and move the reader into the piece. `Cùng
+mình tìm hiểu nhé` is **one** close, not a required last line. `Cùng
+[brand]…` is valid **only** when `author-identity.yaml` records that
+brand as the speaker. On a personal blog whose writer is `mình`, a brand
+CTA in sapo is a fail. Do not bake “never use a brand invite” into a
+portable skill. If the writer pronoun is missing, stop and ask.
 
-Reject: restating **Trả lời nhanh**; `Phần dưới sẽ…`, `rồi lần lượt…`, or
-`trong bài này bạn sẽ`; `Cùng [brand] tìm hiểu`; a fourth sapo paragraph;
-greeting or profile intro; invented in-house company scenes; a sapo that
-fails Complete thoughts.
+Trust italic under sapo is **optional**. If the brief says no first-hand,
+do **not** add a public-docs disclaimer by default.
+
+Do not pair `Bài này` with `Bài viết dưới đây`. Do not add a fourth sapo
+paragraph. Evidence, definitions, and IBM-style citations belong in the
+first H2, not in the sapo.
+
+### Choose a door — do not default to ẩn dụ
+
+Analogy is **one door**, not the default, not “best.” Pick the door from
+the **job of the piece**, then write. State the door in the outline
+packet so audit can check it.
+
+| When the article must… | Open through… | Example shape (not a paste template) |
+|---|---|---|
+| Untangle two things that share a name | Contrast / analogy | Desk vs filing cabinet when the page splits context window vs memory |
+| Name a thing the reader has not pictured | Concrete scene, then the term | Show the re-ask, then name memory — what-before-why |
+| Correct a wrong cause | Belief flip | “Không phải vì cửa sổ token hẹp” |
+| Stay inside docs/product without inflating | Writer’s question while reading | Only if the brief allows that stance |
+| Make the break visible first | Failure the reader can see | Double API call, Wednesday re-ask of Monday’s order |
+
+**Do not force ẩn dụ** when:
+
+- it adds no new relation beyond `Trả lời nhanh`
+- the metaphor needs more explanation than the concept
+- the article already has a running case — open on the scene or the
+  consequence, not a fake cabinet
+
+Voice card still allows *one* metaphor or contrast *somewhere* in the
+article when it earns its keep. That is not a sapo mandate.
+
+Author-viewpoint stems (`khi mình đọc`) and reader-facing stems (`Nếu
+từng xem…`, `Khi bạn…`) are both valid when they match the Voice card
+and finish the thought. Do not fail a sapo for missing `khi mình`.
+
+### Fail-tests (any one is enough)
+
+- Restating `Trả lời nhanh`.
+- Announcing the audience or the skip (`Mình viết cho người không làm
+  kỹ thuật`, `bạn không cần biết cấu hình`, `không cần đọc code`). Easy
+  language is enough.
+- H2 dump (`phần dưới sẽ`, `rồi lần lượt`, `trong bài này bạn sẽ`).
+- Example before picture, or unlabeled hypothetical.
+- Dumping the brief’s running example as sapo sentence 1 (preview it
+  after the picture, labeled).
+- Three paragraphs that could swap order without anyone noticing.
+- Epoch / cliché stakes (`Trong kỷ nguyên số`, `tốc độ và sự chính xác`).
+- Invite that uses a brand **not** recorded as the speaker.
+- Greeting, profile intro, or invented in-house company scenes.
+- A sapo that fails Complete thoughts.
+
+Do not paste this section into the article. Write sapo as prose that does
+the three jobs through the chosen door.
 
 ## Outline quality gate
 
