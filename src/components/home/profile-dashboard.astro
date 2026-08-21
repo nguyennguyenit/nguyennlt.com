@@ -6,10 +6,10 @@ import FeaturedPostPreview from './featured-post-preview.astro';
 
 interface Props {
   author: Author;
-  featuredPost?: BlogEntry;
+  featuredPosts?: BlogEntry[];
 }
 
-const { author, featuredPost } = Astro.props;
+const { author, featuredPosts = [] } = Astro.props;
 const profileLinks = [
   ...author.social.slice(0, 1),
   { label: 'Email', href: `mailto:${author.email}` },
@@ -156,7 +156,7 @@ const [emphasisPrefix, emphasisSuffix = ''] = emphasis.split(emphasisAccent);
           </ul>
         </section>
 
-        {featuredPost && <FeaturedPostPreview entry={featuredPost} />}
+        {featuredPosts.length > 0 && <FeaturedPostPreview entries={featuredPosts} />}
       </div>
     </div>
   </div>

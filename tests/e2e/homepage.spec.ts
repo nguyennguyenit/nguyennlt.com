@@ -101,24 +101,35 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 
   const preview = profile.locator('[data-featured-post-preview]');
   await expect(preview).toBeVisible();
-  await expect(preview).toContainText(
-    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+  await expect(
+    preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 }),
+  ).toBeVisible();
+  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute(
+    'aria-hidden',
+    'true',
   );
-  await expect(preview.getByRole('link')).toHaveAttribute(
+  await expect(preview.locator('[data-featured-post-index]')).toHaveText(['01', '02', '03']);
+  const previewLinks = preview.locator('[data-featured-post-link]');
+  await expect(previewLinks).toHaveCount(3);
+  await expect(preview.locator('[data-featured-post-title]')).toHaveText([
+    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+  ]);
+  await expect(previewLinks.nth(0)).toHaveAttribute(
     'href',
     '/ai/memory-trong-ai-agent-context-window',
   );
-  const previewCover = preview.locator('[data-post-cover="image"] img');
-  await expect(previewCover).toHaveAttribute(
-    'src',
-    '/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp',
+  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/agent-loop-la-gi');
+  await expect(previewLinks.nth(2)).toHaveAttribute(
+    'href',
+    '/ai/harness-engineering-la-gi',
   );
-  await expect(previewCover).toHaveAttribute('alt', '');
-  await expect(previewCover).toHaveAttribute('loading', 'lazy');
-  await expect(previewCover).toHaveAttribute('decoding', 'async');
-  await expect(previewCover).toHaveAttribute('width', '1536');
-  await expect(previewCover).toHaveAttribute('height', '1024');
-  await expect(previewCover).toHaveCSS('object-fit', 'cover');
+  await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
+  await expect(preview).not.toContainText('/ai/memory-trong-ai-agent-context-window');
+  await expect(preview).not.toContainText(
+    'Context window chỉ là chỗ model nhìn',
+  );
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -320,9 +331,6 @@ test('article covers remain contained across responsive light and dark layouts',
       }, theme);
 
       const layout = await page.evaluate(() => {
-        const featured = document.querySelector('[data-featured-post-preview]');
-        const featuredCover = featured?.querySelector('[data-post-cover="image"]');
-        const featuredImage = featuredCover?.querySelector('img');
         const card = document.querySelector('[data-home-grid] [data-post-card]');
         const cardCover = card?.querySelector('[data-post-cover="image"]');
         const contained = (child: Element | null | undefined, parent: Element | null) => {
@@ -333,27 +341,14 @@ test('article covers remain contained across responsive light and dark layouts',
         };
         return {
           horizontalOverflow: document.body.scrollWidth > document.documentElement.clientWidth,
-          featuredContained: contained(featuredCover, featured),
           cardContained: contained(cardCover, card),
-          featuredSafeAreaVisible:
-            featuredImage instanceof HTMLImageElement && featuredCover
-              ? (() => {
-                  const box = featuredCover.getBoundingClientRect();
-                  const containerAspect = box.width / box.height;
-                  const imageAspect = featuredImage.naturalWidth / featuredImage.naturalHeight;
-                  const verticalCrop = Math.max(0, (1 - imageAspect / containerAspect) / 2);
-                  return verticalCrop <= 0.08 && 1 - verticalCrop >= 0.92;
-                })()
-              : false,
           theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
         };
       });
 
       expect(layout).toEqual({
         horizontalOverflow: false,
-        featuredContained: true,
         cardContained: true,
-        featuredSafeAreaVisible: true,
         theme,
       });
     }

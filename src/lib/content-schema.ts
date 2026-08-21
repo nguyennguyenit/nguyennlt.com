@@ -13,7 +13,7 @@ export const blogSchema = z.object({
   tags: z.array(z.string()).default([]).describe('Free-form tags'),
   ogImage: z.string().trim().min(1).optional().describe('Non-empty override OG image URL'),
   draft: z.boolean().default(false).describe('Exclude from build listings'),
-  featured: z.boolean().default(false).describe('Promote on homepage'),
+  featured: z.boolean().default(false).describe('Editorial flag; unused by homepage'),
   author: z.string().default('nguyennlt').describe('Author name'),
   lang: z.enum(['vi', 'en']).default('vi').describe('Content language'),
 });
