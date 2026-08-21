@@ -16,38 +16,39 @@ test('the first live post remains visible without JavaScript', async ({ browser 
   await page.goto('/');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   await expect(page.locator('[data-post-card]')).toHaveCount(6);
+  const grid = page.locator('#home-post-grid');
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', {
+    grid.getByRole('link', {
       name: 'Vì sao AI Agent cần một platform, không chỉ một prompt?',
       exact: true,
     }),
