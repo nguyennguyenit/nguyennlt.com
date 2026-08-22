@@ -336,7 +336,7 @@ test('article covers remain contained across responsive light and dark layouts',
 
       const layout = await page.evaluate(() => {
         const cardCover = document.querySelector('[data-home-grid] [data-post-cover="image"]');
-        const card = cardCover?.closest('[data-post-card]');
+        const card = cardCover?.closest('[data-post-card]') ?? null;
         const contained = (child: Element | null | undefined, parent: Element | null) => {
           if (!child || !parent) return false;
           const childBox = child.getBoundingClientRect();
