@@ -8,6 +8,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
+ogImage: /images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp
 ---
 
 > **Trả lời nhanh:** RAG (Retrieval-Augmented Generation) không đủ cho một AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu, nếu bạn cần sự thật đang đúng và nhớ từng người. RAG chỉ lấy vài đoạn gần nghĩa từ kho đã lập sẵn rồi đưa vào context window (cửa sổ ngữ cảnh) của lượt này. Vector search (tìm theo độ gần nghĩa) là bước lục những đoạn đó. Knowledge (kho kiến thức đang đúng) giữ sự thật dùng chung. Long-term memory (bộ nhớ dài hạn) ghi những gì sinh ra từ tương tác, theo từng người, qua nhiều phiên.
@@ -18,7 +19,7 @@ Minh họa một agent hỗ trợ shop. Khách hỏi đổi size áo đã mua tu
 
 Bài này tách ba việc đó để bạn biết RAG dừng ở đâu, Knowledge bắt đầu ở đâu, và long-term memory làm việc gì RAG không làm được. Cùng mình xem chỗ nào đang thiếu nhé.
 
-![Ba cột cạnh nhau. Vector search lục FAQ gần chữ đổi size. Knowledge giữ hạn đổi 14 ngày cho mọi khách. Long-term memory giữ áo xanh size M và lần đổi của khách này.](/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.svg)
+![Ba cột cạnh nhau. Vector search lục FAQ gần chữ đổi size. Knowledge giữ hạn đổi 14 ngày cho mọi khách. Long-term memory giữ áo xanh size M và lần đổi của khách này.](/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp)
 
 _Ba việc khác nhau. Gọi chung là nhớ thì bạn không biết đang thiếu cột nào._
 
@@ -26,7 +27,7 @@ _Ba việc khác nhau. Gọi chung là nhớ thì bạn không biết đang thi�
 
 RAG làm đúng một vòng: tìm vài đoạn liên quan rồi để LLM (Large Language Model), tức model ngôn ngữ lớn, đọc các đoạn đó trước khi trả lời. Nó không tự giữ sự thật mới, không tự biết chính sách vừa đổi, và không tự nhớ khách này là ai.
 
-![Bốn bước một chiều: câu hỏi đổi size, vector search lấy chunk gần nghĩa, nhét vào context window của lượt này, hết lượt thì trắng.](/images/blog/rag-co-du-cho-ai-agent/rag-stops-at-one-turn.svg)
+![Bốn bước một chiều: câu hỏi đổi size, vector search lấy chunk gần nghĩa, nhét vào context window của lượt này, hết lượt thì trắng.](/images/blog/rag-co-du-cho-ai-agent/rag-stops-at-one-turn.webp)
 
 _RAG lục rồi đọc cho một lượt. Nó không tự giữ sự thật mới, cũng không ghi chuyện khách._
 
@@ -42,7 +43,7 @@ Vậy việc RAG dừng lại là việc tìm đoạn gần với câu vừa h�
 
 Hai thứ này hay bị gọi chung là đã có kho tài liệu, nhưng chúng trả lời hai câu khác nhau. Vector search trả lời đoạn nào nghe gần câu hỏi. Knowledge trả lời điều gì đang đúng, do ai giữ, và còn hạn đến khi nào. Ba mục dưới đây tách đúng ba mặt của kho dùng chung: cách lục, cái đang đúng, và cái hết hạn.
 
-![Hai cột. Trái, vector search thắng FAQ cũ hạn 7 ngày vì gần chữ đổi size. Phải, Knowledge giữ bản hiện hành hạn 14 ngày cho mọi khách.](/images/blog/rag-co-du-cho-ai-agent/similar-vs-true.svg)
+![Hai cột. Trái, vector search thắng FAQ cũ hạn 7 ngày vì gần chữ đổi size. Phải, Knowledge giữ bản hiện hành hạn 14 ngày cho mọi khách.](/images/blog/rag-co-du-cho-ai-agent/similar-vs-true.webp)
 
 _Đoạn nghe giống câu hỏi vẫn có thể là bản đã nghỉ. Gần nghĩa không phải đang đúng._
 
@@ -70,7 +71,7 @@ Vì vậy gắn RAG chưa có nghĩa đã có Knowledge. RAG chỉ là đường
 
 Hai kho này đều nằm ngoài context window, nên dễ bị bán chung một gói. Chúng khác nhau ở chủ thể của sự thật và ở chiều ghi. Knowledge nói về shop, giống nhau với mọi người. Long-term memory nói về khách này, và phải được ghi từ chính tương tác. Hai mục dưới đây giữ đúng hai câu đó.
 
-![Hai cột. Trái, Knowledge: hạn 14 ngày, chính sách đang áp dụng, chỉ đổi một lần, cùng câu cho mọi khách. Phải, long-term memory: áo xanh size M, mua ngày 8 đã đổi một lần, giao buổi chiều.](/images/blog/rag-co-du-cho-ai-agent/knowledge-vs-memory.svg)
+![Hai cột. Trái, Knowledge: hạn 14 ngày, chính sách đang áp dụng, chỉ đổi một lần, cùng câu cho mọi khách. Phải, long-term memory: áo xanh size M, mua ngày 8 đã đổi một lần, giao buổi chiều.](/images/blog/rag-co-du-cho-ai-agent/knowledge-vs-memory.webp)
 
 _Cùng nằm ngoài cửa sổ. Một kho nói về shop. Một kho nói về khách này và phải có chiều ghi._
 
@@ -92,7 +93,7 @@ Minh họa shop tiếp. Knowledge biết hạn đổi là mười bốn ngày. L
 
 Ba trường hợp dưới đây xếp theo việc đang thiếu, không theo tên sản phẩm. Cùng một agent hỗ trợ shop, bạn nhận ra chỗ hỏng khác nhau: chỉ cần đọc tài liệu dùng chung, đọc được nhưng bản đã cũ, hoặc bản đúng mà quên khách.
 
-![Ba cột triệu chứng. Đủ RAG khi hỏi hạn đổi tĩnh. Thiếu Knowledge khi đọc 7 ngày trong khi shop đã đổi 14. Thiếu long-term memory khi thuộc chính sách rồi hỏi lại mã đơn.](/images/blog/rag-co-du-cho-ai-agent/three-missing-layers.svg)
+![Ba cột triệu chứng. Đủ RAG khi hỏi hạn đổi tĩnh. Thiếu Knowledge khi đọc 7 ngày trong khi shop đã đổi 14. Thiếu long-term memory khi thuộc chính sách rồi hỏi lại mã đơn.](/images/blog/rag-co-du-cho-ai-agent/three-missing-layers.webp)
 
 _Cùng một agent, chỗ hỏng khác nhau. Vá nhầm lớp thì máy lục tờ rơi chỉ to hơn._
 
