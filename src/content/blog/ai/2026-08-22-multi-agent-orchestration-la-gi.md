@@ -18,7 +18,7 @@ Hình dung một shop online nhận đơn. Agent A trả lời khách rằng m�
 
 Chỗ hỏng không nằm ở số agent. Chỗ hỏng nằm ở việc chưa có ai chia việc, chuyền thông tin, gom kết quả và bắt lỗi trước khi câu trả lời đến tay khách. Mình sẽ cùng bạn tách rõ hai thứ hay bị trộn làm một: một đống agent đứng cạnh nhau và một hệ thống được điều phối. Tách được rồi, bạn sẽ tự trả lời được câu mà nhiều người bỏ qua: khi nào nhiều agent đáng tiền, khi nào một agent là đủ.
 
-![Ba khối của Multi-Agent Orchestration: chia việc cho agent A B C, gom kết quả từ tồn kho sang lời hứa khách rồi bắt lỗi trước khi gửi một câu trả lời.](/images/blog/multi-agent-orchestration-la-gi/overview-many-vs-orchestrated.svg)
+![Ba khối của Multi-Agent Orchestration: chia việc cho agent A B C, gom kết quả từ tồn kho sang lời hứa khách rồi bắt lỗi trước khi gửi một câu trả lời.](/images/blog/multi-agent-orchestration-la-gi/overview-many-vs-orchestrated.webp)
 
 _Multi-Agent Orchestration là ba việc đó cộng lại. Thiếu một việc thì nhiều agent vẫn chỉ đứng cạnh nhau._
 
@@ -28,7 +28,7 @@ Multi-Agent Orchestration là việc phối hợp nhiều AI Agent chuyên biệ
 
 Chỗ đứng ra làm mấy việc đó thường được gọi là orchestrator, tức chỗ quyết định agent nào làm bước nào và chịu kết quả cuối. Trong cảnh shop online ở đầu bài, orchestrator là nơi quy định Agent A chỉ được hứa với khách sau khi Agent B đã báo số tồn kho, còn Agent C chỉ lập hóa đơn khi hai thông tin kia khớp nhau.
 
-![Hai cột shop. Trái: Agent A nói còn hàng, Agent B thấy hết kho, Agent C đã lập hóa đơn, khách nhận sai. Phải: orchestrator chia việc rồi mới cho một câu đã qua kiểm.](/images/blog/multi-agent-orchestration-la-gi/shop-three-agents-vs-orchestrator.svg)
+![Hai cột shop. Trái: Agent A nói còn hàng, Agent B thấy hết kho, Agent C đã lập hóa đơn, khách nhận sai. Phải: orchestrator chia việc rồi mới cho một câu đã qua kiểm.](/images/blog/multi-agent-orchestration-la-gi/shop-three-agents-vs-orchestrator.webp)
 
 _Cùng ba agent đó, khác nhau ở một điểm chịu kết quả cuối. Bên trái mỗi agent đúng phần mình mà khách vẫn nhận sai. Bên phải sai sót bị chặn lại trước khi kịp thành lời hứa._
 
@@ -42,7 +42,7 @@ Multi-Agent Orchestration là phần việc cộng thêm khi có từ hai agent 
 
 Muốn phân biệt, bạn đừng đếm đầu agent. Hãy đọc ba dấu hiệu của một hệ được điều phối, đủ cả ba mới tính. Shop nào thiếu một trong ba, dù chạy năm hay bảy agent, vẫn chỉ là một nhóm nhân viên chăm chỉ không nói chuyện với nhau.
 
-![Ba dấu hiệu hệ được điều phối: cùng một việc, có chỗ chia việc và chuyền thông tin, có chỗ gom kết quả rồi bắt lỗi trước khi trả lời khách.](/images/blog/multi-agent-orchestration-la-gi/three-marks-of-orchestration.svg)
+![Ba dấu hiệu hệ được điều phối: cùng một việc, có chỗ chia việc và chuyền thông tin, có chỗ gom kết quả rồi bắt lỗi trước khi trả lời khách.](/images/blog/multi-agent-orchestration-la-gi/three-marks-of-orchestration.webp)
 
 _Ba dấu hiệu này đi cùng nhau. Đếm được năm agent mà thiếu một dấu hiệu thì hệ vẫn chưa được điều phối._
 
@@ -62,7 +62,7 @@ Dấu hiệu thứ ba nằm ở cuối đường đi. Trước khi câu trả l�
 
 Đọc được ba dấu hiệu rồi, câu hỏi tiếp theo là vì sao thiếu chúng lại tai hại đến vậy. Câu trả lời không phải vì model của bạn yếu. Model, tức hệ thống đã được huấn luyện để sinh văn bản hoặc quyết định, mạnh đến đâu cũng không bù được cấu trúc thiếu điều phối. Vấn đề là cứ tách một việc cho nhiều agent thì bạn phải trả ba cái giá. Điều phối tốt chỉ giúp giảm chứ không xóa được.
 
-![Ba cái giá khi thêm agent: việc bị cắt vụn trong từng context window, lỗi của một agent lan sang bước sau rồi tốn thêm lượt gọi model cùng token.](/images/blog/multi-agent-orchestration-la-gi/three-costs-of-adding-agents.svg)
+![Ba cái giá khi thêm agent: việc bị cắt vụn trong từng context window, lỗi của một agent lan sang bước sau rồi tốn thêm lượt gọi model cùng token.](/images/blog/multi-agent-orchestration-la-gi/three-costs-of-adding-agents.webp)
 
 _Ba cái giá xuất hiện ngay khi việc được tách cho nhiều agent. Điều phối tốt làm giá rẻ đi, nhưng không biến nó thành miễn phí._
 
@@ -76,7 +76,7 @@ Mỗi agent chỉ đọc được phần thông tin nằm trong context window (
 
 Cái giá thứ hai đau hơn vì lỗi không đứng yên. Agent B đọc nhầm tồn kho một lần, Agent C lập hóa đơn dựa trên con số nhầm đó, Agent A lại dùng hóa đơn để trấn an khách. Một lỗi nhỏ ở đầu chuỗi thành ba lỗi ở cuối chuỗi.
 
-![Truy ngược từ phải sang trái: khách thấy hóa đơn món hết, Agent A trấn an bằng hóa đơn sai, Agent C lập hóa đơn, gốc lệch là Agent B đọc nhầm kho.](/images/blog/multi-agent-orchestration-la-gi/error-cascade-shop.svg)
+![Truy ngược từ phải sang trái: khách thấy hóa đơn món hết, Agent A trấn an bằng hóa đơn sai, Agent C lập hóa đơn, gốc lệch là Agent B đọc nhầm kho.](/images/blog/multi-agent-orchestration-la-gi/error-cascade-shop.webp)
 
 _Đọc sơ đồ từ phải sang trái. Khách thấy hóa đơn sai là bước cuối. Gốc lệch nằm ở bước kho._
 
@@ -96,7 +96,7 @@ Nghiên cứu Google và MIT ở phần trước còn ghi nhận một kiểu tr
 
 Ba cái giá đó không có nghĩa là multi-agent luôn dở. Chúng có nghĩa là quyết định không nên bắt đầu từ số agent. Hãy nhìn hình dạng của việc: việc đó tách được không, các mảnh có phải chờ nhau không.
 
-![Hai hình dạng việc. Trái: ba kho chạy cùng lúc rồi gom số, nhiều agent đáng. Phải: hỏi khách, kiểm kho, lập hóa đơn lần lượt, một agent thường đủ.](/images/blog/multi-agent-orchestration-la-gi/when-many-agents-vs-one.svg)
+![Hai hình dạng việc. Trái: ba kho chạy cùng lúc rồi gom số, nhiều agent đáng. Phải: hỏi khách, kiểm kho, lập hóa đơn lần lượt, một agent thường đủ.](/images/blog/multi-agent-orchestration-la-gi/when-many-agents-vs-one.webp)
 
 _Việc tách được và chạy song song mới là đất của nhiều agent. Việc phải làm lần lượt, bước sau chờ bước trước, thường một agent làm tốt hơn cả nhóm._
 
