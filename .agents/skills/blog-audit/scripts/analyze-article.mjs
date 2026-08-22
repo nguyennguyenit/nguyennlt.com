@@ -475,6 +475,13 @@ function analyzeSentencePunctuation(proseBody) {
   const exclamationExcerpts = [...withoutUrls.matchAll(/!/g)]
     .slice(0, 5)
     .map((match) => excerptAround(withoutUrls, match.index));
+  const commaThi = [...withoutUrls.matchAll(/,\s+thì(?![\p{L}\p{M}])/giu)];
+  const commaVa = [...withoutUrls.matchAll(/,\s+và(?![\p{L}\p{M}])/giu)];
+  const periodVa = [...withoutUrls.matchAll(/[.?!]\s+Và(?![\p{L}\p{M}])/gu)];
+  const conjunctionStackExcerpts = [...commaThi, ...commaVa, ...periodVa]
+    .sort((left, right) => (left.index ?? 0) - (right.index ?? 0))
+    .slice(0, 5)
+    .map((match) => excerptAround(withoutUrls, match.index));
 
   return {
     semicolonCount: (withoutUrls.match(/;/g) ?? []).length,
@@ -489,6 +496,11 @@ function analyzeSentencePunctuation(proseBody) {
     exclamationExcerpts,
     spacedSlashCount: (withoutUrls.match(/ \//g) ?? []).length,
     slashStackCount: (withoutUrls.match(/(?<![/\p{L}])\p{L}+(?:\/\p{L}+){3,}(?![/\p{L}])/gu) ?? []).length,
+    commaThiCount: commaThi.length,
+    commaVaCount: commaVa.length,
+    periodVaCount: periodVa.length,
+    conjunctionStackCount: commaThi.length + commaVa.length + periodVa.length,
+    conjunctionStackExcerpts,
   };
 }
 
@@ -777,6 +789,11 @@ function analyze(file) {
       `Long slash-stack of topics detected (${sentencePunctuation.slashStackCount})`,
     );
   }
+  if (sentencePunctuation.conjunctionStackCount > 0) {
+    warnings.push(
+      `Stacked pause mark with thì/và detected (${sentencePunctuation.conjunctionStackCount}: , thì=${sentencePunctuation.commaThiCount}, , và=${sentencePunctuation.commaVaCount}, . Và=${sentencePunctuation.periodVaCount})`,
+    );
+  }
   if (terminology.falseFriendGlossCount > 0) {
     warnings.push(
       `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see data/editorial-terminology.json`,
@@ -954,6 +971,10 @@ function delta(candidate, base) {
     "ellipsisCount",
     "spacedSlashCount",
     "slashStackCount",
+    "commaThiCount",
+    "commaVaCount",
+    "periodVaCount",
+    "conjunctionStackCount",
   ];
   const terminologyFields = ["falseFriendGlossCount", "repeatedGlossPairCount"];
   const voiceFields = [
@@ -1086,7 +1107,7 @@ function renderMarkdown(report) {
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
-    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
+    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}, , thì=${candidate.sentencePunctuation.commaThiCount}, , và=${candidate.sentencePunctuation.commaVaCount}, . Và=${candidate.sentencePunctuation.periodVaCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
     `- Voice proxies: writer=${candidate.voiceProxies.writer ?? "unrecorded"} (${candidate.voiceProxies.writerCount ?? candidate.voiceProxies.minhCount}), reader=${candidate.voiceProxies.reader ?? "unrecorded"} (${candidate.voiceProxies.readerCount ?? candidate.voiceProxies.banCount}), company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
     `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand invite not identity speaker" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.sapoAudienceAnnounce ? "; sapo audience announce" : ""}${candidate.openingSummary.sapoEpochCliche ? "; sapo epoch cliché" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
@@ -1123,7 +1144,7 @@ function renderMarkdown(report) {
       `- List punctuation: hyphen ${formatChange(comparison.listPunctuation.hyphenMarkerCount)}; em dash in items ${formatChange(comparison.listPunctuation.listItemsWithEmDashCount)}; bold-label em dash ${formatChange(comparison.listPunctuation.boldLabelEmDashCount)}; lowercase start ${formatChange(comparison.listPunctuation.lowercaseListItemCount)}`,
     );
     lines.push(
-      `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}`,
+      `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}; , thì ${formatChange(comparison.sentencePunctuation.commaThiCount)}; , và ${formatChange(comparison.sentencePunctuation.commaVaCount)}; . Và ${formatChange(comparison.sentencePunctuation.periodVaCount)}`,
     );
     lines.push(
       `- Terminology: false-friend glosses ${formatChange(comparison.terminology.falseFriendGlossCount)}; repeated gloss pairs ${formatChange(comparison.terminology.repeatedGlossPairCount)}`,
@@ -1187,6 +1208,13 @@ function renderMarkdown(report) {
   if (candidate.sentencePunctuation.ellipsisCount > 0) {
     lines.push("", "## Ellipsis excerpts", "");
     for (const excerpt of candidate.sentencePunctuation.ellipsisExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.sentencePunctuation.conjunctionStackCount > 0) {
+    lines.push("", "## Stacked pause mark + thì/và", "");
+    for (const excerpt of candidate.sentencePunctuation.conjunctionStackExcerpts) {
       lines.push(`- ${excerpt}`);
     }
   }

@@ -20,7 +20,8 @@ auditing. Reopen every time-sensitive official source used to support a finding.
 When checking Vietnamese prose, apply the punctuation checks in that file:
 prefer native marks over English-style dashes; use ngoặc kép, gạch đầu dòng,
 chấm phẩy, hỏi, cảm, lửng, and gạch chéo only for their licensed jobs; never
-paste `•` as a list marker. Apply the terminology checks in the same file: look
+paste `•` as a list marker; do not stack dấu phẩy with `thì` or `và`, or dấu
+chấm with `Và`. Apply the terminology checks in the same file: look
 up decided terms in `data/editorial-terminology.json`; one working term per
 concept; do not mix forms or quote terms for first use. Do not keep a parallel
 word list in this skill.
@@ -104,14 +105,14 @@ an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
-spaced slashes, repeated bilingual glosses, a false-friend gloss from the
+spaced slashes, stacked `, thì` / `, và` / `. Và`, repeated bilingual glosses, a false-friend gloss from the
 terminology lexicon, missing first-person writer pronoun from the identity
 file, in-house company theater,
 a brand CTA that is not the recorded identity speaker, or keep-English initialisms without a first-use gloss.
 
-When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
+When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, or images were generated or placed without a `blog-visuals` call, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
 
-For explainer/terminology rasters, require `styleFamily: explainer-sketchnote` (or equivalent sketchnote look) and a layout that matches the information type. `REVISE` or `BLOCK` paper-cut, clay, liquid glass, isometric diorama, cinematic, cloned ribbon-banner pages, unreadable labels, or invented scores/pies.
+For explainer/terminology rasters, require `styleFamily: explainer-sketchnote` (or equivalent sketchnote look), one article-wide `styleVariant` from the hand-drawn catalog, and a layout that matches the information type. `REVISE` mixed variants in one article, or a silent pick with no listed choices / analysis / recommendation. `REVISE` or `BLOCK` paper-cut, clay, liquid glass, isometric diorama, cinematic, cloned ribbon-banner pages, unreadable labels, or invented scores/pies.
 
 For a live page, inspect rendered HTML and resolve the owning source file when
 available. Verify that the live page actually corresponds to the claimed
