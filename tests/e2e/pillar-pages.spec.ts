@@ -18,6 +18,12 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/multi-agent-orchestration-la-gi');
+  await expect(
+    page.getByRole('link', {
       name: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
       exact: true,
     }),

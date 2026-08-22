@@ -4,9 +4,9 @@ test('renders topic filters for the first live post', async ({ page }) => {
   await page.goto('/');
   const filters = page.getByRole('group', { name: 'Lọc bài viết theo chủ đề' });
   await expect(filters).toBeVisible();
-  await expect(filters.getByRole('button')).toHaveText(['Tất cả 7', 'AI 7']);
-  await expect(page.locator('[data-post-card]')).toHaveCount(7);
-  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 7 bài viết.');
+  await expect(filters.getByRole('button')).toHaveText(['Tất cả 8', 'AI 8']);
+  await expect(page.locator('[data-post-card]')).toHaveCount(8);
+  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 8 bài viết.');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
 });
 
@@ -15,8 +15,14 @@ test('the first live post remains visible without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
-  await expect(page.locator('[data-post-card]')).toHaveCount(7);
+  await expect(page.locator('[data-post-card]')).toHaveCount(8);
   const grid = page.locator('#home-post-grid');
+  await expect(
+    grid.getByRole('link', {
+      name: 'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     grid.getByRole('link', {
       name: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
