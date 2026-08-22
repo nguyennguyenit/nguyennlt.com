@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-20",
+  "updated": "2026-08-22",
   "terms": [
     {
       "id": "aeo",
@@ -80,6 +80,25 @@
       "firstUse": "Agent Loop (vòng lặp vận hành của agent)",
       "beginnerClause": null,
       "notes": "Dùng Agent Loop theo tiêu đề và thuật ngữ tìm kiếm; sau lần đầu chỉ dùng Agent Loop."
+    },
+    {
+      "id": "agentic-rag",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Agentic RAG",
+      "english": [
+        "Agentic RAG",
+        "agentic RAG"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "Agentic RAG",
+      "beginnerClause": "tức RAG mà agent tự quyết định tìm lại nhiều lần",
+      "notes": "Do not treat as a synonym for long-term memory."
     },
     {
       "id": "agents-md",
@@ -213,6 +232,25 @@
       "firstUse": "checkpoint",
       "beginnerClause": null,
       "notes": "Durable progress marker for a long agent run."
+    },
+    {
+      "id": "chunk",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "chunk",
+      "english": [
+        "chunk",
+        "chunks"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "đoạn văn đã cắt",
+      "firstUse": "chunk (đoạn văn đã cắt)",
+      "beginnerClause": null,
+      "notes": "A sliced passage stored for retrieval. Do not translate as mảnh in running term after first use if chunk is the working term."
     },
     {
       "id": "ci-cd",
@@ -945,6 +983,27 @@
       "firstUse": "knowledge graph (đồ thị tri thức)",
       "beginnerClause": null,
       "notes": "Optional storage shape for relations. Not required for memory."
+    },
+    {
+      "id": "knowledge-layer",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Knowledge",
+      "english": [
+        "Knowledge",
+        "knowledge"
+      ],
+      "vietnamese": [
+        "kho kiến thức"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "kho kiến thức đang đúng",
+      "firstUse": "Knowledge (kho kiến thức đang đúng)",
+      "beginnerClause": null,
+      "notes": "Authoritative current facts shared across users. Distinct from vector search and from long-term memory. Title-case when naming the layer."
     },
     {
       "id": "kubernetes",
@@ -2247,6 +2306,25 @@
       "notes": "Storage for embeddings. Do not treat as a synonym for memory."
     },
     {
+      "id": "vector-search",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "vector search",
+      "english": [
+        "vector search",
+        "Vector Search"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "tìm theo độ gần nghĩa",
+      "firstUse": "vector search (tìm theo độ gần nghĩa)",
+      "beginnerClause": null,
+      "notes": "Retrieval step that ranks chunks by embedding similarity. Not a synonym for Knowledge or memory."
+    },
+    {
       "id": "webhook",
       "bucket": "keep-english",
       "domains": [
@@ -2303,6 +2381,26 @@
       "firstUse": "working memory (bộ nhớ làm việc)",
       "beginnerClause": null,
       "notes": "What is in the context window for the current inference. Distinct from the memory system."
+    },
+    {
+      "id": "write-path",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "chiều ghi",
+      "english": [
+        "write path"
+      ],
+      "vietnamese": [
+        "chiều ghi"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "chiều ghi (write path)",
+      "beginnerClause": null,
+      "notes": "The path that extracts, updates, or deletes stored facts. Memory has it; typical RAG does not."
     }
   ]
 }

@@ -9,7 +9,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-17T09:15:00.000Z
+modDatetime: 2026-08-22T05:30:00.000Z
 ---
 
 > **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
@@ -79,7 +79,7 @@ Với tác vụ chạy dài, Microsoft khuyến nghị lưu tiến độ, kết 
 
 Anthropic mô tả khối xây dựng cơ bản là một LLM được tăng cường bằng retrieval, tool và memory, trong đó model có thể tự sinh truy vấn tìm kiếm, chọn tool và quyết định giữ lại thông tin nào.
 
-Cần tránh một ngộ nhận phổ biến: memory không phải là học lại. IBM lưu ý agent có thể nhớ và điều chỉnh dựa trên tương tác trước đó, nhưng model nền bên dưới không vì thế mà được huấn luyện lại liên tục. Hệ thống nhớ hơn không có nghĩa model đã giỏi hơn. Nếu bạn đang lẫn giữa cửa sổ ngữ cảnh và lớp lưu bên ngoài, bài [Memory trong AI Agent: vì sao context window không bao giờ là đủ](/ai/memory-trong-ai-agent-context-window) tách hai thứ đó theo đúng việc hỗ trợ đơn hàng.
+Cần tránh một ngộ nhận phổ biến: memory không phải là học lại. IBM lưu ý agent có thể nhớ và điều chỉnh dựa trên tương tác trước đó, nhưng model nền bên dưới không vì thế mà được huấn luyện lại liên tục. Hệ thống nhớ hơn không có nghĩa model đã giỏi hơn. Nếu bạn đang lẫn giữa cửa sổ ngữ cảnh và lớp lưu bên ngoài, bài [Memory trong AI Agent: vì sao context window không bao giờ là đủ](/ai/memory-trong-ai-agent-context-window) tách hai thứ đó theo đúng việc hỗ trợ đơn hàng. Nếu chỗ lẫn nằm giữa kho tài liệu dùng chung và hồ sơ từng khách, bài [RAG có đủ cho AI Agent không](/ai/rag-co-du-cho-ai-agent) tách vector search, Knowledge và long-term memory.
 
 ## Quyền hành động: vòng lặp, side effect và điểm dừng
 
