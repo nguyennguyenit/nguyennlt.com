@@ -4,13 +4,13 @@ description: 'RAG tìm đoạn gần nghĩa cho một lượt. Knowledge giữ s
 pubDatetime: 2026-08-22T05:30:00.000Z
 category: AI
 tags: [ai-agent, rag, vector-search, knowledge, memory, long-term-memory]
-draft: true
+draft: false
 featured: false
 author: nguyennlt
 lang: vi
 ---
 
-> **Trả lời nhanh:** RAG không đủ cho một AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu, nếu bạn cần sự thật đang đúng và nhớ từng người. RAG (Retrieval-Augmented Generation) chỉ lấy vài đoạn gần nghĩa từ kho đã lập sẵn rồi đưa vào context window (cửa sổ ngữ cảnh) của lượt này. Vector search (tìm theo độ gần nghĩa) là bước lục những đoạn đó. Knowledge (kho kiến thức đang đúng) giữ sự thật dùng chung. Long-term memory (bộ nhớ dài hạn) ghi những gì sinh ra từ tương tác, theo từng người, qua nhiều phiên.
+> **Trả lời nhanh:** RAG (Retrieval-Augmented Generation) không đủ cho một AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu, nếu bạn cần sự thật đang đúng và nhớ từng người. RAG chỉ lấy vài đoạn gần nghĩa từ kho đã lập sẵn rồi đưa vào context window (cửa sổ ngữ cảnh) của lượt này. Vector search (tìm theo độ gần nghĩa) là bước lục những đoạn đó. Knowledge (kho kiến thức đang đúng) giữ sự thật dùng chung. Long-term memory (bộ nhớ dài hạn) ghi những gì sinh ra từ tương tác, theo từng người, qua nhiều phiên.
 
 Nhiều người nghe đã gắn RAG rồi yên tâm agent biết hết. Việc RAG làm giống lục một chồng tờ rơi: tờ nào nghe gần câu hỏi thì kéo ra cho lượt này. Gần không có nghĩa là đang đúng, cũng không có nghĩa là tờ đó nói về đúng người đang hỏi.
 
@@ -70,7 +70,7 @@ Vì vậy gắn RAG chưa có nghĩa đã có Knowledge. RAG chỉ là đường
 
 Hai kho này đều nằm ngoài context window, nên dễ bị bán chung một gói. Chúng khác nhau ở chủ thể của sự thật và ở chiều ghi. Knowledge nói về shop, giống nhau với mọi người. Long-term memory nói về khách này, và phải được ghi từ chính tương tác. Hai mục dưới đây giữ đúng hai câu đó.
 
-![Hai cột. Trái, Knowledge: hạn 14 ngày, hàng sale không đổi, chỉ đổi một lần, cùng câu cho mọi khách. Phải, long-term memory: áo xanh size M, mua ngày 8 đã đổi một lần, giao buổi chiều.](/images/blog/rag-co-du-cho-ai-agent/knowledge-vs-memory.svg)
+![Hai cột. Trái, Knowledge: hạn 14 ngày, chính sách đang áp dụng, chỉ đổi một lần, cùng câu cho mọi khách. Phải, long-term memory: áo xanh size M, mua ngày 8 đã đổi một lần, giao buổi chiều.](/images/blog/rag-co-du-cho-ai-agent/knowledge-vs-memory.svg)
 
 _Cùng nằm ngoài cửa sổ. Một kho nói về shop. Một kho nói về khách này và phải có chiều ghi._
 
