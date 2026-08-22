@@ -92,6 +92,10 @@ RAG lục tài liệu và memory nhớ khách.
 RAG lục tài liệu. Memory nhớ khách.
 
 Kiểm tra SEO, AEO và GEO.
+
+Không gắn nhãn vàng, vàng chỉ là ví dụ.
+
+Không bắt đầu bằng vàng. Vàng ở đây là màu.
 `);
     expect(licensed.candidate.sentencePunctuation.conjunctionStackCount).toBe(0);
     expect(

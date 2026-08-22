@@ -475,9 +475,9 @@ function analyzeSentencePunctuation(proseBody) {
   const exclamationExcerpts = [...withoutUrls.matchAll(/!/g)]
     .slice(0, 5)
     .map((match) => excerptAround(withoutUrls, match.index));
-  const commaThi = [...withoutUrls.matchAll(/,\s+thì\b/gi)];
-  const commaVa = [...withoutUrls.matchAll(/,\s+và\b/gi)];
-  const periodVa = [...withoutUrls.matchAll(/[.?!]\s+Và\b/g)];
+  const commaThi = [...withoutUrls.matchAll(/,\s+thì(?![\p{L}\p{M}])/giu)];
+  const commaVa = [...withoutUrls.matchAll(/,\s+và(?![\p{L}\p{M}])/giu)];
+  const periodVa = [...withoutUrls.matchAll(/[.?!]\s+Và(?![\p{L}\p{M}])/gu)];
   const conjunctionStackExcerpts = [...commaThi, ...commaVa, ...periodVa]
     .sort((left, right) => (left.index ?? 0) - (right.index ?? 0))
     .slice(0, 5)
