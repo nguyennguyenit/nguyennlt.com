@@ -112,21 +112,18 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
   await expect(preview.locator('[data-featured-post-title]')).toHaveText([
+    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
     'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
     'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
   ]);
-  await expect(previewLinks.nth(0)).toHaveAttribute(
+  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/ai/rag-co-du-cho-ai-agent');
+  await expect(previewLinks.nth(1)).toHaveAttribute(
     'href',
     '/ai/memory-trong-ai-agent-context-window',
   );
-  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/agent-loop-la-gi');
-  await expect(previewLinks.nth(2)).toHaveAttribute(
-    'href',
-    '/ai/harness-engineering-la-gi',
-  );
+  await expect(previewLinks.nth(2)).toHaveAttribute('href', '/ai/agent-loop-la-gi');
   await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
-  await expect(preview).not.toContainText('/ai/memory-trong-ai-agent-context-window');
+  await expect(preview).not.toContainText('/ai/rag-co-du-cho-ai-agent');
   await expect(preview).not.toContainText(
     'Context window chỉ là chỗ model nhìn',
   );
@@ -242,25 +239,28 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await expect(cards.nth(0)).toContainText(
-    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
   );
   await expect(cards.nth(1)).toContainText(
-    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
   );
   await expect(cards.nth(2)).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
   );
   await expect(cards.nth(3)).toContainText(
+    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+  );
+  await expect(cards.nth(4)).toContainText(
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
   );
-  await expect(cards.nth(4)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(5)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(cards.nth(5)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
+  await expect(cards.nth(6)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
   const cardCover = cards.nth(0).locator('[data-post-cover="image"] img');
   await expect(cardCover).toHaveAttribute(
     'src',
-    '/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp',
+    '/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp',
   );
   await expect(cardCover).toHaveAttribute('alt', '');
   await expect(cardCover).toHaveAttribute('loading', 'lazy');

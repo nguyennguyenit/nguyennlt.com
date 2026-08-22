@@ -18,6 +18,12 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/rag-co-du-cho-ai-agent');
+  await expect(
+    page.getByRole('link', {
       name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
       exact: true,
     }),
