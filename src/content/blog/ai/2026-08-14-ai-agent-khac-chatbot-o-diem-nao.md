@@ -9,7 +9,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-22T05:30:00.000Z
+modDatetime: 2026-08-22T14:00:00.000Z
 ---
 
 > **Trả lời nhanh:** AI Agent khác chatbot ở quyền hành động, không ở giao diện chat. Chatbot nhận văn bản và trả văn bản, mỗi lượt gần như độc lập. Agent nhận một mục tiêu, tự chọn bước, gọi tool, giữ state, quan sát kết quả thật, rồi tiếp tục hoặc dừng khi đạt mục tiêu hay chạm giới hạn đã đặt.
@@ -149,7 +149,7 @@ Không theo nghĩa model tự giỏi lên. Agent có thể nhớ kết quả và
 
 ### Có cần nhiều agent ngay từ đầu không?
 
-Thường là không. Microsoft khuyến nghị chỉ chuyển sang nhiều agent khi một agent có tool không còn xử lý đáng tin cậy. Một agent với bộ tool gọn dễ debug, dễ giới hạn và dễ giải thích hơn nhiều so với một hệ thống nhiều agent trao đổi qua lại.
+Thường là không. Microsoft khuyến nghị chỉ chuyển sang nhiều agent khi một agent có tool không còn xử lý đáng tin cậy. Một agent với bộ tool gọn dễ debug, dễ giới hạn và dễ giải thích hơn nhiều so với một hệ thống nhiều agent trao đổi qua lại. Vì sao thêm agent chưa chắc thông minh hơn nằm ở bài [Multi-Agent Orchestration là gì](/ai/multi-agent-orchestration-la-gi).
 
 ## Kết luận: chọn theo việc hệ thống được phép làm
 

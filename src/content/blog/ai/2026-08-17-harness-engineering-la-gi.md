@@ -9,7 +9,7 @@ featured: false
 author: nguyennlt
 lang: vi
 ogImage: /images/blog/harness-engineering-la-gi/model-plus-harness.webp
-modDatetime: 2026-08-22T05:30:00.000Z
+modDatetime: 2026-08-22T14:00:00.000Z
 ---
 
 > **Trả lời nhanh:** Harness Engineering là kỷ luật thiết kế lớp bọc quanh một LLM (Large Language Model): chọn tool, nạp context, chạy vòng lặp, kiểm tra kết quả và quyết định khi nào dừng. Model chỉ sinh chữ. Harness (lớp điều khiển hành vi agent) mới cho phép hệ thống hành động, nhớ tiến độ, tự kiểm và dừng khi đạt mục tiêu hoặc chạm giới hạn. LangChain viết tắt: agent bằng model cộng harness. Thiếu lớp đó, bạn đang có một chatbot hoặc một lần gọi model, dù nhãn sản phẩm viết AI Agent.
@@ -139,7 +139,7 @@ Nếu phần lớn câu trả lời là không, thứ bạn đang có là một 
 
 ## Khi nào chưa cần Harness Engineering?
 
-Khi việc chỉ gọn trong một lượt, chỉ đọc chứ không ghi, và luôn có người xem trước khi bất cứ điều gì xảy ra. Lúc đó thêm vòng lặp và bước kiểm tra chỉ làm chậm hơn. [Anthropic khuyên bắt đầu từ giải pháp đơn giản nhất](https://www.anthropic.com/engineering/building-effective-agents) và chỉ tăng độ phức tạp khi thật cần. [Microsoft xếp cùng ý tưởng thành một thang](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns) và nêu nguyên tắc chọn mức thấp nhất còn chạy được: nếu prompt engineering đã giải quyết xong bài toán thì bạn chưa cần agent. Nhiều nhu cầu nghe như cần agent thực ra chỉ cần một workflow có đường đi biết trước.
+Khi việc chỉ gọn trong một lượt, chỉ đọc chứ không ghi, và luôn có người xem trước khi bất cứ điều gì xảy ra. Lúc đó thêm vòng lặp và bước kiểm tra chỉ làm chậm hơn. [Anthropic khuyên bắt đầu từ giải pháp đơn giản nhất](https://www.anthropic.com/engineering/building-effective-agents) và chỉ tăng độ phức tạp khi thật cần. [Microsoft xếp cùng ý tưởng thành một thang](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns) và nêu nguyên tắc chọn mức thấp nhất còn chạy được: nếu prompt engineering đã giải quyết xong bài toán thì bạn chưa cần agent. Nhiều nhu cầu nghe như cần agent thực ra chỉ cần một workflow có đường đi biết trước. Bậc nhiều agent cũng vậy: bài [Multi-Agent Orchestration là gì](/ai/multi-agent-orchestration-la-gi) giải thích vì sao thêm agent chưa chắc thông minh hơn.
 
 ## Câu hỏi thường gặp
 
