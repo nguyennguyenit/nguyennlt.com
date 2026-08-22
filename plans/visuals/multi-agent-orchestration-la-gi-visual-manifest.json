@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "multi-agent-orchestration-la-gi",
+    "path": "src/content/blog/ai/2026-08-22-multi-agent-orchestration-la-gi.md"
+  },
+  "decisions": [
+    {
+      "id": "article-overview",
+      "section": "after sapo",
+      "role": "summarize",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/overview-many-vs-orchestrated.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.ibm.com/think/topics/ai-agent-orchestration"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba khối của Multi-Agent Orchestration: chia việc cho agent A B C, gom kết quả từ tồn kho sang lời hứa khách rồi bắt lỗi trước khi gửi một câu trả lời.",
+        "caption": "Multi-Agent Orchestration là ba việc đó cộng lại. Thiếu một việc thì nhiều agent vẫn chỉ đứng cạnh nhau.",
+        "longDescriptionRequired": true,
+        "longDescription": "Khối một: chia việc, quyết định agent nào làm bước nào. Khối hai: gom kết quả, chuyền tồn kho sang lời hứa với khách. Khối ba: bắt lỗi, soát khớp kho trước khi khách nhận một câu. Banner đáy: thiếu một việc thì nhiều agent vẫn đứng cạnh nhau."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.ibm.com/think/topics/ai-agent-orchestration",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false,
+        "focalPoint": { "x": 0.5, "y": 0.48 },
+        "safeArea": { "x": 0.08, "y": 0.08, "width": 0.84, "height": 0.84 }
+      },
+      "limitations": [
+        "Claude CLI / Opus 5 unavailable; used deterministic SVG in whiteboard-doodle language instead of imagegen.",
+        "SVG explainer; social OG uses the site fallback.",
+        "Conceptual diagram of IBM coordination jobs, not a product screenshot."
+      ]
+    },
+    {
+      "id": "shop-compare",
+      "section": "Multi-Agent Orchestration là gì?",
+      "role": "compare",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/shop-three-agents-vs-orchestrator.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.ibm.com/think/topics/ai-agent-orchestration"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai cột shop. Trái: Agent A nói còn hàng, Agent B thấy hết kho, Agent C đã lập hóa đơn, khách nhận sai. Phải: orchestrator chia việc rồi mới cho một câu đã qua kiểm.",
+        "caption": "Cùng ba agent đó, khác nhau ở một điểm chịu kết quả cuối. Bên trái mỗi agent đúng phần mình mà khách vẫn nhận sai. Bên phải sai sót bị chặn lại trước khi kịp thành lời hứa.",
+        "longDescriptionRequired": true,
+        "longDescription": "Cột trái không điều phối: ba agent chạy riêng, khách nhận hóa đơn món hết kệ. Cột phải có orchestrator: Agent B báo kho trước, Agent A chỉ hứa sau kho, Agent C lập hóa đơn khi khớp, khách nhận một câu đã qua kiểm. Đây là minh họa shop, không phải đơn hàng thật."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.ibm.com/think/topics/ai-agent-orchestration",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Shop scene is a labeled minh họa of coordination jobs, not a lived case.",
+        "Claude CLI / Opus 5 unavailable; deterministic SVG route."
+      ]
+    },
+    {
+      "id": "three-marks",
+      "section": "Nhiều Agent đứng cạnh nhau khác một hệ thống được điều phối ở chỗ nào?",
+      "role": "explain",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/three-marks-of-orchestration.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.ibm.com/think/topics/ai-agent-orchestration"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba dấu hiệu hệ được điều phối: cùng một việc, có chỗ chia việc và chuyền thông tin, có chỗ gom kết quả rồi bắt lỗi trước khi trả lời khách.",
+        "caption": "Ba dấu hiệu này đi cùng nhau. Đếm được năm agent mà thiếu một dấu hiệu thì hệ vẫn chưa được điều phối.",
+        "longDescriptionRequired": true,
+        "longDescription": "Dấu hiệu một: cùng việc bán đúng món có thật. Dấu hiệu hai: chia việc và chuyền thông tin, B kiểm kho rồi A mới hứa. Dấu hiệu ba: gom và bắt lỗi, khách chỉ thấy một câu đã khớp tồn kho."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.ibm.com/think/topics/ai-agent-orchestration",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Claude CLI / Opus 5 unavailable; deterministic SVG route."
+      ]
+    },
+    {
+      "id": "three-costs",
+      "section": "Vì sao thêm Agent chưa chắc làm hệ thống thông minh hơn?",
+      "role": "explain",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/three-costs-of-adding-agents.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+          "https://doi.org/10.21203/rs.3.rs-8414536/v1"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba cái giá khi thêm agent: việc bị cắt vụn trong từng context window, lỗi của một agent lan sang bước sau rồi tốn thêm lượt gọi model cùng token.",
+        "caption": "Ba cái giá xuất hiện ngay khi việc được tách cho nhiều agent. Điều phối tốt làm giá rẻ đi, nhưng không biến nó thành miễn phí.",
+        "longDescriptionRequired": true,
+        "longDescription": "Khối cắt vụn: Agent A chỉ thấy chat, Agent B chỉ thấy kho. Khối lỗi lan: B đọc nhầm, C lập hóa đơn sai, A trấn an khách. Khối tốn lượt: thêm agent là thêm gọi model, chờ, token. Banner: điều phối làm giá nhẹ, không miễn phí. Số đo nằm trong bài chứ không in trên sơ đồ."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Diagram states mechanisms only. Paper percentages stay in article prose.",
+        "Claude CLI / Opus 5 unavailable; deterministic SVG route."
+      ]
+    },
+    {
+      "id": "error-cascade",
+      "section": "Lỗi của một Agent lan sang bước sau",
+      "role": "explain",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/error-cascade-shop.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://doi.org/10.21203/rs.3.rs-8414536/v1"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Truy ngược từ phải sang trái: khách thấy hóa đơn món hết, Agent A trấn an bằng hóa đơn sai, Agent C lập hóa đơn, gốc lệch là Agent B đọc nhầm kho.",
+        "caption": "Đọc sơ đồ từ phải sang trái. Khách thấy hóa đơn sai là bước cuối. Gốc lệch nằm ở bước kho.",
+        "longDescriptionRequired": true,
+        "longDescription": "Bước 4 bên phải: khách thấy hóa đơn món hết. Bước 3: Agent A trấn an. Bước 2: Agent C lập hóa đơn. Bước 1 gốc: Agent B đọc nhầm kho. Orchestrator bắt ở bước 1. Minh họa shop, không phải đơn hàng thật."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://doi.org/10.21203/rs.3.rs-8414536/v1",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Illustrates error propagation conceptually. Does not print the study's 17.2× figure.",
+        "Claude CLI / Opus 5 unavailable; deterministic SVG route."
+      ]
+    },
+    {
+      "id": "when-many-vs-one",
+      "section": "Khi nào nhiều Agent đáng, khi nào một Agent đủ?",
+      "role": "compare",
+      "status": "asset",
+      "format": "svg",
+      "route": "deterministic-svg",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/multi-agent-orchestration-la-gi/when-many-agents-vs-one.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+          "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/single-agent-multiple-agents"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai hình dạng việc. Trái: ba kho chạy cùng lúc rồi gom số, nhiều agent đáng. Phải: hỏi khách, kiểm kho, lập hóa đơn lần lượt, một agent thường đủ.",
+        "caption": "Việc tách được và chạy song song mới là đất của nhiều agent. Việc phải làm lần lượt, bước sau chờ bước trước, thường một agent làm tốt hơn cả nhóm.",
+        "longDescriptionRequired": true,
+        "longDescription": "Cột trái: việc tách được, kho 1 2 3 chạy cùng lúc, nhiều agent đáng nếu vẫn có chỗ gom. Cột phải: việc lần lượt hỏi, kho, hóa đơn, một agent thường đủ. Hộp dưới: chưa rõ thì thử một agent trước."
+      },
+      "provenance": {
+        "tool": "hand-authored SVG",
+        "model": null,
+        "sourceUrl": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/single-agent-multiple-agents",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Claude CLI / Opus 5 unavailable; deterministic SVG route."
+      ]
+    }
+  ]
+}
