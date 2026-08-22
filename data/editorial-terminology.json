@@ -1159,6 +1159,46 @@
       "notes": "In AI/ML, mô hình is generic or misleading. Do not write model (mô hình)."
     },
     {
+      "id": "multi-agent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "multi-agent",
+      "english": [
+        "multi-agent",
+        "multi-agent system"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "tức hệ có từ hai AI Agent trở lên cùng một việc",
+      "notes": "Lowercase in running prose except at sentence start. Distinct from Multi-Agent Orchestration."
+    },
+    {
+      "id": "multi-agent-orchestration",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "Multi-Agent Orchestration",
+      "english": [
+        "Multi-Agent Orchestration",
+        "multi-agent orchestration"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "dàn nhạc"
+      ],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "Multi-Agent Orchestration",
+      "beginnerClause": "tức lớp chia việc, gom kết quả và bắt lỗi giữa nhiều AI Agent",
+      "notes": "Title-case as the named pattern. Distinct from orchestration, which can apply to one agent. Do not use dàn nhạc as the working explanation."
+    },
+    {
       "id": "multi-tenancy",
       "bucket": "keep-english-gloss-once",
       "domains": [
@@ -1272,6 +1312,26 @@
       "firstUse": "orchestration",
       "beginnerClause": "tức lớp điều khiển bước, tool, retry và điểm dừng",
       "notes": "Keep English. Not limited to multi-agent."
+    },
+    {
+      "id": "orchestrator",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "orchestrator",
+      "english": [
+        "orchestrator"
+      ],
+      "vietnamese": [],
+      "falseFriends": [
+        "nhạc trưởng"
+      ],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "tức chỗ quyết định agent nào làm bước nào và chịu kết quả cuối",
+      "notes": "Do not introduce coordinator as a second working term. Do not use nhạc trưởng as the working explanation."
     },
     {
       "id": "otlp",
@@ -2003,6 +2063,24 @@
       "firstUse": "short-term memory (bộ nhớ ngắn hạn)",
       "beginnerClause": null,
       "notes": "Often implemented as current-session context. Do not equate with the memory product layer."
+    },
+    {
+      "id": "single-agent",
+      "bucket": "keep-english",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "single-agent",
+      "english": [
+        "single-agent"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": null,
+      "beginnerClause": "tức hệ một AI Agent làm hết việc",
+      "notes": "Lowercase in running prose except at sentence start."
     },
     {
       "id": "skill",
