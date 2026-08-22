@@ -9,7 +9,7 @@ draft: false
 featured: false
 author: nguyennlt
 lang: vi
-modDatetime: 2026-08-17T18:20:00.000Z
+modDatetime: 2026-08-22T14:00:00.000Z
 ---
 
 > **Trả lời nhanh:** GoClaw là một gateway kiêm runtime tự host để chạy AI Agent theo một pipeline chung, với multi-tenancy, tool, memory, tracing, quota và các control bảo mật cấu hình được. Dưới góc Platform Engineering, nó phù hợp nhất ở **execution plane**. Nó không thay thế toàn bộ Internal Developer Platform (nền tảng cho developer nội bộ), vì identity của tổ chức, secret lifecycle, CI/CD, policy, SLO, eval trước release và quy trình vận hành vẫn cần platform team sở hữu.
@@ -92,7 +92,7 @@ GoClaw có dashboard và API để tạo, cấu hình agent, và theo README nó
 
 Đây là giá trị mạnh nhất và cũng đúng nghĩa "paved road" nhất. Pipeline chung, hàng đợi theo session, scheduler chia làn, cơ chế giới hạn vòng lặp — tất cả nghĩa là mọi agent trong hệ thống chạy theo cùng một mô hình thực thi. Không còn chuyện mỗi team tự viết một vòng lặp agent với một cách xử lý lỗi khác nhau.
 
-Theo README, GoClaw còn hỗ trợ team/orchestration nhiều agent và subagent, tức bạn có thể mô hình hóa các workflow phức tạp hơn một agent đơn lẻ.
+Theo README, GoClaw còn hỗ trợ team/orchestration nhiều agent và subagent, tức bạn có thể mô hình hóa các workflow phức tạp hơn một agent đơn lẻ. Thêm agent chưa tự thành hệ thống thông minh hơn; ranh giới đó nằm ở bài [Multi-Agent Orchestration là gì](/ai/multi-agent-orchestration-la-gi).
 
 **Giới hạn:** pipeline có thể mở rộng nhưng vẫn đưa ra một mô hình thực thi có chủ kiến. Nếu use case của bạn cần một control flow khác hẳn — ví dụ một graph có điều kiện rẽ nhánh phức tạp, hoặc human-in-the-loop ở giữa chuỗi tool — bạn cần kiểm chứng xem hook, quality gate và orchestration mode của GoClaw có diễn đạt được không trước khi cam kết. Golden path chỉ hữu ích khi nó không biến thành cái lồng.
 
