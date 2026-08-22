@@ -19,7 +19,7 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 
 ## Boundaries
 
-- Accept writing-owned `VisualBrief` objects, the user-confirmed audience and Voice card when supplied, and verified claim/source evidence.
+- Writing calls this skill **immediately** when image work starts. Take that handoff now; do not wait for the writer to generate images first, and do not rubber-stamp rasters or placements made without this skill.
 - Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
 - Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
 - Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
