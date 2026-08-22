@@ -30,8 +30,9 @@ Choose `no-visual` whenever removal costs the reader nothing beyond decoration. 
 
 | Reader need | Preferred route | Guardrail |
 |---|---|---|
-| Exact architecture, data flow, sequence | `diagram` or `deterministic-svg` | Encode verified topology and labels deterministically |
-| Comparison, checklist, decision table | `deterministic-html`, `deterministic-svg`, or `imagegen` + explainer-sketchnote | Keep claim in caption; short labels must match ground truth |
+| Exact architecture, data flow, selectable labels | `diagram` or `deterministic-svg` | Encode verified topology and labels deterministically. Not a sketchnote fallback. |
+| Comparison of ideas, terminology, taxonomy | `imagegen` + `explainer-sketchnote` | Keep claim in caption; short labels must match ground truth. Never ship box-and-label SVG as the drawing. |
+| Checklist or decision table that must stay selectable text | `deterministic-html` or `deterministic-svg` | Use this only when the reader needs copy-paste or pixel-perfect type, not when the job is an explainer picture. |
 | Terminology / mental model / taxonomy | `imagegen` + `explainer-sketchnote` | Pick layout from [layout-catalog.md](layout-catalog.md); see [explainer-sketchnote.md](explainer-sketchnote.md) |
 | Quantitative evidence | `verified-chart` | Require source/data provenance; never invent values |
 | Product or workflow evidence | `verified-screenshot` | Require ownership/source, capture date, and current version |
@@ -159,12 +160,12 @@ Explicit exclusions and prohibited fabrications:
 Evidence status (must say this raster is not evidence):
 ```
 
-Ask Opus 5 to normalize conflicts, preserve constraints, remove vague decoration, and return only the production-ready prompt. The visual skill then inspects that prompt before generation and the asset afterward. If Opus 5 is unavailable, do not author the final raster prompt locally; choose an accurate deterministic route when suitable or stop that visual with a limitation.
+Ask Opus 5 to normalize conflicts, preserve constraints, remove vague decoration, and return only the production-ready prompt. The visual skill then inspects that prompt before generation and the asset afterward. If Opus 5 is unavailable, do not author the final raster prompt locally and do not draw a box-and-label SVG instead. Set the visual `blocked` until Claude CLI with Opus 5 can run, then invoke the host imagegen tool with that prompt.
 
 Useful recipe patterns:
 
-- **Explainer sketchnote + catalog layout:** lock drawing language from explainer-sketchnote.md; set LAYOUT PATTERN from layout-catalog.md; short labels; no 3D/glass/paper-cut.
-- **Minimal vector metaphor (deterministic):** one claim, one relationship, flat geometry, negative space, restrained palette, mobile-safe 16:9.
+- **Explainer sketchnote + catalog layout:** lock drawing language from explainer-sketchnote.md; set LAYOUT PATTERN from layout-catalog.md; short labels; no 3D/glass/paper-cut. Produce via Opus 5 prompt pass then host imagegen. Never encode this family as box-and-label SVG.
+- **Exact topology (deterministic SVG/HTML/diagram):** selectable labels, architecture, tables. Not a substitute sketchnote.
 - **Verified chart / screenshot:** only from owned, dated, sourced evidence.
 
 ## Manifest schema

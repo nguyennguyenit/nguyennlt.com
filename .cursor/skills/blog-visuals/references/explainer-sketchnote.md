@@ -2,6 +2,8 @@
 
 Canonical **drawing language** cho ảnh giải thích trên `nguyennlt.com`. Trích từ các infographic explainer Nguyên chọn: whiteboard doodle, sketchnote kỹ thuật.
 
+Family này đi **route `imagegen`**. Workflow: constraint packet → Claude CLI Opus 5 viết prompt cuối → host imagegen (Cursor `GenerateImage`, Codex image tool, hoặc tương đương) → inspect. Không vẽ SVG hộp bo góc + chữ làm explainer. SVG deterministic chỉ dành cho topology cần chọn/copy được, không phải bản thay sketchnote khi thiếu Opus 5.
+
 Lock phần look (nét, màu, icon) **theo một variant**. **Không lock** title treatment hay một cấu trúc trang. Mỗi tấm tự chọn cách đặt tiêu đề và xếp thông tin cho claim của nó.
 
 ## Hand-drawn variants

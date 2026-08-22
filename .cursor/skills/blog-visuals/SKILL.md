@@ -81,10 +81,11 @@ If the outline has too few H2/H3 slots to hold needed explainers, restructure th
 
 ### 2. Route by accuracy requirement
 
-- Use `deterministic-svg`, `deterministic-html`, or `diagram` for exact topology, sequence, labels, tables, checklists, and comparisons.
+- Use `imagegen` for explainer sketchnote (terminology, mental models, comparisons of ideas, taxonomies) **and** for conceptual illustration. Short labels are allowed; the raster is still not evidence.
+- Use `deterministic-svg`, `deterministic-html`, or `diagram` only when labels must stay selectable or topology must be exact: architecture, data-flow, tables, checklists encoded as text. That is not a sketchnote substitute.
 - Use `verified-chart` only from traceable data and `verified-screenshot` only from an owned/current source.
-- Use `imagegen` for conceptual illustration **and** for explainer sketchnote (short labels allowed; still not evidence).
 - Keep essential information in article text, captions, or equivalent descriptions—not only in pixels.
+- Do not ship a hand-authored SVG of rounded boxes and labels as `explainer-sketchnote`. That look is an imagegen workflow, not a fallback drawing.
 
 ### 3. Select a coherent visual language
 
@@ -96,9 +97,9 @@ Keep nguyennlt core constants across the article: live blue accent `#2563EB`, se
 
 For deterministic routes, encode verified relationships, labels, and values directly in the chosen tool.
 
-For `imagegen`, write a constraint packet containing purpose, subject/relationship, medium, composition, lighting/color/material, brand constants, text policy, factual boundaries, aspect/safe area, and exclusions. Pass that packet through Claude CLI with Opus 5 as the mandatory final prompt reviewer/normalizer. Require only the production-ready prompt in its response. Then invoke image generation with that prompt and inspect the generated asset.
+For `imagegen`, write a constraint packet containing purpose, subject/relationship, medium, composition, lighting/color/material, brand constants, text policy, factual boundaries, aspect/safe area, and exclusions. Pass that packet through Claude CLI with Opus 5 as the mandatory final prompt reviewer/normalizer. Require only the production-ready prompt in its response. Then invoke the host image-generation tool with that prompt (Cursor `GenerateImage`, Codex image tool, or the equivalent on this host) and inspect the generated asset.
 
-Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes through Opus 5. If Opus 5 is unavailable, block only the AI-raster branch; continue accurate deterministic work and report the limitation. Never substitute another model or a self-authored final raster prompt.
+Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes through Opus 5. If Opus 5 is unavailable, **block** every `imagegen` / `explainer-sketchnote` decision: `status: blocked`, name `Claude CLI with Opus 5` in `missingInputs`, and stop preview readiness. Do not author the final raster prompt locally. Do not substitute another model for the prompt pass. Do not fall back to a hand-authored SVG of boxes, banners, and labels. Deterministic SVG/HTML stays available only for the exact-topology jobs in the route matrix, not as a fake sketchnote.
 
 ### 5. Inspect and integrate
 

@@ -29,7 +29,7 @@ Read [references/project-contract.md](references/project-contract.md) before mod
 - Preserve unrelated user changes. Do not commit secrets or modify site infrastructure unless separately authorized.
 - Keep the article `draft: true` during research and drafting. Change it to `draft: false` only when it is ready for a human preview.
 - Before drafting the article, use the user-chosen draft model. On Cursor, use that model inside Cursor; never call Claude CLI from Cursor for the article draft. On Codex, if they chose Opus or Sonnet, call Claude CLI outside the sandbox; if they chose a non-Claude model Codex can run, use that Codex model. Do not silently swap models or have a different model write the initial full draft.
-- Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass.
+- Before generating an AI raster editorial image, use Claude CLI outside the sandbox with Opus 5 to produce the final image-generation prompt, then invoke the host imagegen tool with that prompt. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass this prompt pass. Explainer sketchnote does not bypass it and must not fall back to box-and-label SVG.
 - Never merge a PR or deploy production. The human named in the project contract approves and merges. After merge, verify deployment and the live URL.
 
 ## Workflow
@@ -192,7 +192,7 @@ Invoke `blog-visuals` exactly once with the article, initial `VisualBrief` objec
 
 Accept only a completed `VisualAssetManifest` whose assets have passed its deterministic validator. A required visual with missing evidence remains a truthful `blocked` decision and stops preview readiness; never relabel it `no-visual` to pass. Integrate accepted assets and placements into the article; set `ogImage` only for an asset marked homepage/social suitable. Preserve the site fallback otherwise. That skill must also put each accepted production image into the user-facing chat for the site owner to review (visible image, not a path list) before audit. Do not continue as if visuals were reviewed when only filenames or a PR were reported.
 
-Do not bypass the visual skill by sending every brief directly to image generation. Opus 5 is mandatory for the final prompt of an AI raster route, but deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass that prompt pass. If Opus 5 is unavailable, block only AI-raster work; continue an accurate deterministic route when suitable or record the limitation. Never substitute fabricated evidence or decorative quota filler.
+Do not bypass the visual skill by sending every brief directly to image generation. Opus 5 is mandatory for the final prompt of an AI raster route. Deterministic SVG/HTML/diagram, verified chart, and verified screenshot routes bypass that prompt pass **only** when the job is exact selectable topology, a table, or owned evidence — never as a fake `explainer-sketchnote`. If Opus 5 is unavailable, block every explainer/imagegen visual (`status: blocked`); do not ship a hand-authored SVG of boxes and labels. Never substitute fabricated evidence or decorative quota filler.
 
 ### 7. Audit and prepare the preview
 
