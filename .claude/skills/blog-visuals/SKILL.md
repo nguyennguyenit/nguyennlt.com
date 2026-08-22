@@ -104,7 +104,7 @@ Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes th
 
 - Inspect factual fidelity, composition, small-screen legibility, light/dark contrast, brand fit, unwanted text/logos/UI, and crop safety.
 - Optimize production assets, strip unnecessary metadata, and use descriptive kebab-case paths under `public/images/blog/<slug>/`.
-- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card and finish the claim in that audience’s register (Complete thoughts): a non-tech caption states the idea in plain language; a practitioner caption may keep working terms. Do not leave a caption that still needs the image to be understood.
+- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card and finish the claim in that audience’s register (Complete thoughts): a non-tech caption states the idea in plain language; a practitioner caption may keep working terms. Do not leave a caption that still needs the image to be understood. Do not stack `, thì`, `, và`, or `. Và` in caption or alt.
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 

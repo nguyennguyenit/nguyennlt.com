@@ -16,8 +16,8 @@ Vietnamese school and grammar references commonly inventory these marks:
 
 | Mark | Vietnamese name | Default job in this site's prose |
 |------|-----------------|----------------------------------|
-| `.` | dấu chấm | End a declarative sentence. Prefer a new sentence over a dash-pause. |
-| `,` | dấu phẩy | Separate clauses, appositives, and items of the same function. |
+| `.` | dấu chấm | End a declarative sentence. Prefer a new sentence over a dash-pause. Do not start the next sentence with `Và`. |
+| `,` | dấu phẩy | Separate clauses, appositives, and items of the same function. Do not stack it with `thì` or `và`. |
 | `;` | dấu chấm phẩy | Separate parallel independent clauses or complex list items that already contain commas. Do not capitalize the next word unless it is a proper name. |
 | `:` | dấu hai chấm | Signal that what follows explains, enumerates, or quotes what precedes. |
 | `–` | dấu gạch ngang | Linked names/ranges, a rare enclosed aside, or start-of-line dialogue. Article lists use Markdown `- `, not this mark. |
@@ -31,6 +31,46 @@ Vietnamese school and grammar references commonly inventory these marks:
 Do not invent a twelfth mark by importing the English em dash. Dấu gạch chéo
 (`/`) and dấu chấm tròn (`•`) are **not** in that school inventory; use them only
 as the extra-mark rules below allow.
+
+## One connector: pause mark or thì / và, not both
+
+`thì` and `và` already mark the joint. Dấu phẩy and dấu chấm already mark a
+pause. Do not write both at the same joint. Pick **one** side: the mark, or the
+word.
+
+| Defect | Keep the mark | Keep the word |
+|--------|---------------|---------------|
+| `, thì` | `Khi đã có RAG, bạn chưa có memory.` | `Khi đã có RAG thì bạn chưa có memory.` |
+| `, và` | `RAG lục tài liệu, memory nhớ khách.` | `RAG lục tài liệu và memory nhớ khách.` |
+| `. Và` | `RAG lục tài liệu. Memory nhớ khách.` | `RAG lục tài liệu và memory nhớ khách.` |
+
+The same pick-one rule applies after `?` or `!` (`? Và`, `! Và`). Do not start
+an original sentence with `Và`.
+
+Do not “fix” `, thì` by swapping in `, và`, or `. Và` by swapping in `, và`.
+That still stacks a mark with a conjunction. Drop one side.
+
+Licensed list form is `A, B và C`: commas between items of the same function,
+**no** comma immediately before `và`. Two items take `A và B`, not `A, và B`.
+The English serial comma (`A, B, và C`) is a defect. `Khi X thì Y` without a
+comma is the default topic-comment joint.
+
+Avoid:
+
+> Khi đã gắn RAG, thì bạn vẫn chưa có memory.
+> RAG lục tài liệu, và memory nhớ khách.
+> RAG lục tài liệu. Và memory nhớ khách.
+
+Prefer:
+
+> Khi đã gắn RAG thì bạn vẫn chưa có memory.
+> RAG lục tài liệu và memory nhớ khách.
+> RAG lục tài liệu. Memory nhớ khách.
+
+Keep:
+
+> Kiểm tra SEO, AEO và GEO.
+> Nếu tài liệu đủ tươi thì lục vài đoạn là đủ.
 
 ## Decision rule when a dash feels tempting
 
@@ -386,6 +426,9 @@ Prefer:
   period substitute and not this site's default list end-mark.
 - Dấu hỏi marks a real question. Dấu cảm is rare. Dấu lửng is three dots for
   unfinished enumeration or omitted quoted matter, not a trailing-off pause.
+- Do not stack dấu phẩy with `thì` or `và`, or dấu chấm with `Và`. Pick the
+  mark or the word, not both. `A, B và C` and `Khi X thì Y` are the licensed
+  forms.
 
 ## Source basis checked 2026-08-12
 

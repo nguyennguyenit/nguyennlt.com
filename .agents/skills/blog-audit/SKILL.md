@@ -20,7 +20,8 @@ auditing. Reopen every time-sensitive official source used to support a finding.
 When checking Vietnamese prose, apply the punctuation checks in that file:
 prefer native marks over English-style dashes; use ngoặc kép, gạch đầu dòng,
 chấm phẩy, hỏi, cảm, lửng, and gạch chéo only for their licensed jobs; never
-paste `•` as a list marker. Apply the terminology checks in the same file: look
+paste `•` as a list marker; do not stack dấu phẩy with `thì` or `và`, or dấu
+chấm with `Và`. Apply the terminology checks in the same file: look
 up decided terms in `data/editorial-terminology.json`; one working term per
 concept; do not mix forms or quote terms for first use. Do not keep a parallel
 word list in this skill.
@@ -104,7 +105,7 @@ an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
-spaced slashes, repeated bilingual glosses, a false-friend gloss from the
+spaced slashes, stacked `, thì` / `, và` / `. Và`, repeated bilingual glosses, a false-friend gloss from the
 terminology lexicon, missing first-person writer pronoun from the identity
 file, in-house company theater,
 a brand CTA that is not the recorded identity speaker, or keep-English initialisms without a first-use gloss.

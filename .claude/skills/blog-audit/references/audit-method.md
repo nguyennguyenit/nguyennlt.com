@@ -264,6 +264,12 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
 - Use dấu lửng as exactly three dots for unfinished enumeration or omitted
   quoted matter. Flag `..`, `......`, a sentence that trails off with `…` instead
   of a period, and `…` used as a dramatic pause.
+- Do not stack a pause mark with `thì` or `và`. Flag `, thì`, `, và`, and a
+  sentence that starts with `Và` after `.` / `?` / `!`. Pick the mark or the
+  word, not both. Licensed: `Khi X thì Y`; list form `A, B và C` with no comma
+  immediately before `và`. One stacked joint is usually `MINOR`. A repeated
+  pattern that makes the page sound translated or generated is `MAJOR`. Use
+  analyzer conjunction-stack counts as evidence, not as a verdict.
 - Flag unsupported absolutes such as “always,” “never,” “best,” or “worst.”
 - Preserve a coherent example only while it adds understanding.
 - Confirm the sequence is original and reader-led, not copied from a competitor.
@@ -336,8 +342,8 @@ Use a claim ledger with `verified`, `corrected`, `removed`, or
   Analyzer “là gì title/slug with no FAQ H2” is evidence, not a verdict. Do not
   require FAQ on every genre, a question quota, or FAQPage schema.
 - Inspect the rendered table of contents for length, nesting, and useful labels.
-- Check long paragraphs, repeated headings, and dash/quote/list-punctuation
-  warnings reported by the analysis script.
+- Check long paragraphs, repeated headings, and dash/quote/list/conjunction-
+  punctuation warnings reported by the analysis script.
 
 ## 8. SEO baseline
 
