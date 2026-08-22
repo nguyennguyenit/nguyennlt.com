@@ -52,7 +52,7 @@ Require one `VisualBrief` per candidate visual:
   "evidence": ["https://official.example/definition"],
   "prohibited": ["invented dashboard", "unverified architecture"],
   "placement": "after the sapo, before the first H2",
-  "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
+  "preference": { "format": "raster", "styleFamily": "explainer-sketchnote", "styleVariant": "colorful-learning-poster" }
 }
 ```
 
@@ -88,7 +88,7 @@ If the outline has too few H2/H3 slots to hold needed explainers, restructure th
 
 ### 3. Select a coherent visual language
 
-For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
+For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Pick **one** hand-drawn `styleVariant` for the whole article from [explainer-sketchnote.md](references/explainer-sketchnote.md) (`whiteboard-doodle`, `colorful-learning-poster`, `conceptual-metaphor-sketch`). If Nguyên already named a look or attached a reference, lock it. Otherwise propose one id and ask once (yes / đổi) before generating. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not mix variants across images. Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
 
 Keep nguyennlt core constants across the article: live blue accent `#2563EB`, semantic contrast, and a tone that matches the article Voice card (site default: chân thành, thân thiện, dễ hiểu — not a whitepaper). Do not create category identities without new evidence.
 

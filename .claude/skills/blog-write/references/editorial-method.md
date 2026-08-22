@@ -658,7 +658,7 @@ Every image must have a job: orient, explain, compare, demonstrate, or summarize
   to make, in the confirmed audience’s register, not a label fragment
   that still needs the image to be understood;
 - readable content at article width and on mobile;
-- for terminology/system explainers: `explainer-sketchnote` drawing language and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not clone one ribbon-banner template across every image;
+- for terminology/system explainers: `explainer-sketchnote` plus one article-wide hand-drawn `styleVariant` (`whiteboard-doodle`, `colorful-learning-poster`, `conceptual-metaphor-sketch`) and a layout from the visual skill catalog that matches the information type (compare, steps, two-band, taxonomy, …); do not mix variants in one article; do not clone one ribbon-banner template across every image;
 - no paper-cut, clay, liquid glass, isometric diorama, or cinematic treatment when the image must explain terms;
 - accurate Vietnamese text, or no embedded text when generation quality is uncertain; short factual labels are allowed on sketchnote explainers;
 - sufficient contrast in light and dark page contexts;
