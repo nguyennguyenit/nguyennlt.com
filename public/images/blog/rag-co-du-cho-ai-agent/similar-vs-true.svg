@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#FAFAFA"/>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E8EEF7" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  
+  <text x="800" y="78" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700" fill="#111111">Gần nghĩa không phải đang đúng</text>
+  <text x="800" y="122" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Cùng câu đổi size: đoạn nghe giống có thể là bản đã hết hạn</text>
+
+  <rect x="80" y="190" width="680" height="620" rx="28" fill="#FDECEC" stroke="#B42318" stroke-width="3"/>
+  <text x="420" y="260" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700" fill="#B42318">Vector search</text>
+  <text x="420" y="310" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500" fill="#111111">Đoạn nào nghe gần?</text>
+  <rect x="140" y="360" width="560" height="360" rx="20" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>
+  <text x="420" y="430" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#111111">FAQ cũ</text>
+  <text x="420" y="490" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700" fill="#B42318">Đổi trong 7 ngày</text>
+  <text x="420" y="550" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Thắng vì gần chữ đổi / size</text>
+  <text x="420" y="600" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Không biết bản đã nghỉ</text>
+
+  <rect x="840" y="190" width="680" height="620" rx="28" fill="#E7F6EC" stroke="#1F7A3A" stroke-width="3"/>
+  <text x="1180" y="260" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="32" font-weight="700" fill="#1F7A3A">Knowledge</text>
+  <text x="1180" y="310" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="500" fill="#111111">Điều gì đang đúng?</text>
+  <rect x="900" y="360" width="560" height="360" rx="20" fill="#FFFFFF" stroke="#1F7A3A" stroke-width="2"/>
+  <text x="1180" y="430" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#111111">Bản hiện hành</text>
+  <text x="1180" y="490" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700" fill="#1F7A3A">Đổi trong 14 ngày</text>
+  <text x="1180" y="550" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Mọi khách cùng một câu</text>
+  <text x="1180" y="600" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Bản 7 ngày đã bị rút</text>
+
+</svg>

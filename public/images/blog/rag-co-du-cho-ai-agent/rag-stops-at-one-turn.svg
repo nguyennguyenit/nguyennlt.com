@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <rect width="1600" height="900" fill="#FAFAFA"/>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E8EEF7" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  
+  <text x="800" y="78" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="700" fill="#111111">RAG dừng ở một lượt lục rồi đọc</text>
+  <text x="800" y="122" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Tìm chunk gần nghĩa, nhét vào context window, hết lượt thì trắng</text>
+
+  <rect x="60" y="220" width="300" height="280" rx="24" fill="#E8F1FF" stroke="#2563EB" stroke-width="3"/>
+  <text x="210" y="300" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#111111">Câu hỏi</text>
+  <text x="210" y="350" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#3B4A63">Đổi size áo</text>
+  <text x="210" y="390" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#3B4A63">tuần trước?</text>
+
+  <rect x="430" y="220" width="340" height="280" rx="24" fill="#FFF4D6" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="290" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#B45309">Vector search</text>
+  <text x="600" y="340" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#111111">Lấy vài chunk</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#111111">nghe gần câu hỏi</text>
+  <text x="600" y="430" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" fill="#6B6B70">FAQ đổi / size / áo</text>
+
+  <rect x="840" y="220" width="340" height="280" rx="24" fill="#E7F6EC" stroke="#1F7A3A" stroke-width="3"/>
+  <text x="1010" y="290" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#1F7A3A">Context window</text>
+  <text x="1010" y="340" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#111111">Nhét vào lượt này</text>
+  <text x="1010" y="380" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#111111">Model đọc rồi trả lời</text>
+
+  <rect x="1240" y="220" width="300" height="280" rx="24" fill="#F3F4F6" stroke="#6B6B70" stroke-width="3"/>
+  <text x="1390" y="300" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" fill="#6B6B70">Hết lượt</text>
+  <text x="1390" y="350" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Không giữ lại</text>
+  <text x="1390" y="390" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="500" fill="#6B6B70">Lượt sau lục lại</text>
+
+  <path d="M360 360 H420" stroke="#111111" stroke-width="4"/>
+  <polygon points="420,350 442,360 420,370" fill="#111111"/>
+  <path d="M770 360 H830" stroke="#111111" stroke-width="4"/>
+  <polygon points="830,350 852,360 830,370" fill="#111111"/>
+  <path d="M1180 360 H1230" stroke="#111111" stroke-width="4"/>
+  <polygon points="1230,350 1252,360 1230,370" fill="#111111"/>
+
+  <rect x="200" y="580" width="1200" height="220" rx="24" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="800" y="650" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#111111">RAG không tự biết bản nào còn hạn, cũng không ghi chuyện khách này.</text>
+  <text x="800" y="700" text-anchor="middle" font-family="Be Vietnam Pro, BeVietnamPro, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#111111">Đó là việc của Knowledge và long-term memory.</text>
+
+</svg>
