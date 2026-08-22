@@ -20,13 +20,16 @@ describe('hand-drawn style variants', () => {
     expect(spec).toContain('`whiteboard-doodle`');
     expect(spec).toContain('`colorful-learning-poster`');
     expect(spec).toContain('`conceptual-metaphor-sketch`');
-    expect(spec).toContain('Hỏi một lần: yes / đổi');
+    expect(spec).toContain('Đưa ra **đủ ba lựa chọn**');
+    expect(spec).toContain('**phân tích bài này**');
+    expect(spec).toContain('**khuyến nghị một id**');
+    expect(spec).toContain('Nói vì sao hai id kia thua');
     expect(spec).toContain('Không bịa variant thứ tư');
 
     expect(visuals).toContain('styleVariant": "colorful-learning-poster"');
-    expect(visuals).toContain('propose one id and ask once');
-    expect(writeSkill).toContain('pick one article-wide `styleVariant`');
-    expect(editorial).toContain('one article-wide hand-drawn `styleVariant`');
+    expect(visuals).toContain('list all three hand-drawn variants, analyze this article against each, recommend one');
+    expect(writeSkill).toContain('list all three variants, analyze this article against each, recommend one id');
+    expect(editorial).toContain('list the three variants, analyze the article, and recommend one');
     expect(auditSkill).toContain('`REVISE` mixed variants in one article');
     expect(auditMethod).toContain('Reject mixed variants in one article');
   });

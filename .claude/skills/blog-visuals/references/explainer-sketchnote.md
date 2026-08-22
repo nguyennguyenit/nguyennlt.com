@@ -16,9 +16,28 @@ Cùng family `explainer-sketchnote`. Chọn **một** `styleVariant` cho cả b�
 
 **Cách chọn**
 
-1. Nguyên nói tên (`whiteboard-doodle`, `colorful-learning-poster`, `conceptual-metaphor-sketch`) hoặc gửi tấm mẫu → lock variant đó cho cả bài.
-2. Chưa nói → đề xuất **một** id và một câu lý do ở outline hoặc ngay đầu `blog-visuals`. Hỏi một lần: yes / đổi. Không gen trước câu trả lời.
-3. Không bịa variant thứ tư. Alias `colorful-hand-drawn-educational-infographic` = `colorful-learning-poster`.
+Không chọn thầm rồi gen. Đưa ra **đủ ba lựa chọn**, **phân tích bài này**, rồi **khuyến nghị một id**. Dừng cho Nguyên yes / đổi.
+
+Phân tích theo job của bài, audience đã confirm, funnel, loại thông tin trên ảnh (thuật ngữ / so sánh / ẩn dụ), và chỗ đặt (explainer 16:9 hay poster đứng). Nói vì sao hai id kia thua, không chỉ khen id thắng.
+
+Handoff (tiếng Việt, gọn):
+
+```text
+## Style vẽ tay (một bài một kiểu)
+
+1. `whiteboard-doodle` — bảng trắng / giấy kẻ; explainer nhúng 16:9
+2. `colorful-learning-poster` — poster học nhanh; tab highlighter, mascot
+3. `conceptual-metaphor-sketch` — ẩn dụ cảnh; parchment, đồ vật mang claim
+
+Phân tích:
+- whiteboard-doodle: hợp/không vì …
+- colorful-learning-poster: hợp/không vì …
+- conceptual-metaphor-sketch: hợp/không vì …
+
+Khuyến nghị: `id` — một câu. Yes / đổi sang id khác.
+```
+
+Nếu Nguyên đã nói tên hoặc gửi tấm mẫu: vẫn liệt kê ba lựa chọn, nói tấm/tên đó lock id nào, một câu conflict nếu mẫu lệch job bài, rồi hỏi confirm / đổi. Không gen trước câu trả lời. Không bịa variant thứ tư. Alias `colorful-hand-drawn-educational-infographic` = `colorful-learning-poster`.
 
 `styleFamily` vẫn là `explainer-sketchnote`. Ghi variant vào `preference.styleVariant` trên mỗi `VisualBrief`.
 
