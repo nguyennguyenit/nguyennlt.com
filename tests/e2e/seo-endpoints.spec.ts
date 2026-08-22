@@ -41,7 +41,7 @@ test('sitemap stamps lastmod from content dates, not build time', async ({ reque
   const blocks = [...body.matchAll(/<url>[\s\S]*?<\/url>/g)].map((match) => match[0]);
 
   const goclaw = blocks.find((block) => block.includes('/ai/goclaw-la-gi'));
-  expect(goclaw).toMatch(/<lastmod>2026-08-17/);
+  expect(goclaw).toMatch(/<lastmod>2026-08-22/);
 
   const harness = blocks.find((block) => block.includes('/ai/harness-engineering-la-gi'));
   expect(harness).toMatch(/<lastmod>2026-08-22/);
