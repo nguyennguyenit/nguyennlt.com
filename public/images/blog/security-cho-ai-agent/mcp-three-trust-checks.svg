@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Ba điểm kiểm tra khi kết nối MCP</title>
+  <desc id="desc">Ba điểm kiểm tra khi nối MCP: danh tính server, mô tả tool và phạm vi credential.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#DCEBFA" stroke-width="1"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1F2937" flood-opacity="0.10"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#111111"/></marker>
+    <style>
+      .ink { fill:#111111; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+      .title { font-size:31px; font-weight:800; }
+      .heading { font-size:23px; font-weight:800; }
+      .body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:18px; font-weight:600; }
+      .small { font-size:16px; font-weight:650; }
+      .outline { stroke:#111111; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+      .flow { fill:none; stroke:#111111; stroke-width:4; stroke-linecap:round; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FAFAFA"/>
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.72"/>
+  <text x="600" y="56" text-anchor="middle" class="ink title">MCP MỞ KẾT NỐI, KHÔNG TỰ ĐÓNG RỦI RO</text>
+  <path d="M310 74 C453 84, 750 84, 892 73" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+
+  <g class="ink body">
+    <rect x="92" y="106" width="176" height="70" rx="18" fill="#DFF1FF" class="outline"/>
+    <text x="180" y="149" text-anchor="middle">MCP host</text>
+    <path d="M278 141 H390" class="flow"/>
+    <rect x="405" y="106" width="176" height="70" rx="18" fill="#FFFFFF" class="outline"/>
+    <text x="493" y="149" text-anchor="middle">MCP client</text>
+    <path d="M591 141 H703" class="flow"/>
+    <rect x="718" y="106" width="176" height="70" rx="18" fill="#E3F5E7" class="outline"/>
+    <text x="806" y="149" text-anchor="middle">MCP server</text>
+    <path d="M904 141 H1016" class="flow"/>
+    <rect x="1031" y="106" width="118" height="70" rx="18" fill="#FFF2C7" class="outline"/>
+    <text x="1090" y="149" text-anchor="middle">Tool</text>
+  </g>
+
+  <text x="600" y="225" text-anchor="middle" class="ink body">Ba câu hỏi phải được trả lời trước khi tin chuỗi kết nối này</text>
+
+  <g filter="url(#shadow)" transform="rotate(-0.45 220 408)">
+    <rect x="56" y="264" width="328" height="285" rx="24" fill="#DFF1FF" class="outline"/>
+    <circle cx="112" cy="322" r="28" fill="#FFFFFF" class="outline"/>
+    <path d="M98 326 C103 308, 122 305, 129 326 M113 299 A10 10 0 1 0 112.9 299" fill="none" class="outline"/>
+    <text x="156" y="330" class="ink heading">1. Danh tính server</text>
+    <text x="92" y="390" class="ink body">Ai vận hành?</text>
+    <text x="92" y="426" class="ink body">Có nằm trong allowlist?</text>
+    <text x="92" y="462" class="ink body">Chạy trong ranh giới nào?</text>
+    <rect x="90" y="493" width="260" height="36" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <text x="220" y="517" text-anchor="middle" class="ink small">Không nhận server tùy ý</text>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(0.35 600 408)">
+    <rect x="436" y="264" width="328" height="285" rx="24" fill="#FFF2C7" class="outline"/>
+    <rect x="478" y="294" width="58" height="52" rx="10" fill="#FFFFFF" class="outline"/>
+    <path d="M491 311 H523 M491 327 H516" fill="none" class="outline"/>
+    <text x="556" y="330" class="ink heading">2. Mô tả tool</text>
+    <text x="472" y="390" class="ink body">Tên có rõ ràng?</text>
+    <text x="472" y="426" class="ink body">Nội dung có thay đổi?</text>
+    <text x="472" y="462" class="ink body">Kết quả có bị đầu độc?</text>
+    <rect x="470" y="493" width="260" height="36" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <text x="600" y="517" text-anchor="middle" class="ink small">Không tin metadata mù quáng</text>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(-0.35 980 408)">
+    <rect x="816" y="264" width="328" height="285" rx="24" fill="#E3F5E7" class="outline"/>
+    <circle cx="870" cy="320" r="23" fill="#FFFFFF" class="outline"/>
+    <path d="M888 320 H915 M908 313 V327" fill="none" class="outline"/>
+    <text x="928" y="330" class="ink heading">3. Credential</text>
+    <text x="852" y="390" class="ink body">Được đọc dữ liệu nào?</text>
+    <text x="852" y="426" class="ink body">Được gọi hành động nào?</text>
+    <text x="852" y="462" class="ink body">Token dành cho ai?</text>
+    <rect x="850" y="493" width="260" height="36" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <text x="980" y="517" text-anchor="middle" class="ink small">Cấp đúng phạm vi cần dùng</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="180" y="590" width="840" height="58" rx="18" fill="#2563EB" class="outline"/>
+    <text x="600" y="627" text-anchor="middle" fill="#FFFFFF" class="body">Protocol chuẩn hóa kết nối. Quyền và niềm tin vẫn phải được thực thi riêng.</text>
+  </g>
+</svg>

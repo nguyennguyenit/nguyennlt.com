@@ -203,6 +203,49 @@ test('published Agent Loop article renders its metadata and editorial visuals', 
   ).toBeVisible();
 });
 
+test('published AI Agent security article renders its metadata and editorial visuals', async ({
+  page,
+}) => {
+  const response = await page.goto('/ai/security-cho-ai-agent');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/security-cho-ai-agent/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/og/security-cho-ai-agent.png',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+  const overview = page.getByRole('img', { name: /Bốn thẻ giải thích prompt injection/ });
+  await expect(overview).toBeVisible();
+  await expect
+    .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1200);
+  await expect(page.getByRole('img', { name: /Luồng từ ticket chứa chỉ dẫn độc hại/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /So sánh tool permission/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba điểm kiểm tra khi nối MCP/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(4);
+
+  const lead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(lead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Điều cần nhớ: giới hạn hậu quả/ })).toBeVisible();
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Đây là ví dụ minh họa, không phải trải nghiệm thực tế.',
+  );
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {
