@@ -17,9 +17,7 @@ describe('sitemapPathname', () => {
   it('normalizes to a trailing-slash pathname', () => {
     expect(sitemapPathname('https://nguyennlt.com/')).toBe('/');
     expect(sitemapPathname('https://nguyennlt.com/ai')).toBe('/ai/');
-    expect(sitemapPathname('https://nguyennlt.com/ai/goclaw-la-gi/')).toBe(
-      '/ai/goclaw-la-gi/',
-    );
+    expect(sitemapPathname('https://nguyennlt.com/ai/goclaw-la-gi/')).toBe('/ai/goclaw-la-gi/');
   });
 });
 
@@ -52,8 +50,6 @@ describe('loadSitemapLastmods', () => {
   });
 
   it('stamps the homepage from the newest published post', () => {
-    expect(map.get('/')?.toISOString()).toBe(
-      new Date('2026-08-25T17:46:47.000Z').toISOString(),
-    );
+    expect(map.get('/')?.toISOString()).toBe(new Date('2026-08-26T10:29:53.000Z').toISOString());
   });
 });
