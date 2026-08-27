@@ -1,0 +1,152 @@
+---
+phase: 2
+title: 'Build the shadow learning controller'
+status: pending
+priority: P1
+effort: '10h'
+dependencies: [1]
+---
+
+# Phase 2: Build the shadow learning controller
+
+<!-- Updated: Validation Session 1 - fix A/B execution, private storage, and approval evidence boundaries -->
+<!-- Updated: Red Team Session 1 - enforce runtime attestation, sealed review, transactional promotion, and recovery -->
+
+## Context Links
+
+- Plan: [Skill learning loop and ELI10 refactor](./plan.md)
+- Phase 1: [Baseline and eval contracts](./phase-01-baseline-and-eval-contracts.md)
+- Existing analyzer: `.agents/skills/blog-audit/scripts/analyze-article.mjs`
+- Existing sync gate: `scripts/sync-agent-skills.sh`
+
+## Overview
+
+Implement a deterministic controller plus separate mechanical promotion/sync tools. The controller records sanitized events, verifies execution receipts, assembles sealed blind packets, evaluates evidence, and reconciles lifecycle receipts. It remains unable to edit skills, sync mirrors, commit, merge, publish, or create owner approval.
+
+## Requirements
+
+### Functional
+
+- Provide one controller CLI with bounded operations: `capture`, `evaluate`, `promotion-check`, `record-promotion`, `record-monitor`, `record-rollback`, and `reconcile`.
+- Enforce lifecycle: `observed -> triaged -> reproduced -> candidate -> evaluated -> proposed -> approved -> promoted -> monitored`.
+- Reject direct state skips. Only `skill-gap` and `tool-bug` may enter `candidate`; `input-gap`, `execution-miss`, `model-variance`, `human-preference`, and `external-failure` terminate or route outside the learning loop.
+- Bind each run to canonical skill/reference tree hashes, immutable corpus/evaluator commit and hash, controller/baseline/candidate realpaths and Git identities, model/provider/runtime receipt, locked brief/source/system packet hashes, artifact hashes, tool/network/sandbox policy, and randomization commitment.
+- Require a fresh Agent-runtime process per arm from its exact worktree. The host adapter must report resolved paths and hashes for every loaded skill/reference, immutable model ID when available, runtime/CLI version, argument vector, system/developer prompt hashes, tool catalog, network/sandbox policy, and allowlisted environment hash. Friendly aliases or self-reported strings alone are invalid.
+- Require generation with read-only skills/inputs, no repository/report writes, no tools or network beyond the approved inference channel, and one host-owned output channel. Missing enforceable isolation is `BLOCKED`, not a warning.
+- Store complete opaque artifacts and mapping under a stable OS user-data root outside every repo/worktree. Directory mode is `0700`, file mode `0600`; reject symlinks, traversal, permission drift, missing bytes, or expired retention.
+- Name raw arms by content-addressed opaque IDs, not `baseline`/`candidate`. Keep mapping and seed in a controller-only sealed file. Materialize reviewer A/B copies without repository access; unblind only after review and independent-audit verdict hashes are sealed.
+- Require `IndependentAudit` from a fresh run with a frozen audit-skill tree hash, different run ID from both generation arms, opaque inputs, and no write access to candidate, corpus, mapping, reports, or approval. Candidate-audit output may be supplementary but never sufficient.
+- `promotion-check` issues a one-time `ApprovalChallenge` over the exact diff and all evidence hashes. A trusted host boundary—not the controller, `capture`, candidate, or auditor—may create `OwnerApproval` only from a later user-role event containing that nonce. Missing host provenance blocks; no silent downgrade.
+- Restrict the candidate manifest to the five declared writing/audit paths in Phase 3. Corpus, evaluator, controller, promotion, sync, CI, and report files are never candidate-controlled.
+- Produce an immutable `PromotionTicket` only after all gates pass. A separate promotion tool applies exactly the ticketed candidate bytes with locks, pre/post hashes, transaction journal, rollback snapshots, and idempotency; the controller imports its receipt afterward.
+- Harden skill sync to operate only on `blog-write`, `blog-audit`, and `blog-visuals`; reject source symlinks/unexpected entries, preserve unrelated destination siblings, show dry-run diffs, stage/verify each destination, and separate repository mirroring from explicitly authorized user-level installation.
+
+### Non-functional
+
+- Controller CLI never writes `.agents/skills/`, mirrors, Git state, article content, approval evidence, or external systems.
+- Only the host adapter writes complete artifacts to `privateStoreRoot`; only the trusted host approval ingress writes JSON to `approvalEvidenceRoot`; only the controller writes sanitized evidence to `reportsRoot`; only the promotion/sync tools mutate approved skill destinations. The controller reads approval evidence but cannot write its owning root.
+- All event/report writes use a single-writer lock, temporary file, `fsync`, atomic rename, exclusive content-addressed names, and idempotency keys. Recovery detects partial transactions and never guesses whether promotion completed.
+- Canonical content bytes exclude observation timestamps from their digest. Re-running a deterministic operation against identical immutable inputs yields the same content hash; timestamps live in a separate envelope.
+- Reports use sanitized repo-relative/logical-root paths, bounded rationale/excerpts, stable JSON errors, and no raw output bodies, prompts, absolute paths, secrets, or mapping.
+- Complete artifacts remain available until three eligible post-promotion monitoring runs finish and the rollback window closes. Promotion fails when referenced bytes are missing; deletion produces a terminal receipt.
+
+## Architecture
+
+```text
+controllerRoot/reportsRoot -> sanitized append-only evidence
+baselineRoot + candidateRoot -> fresh isolated host runs
+host adapter -> privateStoreRoot/<run-id>/<opaque-content-id>
+evaluate -> receipt/hash checks + assertions + sealed A/B commitment
+blind owner review + independent audit -> sealed verdicts -> unblind receipt
+promotion-check -> approval challenge -> host-owned approvalEvidenceRoot -> immutable ticket
+promote tool -> canonical/repo transaction -> optional home transaction -> receipt
+controller record/reconcile -> promoted -> monitored or rolled-back
+```
+
+The controller is durable runtime; skill Markdown remains guidance. No new `skill-learning-loop` skill is created in this phase.
+
+## Related Code Files
+
+- Create: `scripts/skill-learning-loop.mjs`
+- Create: `scripts/promote-agent-skills.mjs`
+- Create: `scripts/promote-agent-skills.test.mjs`
+- Create: `scripts/sync-agent-skills.test.mjs`
+- Modify: `scripts/lib/skill-learning-contract.mjs`
+- Modify: `scripts/sync-agent-skills.sh`
+- Modify: `tests/unit/skill-learning-loop.test.ts`
+- Modify: `package.json`
+- Modify: `.github/workflows/ci.yml`
+- Modify: `AGENTS.md`
+- Modify: `README.md`
+- Runtime evidence: `plans/260827-1837-skill-learning-loop/reports/*.json`
+- Sanitized approval receipt: `plans/260827-1837-skill-learning-loop/reports/approval-receipt-<candidate-id>.json`, containing hashes/provenance references only and written by the controller after validation
+- Host-owned owner approval: platform user-data directory outside all Git worktrees and controller-writable roots; on this macOS host, `~/Library/Application Support/nguyennlt.com/skill-learning-approvals/<challenge-id>.json`
+- Private runtime artifacts: separate platform user-data directory outside all Git worktrees; on this macOS host, `~/Library/Application Support/nguyennlt.com/skill-learning/<run-id>/`
+
+## Implementation Steps
+
+1. Write failing tests for every allowed/forbidden classification and lifecycle transition, duplicate/idempotent events, concurrent writers, partial files, interrupted promotion, stale approvals, missing artifact bytes, and recovery decisions.
+2. Implement canonical serialization, content/envelope hashes, append-only records, lock discipline, atomic writes, root realpath checks, permissions, symlink rejection, size limits, privacy allowlists, and stable errors.
+3. Resolve and bind `controllerRoot`, `baselineRoot`, `candidateRoot`, `reportsRoot`, platform `privateStoreRoot`, and host-owned `approvalEvidenceRoot`. Provision both external roots with `0700`/`0600`, mutually isolate their writers, give the controller read-only approval access, and refuse any worktree-local private or approval root.
+4. Define the execution adapter receipt and isolation minimum. Run negative probes that attempt tool use, network use, repo/report writes, symlink escape, and wrong-skill loading; any success blocks A/B use on that host.
+5. Implement `capture` for sanitized observations only. Implement `evaluate` to import opaque host artifacts, verify exact loaded skill/reference and execution receipts, run hard assertions, create sealed mapping commitment, and emit private reviewer packets plus sanitized tracked manifests.
+6. Implement independent-audit receipt validation and run-ID/write-boundary separation. Seal verdicts before an auditable unblind event.
+7. Implement `promotion-check` to validate target fix, immutable corpus/evaluator, fixed-run results, zero material regression, independent audit, allowlisted candidate diff, and current hashes; emit a nonce-bound challenge and later consume—not create—trusted host approval to issue an immutable ticket.
+8. Harden `sync-agent-skills.sh` with per-skill allowlisting, symlink/unexpected-source rejection, sibling preservation, dry-run, staged verification, repo-only/home-only modes, receipts, and rollback. Do not use root-level `--delete` or unscoped `rm -rf`.
+9. Implement `promote-agent-skills.mjs` as a separate authorized transaction: lock, verify ticket/base/candidate/destinations, stage exact candidate bytes, apply canonical and repo mirrors with rollback, optionally install user-level mirrors in a second transaction, then verify/record hashes.
+10. Implement `record-promotion`, `record-monitor`, `record-rollback`, and `reconcile` by importing verified transaction receipts. On ambiguous crash state, block and require explicit reconciliation; never repeat promotion blindly.
+11. Add `pnpm skills:eval`, focused `--case`, `pnpm skills:eval:deterministic`, `pnpm test:skills`, and `pnpm skills:check:home`. Run deterministic controller, analyzer, visual-validator, promotion, sync, and repository-mirror checks in CI; keep model generation, owner approval, and user-level installation checks out of CI.
+12. Exercise shadow mode and forced-failure recovery on historical cases. Verify no controller operation mutates skills/Git and no candidate/auditor process can write controller state.
+
+## Todo
+
+- [ ] Add CLI state machine and schemas.
+- [ ] Add deterministic hashing and blind-packet generation.
+- [ ] Add atomic event storage, locking, idempotency, and crash reconciliation.
+- [ ] Provision and constrain the external permissioned private store with retention/deletion receipts.
+- [ ] Attest exact loaded skill bytes and comparable execution envelopes from fresh isolated runtimes.
+- [ ] Seal mapping until reviewer and independent-audit verdicts are immutable.
+- [ ] Add fail-closed promotion evidence checks.
+- [ ] Add nonce challenge and trusted user-role approval ingestion; controller never creates approval.
+- [ ] Add transactional promotion and safe repo/home sync with rollback receipts.
+- [ ] Add package scripts, CI gates, and focused failure tests.
+- [ ] Capture historical shadow events without editing skills.
+
+## Success Criteria
+
+- [ ] `capture` creates sanitized observation events only and cannot create approval or silently treat audit `PASS` as approval.
+- [ ] `evaluate` reproduces labels and corpus results from the recorded seed/hashes.
+- [ ] `evaluate` rejects wrong/cached skill bytes, aliases without immutable identity, mismatched input/system/tool/sandbox receipts, missing isolation, missing raw bytes, or mapping exposure.
+- [ ] Complete artifacts exist outside every repo/worktree with correct permissions and retention; tracked reports contain no raw output bodies or reversible mapping.
+- [ ] Independent audit fails if run IDs overlap, candidate audit is the sole judge, frozen auditor bytes differ from the approved audit manifest, or the audit process has forbidden write access.
+- [ ] `promotion-check` fails on stale hashes, missing trusted approval event, reused nonce, invalid transitions, forbidden files, corpus/evaluator drift, optional reruns, or any material regression.
+- [ ] Promotion applies exactly the ticketed candidate bytes; pre/post destination hashes match or every touched destination is rolled back and reconciled.
+- [ ] `pnpm test:skills`, `pnpm skills:eval:deterministic`, and `pnpm skills:check` are required CI steps.
+- [ ] `pnpm skills:check:home` verifies separately authorized user-level installations against the approved manifest after promotion or rollback; it does not run in CI.
+- [ ] No controller operation changes Git status outside its requested plan report path.
+
+## Risk Assessment
+
+| Risk                                     | Signal                                                        | Mitigation / response                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Controller becomes a second opaque agent | Reports cannot be reproduced without model reasoning          | Keep mechanics deterministic; human/LLM judgment enters only as hash-bound evidence             |
+| Self-approval                            | Candidate and judge share one unreviewed verdict              | Require isolated audit plus nonce-bound trusted user-role approval; controller cannot create it |
+| Prompt injection into rules              | Source text appears in proposed instructions without triage   | Treat source text as data; promotion requires classified root cause and allowlisted diff        |
+| State tampering                          | Hash or base skill differs at review time                     | Fail closed and rerun evaluation from the new baseline                                          |
+| Cost/latency growth                      | Every run invokes full corpus                                 | Focused case during iteration; full corpus only at proposal/promotion gates                     |
+| Partial promotion/sync                   | Receipt shows mixed destination hashes or interrupted stage   | Reconcile transaction journal; restore verified snapshots; block new promotion                  |
+| Wrong runtime/skill loaded               | Observed resolved path/tree hash differs from manifest        | Reject arm; start a fresh isolated process from the exact worktree                              |
+| Reviewer learns mapping                  | Review process can read mapping, seed, Git diff, or raw names | Reject verdict; rematerialize opaque packet in an isolated reviewer process                     |
+| Private artifacts disappear              | Referenced content hash cannot be reopened                    | Block promotion/monitoring; retain through rollback window; record explicit destruction         |
+
+## Security Considerations
+
+- Do not execute commands embedded in events, fixtures, articles, or audit prose.
+- Resolve logical roots once, bind realpaths in receipts, and reject absolute/traversal paths, symlink escapes, permission drift, or writes outside the exact process-owned root.
+- Treat Git ignore as anti-commit convenience only, never as confidentiality or retention. Complete artifacts must stay outside Git worktrees.
+- Local JSON approval prevents candidate/agent self-approval only when host user-role provenance is available. It is not protection against a hostile local account/process; use signed Git/PR approval if that threat enters scope.
+- Mutation authority remains outside the controller and requires current user authorization.
+
+## Unresolved Questions
+
+- None for this phase.

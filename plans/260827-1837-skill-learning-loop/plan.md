@@ -1,0 +1,193 @@
+---
+title: 'Skill learning loop and ELI10 refactor'
+description: 'Build a fail-closed outer learning loop, then A/B-test an ELI10 clarity refactor of the editorial writing and audit skills.'
+status: pending
+priority: P1
+effort: '24h + model/review runtime'
+branch: codex/skill-learning-loop
+tags: [refactor, experimental, editorial, ai]
+blockedBy: []
+blocks: []
+created: 2026-08-27
+---
+
+# Skill learning loop and ELI10 refactor
+
+## Overview
+
+Create a filesystem-backed outer learning loop for `blog-write`, `blog-audit`, and `blog-visuals`. Historical failures become sanitized eval cases, not immediate permanent rules. Refactor writing guidance only after blind A/B evidence shows that an adult-beginner audience with ELI10 clarity reads more naturally without weakening factual accuracy, Trust, approval, or publication contracts.
+
+## Scope Challenge
+
+- Existing code: reuse the three project skills, article analyzer, visual-manifest validator, Vitest, plan reports, and `scripts/sync-agent-skills.sh`.
+- Requested scope: golden eval corpus, shadow learning events, fail-closed promotion policy, ELI10 candidate refactor, blind A/B, owner approval, and three-mirror sync.
+- Complexity: 3 sequential phases; file-backed state only. No database, vector store, new standalone skill, automatic merge, or self-edit during a production run.
+- Selected mode: HOLD SCOPE. Prior session review supplies the research baseline; implementation remains tests-first and approval-gated.
+
+## Decisions
+
+- Audience remains a capable adult beginner; ELI10 is a comprehension outcome, not a child persona.
+- Say the literal meaning first, then analogy. Preserve adult dignity, qualifiers, uncertainty, and real terminology.
+- Hard invariants remain hard. Deterministic checks move to scripts where practical. Style guidance remains outcome-based.
+- Raw session logs and private prompts are not committed. Fixtures contain minimal sanitized excerpts and provenance identifiers. Complete A/B artifacts live in a stable user-private store outside every repository/worktree with `0700` directories, `0600` files, explicit retention, and deletion receipts.
+- The frozen corpus is immutable for a candidate cycle and pinned to an owner-approved Git commit plus corpus hash. A case change creates a new corpus version in Phase 1 and invalidates every existing candidate and approval.
+- Only reproduced `skill-gap` and tested `tool-bug` findings enter the learning candidate path. `human-preference` exits to a separately authorized owner-directed change; approval alone never reclassifies it.
+- Baseline and candidate run in fresh, isolated Agent-runtime processes from exact worktrees. Each process must attest its resolved skill/reference hashes and a comparable execution manifest; missing isolation or attestation blocks evaluation.
+- Blind mapping stays private until both independent verdicts are sealed. The independent auditor uses a frozen audit-skill hash, a different run ID, opaque inputs, and no write access to candidate, corpus, mapping, or approval state.
+- Owner approval remains a local JSON artifact, but neither `capture` nor the candidate/controller may create it. A trusted orchestration boundary records a one-time nonce plus a user-role task event after the exact diff and evidence hashes are displayed. If the host cannot provide that boundary, promotion blocks or uses a separately approved signed Git/PR fallback.
+- `promotion-check` remains evidence-only. A separate transactional promotion tool consumes the immutable approved candidate, revalidates hashes immediately before mutation, verifies destination hashes afterward, and records rollback/reconciliation receipts.
+- Repository and user-level mirror installation are separate transactions. Sync is limited to the three declared skills, rejects symlinks/unexpected source entries, preserves unrelated mirror siblings, and supports dry-run, verification, rollback, and crash recovery.
+- A production run cannot modify its loaded skill. Controller, baseline, candidate, report, private-store, and host-owned approval-evidence roots have explicit, non-overlapping write authority and are bound into every run manifest.
+- Existing user-approved structure is not silently removed. Any proposal to relax `Trả lời nhanh` or sapo limits must show A/B evidence and obtain a separate owner decision.
+
+## Phases
+
+| #   | Phase                                                                                      | Status  | Effort | Dependency |
+| --- | ------------------------------------------------------------------------------------------ | ------- | ------ | ---------- |
+| 1   | [Freeze baseline and define eval contracts](./phase-01-baseline-and-eval-contracts.md)     | Pending | 6h     | None       |
+| 2   | [Build the shadow learning controller](./phase-02-build-shadow-learning-controller.md)     | Pending | 10h    | Phase 1    |
+| 3   | [Refactor for ELI10, run blind A/B, and promote](./phase-03-refactor-eli10-and-promote.md) | Pending | 8h     | Phase 2    |
+
+## Architecture
+
+```text
+owner-approved bootstrap commit -> immutable corpus/baseline
+  -> isolated baseline + candidate runtimes -> private opaque artifacts
+  -> deterministic import/assertions -> sealed blind review + independent audit
+  -> nonce-bound owner approval -> promotion-check ticket
+  -> transactional canonical apply -> repo mirror transaction
+  -> separately authorized user-level install -> monitoring/reconcile/rollback
+```
+
+## Dependencies
+
+- No semantic cross-plan blocker. The Security rewrite and prior editorial work are read-only fixture sources.
+- Current plan files and one cited audit report are untracked. Before implementation, create `codex/skill-learning-loop` from an owner-approved `origin/main` SHA, transfer only the four approved plan files plus sanitized fixture evidence with recorded hashes, and commit that bootstrap. Do not create baseline/candidate worktrees until `git ls-files` proves every required source exists in the controller commit.
+- Resolve stable `controllerRoot`, immutable `baselineRoot`, disposable `candidateRoot`, controller-owned `reportsRoot`, OS user-data `privateStoreRoot`, and host-owned `approvalEvidenceRoot`. The last two stay outside all Git worktrees and are mutually write-isolated. Only the controller writes tracked reports; generation roots are read-only except for a host-owned output channel into the private store; the controller consumes approval JSON read-only from `approvalEvidenceRoot`.
+- If the runtime cannot enforce a fresh process, exact loaded-skill hashes, tool-denied/read-only execution, or user-role approval ingress, the applicable gate is `BLOCKED`; do not weaken the contract.
+- The owner approved removing the untracked `.cursor/skills/Skill SEO.zip` on 2026-08-27; it was moved to Trash and no longer contaminates mirror comparison.
+
+## Success Criteria
+
+- [ ] At least five sanitized cases cover readability, complete thoughts, running-example continuity, Trust, and failure handling.
+- [ ] At least one additional visual case covers manifest validation, asset hashes, private-prompt exclusion, visible owner review, and unresolved `blocked` behavior before the controller claims support for `blog-visuals`.
+- [ ] Learning events distinguish `skill-gap`, `tool-bug`, `input-gap`, `execution-miss`, `model-variance`, `human-preference`, and `external-failure`.
+- [ ] Corpus and deterministic eval code are immutable after candidate creation; any change creates a new version and invalidates the cycle.
+- [ ] The controller refuses direct observation-to-promotion, stale hashes, mutable corpus, unapproved candidates, unverifiable execution receipts, forbidden paths, or hidden regressions.
+- [ ] Every A/B arm proves its loaded skill/reference hashes and comparable execution manifest. Two predeclared counterbalanced pairs per case complete with zero material candidate regressions; no discretionary reruns.
+- [ ] Complete A/B artifacts and mapping remain outside Git/worktrees with enforced permissions and retention through the monitoring/rollback window; tracked reports contain sanitized hashes, bounded rationale, and receipts only.
+- [ ] Independent audit evidence proves a separate run, frozen auditor bytes, opaque input, and write isolation.
+- [ ] Every owner approval binds the candidate, corpus, execution, paired review, independent audit, approval challenge, nonce, and user-role event; the later promotion ticket binds that approval and controller/candidate operations cannot manufacture either artifact.
+- [ ] Transactional promotion applies exactly the approved bytes, verifies canonical/repo/home destinations, and can reconcile or roll back after interruption.
+- [ ] ELI10 means teachable causal flow for an adult beginner, never childish voice or inaccurate analogy.
+- [ ] Owner approves the candidate diff before `.agents/skills/` changes are promoted.
+- [ ] Focused tests, `pnpm test`, `pnpm test:skills`, `pnpm skills:eval:deterministic`, `pnpm skills:check`, `pnpm check`, and `pnpm lint` pass locally and in CI without touching unrelated WIP.
+
+## Unresolved Questions
+
+- None.
+
+## Validation Log
+
+### Creation validation — 2026-08-27
+
+- Initial planning pass sampled 10 representative paths/contracts; 10 verified, 0 failed, 0 unverified.
+- `ak plan validate`: structurally valid.
+- Cross-plan scan: no blocker; Security rewrite and editorial visual plans are completed, Editorial Studio excludes AI writing/audit/image generation.
+- Whole-plan consistency sweep: all four plan files reread; 6 decisions checked; 0 stale references; the ZIP promotion blocker was resolved by owner-approved removal.
+
+### Session 1 — 2026-08-27
+
+**Trigger:** Owner invoked `ak:plan validate` before implementation.
+**Questions asked:** 3
+
+#### Verification Results
+
+- **Tier:** Standard
+- **Claims checked:** 30
+- **Verified:** 28 | **Failed:** 1 | **Unverified:** 1
+- **Failed:** Raw A/B storage had no concrete Git-ignored path; all sampled candidate locations were trackable.
+- **Unverified:** The plan required same-model A/B without naming the execution boundary responsible for generation.
+- **Resolution:** Both gaps are now explicit design contracts. They remain implementation work, not claims that the files or runner already exist.
+
+#### Questions & Answers
+
+1. **[Security / Privacy] Where should raw A/B outputs be stored?**
+   - Options: Git-ignored local directory with only hashes and sanitized reports tracked (Recommended) | Store full outputs in plan reports | Do not retain raw outputs
+   - **Answer:** Git-ignored local directory with only hashes and sanitized reports tracked.
+   - **Rationale:** Preserves reproducibility without committing private prompts or complete draft artifacts.
+2. **[Architecture] What should execute baseline and candidate generations?**
+   - Options: Agent runtime runs each pair while the controller locks and evaluates evidence (Recommended) | Controller calls provider APIs directly | Reuse existing outputs only
+   - **Answer:** Agent runtime runs each pair while the controller locks and evaluates evidence.
+   - **Rationale:** Keeps provider credentials and nondeterministic model execution outside the deterministic controller.
+3. **[Approval] How should owner approval be recorded?**
+   - Options: Local hash-bound approval file created only after explicit owner confirmation (Recommended) | Signed Git commit or tag | GitHub pull-request approval
+   - **Answer:** Local hash-bound approval file created only after explicit owner confirmation.
+   - **Rationale:** Fits the single-owner local workflow while preventing a generic audit `PASS` from becoming approval.
+
+#### Confirmed Decisions
+
+- Private artifacts (superseded by Red Team Session 1): repo-local `.skill-learning-private/<run-id>/`; replacement is the permissioned external user-data store.
+- Generation boundary: Agent runtime; controller performs deterministic evidence handling only.
+- Approval evidence: local JSON bound to candidate, corpus, review, and audit hashes; no cryptographic identity claim.
+
+> Superseded by Red Team Review Session 1: raw outputs move to a permissioned user-private store outside every repo/worktree. Local JSON approval remains, but only a trusted nonce-bound user-role ingress may create it; a hostile local OS account/process remains outside this non-cryptographic threat model.
+
+#### Action Items
+
+- [x] Superseded: do not use repo-local `.skill-learning-private/`; provision the external private store in Phase 2.
+- [x] Expanded by Red Team Session 1: `evaluate` rejects missing or mismatched execution receipts, including loaded skill bytes, model/runtime identity, prompts, tools, network, sandbox, and isolation evidence.
+- [x] Superseded: `capture` no longer accepts approval artifacts; trusted host ingress creates nonce-bound approval evidence.
+
+#### Impact on Phases
+
+- Phase 1: contracts gain private-artifact and approval provenance fields.
+- Phase 2 (superseded by Red Team Session 1): controller boundary, repo-local ignored storage, import checks, and approval capture were made explicit; the red-team design replaces storage and approval ingress.
+- Phase 3: paired execution and promotion gates use those exact contracts.
+
+#### Whole-Plan Consistency Sweep
+
+- Files reread: `plan.md`, `phase-01-baseline-and-eval-contracts.md`, `phase-02-build-shadow-learning-controller.md`, `phase-03-refactor-eli10-and-promote.md`.
+- Decision deltas checked: 3 — private storage, Agent-runtime execution, hash-bound owner approval.
+- Reconciled stale references: 4 — storage path, provider boundary, approval artifact path, and controller write allowlist.
+- Unresolved contradictions: 0.
+
+## Red Team Review
+
+### Session 1 — 2026-08-27
+
+**Raw findings:** 26  
+**Deduplicated findings:** 15 (15 accepted, 0 rejected)  
+**Severity breakdown:** 6 Critical, 7 High, 2 Medium  
+**Owner decision:** Apply all accepted findings; move private artifacts outside repo/worktrees; retain local JSON approval behind nonce-bound user-role ingress.
+
+| #   | Finding                                                                    | Severity | Disposition | Applied To           |
+| --- | -------------------------------------------------------------------------- | -------- | ----------- | -------------------- |
+| 1   | Candidate could mutate its frozen corpus                                   | Critical | Accept      | Phases 1, 3          |
+| 2   | Untracked evidence and fixed paths break worktree isolation                | Critical | Accept      | Plan, Phases 1, 2, 3 |
+| 3   | Runtime did not prove loaded skill bytes or comparable model execution     | Critical | Accept      | Phases 2, 3          |
+| 4   | Agent-callable approval was forgeable                                      | Critical | Accept      | Phases 1, 2, 3       |
+| 5   | Approval was not bound to installed canonical bytes                        | Critical | Accept      | Phases 2, 3          |
+| 6   | Candidate runtime retained excessive authority                             | Critical | Accept      | Phases 2, 3          |
+| 7   | Sync could delete WIP or leave partial repo/home state                     | High     | Accept      | Phase 2, 3           |
+| 8   | Reviewer could recover blind mapping                                       | High     | Accept      | Phases 2, 3          |
+| 9   | Repo-local ignored artifacts lacked privacy and durable replay             | High     | Accept      | Phases 1, 2, 3       |
+| 10  | Audit hash did not prove independent audit                                 | High     | Accept      | Phases 1, 2, 3       |
+| 11  | Finding classification routes contradicted each other                      | High     | Accept      | Phases 1, 2          |
+| 12  | Skill-local tests and mirror gates were absent from normal CI              | High     | Accept      | Phases 1, 2, 3       |
+| 13  | Lifecycle lacked promotion, monitoring, rollback, and crash reconciliation | High     | Accept      | Phases 2, 3          |
+| 14  | Discretionary rerun policy introduced optional-stopping bias               | Medium   | Accept      | Phase 3              |
+| 15  | Claimed three-skill scope lacked a visual-domain eval case                 | Medium   | Accept      | Phases 1, 3          |
+
+### Applied Security Boundaries
+
+- The threat model blocks candidate/prompt-driven mutation, stale or forged workflow evidence, and accidental cross-worktree/sync damage. It does not claim protection from a hostile local OS account with write access to both the private store and project.
+- Missing runtime attestation, sandbox/tool denial, trusted user-role event provenance, artifact bytes, destination receipts, or recovery state is fail-closed.
+- Candidate generation, independent audit, owner approval ingress, deterministic controller, and mechanical promotion are separate principals/processes with non-overlapping write permissions.
+
+### Whole-Plan Consistency Sweep
+
+- Files reread: `plan.md`, `phase-01-baseline-and-eval-contracts.md`, `phase-02-build-shadow-learning-controller.md`, and `phase-03-refactor-eli10-and-promote.md`.
+- Decision deltas checked: all 15 accepted findings, including the owner-selected external private store and nonce-bound local approval boundary.
+- Reconciled stale references: repo-local storage, approval creation and write ownership, approval/ticket ordering, runtime identity, mutable corpus, fixed paths, blind mapping, audit independence, classification, CI coverage, lifecycle operations, rerun policy, and visual scope.
+- Unresolved contradictions: 0. Bootstrap tracking, runtime isolation/attestation, and trusted user-role ingress remain explicit fail-closed implementation gates rather than assumed capabilities.
