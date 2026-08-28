@@ -75,6 +75,9 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Create: `scripts/skill-learning-runtime-qualification.test.mjs`
 - Create: `scripts/skill-learning-inference-broker.mjs`
 - Create: `scripts/skill-learning-inference-broker.test.mjs`
+- Create: `scripts/lib/skill-learning-private-store.mjs`
+- Create: `scripts/lib/skill-learning-private-store-storage.mjs`
+- Create: `scripts/skill-learning-private-store.test.mjs`
 - Modify: `scripts/lib/skill-learning-contract.mjs`
 - Modify: `scripts/sync-agent-skills.sh`
 - Modify: `tests/unit/skill-learning-loop.test.ts`
@@ -92,6 +95,10 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 1. Write failing tests for every allowed/forbidden classification and lifecycle transition, duplicate/idempotent events, concurrent writers, partial files, interrupted promotion, stale approvals, missing artifact bytes, and recovery decisions.
 2. Implement canonical serialization, content/envelope hashes, append-only records, lock discipline, atomic writes, root realpath checks, permissions, symlink rejection, size limits, privacy allowlists, and stable errors.
 3. Resolve and bind `controllerRoot`, `baselineRoot`, `candidateRoot`, `reportsRoot`, platform `privateStoreRoot`, and host-owned `approvalEvidenceRoot`. Provision both external roots with `0700`/`0600`, mutually isolate their writers, give the controller read-only approval access, and refuse any worktree-local private or approval root.
+   - The private-store qualification slice is deterministic and host-local. Persist immutable payloads under domain-separated opaque locator hashes; expose only a read-only resolver to the controller; retain permanent tombstones; and keep all absolute paths, raw bytes, idempotency keys, mapping, and private rationale out of returned or tracked receipts.
+   - Public artifact state is only `absent -> live -> destroyed`. Mutation journals may use `staged`, `authorized`, `quarantined`, and `payload-removed` recovery states. A root-wide fenced lock protects write, destroy, and reconcile. Recovery may complete or roll back only an exact durably journaled operation; unexplained loss, unknown entries, permission drift, symlinks, or ambiguous state block.
+   - Never break a pre-existing mutation lock by PID, age, hash acknowledgement, or path replacement. Report its exact bounded byte hash, preserve the lock bytes, and block reconciliation until a kernel-held serializer or trusted host one-use recovery lease can atomically exclude every competing recoverer. Process-local token tracking is diagnostic only.
+   - A retention deadline is a deletion floor, never automatic deletion authority. Destruction requires both an exact controller-owned retention-eligibility receipt and a later host-owned one-time destruction authorization, each independently verified and bound to the artifact/root. Missing trusted verifiers keeps destruction unavailable. Same-UID tests prove mechanics only, not role isolation, trusted time/user provenance, physical secure erasure, or production deletion authority.
 4. Define the execution adapter receipt and isolation minimum. Run negative probes that attempt tool use, network use, repo/report writes, symlink escape, and wrong-skill loading; any success blocks A/B use on that host.
    - The approved broker-qualification slice is offline only: accept the exact fresh-run request profile, remove only the locked top-level catalog and associated `auto`/parallel controls, hash immutable pre/post buffers, rerun the runtime guard on the post-bytes, and buffer a bounded JSON/SSE response completely before returning any byte. Reject schema drift, continuation/tool history, unsupported control values, callable response frames/items, malformed/truncated streams, or missing terminal completion. Fake-upstream success remains `incomplete`, with no runtime eligibility or authority.
 5. Implement `capture` for sanitized observations only. Implement `evaluate` to import opaque host artifacts, verify exact loaded skill/reference and execution receipts, run hard assertions, create sealed mapping commitment, and emit private reviewer packets plus sanitized tracked manifests.
@@ -144,6 +151,16 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Attestation: [freeze governance attestation](./reports/phase-02-freeze-governance-attestation.json), file SHA-256 `06d86a5be2951f671564c5521d21635c19339a6828454fd77b2f23076261e58c`. It grants no candidate, A/B, approval, promotion, sync, publication, or Phase 3 authority.
 - Report: [Phase 2 blocked checkpoint](./reports/pm-260828-1535-phase2-blocked-checkpoint.md).
 
+### Offline private-store checkpoint — 2026-08-29
+
+- Status: reviewer `GO` for deterministic host-local mechanics only. The external production root remains unprovisioned, the Phase 2 todo stays unchecked, and Phase 3 remains `NO-GO`.
+- Storage contract: opaque domain-separated locators; immutable payload plus metadata; `0700` directories and `0600` files; sanitized authority-empty write/destruction receipts; permanent tombstones; retention as deletion floor; trusted eligibility and later destruction authorization both required.
+- Recovery contract: strict journal/path schemas, one root mutation lock, concurrent write/destroy serialization, and deterministic recovery across staged-object, quarantine-rename, and partial authorized-removal windows. Unknown root/object entries, symlinks, mode drift, missing/corrupt bytes, metadata/index/tombstone relation drift, and ambiguous state all block.
+- Stranded-lock boundary: exact bounded lock-byte hashes are reported, but even an exact acknowledgement never replaces existing lock bytes. Recovery blocks with `STORE_LOCK_RECOVERY_SERIALIZER_UNAVAILABLE` until a kernel-held serializer or atomically consumed host lease exists.
+- Verification: focused private-store `16/16`; aggregate `pnpm test:skills` `160/160` (`114` Node + `46` Vitest); targeted ESLint, Prettier, syntax, and diff checks pass. Independent tester, debugger, reviewer, and advisory checkpoints found no remaining defect inside the declared offline scope.
+- Authority: no provider/network/credentials, production root, A/B run, owner approval, promotion, home sync, publication, commit, or push was attempted or granted.
+- Report: [Offline private-store checkpoint](./reports/pm-260829-0028-private-store-checkpoint.md).
+
 ## Risk Assessment
 
 | Risk                                     | Signal                                                        | Mitigation / response                                                                           |
@@ -168,4 +185,6 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 
 ## Unresolved Questions
 
-- None for this phase.
+- The authoritative rollback-window closure record and trusted destruction-authorization ingress are not yet available on this host.
+- Retention/disposal policy for abandoned or never-promoted candidates remains unspecified; their destruction stays blocked.
+- Atomic stranded-lock recovery is unavailable without a kernel serializer or atomically consumed host recovery lease; exact lock detection therefore blocks rather than mutates.
