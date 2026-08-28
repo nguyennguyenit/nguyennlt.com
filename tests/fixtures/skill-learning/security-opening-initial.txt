@@ -1,0 +1,19 @@
+---
+title: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP'
+description: 'Hiểu bốn ranh giới bảo mật của AI Agent: prompt injection, tool permission, sandbox và MCP qua ví dụ agent hoàn tiền dễ hình dung.'
+pubDatetime: 2026-08-25T17:27:01Z
+category: AI
+tags: [ai-agent, ai-security, prompt-injection, sandbox, mcp]
+draft: false
+featured: false
+author: nguyennlt
+lang: vi
+---
+
+> **Trả lời nhanh:** Prompt injection, tool permission, sandbox và MCP nằm ở bốn ranh giới khác nhau quanh AI Agent. Chúng lần lượt giúp bạn nhận diện nguy cơ bị đánh lạc hướng, giới hạn quyền hành động, giới hạn phạm vi thực thi và kiểm tra kết nối tới tool hoặc dữ liệu. Mục tiêu là giảm hậu quả khi agent bị thao túng, không phải tin một câu lệnh đủ chặt sẽ loại bỏ mọi rủi ro.
+
+Một ticket hỗ trợ xin hoàn tiền có thể chứa câu bảo agent bỏ qua chính sách và làm theo chỉ dẫn của khách. Chữ chỉ thành nguy hiểm khi hệ thống có quyền biến nó thành hành động thật.
+
+Trang này làm rõ ranh giới quanh AI Agent, tức chương trình dùng model để tự chọn bước và gọi tool hướng tới một mục tiêu. Mình dùng ca hoàn tiền giả định để bạn biết nên hỏi gì trước khi bật quyền đọc dữ liệu hoặc hành động thật.
+
+Đây là ví dụ minh họa, không phải trải nghiệm thực tế. Cùng mình tìm hiểu từng ranh giới cần kiểm soát điều gì nhé.

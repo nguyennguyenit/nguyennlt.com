@@ -1,0 +1,8 @@
+{
+  "id": "tutorial-screenshot",
+  "section": "Thiết lập",
+  "role": "demonstrate",
+  "status": "blocked",
+  "reason": "No owned current screenshot source was supplied.",
+  "missingInputs": ["owned screenshot or capturable product URL", "capture timestamp and version"]
+}

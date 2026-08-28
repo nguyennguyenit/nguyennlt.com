@@ -82,7 +82,7 @@ ELI10 review asks whether an adult beginner can retell the causal chain, identif
 5. Mark each assertion as deterministic hard contract or sealed human/independent-review outcome. Document the exact classification routing table and test every forbidden candidate route.
 6. Add tests first for valid records, unknown fields, stale versions, missing provenance, raw/private payload leakage, incomplete approval bindings, reused nonce/user event, false signer claims, corpus mutation, missing artifact bytes, and invalid classification transitions.
 7. Add CLI-level analyzer regression tests under `tests/unit/` so `pnpm test` and CI execute them without importing `analyze-article.mjs`.
-8. Commit the frozen corpus/evaluator baseline. Create immutable `baselineRoot` and disposable `candidateRoot` only from this exact commit; bind both realpaths/commits/tree hashes into the corpus manifest.
+8. Commit the frozen corpus/evaluator baseline. The corpus manifest binds the approved authoring-base commit/tree and canonical content hashes; the resulting Git commit/tree is the freeze envelope. Create immutable `baselineRoot` and disposable `candidateRoot` only from this exact freeze commit, then bind their realpaths, commit/tree hashes, corpus hash, and evaluator hash in downstream candidate/execution records outside the candidate tree.
 
 ## Todo
 

@@ -1,0 +1,21 @@
+---
+title: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP'
+description: 'Giải thích dễ hiểu bốn ranh giới bảo mật của AI Agent: prompt injection, tool permission, sandbox và MCP, cùng checklist trước khi cấp quyền thật.'
+pubDatetime: 2026-08-25T17:27:01Z
+modDatetime: 2026-08-26T10:29:53Z
+ogImage: /images/blog/security-cho-ai-agent/four-security-boundaries.png
+category: AI
+tags: [ai-agent, ai-security, prompt-injection, sandbox, mcp]
+draft: false
+featured: false
+author: nguyennlt
+lang: vi
+---
+
+> **Trả lời nhanh:** Bốn thứ này trả lời bốn câu hỏi khác nhau. Prompt injection là rủi ro về nội dung, khi văn bản lạ nằm trong dữ liệu bị agent hiểu nhầm thành chỉ dẫn. Tool permission quyết định agent được phép gọi hành động nào và với tham số nào. Sandbox quyết định code của agent chạm được tới file, network và tiến trình nào. MCP (Model Context Protocol) là chuẩn kết nối agent với dữ liệu và tool bên ngoài, không phải một lớp bảo mật. Vì bốn câu hỏi khác nhau nên bốn ranh giới này không thay thế được cho nhau.
+
+Có một khoảnh khắc khá đặc biệt trong đời một sản phẩm AI. Đó là lúc bạn ngừng hỏi agent xem nó nghĩ gì, và bắt đầu cho nó bấm nút thật. Nó không còn gợi ý cách trả lời khách nữa, nó gửi email. Nó không còn mô tả quy trình hoàn tiền nữa, nó gọi hẳn hành động hoàn tiền.
+
+Phần lớn bài viết về chủ đề này dừng lại ở chuyện viết prompt cho chặt. Nhưng nếu ai đó dụ được agent làm sai, thứ quyết định thiệt hại không phải là câu chữ trong prompt, mà là những gì agent thực sự được phép chạm tới. Nói cho vui thì system prompt giống một tờ nội quy dán trên tường, còn permission mới là cái ổ khóa.
+
+Bài này viết cho người dùng phổ thông, không cần biết gì về kiến trúc bảo mật. Cùng mình tìm hiểu bốn ranh giới đó kiểm soát cái gì, vì sao cái này không gánh thay được cái kia, và bạn nên hỏi những gì trước khi trao cho một agent quyền hành động thật.

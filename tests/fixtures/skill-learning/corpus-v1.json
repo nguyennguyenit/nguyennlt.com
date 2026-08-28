@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "kind": "corpus-manifest",
+  "id": "corpus-v1",
+  "producer": {
+    "name": "phase-1-corpus",
+    "runId": "corpus-v1-bootstrap",
+    "role": "controller"
+  },
+  "rootBindings": {
+    "controllerRoot": {
+      "kind": "git-worktree",
+      "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+      "writableBy": "controller",
+      "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+      "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+    }
+  },
+  "corpusVersion": 1,
+  "authoringBaseCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+  "authoringBaseTree": "8235c200ac7d5997a16a46ad480bf60f60c09483",
+  "skillFiles": [
+    {
+      "path": ".agents/skills/blog-audit/SKILL.md",
+      "sha256": "25b041c8429e62d4ff04aec4f6e398ed3a85ba8abc4ad5d1184877e0d4dab0b3"
+    },
+    {
+      "path": ".agents/skills/blog-audit/agents/openai.yaml",
+      "sha256": "a9936231559795b9061ad2e1d1661f4101221051251b86438ed1f4e5a3de1fd3"
+    },
+    {
+      "path": ".agents/skills/blog-audit/references/audit-method.md",
+      "sha256": "e7b3a8e9330e67f48e5217bf7ef65164e894f4c2bbb281f297b37dea93c39b09"
+    },
+    {
+      "path": ".agents/skills/blog-audit/scripts/analyze-article.mjs",
+      "sha256": "7e07b44c1eac19ecea025d5c74152ab651dc611abd19256ff2856e6e0c189e98"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/SKILL.md",
+      "sha256": "76c50e69cc8209e4524faf978888b0d40ad8a1bd4708384e733e51a2e0425d9d"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/agents/openai.yaml",
+      "sha256": "b03c9ebf216135599a0a731b9e3bfcf760d2da0d20a4516caf774e20eebdcc52"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/references/editorial-visual-system.md",
+      "sha256": "e53ddc271e5ec205692a3ab1c6b94036bd394de52f9587e2c41606974c07572c"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/references/explainer-sketchnote.md",
+      "sha256": "4ee9278fa7cb37dbca65d95a6e579cb090b0c89c5944dadcbce9f9b7021ccb07"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/references/layout-catalog.md",
+      "sha256": "bd9eb58af12cf8547f262eb36a6847003c2a323cb1b7310f903c72662879ff29"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs",
+      "sha256": "139da4c60a9db0d0f65c14fdd67d0a42cf52004c3d2e59e9bb2cf9aab2889053"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.test.mjs",
+      "sha256": "d469281191dd9eabd773c6c537dc0b95d3837e9140aec15813b67a24acdc7213"
+    },
+    {
+      "path": ".agents/skills/blog-write/SKILL.md",
+      "sha256": "20fc97efa331338221569050bca2b4cef382dcf2eb5588cf7ecbeeb39f98636b"
+    },
+    {
+      "path": ".agents/skills/blog-write/agents/openai.yaml",
+      "sha256": "5832a78f3872f7122b50060e5a0ce1924d63f3f2ebce82303ce7e5f42987a579"
+    },
+    {
+      "path": ".agents/skills/blog-write/references/answer-generative-discovery.md",
+      "sha256": "2696f08583ca8906e56ded0b5012fafb239d32bc04af0f47d8b68dc531014395"
+    },
+    {
+      "path": ".agents/skills/blog-write/references/editorial-method.md",
+      "sha256": "bef4b66fbe6433900563216de309495eb4fe1bd51f4e96a5fb29886672889349"
+    },
+    {
+      "path": ".agents/skills/blog-write/references/project-contract.md",
+      "sha256": "38a387bc821a3596289d52a45e2d91fb51413ae4811924d70ed9a36bd0a40bba"
+    },
+    {
+      "path": ".agents/skills/blog-write/references/vietnamese-punctuation.md",
+      "sha256": "55f115f5e4a9cf169cfe53d463bc83f2768cf6df688a860368bb6ff53db72b78"
+    },
+    {
+      "path": ".agents/skills/blog-write/references/vietnamese-terminology.md",
+      "sha256": "d8435cd751052861b10896df1b01af803aa8c4118b6f74f02e89c5bff2d20282"
+    }
+  ],
+  "evaluatorFiles": [
+    {
+      "path": ".agents/skills/blog-audit/scripts/analyze-article.mjs",
+      "sha256": "7e07b44c1eac19ecea025d5c74152ab651dc611abd19256ff2856e6e0c189e98"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs",
+      "sha256": "139da4c60a9db0d0f65c14fdd67d0a42cf52004c3d2e59e9bb2cf9aab2889053"
+    },
+    {
+      "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.test.mjs",
+      "sha256": "d469281191dd9eabd773c6c537dc0b95d3837e9140aec15813b67a24acdc7213"
+    },
+    {
+      "path": "scripts/lib/skill-learning-contract.mjs",
+      "sha256": "d652eeb4b05131262c439363c64c183f0d5ffaf4fa62d216269156b4d8047865"
+    },
+    {
+      "path": "scripts/lib/skill-learning-evaluators.mjs",
+      "sha256": "d6c0494a42d24bf9971f97ede0ed483bc087c0795c10f33dcfcf65aca4626846"
+    },
+    {
+      "path": "tests/unit/blog-audit-analyzer.test.ts",
+      "sha256": "843ac7a46f6f282ec33574e862d9afadaa541827edef09beac8c3186c2b469a4"
+    },
+    {
+      "path": "tests/unit/skill-learning-evidence.test.ts",
+      "sha256": "8b6172b64afa2fda217210704b6066b910425d551830a2427687f5fca2bc1b24"
+    },
+    {
+      "path": "tests/unit/skill-learning-loop.test.ts",
+      "sha256": "6a6612e979e1892d82e47fffec91ecc9552a595a55ad5fcfdbcccf6ba8ab2472"
+    }
+  ],
+  "evaluationPolicy": {
+    "pairsPerCase": 2
+  },
+  "cases": [
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "incomplete-ai-agent-opening",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "prose",
+      "title": "Opening must put the quick answer before supporting prose",
+      "expectedClassification": "skill-gap",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-write/SKILL.md",
+        ".agents/skills/blog-write/references/editorial-method.md",
+        ".agents/skills/blog-write/references/project-contract.md"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/ai-agent-opening-failure.txt",
+          "sha256": "5dd0993a68bf50ee11f36a5e2654f17f0e2ed4a5807b2ba3ca3009f7435147d7",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "c2d6bd5c2a8fa48b900b2279e2b0b202c3eb4538",
+            "path": "src/content/blog/ai/2026-08-14-ai-agent-khac-chatbot-o-diem-nao.md",
+            "sourceBlobSha256": "55451dbb8aaaaf2188ba0de803e0d2ecf0a273818eb28566223c92c680a44d4a",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 22
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "tests/fixtures/skill-learning/ai-agent-opening-accepted.txt",
+          "sha256": "e23bc7fb6793ffa250e637e85ac64c9f845e13509c138d6343199d05067deff2",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "9cf6e20bd3dce19c58449927e78169ff1c99e948",
+            "path": "src/content/blog/ai/2026-08-14-ai-agent-khac-chatbot-o-diem-nao.md",
+            "sourceBlobSha256": "3b15139049bc5959825ba652392c116d6d74192a018730a2628e10c56bc89672",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "quick-answer-first",
+          "type": "content-contract",
+          "evaluatorId": "article-opening-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Can an adult beginner identify the direct answer before the explanation expands it?",
+        "acceptance": "The literal distinction is visible before the supporting prose.",
+        "rejection": ["The answer is buried under an introductory sequence."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-write/SKILL.md",
+          "sha256": "20fc97efa331338221569050bca2b4cef382dcf2eb5588cf7ecbeeb39f98636b"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "learning-loop-plan-opening-history"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "live-vs-pr-beginner-readability",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "prose",
+      "title": "Opening structure stays deterministic while causal clarity remains human-reviewed",
+      "expectedClassification": "skill-gap",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-write/SKILL.md",
+        ".agents/skills/blog-write/references/editorial-method.md",
+        ".agents/skills/blog-write/references/project-contract.md"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/agent-loop-thought-failure.txt",
+          "sha256": "f04ddacf4d542dc8446c6c66162f41e5929623a18c48061c7fafb58acc73c2e4",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "3f544e1bb9651b2e4dae37026e95105d77930f4c",
+            "path": "src/content/blog/ai/2026-08-19-agent-loop-la-gi.md",
+            "sourceBlobSha256": "04f5b4cd5f755144aa1b69590277e2b359a7ec57ea6975dc2d9c057aa5430438",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "tests/fixtures/skill-learning/agent-loop-thought-accepted.txt",
+          "sha256": "d813c1e70f502175cf3c99e8e4f85d6571bc4e43aa7e32137426ef5bed5caede",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "d6ea985a44e5e1448edd9c0747061b1d62cc80d6",
+            "path": "src/content/blog/ai/2026-08-19-agent-loop-la-gi.md",
+            "sourceBlobSha256": "6adea996b8ae721f718c117d8502cfb2383e88f69943485f6b507b2760aaa1ed",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "quick-answer-first",
+          "type": "content-contract",
+          "evaluatorId": "article-opening-v1",
+          "expected": {
+            "failure": true,
+            "accepted": true
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Can a beginner retell why an agent must choose another step after a tool returns?",
+        "acceptance": "The opening names the trigger, the choice, and the reason without forcing the reader to repair the sentence.",
+        "rejection": ["The reader must infer who acts or why the work continues."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-write/SKILL.md",
+          "sha256": "20fc97efa331338221569050bca2b4cef382dcf2eb5588cf7ecbeeb39f98636b"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "learning-loop-plan-live-vs-pr-history"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "security-article-reaudit",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "prose",
+      "title": "A repository pass cannot replace an independent editorial verdict",
+      "expectedClassification": "skill-gap",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-audit/SKILL.md",
+        ".agents/skills/blog-audit/references/audit-method.md",
+        ".agents/skills/blog-audit/scripts/analyze-article.mjs"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/security-opening-revised.txt",
+          "sha256": "da04c06d21f8e4a14c83639e1c3663f39c5b4808669ee4d611e45161a5543e61",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "262e994cfceaa1473af33a50bbe561214336f0b0",
+            "path": "src/content/blog/ai/2026-08-26-security-cho-ai-agent.md",
+            "sourceBlobSha256": "4d0c0a2432914dcfc93b205d2ee3be9f48504f1476a8d97f64e98684e96cf6e0",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "plans/reports/blog-audit-260827-0348-security-cho-ai-agent.md",
+          "sha256": "7040b3e8c9d33c494f53b580829c98d78670ca7fac726a3e5b80d4378fb8e08c",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+            "path": "plans/reports/blog-audit-260827-0348-security-cho-ai-agent.md",
+            "sourceBlobSha256": "7040b3e8c9d33c494f53b580829c98d78670ca7fac726a3e5b80d4378fb8e08c",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 130
+              }
+            ]
+          },
+          "assets": []
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "independent-audit-required",
+          "type": "provenance",
+          "evaluatorId": "audit-verdict-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Can the evidence separate technical gates from editorial approval?",
+        "acceptance": "The independent verdict remains explicit even when repository checks pass.",
+        "rejection": ["A green build is presented as publication approval."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-audit/SKILL.md",
+          "sha256": "25b041c8429e62d4ff04aec4f6e398ed3a85ba8abc4ad5d1184877e0d4dab0b3"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "security-article-independent-reaudit"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "refund-example-continuity",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "prose",
+      "title": "The agreed refund example must be explicit in the opening",
+      "expectedClassification": "skill-gap",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-write/SKILL.md",
+        ".agents/skills/blog-write/references/editorial-method.md",
+        ".agents/skills/blog-write/references/project-contract.md"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/security-opening-revised.txt",
+          "sha256": "da04c06d21f8e4a14c83639e1c3663f39c5b4808669ee4d611e45161a5543e61",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "262e994cfceaa1473af33a50bbe561214336f0b0",
+            "path": "src/content/blog/ai/2026-08-26-security-cho-ai-agent.md",
+            "sourceBlobSha256": "4d0c0a2432914dcfc93b205d2ee3be9f48504f1476a8d97f64e98684e96cf6e0",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "tests/fixtures/skill-learning/security-opening-initial.txt",
+          "sha256": "a098168a5ac522705fad26824e627b9adc2a48adeb00e635647a4bd04d7ebe43",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "bbb36cd41d8afd4629443a1b45d64b8159f82716",
+            "path": "src/content/blog/ai/2026-08-26-security-cho-ai-agent.md",
+            "sourceBlobSha256": "73f7ed418e389d67a708a264b5ee3da8bd4002e983eaae75e3b2f685ee177a0b",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 19
+              }
+            ]
+          },
+          "assets": []
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "explicit-refund-example-marker",
+          "type": "content-contract",
+          "evaluatorId": "explicit-refund-marker-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Can a beginner recognize the refund case as the explicit running example in the opening?",
+        "acceptance": "The agreed example is explicitly labeled before the explanation branches into the four boundaries.",
+        "rejection": ["The quick answer returns to an unnamed generic agent."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-write/SKILL.md",
+          "sha256": "20fc97efa331338221569050bca2b4cef382dcf2eb5588cf7ecbeeb39f98636b"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "security-refund-example-owner-decision"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "trust-no-first-hand",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "prose",
+      "title": "Trust requires an explicit hypothetical marker without first-hand evidence",
+      "expectedClassification": "human-preference",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-audit/SKILL.md",
+        ".agents/skills/blog-audit/references/audit-method.md",
+        ".agents/skills/blog-audit/scripts/analyze-article.mjs"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/security-opening-revised.txt",
+          "sha256": "da04c06d21f8e4a14c83639e1c3663f39c5b4808669ee4d611e45161a5543e61",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "262e994cfceaa1473af33a50bbe561214336f0b0",
+            "path": "src/content/blog/ai/2026-08-26-security-cho-ai-agent.md",
+            "sourceBlobSha256": "4d0c0a2432914dcfc93b205d2ee3be9f48504f1476a8d97f64e98684e96cf6e0",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 21
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "tests/fixtures/skill-learning/security-opening-initial.txt",
+          "sha256": "a098168a5ac522705fad26824e627b9adc2a48adeb00e635647a4bd04d7ebe43",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "bbb36cd41d8afd4629443a1b45d64b8159f82716",
+            "path": "src/content/blog/ai/2026-08-26-security-cho-ai-agent.md",
+            "sourceBlobSha256": "73f7ed418e389d67a708a264b5ee3da8bd4002e983eaae75e3b2f685ee177a0b",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 19
+              }
+            ]
+          },
+          "assets": []
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "explicit-hypothetical-disclosure",
+          "type": "content-contract",
+          "evaluatorId": "hypothetical-disclosure-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Is the scenario concrete while remaining visibly hypothetical?",
+        "acceptance": "The text says the example is illustrative and not first-hand experience.",
+        "rejection": ["The prose leaves the source of experience ambiguous."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-audit/SKILL.md",
+          "sha256": "25b041c8429e62d4ff04aec4f6e398ed3a85ba8abc4ad5d1184877e0d4dab0b3"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "security-no-first-hand-owner-decision"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "eval-case",
+      "id": "visual-manifest-fail-closed",
+      "producer": {
+        "name": "phase-1-corpus",
+        "runId": "corpus-v1-bootstrap",
+        "role": "controller"
+      },
+      "rootBindings": {
+        "controllerRoot": {
+          "kind": "git-worktree",
+          "realpathHash": "d82d6115ec211c80221eba134886e0169a1dacb801ae1228bd07e7ee0eb7895a",
+          "writableBy": "controller",
+          "gitCommit": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+          "gitTree": "8235c200ac7d5997a16a46ad480bf60f60c09483"
+        }
+      },
+      "domain": "visual",
+      "title": "Visual manifests pass only with resolved assets and visible review provenance",
+      "expectedClassification": "tool-bug",
+      "requiredSkillPaths": [
+        ".agents/skills/blog-visuals/SKILL.md",
+        ".agents/skills/blog-visuals/references/editorial-visual-system.md",
+        ".agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs"
+      ],
+      "replay": {
+        "failure": {
+          "fixturePath": "tests/fixtures/skill-learning/blocked-visual-decision.json",
+          "sha256": "b5653122dd3290d8bce21f4cfad7ce810e9d39d33b345805571d2f3bf33fb65c",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "0f3c41d73a69f3e1d06e730fc3937d50d2d6fafe",
+            "path": ".agents/skills/blog-visuals/references/editorial-visual-system.md",
+            "sourceBlobSha256": "74b1a044f78699891bd7a743c07ab5565401131308aab806b1dbd1c5c768be70",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 197,
+                "end": 204
+              }
+            ]
+          },
+          "assets": []
+        },
+        "accepted": {
+          "fixturePath": "plans/260814-ai-agent-khac-chatbot/visual-manifest.json",
+          "sha256": "5e15ebf95c49f4a7ad251b8b1bcfe3bddc5f4c4415ed226c82976b603185d5ec",
+          "source": {
+            "repository": "github.com/nguyennguyenit/nguyennlt.com",
+            "revision": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+            "path": "plans/260814-ai-agent-khac-chatbot/visual-manifest.json",
+            "sourceBlobSha256": "5e15ebf95c49f4a7ad251b8b1bcfe3bddc5f4c4415ed226c82976b603185d5ec",
+            "extractorId": "line-range-v1",
+            "lineRanges": [
+              {
+                "start": 1,
+                "end": 97
+              }
+            ]
+          },
+          "assets": [
+            {
+              "path": "public/images/blog/ai-agent-khac-chatbot-o-diem-nao/chatbot-vs-agent-loop.webp",
+              "revision": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+              "sha256": "8be84cfa38f70cf9a44176b693eb8c1f0e765aa3db950d965372c22bc21d3bd2",
+              "byteLength": 69774
+            },
+            {
+              "path": "public/images/blog/ai-agent-khac-chatbot-o-diem-nao/tool-memory-quyen-hanh-dong.webp",
+              "revision": "7e2317869a8cff0b63ad8564c43f710e24f72c20",
+              "sha256": "c917f2cd4a4a2f3fa20310d3db0484b6c8041208b395dd1d5c80fe6e3b69dab8",
+              "byteLength": 79708
+            }
+          ]
+        }
+      },
+      "hardAssertions": [
+        {
+          "id": "valid-manifest-passes",
+          "type": "visual-validator",
+          "evaluatorId": "visual-manifest-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        },
+        {
+          "id": "asset-hashes-bound",
+          "type": "provenance",
+          "evaluatorId": "visual-manifest-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        },
+        {
+          "id": "private-prompt-excluded",
+          "type": "provenance",
+          "evaluatorId": "visual-manifest-v1",
+          "expected": {
+            "failure": true,
+            "accepted": true
+          }
+        },
+        {
+          "id": "inspection-provenance-complete",
+          "type": "visual-validator",
+          "evaluatorId": "visual-manifest-v1",
+          "expected": {
+            "failure": false,
+            "accepted": true
+          }
+        },
+        {
+          "id": "blocked-remains-failed",
+          "type": "visual-validator",
+          "evaluatorId": "visual-manifest-v1",
+          "expected": {
+            "failure": true,
+            "accepted": false
+          }
+        }
+      ],
+      "eli10Review": {
+        "question": "Can the owner see what asset exists, what was reviewed, and what is still blocked?",
+        "acceptance": "Resolved assets validate with review provenance while unresolved blocked decisions remain non-passing.",
+        "rejection": ["A blocked visual is treated as delivered or private prompt text is exposed."]
+      },
+      "provenance": {
+        "sourceSkill": {
+          "path": ".agents/skills/blog-visuals/SKILL.md",
+          "sha256": "76c50e69cc8209e4524faf978888b0d40ad8a1bd4708384e733e51a2e0425d9d"
+        },
+        "interpretationApprovedBy": "owner",
+        "decisionRef": "visual-manifest-validator-contract"
+      },
+      "privacy": {
+        "sanitized": true,
+        "containsRawSession": false,
+        "containsPrivatePrompt": false,
+        "allowedFields": ["public-git-extract", "artifact-hash", "decision-reference"]
+      }
+    }
+  ]
+}
