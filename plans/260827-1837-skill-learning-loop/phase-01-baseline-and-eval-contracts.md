@@ -1,7 +1,7 @@
 ---
 phase: 1
 title: 'Freeze baseline and define eval contracts'
-status: pending
+status: completed
 priority: P1
 effort: '6h'
 dependencies: []
@@ -86,25 +86,35 @@ ELI10 review asks whether an adult beginner can retell the causal chain, identif
 
 ## Todo
 
-- [ ] Freeze canonical skill hashes.
-- [ ] Bootstrap a tracked controller commit free of current article/report WIP.
-- [ ] Create five prose cases plus one visual-domain case.
-- [ ] Define contracts, root ownership, lifecycle enums, and classification routing.
-- [ ] Add schema/privacy failure tests.
-- [ ] Verify no raw session payload or sensitive value enters fixtures.
-- [ ] Define sanitized manifests, sealed blind mapping, independent-audit receipt, nonce challenge, and hash-bound owner approval schemas.
-- [ ] Freeze corpus/evaluator commit before candidate creation.
+- [x] Freeze canonical skill hashes.
+- [x] Bootstrap a tracked controller commit free of current article/report WIP.
+- [x] Create five prose cases plus one visual-domain case.
+- [x] Define contracts, root ownership, lifecycle enums, and classification routing.
+- [x] Add schema/privacy failure tests.
+- [x] Verify no raw session payload or sensitive value enters fixtures.
+- [x] Define sanitized manifests, sealed blind mapping, independent-audit receipt, nonce challenge, and hash-bound owner approval schemas.
+- [x] Freeze corpus/evaluator commit before candidate creation.
 
 ## Success Criteria
 
-- [ ] Every case has a reproducible source, expected hard outcome, ELI10 review question, and human-decision provenance.
-- [ ] Current skills can be evaluated without modifying them.
-- [ ] Invalid, unclassified, or unsanitized evidence fails closed.
-- [ ] Corpus hash changes whenever a case or expected outcome changes.
-- [ ] Candidate worktree cannot modify corpus, expected outcomes, deterministic evaluator code, or blind-review rubric.
-- [ ] `human-preference` cannot enter learning-candidate state; owner-directed changes use a separate route.
-- [ ] Approval cannot validate unless every candidate, corpus, execution, review, audit, challenge, nonce, and user-role event binding matches; the later promotion ticket must then bind that accepted approval hash.
-- [ ] The controller claim for `blog-visuals` is backed by at least one passing and one fail-closed visual assertion within the visual case.
+- [x] Every case has a reproducible source, expected hard outcome, ELI10 review question, and human-decision provenance.
+- [x] Current skills can be evaluated without modifying them.
+- [x] Invalid, unclassified, or unsanitized evidence fails closed.
+- [x] Corpus hash changes whenever a case or expected outcome changes.
+- [x] Phase 1 contracts reject candidate evidence when corpus, expected outcomes, deterministic evaluator code, or blind-review rubric drift; Phase 2 must still enforce the production runtime sandbox.
+- [x] `human-preference` cannot enter learning-candidate state; owner-directed changes use a separate route.
+- [x] Approval cannot validate unless every candidate, corpus, execution, review, audit, challenge, nonce, and user-role event binding matches; the later promotion ticket must then bind that accepted approval hash.
+- [x] The controller claim for `blog-visuals` is backed by at least one passing and one fail-closed visual assertion within the visual case.
+
+## Completion Evidence
+
+- Freeze envelope: commit `8c84bf988489534eef11bc3e79516b8494502a94`, tree `eac83ef9729fd33e98403a4b9ad3aa34b14e1dd1`, parent `7e2317869a8cff0b63ad8564c43f710e24f72c20`.
+- Approved 14-path manifest aggregate: `e6aaf4488289228fb0667f4ea70db6bd27951c064f9bfcfef34c52b245715a53`.
+- Baseline: detached at the freeze commit/tree, clean, Git-worktree locked, no owner-writable entries, and write probe denied. Owner or a privileged process can restore permissions; Phase 2 runtime sandboxing remains required.
+- Candidate: detached at the freeze commit/tree, clean, disposable, and currently writable by design until candidate production. It is not an immutable baseline.
+- Verification: focused `28/28`; full `214/214`; `pnpm check` 144 files, 0 errors, 0 warnings, 10 existing hints; lint; build 39 pages; visual `12/12`; mirrors; Prettier/diff; integrity 18 skills, 8 evaluators, 12 replay artifacts; reviewer GO 9.7 with no findings.
+- Docs impact: no evergreen docs update. Phase 1 adds internal contracts; this plan and its linked report own milestone status.
+- Report: [Phase 1 freeze report](../reports/pm-260828-1142-skill-learning-loop-phase-01.md).
 
 ## Risk Assessment
 

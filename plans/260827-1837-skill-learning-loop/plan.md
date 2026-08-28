@@ -1,7 +1,7 @@
 ---
 title: 'Skill learning loop and ELI10 refactor'
 description: 'Build a fail-closed outer learning loop, then A/B-test an ELI10 clarity refactor of the editorial writing and audit skills.'
-status: pending
+status: in-progress
 priority: P1
 effort: '24h + model/review runtime'
 branch: codex/skill-learning-loop
@@ -42,11 +42,11 @@ Create a filesystem-backed outer learning loop for `blog-write`, `blog-audit`, a
 
 ## Phases
 
-| #   | Phase                                                                                      | Status  | Effort | Dependency |
-| --- | ------------------------------------------------------------------------------------------ | ------- | ------ | ---------- |
-| 1   | [Freeze baseline and define eval contracts](./phase-01-baseline-and-eval-contracts.md)     | Pending | 6h     | None       |
-| 2   | [Build the shadow learning controller](./phase-02-build-shadow-learning-controller.md)     | Pending | 10h    | Phase 1    |
-| 3   | [Refactor for ELI10, run blind A/B, and promote](./phase-03-refactor-eli10-and-promote.md) | Pending | 8h     | Phase 2    |
+| #   | Phase                                                                                      | Status    | Effort | Dependency |
+| --- | ------------------------------------------------------------------------------------------ | --------- | ------ | ---------- |
+| 1   | [Freeze baseline and define eval contracts](./phase-01-baseline-and-eval-contracts.md)     | Completed | 6h     | None       |
+| 2   | [Build the shadow learning controller](./phase-02-build-shadow-learning-controller.md)     | Pending   | 10h    | Phase 1    |
+| 3   | [Refactor for ELI10, run blind A/B, and promote](./phase-03-refactor-eli10-and-promote.md) | Pending   | 8h     | Phase 2    |
 
 ## Architecture
 
