@@ -4,10 +4,10 @@
 
 Sửa **một** skill vẫn phải đồng bộ **cả ba** skill sang Codex, Claude Code, và Cursor.
 
-| Skill | Việc |
-|---|---|
-| `blog-write` | Viết bài |
-| `blog-audit` | Audit bài |
+| Skill          | Việc          |
+| -------------- | ------------- |
+| `blog-write`   | Viết bài      |
+| `blog-audit`   | Audit bài     |
 | `blog-visuals` | Ảnh editorial |
 
 Canonical (Codex): `.agents/skills/`  
@@ -20,7 +20,24 @@ bash scripts/sync-agent-skills.sh
 bash scripts/sync-agent-skills.sh --check
 ```
 
-`--check` phải pass cho cả ba skill ở cả ba thư mục. Không sửa mirror một mình. Không dùng `.codex/skills/` trong repo; `~/.codex/skills/` chỉ là bản user-level. Chi tiết site (brand, path, author) nằm trong `blog-write/references/project-contract.md`.
+Lệnh mặc định chỉ đồng bộ hai mirror trong repo và giữ nguyên mọi sibling không thuộc allowlist. Cài đặt user-level là giao dịch riêng, chỉ chạy khi đã được cho phép rõ ràng:
+
+```bash
+bash scripts/sync-agent-skills.sh --home \
+  --home-authorization /absolute/path/to/approved-home-install.json \
+  --home-authorization-hash <sha256>
+bash scripts/sync-agent-skills.sh --check-home \
+  --home-authorization /absolute/path/to/approved-home-install.json \
+  --home-authorization-hash <sha256>
+```
+
+`--check` phải pass cho cả ba skill ở cả ba thư mục trong repo. Không sửa mirror một mình. Không dùng `.codex/skills/` trong repo; `~/.codex/skills/` chỉ là bản user-level. Chi tiết site (brand, path, author) nằm trong `blog-write/references/project-contract.md`.
+
+## Skill learning controller
+
+`scripts/skill-learning-loop.mjs` chỉ được ghi evidence đã sanitize vào root do controller sở hữu. Nó không được sửa skill/Git/article, gọi model, chạy sync/promotion, hoặc tạo owner approval. Raw A/B artifacts và blind mapping phải ở user-data root ngoài mọi repo/worktree; approval JSON phải ở host-owned root riêng mà controller chỉ đọc. Thiếu fresh-process attestation, exact loaded-byte hash, isolation probe, raw artifact byte, sealed mapping, independent audit, hoặc user-role approval provenance thì kết quả là `BLOCKED`.
+
+`scripts/promote-agent-skills.mjs` và `scripts/sync-agent-skills.sh` là mutation boundary tách biệt, dùng chung Git mutation lock và có journal/rollback/reconcile. Promotion chỉ được chạy sau khi trusted host resolver mở lại controller-owned ticket; resolver này chưa có thì CLI trả `HOST_CAPABILITY_BLOCKED`. Home install là giao dịch thứ hai, bắt buộc bind đúng source-tree hashes, promotion ticket/receipt, owner approval và user-role event, rồi được trusted host resolver xác minh chéo; chỉ file `0600` là chưa đủ. Bare `--home`/`--check-home` phải fail-closed. Không đưa model generation, approval ingress, hoặc home install vào CI.
 
 ## Cursor Cloud specific instructions
 

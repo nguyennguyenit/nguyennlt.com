@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-host-capability-report",
+  "status": "blocked",
+  "runtime": { "node": "v24.14.0", "platform": "darwin", "architecture": "arm64" },
+  "rootSeparation": {
+    "distinctAndNonNested": true,
+    "outsideRepositoryWorktrees": true,
+    "roots": [
+      {
+        "alias": "privateStore",
+        "realpathHash": "8d217a0c6589bf661bd149c3410e9ea0c2451a731a735f63774ac0478fe83f9d",
+        "mode": 448,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777234,
+        "inode": 175428693,
+        "regularDirectory": true,
+        "symlinkFree": true
+      },
+      {
+        "alias": "approvalEvidence",
+        "realpathHash": "6406ee39dacb7b17ddc9bacd7f64ba73aee45e3a3675d5aaf69194688e4057ed",
+        "mode": 448,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777234,
+        "inode": 175428694,
+        "regularDirectory": true,
+        "symlinkFree": true
+      },
+      {
+        "alias": "controllerEvidence",
+        "realpathHash": "eda47b8e3407959fadb702d85a46bb7bf80e01cfda598c278340d02f3c2bd5e2",
+        "mode": 448,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777234,
+        "inode": 175428695,
+        "regularDirectory": true,
+        "symlinkFree": true
+      },
+      {
+        "alias": "promotionTransactions",
+        "realpathHash": "7781fd80b91d78c245b780602bb872baec22fec09be0eb465907678596580d30",
+        "mode": 448,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777234,
+        "inode": 175428696,
+        "regularDirectory": true,
+        "symlinkFree": true
+      },
+      {
+        "alias": "syncTransactions",
+        "realpathHash": "05aefa757dc01e30e24ce5cb7535a2d4ba513a01d55f77d8746fd103ac8616fc",
+        "mode": 448,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777234,
+        "inode": 175428697,
+        "regularDirectory": true,
+        "symlinkFree": true
+      }
+    ]
+  },
+  "capabilities": {
+    "privateExternalRoots": {
+      "status": "verified",
+      "evidence": "lstat-realpath-mode-device-inode"
+    },
+    "traversalAndSymlinkDefense": {
+      "status": "verified",
+      "evidence": "canonical-root-preflight"
+    },
+    "roleWriteIsolation": { "status": "blocked", "reason": "same-local-uid-has-no-role-sandbox" },
+    "runtimeIsolation": {
+      "status": "blocked",
+      "reason": "fresh-agent-process-attestation-unavailable"
+    },
+    "toolAndNetworkIsolation": {
+      "status": "blocked",
+      "reason": "role-specific-tool-and-network-denial-unavailable"
+    },
+    "singleOutputChannel": {
+      "status": "blocked",
+      "reason": "host-owned-output-channel-attestation-unavailable"
+    },
+    "trustedUserRoleApprovalIngress": {
+      "status": "blocked",
+      "reason": "host-task-event-provenance-adapter-unavailable"
+    }
+  },
+  "blockingReasons": [
+    "ROLE_WRITE_ISOLATION_UNAVAILABLE",
+    "FRESH_PROCESS_ATTESTATION_UNAVAILABLE",
+    "TOOL_NETWORK_DENIAL_UNAVAILABLE",
+    "SINGLE_OUTPUT_CHANNEL_UNAVAILABLE",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ]
+}

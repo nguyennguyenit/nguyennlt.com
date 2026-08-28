@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-freeze-governance-attestation",
+  "status": "approved",
+  "approval": {
+    "scope": "dual-attestation-only",
+    "statement": "Phê duyệt",
+    "observedAt": "2026-08-28T15:49:17+07:00",
+    "channel": "controller-session-user-role-message",
+    "nonCryptographic": true,
+    "hostEventReference": null
+  },
+  "historicalFreeze": {
+    "commit": "8c84bf988489534eef11bc3e79516b8494502a94",
+    "tree": "eac83ef9729fd33e98403a4b9ad3aa34b14e1dd1",
+    "pathCount": 14,
+    "aggregateSha256": "e6aaf4488289228fb0667f4ea70db6bd27951c064f9bfcfef34c52b245715a53",
+    "preservedAsHistoricalEvidence": true
+  },
+  "operationalAttestation": {
+    "sourceCommit": "8c84bf988489534eef11bc3e79516b8494502a94",
+    "pathCount": 13,
+    "aggregateSha256": "c42a76a7f61e1909a920ffb2db37a78ce9c66ebd6e73a37775191cb5511b7df9",
+    "aggregateAlgorithm": "Sort repo-relative paths lexicographically; emit lowercase SHA-256, two spaces, path, and LF for each file; SHA-256 the concatenated bytes including final LF.",
+    "currentCheckoutMatches": true,
+    "entries": [
+      {
+        "path": "scripts/lib/skill-learning-contract.mjs",
+        "sha256": "d652eeb4b05131262c439363c64c183f0d5ffaf4fa62d216269156b4d8047865"
+      },
+      {
+        "path": "scripts/lib/skill-learning-evaluators.mjs",
+        "sha256": "d6c0494a42d24bf9971f97ede0ed483bc087c0795c10f33dcfcf65aca4626846"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/agent-loop-thought-accepted.txt",
+        "sha256": "d813c1e70f502175cf3c99e8e4f85d6571bc4e43aa7e32137426ef5bed5caede"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/agent-loop-thought-failure.txt",
+        "sha256": "f04ddacf4d542dc8446c6c66162f41e5929623a18c48061c7fafb58acc73c2e4"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/ai-agent-opening-accepted.txt",
+        "sha256": "e23bc7fb6793ffa250e637e85ac64c9f845e13509c138d6343199d05067deff2"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/ai-agent-opening-failure.txt",
+        "sha256": "5dd0993a68bf50ee11f36a5e2654f17f0e2ed4a5807b2ba3ca3009f7435147d7"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/blocked-visual-decision.json",
+        "sha256": "b5653122dd3290d8bce21f4cfad7ce810e9d39d33b345805571d2f3bf33fb65c"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/corpus-v1.json",
+        "sha256": "bd89e130e73da4f7262fe7cd3359459feacbbf5bca4e8fb0161d2bb62c8180b6"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/security-opening-initial.txt",
+        "sha256": "a098168a5ac522705fad26824e627b9adc2a48adeb00e635647a4bd04d7ebe43"
+      },
+      {
+        "path": "tests/fixtures/skill-learning/security-opening-revised.txt",
+        "sha256": "da04c06d21f8e4a14c83639e1c3663f39c5b4808669ee4d611e45161a5543e61"
+      },
+      {
+        "path": "tests/unit/blog-audit-analyzer.test.ts",
+        "sha256": "843ac7a46f6f282ec33574e862d9afadaa541827edef09beac8c3186c2b469a4"
+      },
+      {
+        "path": "tests/unit/skill-learning-evidence.test.ts",
+        "sha256": "8b6172b64afa2fda217210704b6066b910425d551830a2427687f5fca2bc1b24"
+      },
+      {
+        "path": "tests/unit/skill-learning-loop.test.ts",
+        "sha256": "6a6612e979e1892d82e47fffec91ecc9552a595a55ad5fcfdbcccf6ba8ab2472"
+      }
+    ]
+  },
+  "mutableProjection": {
+    "path": "plans/260827-1837-skill-learning-loop/phase-01-baseline-and-eval-contracts.md",
+    "frozenSha256": "99c3d2e5b195c72f28b8408b0149996395ddcdb8b0733e57293f64920e595dba",
+    "currentSha256": "9ba64a26d967fc1fadc8409630448723b9aec6237de694fab1af92b99464d9f5",
+    "changedByCommit": "9a996722a06dcd1c26ff65f6f6188f77ade7ad33",
+    "classification": "mutable-controller-state-projection",
+    "rationale": "The file records phase status, completed checklists, and completion evidence. Its drift does not alter the 13 frozen behavior-bearing contract, evaluator, fixture, or test paths."
+  },
+  "worktreeIdentities": {
+    "baseline": {
+      "logicalName": "skill-learning-baseline",
+      "realpathHash": "db6c14004295026a8d169fec1d1d745f20b6594115a6ce7c96a74a2e36ca7c72",
+      "commit": "8c84bf988489534eef11bc3e79516b8494502a94",
+      "tree": "eac83ef9729fd33e98403a4b9ad3aa34b14e1dd1",
+      "clean": true,
+      "locked": true,
+      "ownerWritableEntryCount": 0
+    },
+    "candidateShell": {
+      "logicalName": "skill-learning-candidate",
+      "realpathHash": "6bcfb9f7a5199d5c9762aeff83c4821f6d0c75375e23d0be674a9311d7a3c830",
+      "commit": "8c84bf988489534eef11bc3e79516b8494502a94",
+      "tree": "eac83ef9729fd33e98403a4b9ad3aa34b14e1dd1",
+      "clean": true,
+      "locked": false,
+      "eligibleForMutation": false,
+      "requiredBeforeUse": "Re-attest clean commit, tree, operational aggregate, and host isolation before any candidate edit."
+    }
+  },
+  "claims": {
+    "corpusInvalidated": false,
+    "phase2Status": "blocked",
+    "phase3Authorized": false,
+    "candidateMutationAuthorized": false,
+    "abExecutionAuthorized": false,
+    "ownerApprovalForCandidateAuthorized": false,
+    "promotionAuthorized": false,
+    "repositorySyncAuthorized": false,
+    "homeSyncAuthorized": false,
+    "publicationAuthorized": false
+  },
+  "remainingBlockers": [
+    "ROLE_WRITE_ISOLATION_UNAVAILABLE",
+    "FRESH_PROCESS_ATTESTATION_UNAVAILABLE",
+    "TOOL_NETWORK_DENIAL_UNAVAILABLE",
+    "SINGLE_OUTPUT_CHANNEL_UNAVAILABLE",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ]
+}

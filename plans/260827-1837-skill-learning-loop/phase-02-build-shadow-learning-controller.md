@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: 'Build the shadow learning controller'
-status: pending
+status: in-progress
 priority: P1
 effort: '10h'
 dependencies: [1]
@@ -100,30 +100,39 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 
 ## Todo
 
-- [ ] Add CLI state machine and schemas.
-- [ ] Add deterministic hashing and blind-packet generation.
-- [ ] Add atomic event storage, locking, idempotency, and crash reconciliation.
+- [x] Add CLI state machine and schemas.
+- [x] Add deterministic hashing and blind-packet generation.
+- [x] Add atomic event storage, locking, idempotency, and crash reconciliation.
 - [ ] Provision and constrain the external permissioned private store with retention/deletion receipts.
 - [ ] Attest exact loaded skill bytes and comparable execution envelopes from fresh isolated runtimes.
-- [ ] Seal mapping until reviewer and independent-audit verdicts are immutable.
-- [ ] Add fail-closed promotion evidence checks.
-- [ ] Add nonce challenge and trusted user-role approval ingestion; controller never creates approval.
-- [ ] Add transactional promotion and safe repo/home sync with rollback receipts.
-- [ ] Add package scripts, CI gates, and focused failure tests.
-- [ ] Capture historical shadow events without editing skills.
+- [x] Seal mapping until reviewer and independent-audit verdicts are immutable.
+- [x] Add fail-closed promotion evidence checks.
+- [x] Add nonce challenge and trusted user-role approval ingestion; controller never creates approval.
+- [x] Add transactional promotion and safe repo/home sync with rollback receipts.
+- [x] Add package scripts, CI gates, and focused failure tests.
+- [x] Capture historical shadow events without editing skills.
 
 ## Success Criteria
 
-- [ ] `capture` creates sanitized observation events only and cannot create approval or silently treat audit `PASS` as approval.
-- [ ] `evaluate` reproduces labels and corpus results from the recorded seed/hashes.
-- [ ] `evaluate` rejects wrong/cached skill bytes, aliases without immutable identity, mismatched input/system/tool/sandbox receipts, missing isolation, missing raw bytes, or mapping exposure.
+- [x] `capture` creates sanitized observation events only and cannot create approval or silently treat audit `PASS` as approval.
+- [x] `evaluate` reproduces labels and corpus results from the recorded seed/hashes.
+- [x] `evaluate` rejects wrong/cached skill bytes, aliases without immutable identity, mismatched input/system/tool/sandbox receipts, missing isolation, missing raw bytes, or mapping exposure.
 - [ ] Complete artifacts exist outside every repo/worktree with correct permissions and retention; tracked reports contain no raw output bodies or reversible mapping.
-- [ ] Independent audit fails if run IDs overlap, candidate audit is the sole judge, frozen auditor bytes differ from the approved audit manifest, or the audit process has forbidden write access.
-- [ ] `promotion-check` fails on stale hashes, missing trusted approval event, reused nonce, invalid transitions, forbidden files, corpus/evaluator drift, optional reruns, or any material regression.
-- [ ] Promotion applies exactly the ticketed candidate bytes; pre/post destination hashes match or every touched destination is rolled back and reconciled.
-- [ ] `pnpm test:skills`, `pnpm skills:eval:deterministic`, and `pnpm skills:check` are required CI steps.
-- [ ] `pnpm skills:check:home` verifies separately authorized user-level installations against the approved manifest after promotion or rollback; it does not run in CI.
-- [ ] No controller operation changes Git status outside its requested plan report path.
+- [x] Independent audit fails if run IDs overlap, candidate audit is the sole judge, frozen auditor bytes differ from the approved audit manifest, or the audit process has forbidden write access.
+- [x] `promotion-check` fails on stale hashes, missing trusted approval event, reused nonce, invalid transitions, forbidden files, corpus/evaluator drift, optional reruns, or any material regression.
+- [x] Promotion applies exactly the ticketed candidate bytes; pre/post destination hashes match or every touched destination is rolled back and reconciled.
+- [x] `pnpm test:skills`, `pnpm skills:eval:deterministic`, and `pnpm skills:check` are required CI steps.
+- [x] `pnpm skills:check:home` verifies separately authorized user-level installations against the approved manifest after promotion or rollback; it does not run in CI.
+- [x] No controller operation changes Git status outside its requested plan report path.
+
+## Phase 2 checkpoint — 2026-08-28
+
+- Status: technically code-ready; blocked on host enforcement. Phase 3 remains `NO-GO`.
+- Functional gates: `pnpm test:skills` 118/118, `pnpm test` 232/232, deterministic eval 20/20, portable and live-worktree freeze checks, lint/check/build/mirror/diff gates pass; final reviewer and debugger found no remaining controller defects.
+- Host blocker: the current host cannot attest role write isolation, fresh Agent-runtime processes, tool/network denial, a single host-owned output channel, or trusted user-role approval ingress. No A/B, owner approval, promotion, or home installation was attempted.
+- Governance decision: owner approved dual attestation on 2026-08-28. The original 14-path aggregate remains immutable historical evidence; operational aggregate `c42a76a7f61e1909a920ffb2db37a78ce9c66ebd6e73a37775191cb5511b7df9` binds the unchanged 13 behavior-bearing paths and explicitly classifies the Phase 1 plan file as mutable controller-state projection.
+- Attestation: [freeze governance attestation](./reports/phase-02-freeze-governance-attestation.json), file SHA-256 `06d86a5be2951f671564c5521d21635c19339a6828454fd77b2f23076261e58c`. It grants no candidate, A/B, approval, promotion, sync, publication, or Phase 3 authority.
+- Report: [Phase 2 blocked checkpoint](./reports/pm-260828-1535-phase2-blocked-checkpoint.md).
 
 ## Risk Assessment
 

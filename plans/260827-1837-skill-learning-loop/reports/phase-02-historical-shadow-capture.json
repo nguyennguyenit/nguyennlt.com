@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-shadow-capture-report",
+  "status": "captured",
+  "mutatedSkills": false,
+  "createdApproval": false,
+  "records": [
+    {
+      "caseId": "incomplete-ai-agent-opening",
+      "domain": "prose",
+      "classification": "skill-gap",
+      "eventHash": "a70c1fcc66f2d710683358923f8badae8639065e1fc163f20070631db9db8ea2",
+      "storeContentHash": "a70c1fcc66f2d710683358923f8badae8639065e1fc163f20070631db9db8ea2",
+      "state": "triaged"
+    },
+    {
+      "caseId": "live-vs-pr-beginner-readability",
+      "domain": "prose",
+      "classification": "skill-gap",
+      "eventHash": "0f0536e22f93861892faf2bc5d5d9334d9b79d0f62ec6c0d807e2c3e7a7732c9",
+      "storeContentHash": "0f0536e22f93861892faf2bc5d5d9334d9b79d0f62ec6c0d807e2c3e7a7732c9",
+      "state": "triaged"
+    },
+    {
+      "caseId": "security-article-reaudit",
+      "domain": "prose",
+      "classification": "skill-gap",
+      "eventHash": "c56065c7c57656bf0546d0a18b5458dce55c3bba994455c1b85eb9a75714a7db",
+      "storeContentHash": "c56065c7c57656bf0546d0a18b5458dce55c3bba994455c1b85eb9a75714a7db",
+      "state": "triaged"
+    },
+    {
+      "caseId": "refund-example-continuity",
+      "domain": "prose",
+      "classification": "skill-gap",
+      "eventHash": "8894d58bd8d900559c66a138f80d4ac062d5934adc1ef68792abe32e3516c8f6",
+      "storeContentHash": "8894d58bd8d900559c66a138f80d4ac062d5934adc1ef68792abe32e3516c8f6",
+      "state": "triaged"
+    },
+    {
+      "caseId": "trust-no-first-hand",
+      "domain": "prose",
+      "classification": "skill-gap",
+      "eventHash": "9c9f0419f5e1ec422bc5ed9c1cd52195c72ff42b1d52b6c34c5baa8dc01469bd",
+      "storeContentHash": "9c9f0419f5e1ec422bc5ed9c1cd52195c72ff42b1d52b6c34c5baa8dc01469bd",
+      "state": "triaged"
+    },
+    {
+      "caseId": "visual-manifest-fail-closed",
+      "domain": "visual",
+      "classification": "tool-bug",
+      "eventHash": "0968232819cd7f520d75bc0e040b95e73323e6256417c125f84a91ad6dbd053f",
+      "storeContentHash": "0968232819cd7f520d75bc0e040b95e73323e6256417c125f84a91ad6dbd053f",
+      "state": "triaged"
+    }
+  ]
+}

@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
@@ -31,6 +33,18 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+
+      - name: Skill runtime tests
+        run: pnpm test:skills
+
+      - name: Verify skill-learning freeze governance
+        run: pnpm skills:check:freeze
+
+      - name: Deterministic skill evaluation
+        run: pnpm skills:eval:deterministic
+
+      - name: Verify repository skill mirrors
+        run: pnpm skills:check
 
       - name: Check launch content
         run: pnpm launch:content-check

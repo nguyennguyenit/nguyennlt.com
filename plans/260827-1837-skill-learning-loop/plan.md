@@ -45,7 +45,7 @@ Create a filesystem-backed outer learning loop for `blog-write`, `blog-audit`, a
 | #   | Phase                                                                                      | Status    | Effort | Dependency |
 | --- | ------------------------------------------------------------------------------------------ | --------- | ------ | ---------- |
 | 1   | [Freeze baseline and define eval contracts](./phase-01-baseline-and-eval-contracts.md)     | Completed | 6h     | None       |
-| 2   | [Build the shadow learning controller](./phase-02-build-shadow-learning-controller.md)     | Pending   | 10h    | Phase 1    |
+| 2   | [Build the shadow learning controller](./phase-02-build-shadow-learning-controller.md)     | Blocked   | 10h    | Phase 1    |
 | 3   | [Refactor for ELI10, run blind A/B, and promote](./phase-03-refactor-eli10-and-promote.md) | Pending   | 8h     | Phase 2    |
 
 ## Architecture

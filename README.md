@@ -24,14 +24,53 @@ pnpm test         # vitest run
 pnpm test:watch   # vitest watch
 pnpm test:e2e     # playwright test (auto build+preview)
 pnpm lint         # eslint .ts,.astro
-pnpm skills:sync  # copy .agents/skills → .claude/.cursor
-pnpm skills:check # fail if those mirrors drifted
+pnpm skills:sync              # transactionally update .claude/.cursor repo mirrors
+pnpm skills:check             # fail if repository mirrors drifted
+pnpm skills:sync:home -- --home-authorization <absolute-json> --home-authorization-hash <sha256>
+pnpm skills:check:home -- --home-authorization <absolute-json> --home-authorization-hash <sha256>
+pnpm skills:eval              # replay the frozen deterministic corpus; accepts -- --case <id>
+pnpm skills:eval:deterministic # replay the full frozen corpus used by CI
+pnpm skills:check:freeze      # verify historical 14-path + operational 13-path attestations
+pnpm skills:check:freeze -- --baseline-root <absolute-path> --candidate-root <absolute-path>
+pnpm skills:host:probe        # read-only host capability check; add -- --provision once
+pnpm test:skills              # controller, promotion, sync, analyzer, and visual tests
 ```
 
 ## Requirements
 
 - Node >= 22.12.0 (see `.nvmrc`)
 - pnpm >= 10
+
+## Shadow skill learning
+
+The skill-learning controller is deterministic and fail-closed. It can capture sanitized events,
+verify isolated execution evidence, issue an approval challenge, import trusted approval evidence,
+and record lifecycle receipts. It cannot edit skills, sync mirrors, create owner approval, commit,
+merge, publish, or call a model provider.
+
+Complete model outputs and the blind mapping belong in the permissioned operating-system user-data
+store outside every repository/worktree. Owner approval belongs in a separate host-owned evidence
+root. CI runs only deterministic replay, controller tests, promotion/sync recovery tests, and
+repository mirror checks; it never generates model output, creates approval, or installs home skills.
+The freeze gate preserves the original 14-path snapshot as historical evidence and separately checks
+the owner-approved 13 behavior-bearing paths in the current checkout. The excluded Phase 1 plan file
+is mutable state, not an untracked normalization rule. Supplying both worktree roots also re-attests
+their exact commit, tree, content, and clean state; it grants no candidate or promotion authority.
+
+The host probe reports unavailable isolation as `blocked`. Provisioning creates only empty private
+roots with mode `0700`; it does not create A/B output, mapping, approval, tickets, or promotion state.
+Host-dependent `evaluate`, ticket issuance, and lifecycle-import operations stay unavailable until a
+trusted runtime/artifact/approval adapter satisfies that probe; the CLI does not synthesize one.
+The promotion CLI likewise refuses caller-selected ticket files until a trusted controller-ticket
+resolver is available; the low-level transaction module remains covered by deterministic recovery
+tests but is not an authorization boundary by itself.
+
+Repository mirror sync and promotion share one Git-common mutation lock. User-level installation is
+a second transaction and additionally requires a private `0600` authorization file outside the repo
+and agent home directories. Its hash binds the exact three canonical skill trees, promotion ticket,
+promotion receipt, owner approval, and user-role event. A trusted host resolver must then reopen and
+cross-check those contracts; because that adapter is unavailable on this host, CLI `--home` and
+`--check-home` remain blocked even when the file is structurally valid.
 
 ## Structure
 
