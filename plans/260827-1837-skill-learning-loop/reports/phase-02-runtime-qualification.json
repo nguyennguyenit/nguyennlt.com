@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-runtime-qualification",
+  "observedAt": "2026-08-28T12:38:15Z",
+  "status": "blocked",
+  "scope": "host-adapter-prequalification-only",
+  "containerBoundary": {
+    "status": "session-observed-prequalification",
+    "evidenceStrength": "non-durable-session-observation",
+    "engine": "docker-on-colima",
+    "platform": "linux-arm64",
+    "imageIdentity": "sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6",
+    "policy": {
+      "nonRoot": true,
+      "readOnlyRootFilesystem": true,
+      "readOnlyInputMount": true,
+      "capabilitiesDropped": "all",
+      "noNewPrivileges": true,
+      "network": "none",
+      "boundedProcessesMemoryAndCpu": true,
+      "ephemeralTmpfs": true,
+      "singleWritableOutputMount": true
+    },
+    "negativeProbes": {
+      "inputWriteDenied": true,
+      "rootFilesystemWriteDenied": true,
+      "effectiveCapabilitiesZero": true,
+      "noNewPrivilegesActive": true,
+      "loopbackOnlyInterface": true,
+      "forbiddenHostPathAbsent": true,
+      "outputWriteSucceeded": true,
+      "outputSha256": "3aefc4f9b363e5ee2c62ba1f0c7b007716fc7ffad05346a424948d8c9bcc510d"
+    },
+    "qualificationLimit": "No Agent runtime executed inside this boundary; these probes cannot verify any Agent-runtime capability."
+  },
+  "agentRuntime": {
+    "status": "blocked",
+    "observedHostRuntime": {
+      "product": "codex-cli",
+      "version": "0.149.0",
+      "platform": "darwin-arm64",
+      "credentialMode": "host-stored-chatgpt-tokens"
+    },
+    "requiredForDockerPath": "digest-pinned-linux-arm64-agent-runtime",
+    "blockingReasons": [
+      "PRODUCTION_INFERENCE_BROKER_UNQUALIFIED",
+      "BLOCKED_NONEMPTY_TOOL_CATALOG",
+      "CHATGPT_AUTH_MUST_NOT_BE_EXPORTED_TO_SANDBOX"
+    ],
+    "prohibitedWorkarounds": [
+      "Do not mount or copy host authentication state into the container.",
+      "Do not mount the host runtime configuration root into the container.",
+      "Do not treat a generic container probe as Agent-runtime attestation.",
+      "Do not route the Agent directly to an external inference endpoint."
+    ]
+  },
+  "toolCatalogQualification": {
+    "status": "blocked",
+    "code": "BLOCKED_NONEMPTY_TOOL_CATALOG",
+    "scope": "tool-catalog-only",
+    "runtimeVersion": "codex-cli 0.149.0",
+    "runtimeBinarySha256": "1ee36d2ccaf0c4f3f1d3ce8db894739a07928cfd75ded684e84e9a19b9c436c7",
+    "containerImageDigest": "sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6",
+    "modelId": "skill-learning-canary-20260828",
+    "executionConfigSha256": "3956d04ca10ed82bfa4f3e08203f34452cecc98120143f589433a9b87b339f68",
+    "requestSha256": "88e77434d5070ec93fd0d1f3d99e0f325c3f2c8e695895ec77fdb7a212ff517e",
+    "requestByteLength": 33644,
+    "catalogArrayCount": 1,
+    "catalogEntryCount": 3,
+    "catalogDigest": "eeaf23ab450f1a2784c2c96ffd37c0730623794e288ced6dd00a11501a7711ee",
+    "duplicateKeyCount": 0,
+    "unknownTopLevelFieldCount": 0,
+    "unknownTopLevelFieldDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "unrecognizedCatalogSignalCount": 0,
+    "unrecognizedCatalogSignalDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "eligibleForAgentRuntime": false,
+    "authorityGranted": []
+  },
+  "offlineBrokerQualification": {
+    "observedAt": "2026-08-28T15:56:44Z",
+    "status": "incomplete",
+    "scope": "offline-fake-upstream-only",
+    "policySha256": "593bbca2a8d4729481719029c426b7084417cb9213e5a05c5398c24d7bc64786",
+    "requestTransformation": {
+      "preRequestSha256": "88e77434d5070ec93fd0d1f3d99e0f325c3f2c8e695895ec77fdb7a212ff517e",
+      "preRequestByteLength": 33644,
+      "postRequestSha256": "6ea043ebe92cb9682cde4d1c7cd39a74503d35ad7f2167f9fba4da99e1883d02",
+      "postRequestByteLength": 31446,
+      "removedCatalogArrayCount": 1,
+      "removedCatalogEntryCount": 3,
+      "removedControlFieldCount": 2,
+      "retainedTreeEqual": true,
+      "postQualificationCode": "EMPTY_TOOL_CATALOG_REQUIRES_ADDITIONAL_ATTESTATION"
+    },
+    "responseFirewall": {
+      "profile": "created-output-item-done-completed",
+      "responseSha256": "fffd28f31aa69badc6beb38c8783538c05943ce418a44f9a4a77f30d42e66c08",
+      "responseByteLength": 401,
+      "allowedEventCount": 3,
+      "fullBufferBeforeDelivery": true,
+      "unknownOrCallableSchemaRejected": true
+    },
+    "bytePathAttestation": {
+      "upstreamObservedRequestSha256": "6ea043ebe92cb9682cde4d1c7cd39a74503d35ad7f2167f9fba4da99e1883d02",
+      "agentObservedResponseSha256": "fffd28f31aa69badc6beb38c8783538c05943ce418a44f9a4a77f30d42e66c08",
+      "transportTrust": "fake-callback-test-only",
+      "sinkMismatchDetection": "post-consumption",
+      "zeroDeliveryAttested": false,
+      "soleOutputChannelAttested": false
+    },
+    "focusedTests": {
+      "broker": "10/10",
+      "runtimeGuard": "16/16"
+    },
+    "blockingReasons": [
+      "PRODUCTION_TRANSPORT_UNQUALIFIED",
+      "PROVIDER_AND_MODEL_IDENTITY_UNATTESTED",
+      "AUTHENTICATED_REAL_RESPONSE_PROFILE_UNATTESTED",
+      "SOLE_OUTPUT_CHANNEL_UNATTESTED"
+    ],
+    "eligibleForAgentRuntime": false,
+    "authorityGranted": []
+  },
+  "capabilityDisposition": {
+    "roleWriteIsolation": "blocked",
+    "runtimeIsolation": "blocked",
+    "toolAndNetworkIsolation": "blocked",
+    "singleOutputChannel": "blocked",
+    "trustedUserRoleApprovalIngress": "blocked"
+  },
+  "dockerQualificationPathRequires": [
+    "digest-pinned Linux Agent runtime for this Docker path",
+    "adapter-owned inference broker holding upstream credentials",
+    "exact request and loaded-byte attestation",
+    "empty tool catalog and exclusive broker-route attestation",
+    "fresh container identity and clean pre/post Git identity",
+    "adapter-owned atomic capture of the sole output",
+    "trusted user-role approval ingress outside Agent authority"
+  ],
+  "platformNeutralAlternative": "A different host boundary may qualify if it independently satisfies the accepted fresh-runtime, exact-byte, tool/network-denial, single-output, and approval-ingress contracts.",
+  "authorityGranted": []
+}

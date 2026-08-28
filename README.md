@@ -33,6 +33,7 @@ pnpm skills:eval:deterministic # replay the full frozen corpus used by CI
 pnpm skills:check:freeze      # verify historical 14-path + operational 13-path attestations
 pnpm skills:check:freeze -- --baseline-root <absolute-path> --candidate-root <absolute-path>
 pnpm skills:host:probe        # read-only host capability check; add -- --provision once
+pnpm skills:runtime:qualify -- --request <absolute-json> <immutable-runtime-identity-flags>
 pnpm test:skills              # controller, promotion, sync, analyzer, and visual tests
 ```
 
@@ -61,6 +62,14 @@ The host probe reports unavailable isolation as `blocked`. Provisioning creates 
 roots with mode `0700`; it does not create A/B output, mapping, approval, tickets, or promotion state.
 Host-dependent `evaluate`, ticket issuance, and lifecycle-import operations stay unavailable until a
 trusted runtime/artifact/approval adapter satisfies that probe; the CLI does not synthesize one.
+The runtime qualifier hashes an exact model-facing request and rejects malformed, ambiguous,
+unknown, or non-empty callable catalogs. Even an empty catalog returns an incomplete non-success
+receipt until the remaining runtime attestations exist; it never grants Agent-runtime eligibility.
+The offline inference-broker module removes only the locked fresh-request catalog profile, binds the
+exact pre/post buffers, and fully validates bounded JSON/SSE output before delivery. It has no
+network or credential transport and remains incomplete evidence, never production qualification.
+Its fake sink reports a post-consumption hash; a mismatch prevents a successful receipt but cannot
+prove production zero-delivery or a sole trusted output channel.
 The promotion CLI likewise refuses caller-selected ticket files until a trusted controller-ticket
 resolver is available; the low-level transaction module remains covered by deterministic recovery
 tests but is not an authorization boundary by itself.

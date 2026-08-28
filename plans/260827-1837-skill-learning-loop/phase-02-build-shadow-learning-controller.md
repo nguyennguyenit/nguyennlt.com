@@ -71,6 +71,10 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Create: `scripts/promote-agent-skills.mjs`
 - Create: `scripts/promote-agent-skills.test.mjs`
 - Create: `scripts/sync-agent-skills.test.mjs`
+- Create: `scripts/skill-learning-runtime-qualification.mjs`
+- Create: `scripts/skill-learning-runtime-qualification.test.mjs`
+- Create: `scripts/skill-learning-inference-broker.mjs`
+- Create: `scripts/skill-learning-inference-broker.test.mjs`
 - Modify: `scripts/lib/skill-learning-contract.mjs`
 - Modify: `scripts/sync-agent-skills.sh`
 - Modify: `tests/unit/skill-learning-loop.test.ts`
@@ -89,6 +93,7 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 2. Implement canonical serialization, content/envelope hashes, append-only records, lock discipline, atomic writes, root realpath checks, permissions, symlink rejection, size limits, privacy allowlists, and stable errors.
 3. Resolve and bind `controllerRoot`, `baselineRoot`, `candidateRoot`, `reportsRoot`, platform `privateStoreRoot`, and host-owned `approvalEvidenceRoot`. Provision both external roots with `0700`/`0600`, mutually isolate their writers, give the controller read-only approval access, and refuse any worktree-local private or approval root.
 4. Define the execution adapter receipt and isolation minimum. Run negative probes that attempt tool use, network use, repo/report writes, symlink escape, and wrong-skill loading; any success blocks A/B use on that host.
+   - The approved broker-qualification slice is offline only: accept the exact fresh-run request profile, remove only the locked top-level catalog and associated `auto`/parallel controls, hash immutable pre/post buffers, rerun the runtime guard on the post-bytes, and buffer a bounded JSON/SSE response completely before returning any byte. Reject schema drift, continuation/tool history, unsupported control values, callable response frames/items, malformed/truncated streams, or missing terminal completion. Fake-upstream success remains `incomplete`, with no runtime eligibility or authority.
 5. Implement `capture` for sanitized observations only. Implement `evaluate` to import opaque host artifacts, verify exact loaded skill/reference and execution receipts, run hard assertions, create sealed mapping commitment, and emit private reviewer packets plus sanitized tracked manifests.
 6. Implement independent-audit receipt validation and run-ID/write-boundary separation. Seal verdicts before an auditable unblind event.
 7. Implement `promotion-check` to validate target fix, immutable corpus/evaluator, fixed-run results, zero material regression, independent audit, allowlisted candidate diff, and current hashes; emit a nonce-bound challenge and later consume—not create—trusted host approval to issue an immutable ticket.
@@ -105,6 +110,7 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - [x] Add atomic event storage, locking, idempotency, and crash reconciliation.
 - [ ] Provision and constrain the external permissioned private store with retention/deletion receipts.
 - [ ] Attest exact loaded skill bytes and comparable execution envelopes from fresh isolated runtimes.
+- [x] Qualify the offline broker request transformation and response firewall; production transport and provider identity remain separate blockers.
 - [x] Seal mapping until reviewer and independent-audit verdicts are immutable.
 - [x] Add fail-closed promotion evidence checks.
 - [x] Add nonce challenge and trusted user-role approval ingestion; controller never creates approval.
@@ -128,8 +134,12 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 ## Phase 2 checkpoint — 2026-08-28
 
 - Status: technically code-ready; blocked on host enforcement. Phase 3 remains `NO-GO`.
-- Functional gates: `pnpm test:skills` 118/118, `pnpm test` 232/232, deterministic eval 20/20, portable and live-worktree freeze checks, lint/check/build/mirror/diff gates pass; final reviewer and debugger found no remaining controller defects.
+- Functional gates: `pnpm test:skills` 144/144, `pnpm test` 232/232, deterministic eval 20/20, portable and live-worktree freeze checks, lint/check/build/mirror/diff gates pass. The broker and runtime-guard focused suites are 10/10 and 16/16; final independent review is recorded in the blocked checkpoint.
 - Host blocker: the current host cannot attest role write isolation, fresh Agent-runtime processes, tool/network denial, a single host-owned output channel, or trusted user-role approval ingress. No A/B, owner approval, promotion, or home installation was attempted.
+- Runtime qualification: a bounded Docker/Colima session probe showed the expected generic isolation behavior. An official digest-pinned Linux runtime and offline broker then proved exact request capture, but the model-facing request contained callable tools and the run still lacks a production-qualified inference broker, single-output attestation, and durable full replay receipt. A different platform-neutral boundary may qualify against the same accepted contract. Generic sandbox evidence grants no Agent-runtime capability. See [runtime qualification](./reports/phase-02-runtime-qualification.json).
+- Tool-catalog guard: the official Linux ARM64 runtime executed against an adapter-owned offline broker and the guard deterministically rejected the captured model-facing request as `BLOCKED_NONEMPTY_TOOL_CATALOG`. Malformed, ambiguous, unknown top-level or nested catalog-like schema, non-empty, and merely empty catalog cases all fail closed or remain incomplete. This is qualification evidence only; it does not make the runtime eligible or complete the host-adapter todo.
+- Broker slice approval: owner approved the separately scoped offline transformation/firewall implementation. It may prove exact byte-path behavior against a fake upstream only; it cannot add credentials, call a provider, create a production proxy, or change Phase 2/Phase 3 authority.
+- Offline broker result: the exact captured request transformed from SHA-256 `88e77434d5070ec93fd0d1f3d99e0f325c3f2c8e695895ec77fdb7a212ff517e` to `6ea043ebe92cb9682cde4d1c7cd39a74503d35ad7f2167f9fba4da99e1883d02` by removing only the top-level catalog and two locked controls. A fully buffered 401-byte fake SSE response passed the exact three-event allowlist with SHA-256 `fffd28f31aa69badc6beb38c8783538c05943ce418a44f9a4a77f30d42e66c08`; callback-observed hashes matched both byte paths. Every receipt remains `incomplete`, runtime-ineligible, and authority-empty.
 - Governance decision: owner approved dual attestation on 2026-08-28. The original 14-path aggregate remains immutable historical evidence; operational aggregate `c42a76a7f61e1909a920ffb2db37a78ce9c66ebd6e73a37775191cb5511b7df9` binds the unchanged 13 behavior-bearing paths and explicitly classifies the Phase 1 plan file as mutable controller-state projection.
 - Attestation: [freeze governance attestation](./reports/phase-02-freeze-governance-attestation.json), file SHA-256 `06d86a5be2951f671564c5521d21635c19339a6828454fd77b2f23076261e58c`. It grants no candidate, A/B, approval, promotion, sync, publication, or Phase 3 authority.
 - Report: [Phase 2 blocked checkpoint](./reports/pm-260828-1535-phase2-blocked-checkpoint.md).

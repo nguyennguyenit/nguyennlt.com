@@ -27,7 +27,8 @@
     "skills:eval:deterministic": "node scripts/skill-learning-eval.mjs",
     "skills:check:freeze": "node scripts/skill-learning-freeze-check.mjs",
     "skills:host:probe": "node scripts/skill-learning-host-probe.mjs",
-    "test:skills": "node --test scripts/skill-learning-loop.test.mjs scripts/skill-learning-eval.test.mjs scripts/skill-learning-freeze-check.test.mjs scripts/skill-learning-host-probe.test.mjs scripts/promote-agent-skills.test.mjs scripts/sync-agent-skills.test.mjs .agents/skills/blog-visuals/scripts/validate-visual-manifest.test.mjs && vitest run tests/unit/blog-audit-analyzer.test.ts tests/unit/skill-learning-evidence.test.ts tests/unit/skill-learning-loop.test.ts tests/unit/skill-learning-controller.test.ts",
+    "skills:runtime:qualify": "node scripts/skill-learning-runtime-qualification.mjs",
+    "test:skills": "node --test scripts/skill-learning-loop.test.mjs scripts/skill-learning-eval.test.mjs scripts/skill-learning-freeze-check.test.mjs scripts/skill-learning-host-probe.test.mjs scripts/skill-learning-runtime-qualification.test.mjs scripts/skill-learning-inference-broker.test.mjs scripts/promote-agent-skills.test.mjs scripts/sync-agent-skills.test.mjs .agents/skills/blog-visuals/scripts/validate-visual-manifest.test.mjs && vitest run tests/unit/blog-audit-analyzer.test.ts tests/unit/skill-learning-evidence.test.ts tests/unit/skill-learning-loop.test.ts tests/unit/skill-learning-controller.test.ts",
     "astro": "astro"
   },
   "dependencies": {
