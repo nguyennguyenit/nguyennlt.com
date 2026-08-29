@@ -173,6 +173,42 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Authority: no owner approval, runtime eligibility, A/B generation, promotion, home sync, publication, plan completion, commit, or push is claimed.
 - Evidence: [offline Claude host qualification](./reports/claude-host-offline-qualification.json), [private-store host provisioning](./reports/private-store-host-provisioning.json), and [PM checkpoint](./reports/pm-260829-1025-claude-host-offline-checkpoint.md).
 
+### Qualified bare-auth checkpoint — 2026-08-29
+
+- The installed Claude Code runtime is authenticated to a first-party subscription outside the qualified boundary. The exact qualified command uses `--bare`, whose current CLI contract excludes OAuth, Keychain, and `CLAUDE_CODE_OAUTH_TOKEN` and accepts only `ANTHROPIC_API_KEY`, an explicit `apiKeyHelper`, or provider-specific credentials.
+- The current host has no authorized compatible credential source for that exact runner. The later readiness receipt reports `QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE` and records the credential-source contract without retaining credential bytes; the prior offline qualification remains immutable historical evidence.
+- `--safe-mode`, `--tools ""`, or a non-bare subscription run does not inherit the existing bare attestation. No live run, token generation, credential mutation, production proxy, A/B artifact, or approval evidence was attempted.
+- Focused TDD evidence: the receipt contract, immutable historical-report boundary, and readiness binding failed before implementation and pass `9/9` afterward. Phase 2 remains `Blocked`, and Phase 3 remains `NO-GO`.
+- Evidence: [bare-auth readiness](./reports/claude-bare-auth-readiness.json) and [PM checkpoint](./reports/pm-260829-1445-bare-auth-blocked-checkpoint.md).
+
+### Subscription safe-mode checkpoint — 2026-08-29
+
+- A nonce-authenticated exact-target CONNECT proxy and macOS sandbox boundary were added tests-first. The boundary denies all file writes and direct network, permits only the exact loopback proxy port, rejects alternate targets/auth/reuse, retains no headers/payload/credential, and always remains runtime-ineligible and authority-empty.
+- Qualification attempt 1 exited nonzero before the failure path retained a proxy receipt and is inadmissible. The hardened path now retains only sanitized exit metadata, byte counts, SHA-256 digests, and the sanitized proxy receipt; raw stdout/stderr, nonce, proxy URL, credentials, headers, payloads, home paths, and temp paths are not retained.
+- Qualification attempt 2 is the final authorized live attempt. The durable receipt proves Claude Code `2.1.241` exited before networking and records `CLAUDE_PROCESS_FAILED`, `CLAUDE_PROXY_NO_TUNNEL`, `0` attempted/accepted CONNECT tunnels, `0` stdout bytes, and a non-retained `83`-byte stderr digest. A separate offline diagnostic indicated a denied temporary-directory `mkdir`, but that cause is operator-observed rather than independently attested by the durable receipt.
+- Attempt 1 cannot establish whether zero or one tunnel was accepted; attempt 2 proves no provider request occurred, and neither attempt produced admissible model-response evidence. The sandbox was not weakened, no write exception or extra hostname/tunnel was added, and no further live attempt was authorized at that checkpoint. Qualifying subscription safe mode required an owner-approved boundary change that confines ephemeral writes to a fresh external scratch root and redefines the accepted write-isolation claim.
+- Verification: `pnpm test:skills` `214/214`; broader `pnpm test` `232/232`; lint, formatting, and diff checks clean. Final reviewer decision is `GO` for this blocked checkpoint only, not runtime qualification or Phase 3.
+- Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO`. Evidence: [subscription safe-mode blocked checkpoint](./reports/claude-subscription-sandbox-blocked.json) and [PM checkpoint](./reports/pm-260829-1619-subscription-sandbox-blocked-checkpoint.md).
+
+### Confined scratch-root authorization — 2026-08-29
+
+- The owner explicitly authorized one new subscription qualification invocation using one fresh external scratch root. The root must be canonical, current-user-owned, initially empty, mode `0700`, and the only child-writable filesystem location; it is used for `cwd`, `TMPDIR`, and `CLAUDE_CODE_TMPDIR` and removed after the child exits.
+- Authorization is limited to this scratch-root boundary, its negative tests, and one CLI invocation with at most one exact-target CONNECT tunnel. Opaque TLS cannot prove one provider request inside that tunnel. No credential change, additional reachable network target, A/B run, approval evidence, promotion, sync, publication, commit, push, Phase 2 completion, or Phase 3 authority is included.
+- A controller-owned `0600` one-shot marker is consumed before scratch/proxy creation and is never refunded. It is attempt-budget evidence only: `trustedOwnerApprovalAttested: false` and `authorityGranted: []` remain mandatory because trusted user-role ingress is still unavailable.
+- Pre-live TDD and adversarial gates: focused proxy/subscription tests `22/22`; aggregate `pnpm test:skills` `216/216`. Process creation, sibling/traversal/symlink/hard-link/cross-root writes, scratch structural mutation, direct network, and non-proxy loopback access are denied empirically. The external positive-control connection was removed; direct-network denial now requires a Seatbelt `EPERM`/`EACCES` result.
+- Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO` before and after this bounded attempt unless separately qualified evidence closes every remaining gate.
+
+### Confined scratch-root blocked outcome — 2026-08-29
+
+- The single authorized attempt was consumed and cannot be retried. Claude opened one accepted exact-target CONNECT tunnel (`1/1`; 6217 client-to-upstream bytes and 4137 upstream-to-client bytes), then exited `1`. The controller retained only a 3329-byte stdout digest and an empty stderr digest; no admissible model response or raw output body was retained.
+- Scratch cleanup succeeded and the external root is absent. A read-only post-run check found the one-shot marker unchanged as a current-user-owned `0600` regular file under a `0700` state root, with an attempt digest matching the historical receipt. That present-state check is not retroactive lifecycle proof.
+- The historical receipt stays immutable. Its subprocess denial used an ambiguous `/dev/null` path, its process identity was empirically reversible within a bounded PID space, it did not revalidate the marker during terminal binding, and it did not bind controller source identity. The separate [post-run erratum](./reports/claude-subscription-scratch-post-run-erratum.json) records those limits without upgrading historical evidence.
+- Future-only hardening now uses piped subprocess probes plus an otherwise-identical fork-allowed control, file and parent-directory sync, WeakMap-backed byte/inode/owner/mode revalidation during authority-empty receipt binding, a specific drift failure, and a random-nonce process pseudonym. It explicitly blocks on unattested controller source identity and does not claim marker persistence after binding.
+- Offline verification passes focused Claude host/proxy/subscription tests `35/35`, aggregate `pnpm test:skills` `219/219` (`173` Node + `46` Vitest), and broader `pnpm test` `232/232`; syntax, formatting, JSON, diff, residue, and marker-integrity checks pass.
+- Session code review verdict: `GO` for the blocked checkpoint with no actionable findings. This is review evidence for the hardening only, not a tracked signed approval, runtime qualification, or authority grant.
+- The exact historical result remains `blocked`, `eligibleForAgentRuntime: false`, and `authorityGranted: []`. Opaque TLS cannot prove request/model-call cardinality, broad host reads and source provenance remain unattested, no retry is authorized, Phase 2 remains `Blocked`, and Phase 3 remains `Pending`/`NO-GO`.
+- Evidence: [historical scratch qualification](./reports/claude-subscription-scratch-qualification.json) and [post-run erratum](./reports/claude-subscription-scratch-post-run-erratum.json).
+
 ## Risk Assessment
 
 | Risk                                     | Signal                                                        | Mitigation / response                                                                           |

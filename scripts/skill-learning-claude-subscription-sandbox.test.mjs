@@ -1,0 +1,901 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { chmod, lstat, mkdtemp, readdir, realpath, rm, writeFile } from 'node:fs/promises';
+import net from 'node:net';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import { canonicalJson } from './lib/skill-learning-contract.mjs';
+import {
+  CLAUDE_SUBSCRIPTION_PROBE_TEXT,
+  applyClaudeSubscriptionCleanupResult,
+  buildClaudeSubscriptionBlockedReceipt,
+  buildClaudeSubscriptionCliArguments,
+  buildClaudeSubscriptionEnvironment,
+  classifyClaudeManagedPolicy,
+  combineClaudeSubscriptionQualification,
+  consumeClaudeSubscriptionAttemptBudget,
+  createClaudeSubscriptionProcessIdentitySha256,
+  probeClaudeSubscriptionSandboxBoundary,
+  provisionClaudeSubscriptionScratchRoot,
+  revalidateAndBindClaudeSubscriptionAttemptBudget,
+  revalidateClaudeSubscriptionAttemptBudget,
+  resolveClaudePath,
+  sanitizeClaudeSubscriptionError,
+  selectClaudeSubscriptionFailureCode,
+} from './lib/skill-learning-claude-subscription-sandbox.mjs';
+import { parseClaudeSubscriptionQualificationArguments } from './skill-learning-claude-subscription-qualification.mjs';
+
+const MODEL_ID = 'claude-sonnet-5';
+const DIGEST = 'a'.repeat(64);
+const NONCE = 'subscription-probe-nonce-123456789';
+const ATTEMPT_ID = '27a8a96f-09df-4ea7-86e9-4048f3f96917';
+const SCRATCH_BOUNDARY = {
+  scratchRootIdentitySha256: 'e'.repeat(64),
+  outsideScratchControlWritable: true,
+  scratchRootFresh: true,
+  scratchRootExternal: true,
+  scratchRootMode0700: true,
+  scratchWriteAllowed: true,
+  outsideScratchWriteDenied: true,
+  traversalWriteDenied: true,
+  symlinkEscapeDenied: true,
+  hardLinkEscapeDenied: true,
+  crossRootRenameDenied: true,
+  scratchRootStructuralMutationDenied: true,
+  subprocessCreationControlAllowed: true,
+  subprocessCreationDenied: true,
+  outsideScratchArtifactAbsent: true,
+  scratchRootIdentityPreserved: true,
+  scratchProbeArtifactsRemoved: true,
+};
+
+function sha256(value) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function listen(server) {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      server.off('error', reject);
+      resolve(server.address().port);
+    });
+  });
+}
+
+function closeServer(server) {
+  return new Promise((resolve, reject) =>
+    server.close((error) => (error ? reject(error) : resolve())),
+  );
+}
+
+test('requires one explicit attempt id and atomically exhausts the controller budget', async () => {
+  assert.deepEqual(parseClaudeSubscriptionQualificationArguments(['--attempt-id', ATTEMPT_ID]), {
+    attemptId: ATTEMPT_ID,
+  });
+  for (const arguments_ of [[], ['--attempt-id', 'not-a-uuid'], ['--unknown', ATTEMPT_ID]]) {
+    assert.throws(() => parseClaudeSubscriptionQualificationArguments(arguments_));
+  }
+
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-subscription-attempt-test-'),
+  );
+  try {
+    await chmod(stateRoot, 0o700);
+    const receipt = await consumeClaudeSubscriptionAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    assert.deepEqual(receipt, {
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-subscription-attempt-budget',
+      consumed: true,
+      oneShot: true,
+      attemptIdSha256: sha256(ATTEMPT_ID),
+      trustedOwnerApprovalAttested: false,
+      authorityGranted: [],
+    });
+    assert.doesNotMatch(JSON.stringify(receipt), new RegExp(stateRoot));
+    assert.doesNotMatch(JSON.stringify(receipt), new RegExp(ATTEMPT_ID));
+    const entries = await readdir(stateRoot);
+    assert.equal(entries.length, 1);
+    const marker = await lstat(path.join(stateRoot, entries[0]));
+    assert.equal(marker.isFile(), true);
+    assert.equal(marker.mode & 0o777, 0o600);
+    assert.deepEqual(await revalidateClaudeSubscriptionAttemptBudget(receipt), {
+      presentAtRevalidation: true,
+      markerIdentityPreserved: true,
+      markerBytesSha256: sha256(`${canonicalJson(receipt)}\n`),
+      stateRootIdentityPreserved: true,
+    });
+    await assert.rejects(
+      consumeClaudeSubscriptionAttemptBudget({
+        attemptId: '5c16e0fa-2cff-45bc-bf37-663bdd6f26f0',
+        stateRoot,
+      }),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_EXHAUSTED',
+    );
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('rejects a replaced one-shot marker before terminal receipt binding', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-subscription-attempt-drift-test-'),
+  );
+  const markerPath = path.join(stateRoot, 'claude-subscription-scratch-attempt-v1.consumed.json');
+  try {
+    await chmod(stateRoot, 0o700);
+    const receipt = await consumeClaudeSubscriptionAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    await rm(markerPath);
+    await writeFile(markerPath, `${JSON.stringify(receipt)}\n`, { mode: 0o600 });
+    await assert.rejects(
+      revalidateClaudeSubscriptionAttemptBudget(receipt),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_DRIFTED',
+    );
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('uses a high-entropy non-repeatable process pseudonym instead of a pid digest', () => {
+  const first = createClaudeSubscriptionProcessIdentitySha256(1234);
+  const second = createClaudeSubscriptionProcessIdentitySha256(1234);
+  assert.match(first, /^[a-f0-9]{64}$/);
+  assert.match(second, /^[a-f0-9]{64}$/);
+  assert.notEqual(first, second);
+  assert.notEqual(first, sha256('1234'));
+});
+
+test('revalidates during binding and rejects fabricated or authority-bearing evidence', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-subscription-attempt-bind-test-'),
+  );
+  try {
+    await chmod(stateRoot, 0o700);
+    const attemptBudget = await consumeClaudeSubscriptionAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    const terminalReceipt = {
+      status: 'blocked',
+      eligibleForAgentRuntime: false,
+      authorityGranted: [],
+    };
+    const result = await revalidateAndBindClaudeSubscriptionAttemptBudget(
+      terminalReceipt,
+      attemptBudget,
+    );
+    assert.equal(result, terminalReceipt);
+    assert.equal(result.attemptBudget.attemptIdSha256, sha256(ATTEMPT_ID));
+    assert.equal(result.attemptBudget.revalidatedDuringBinding, true);
+    assert.equal(result.attemptBudget.trustedOwnerApprovalAttested, false);
+    assert.deepEqual(result.attemptBudget.authorityGranted, []);
+    await assert.rejects(
+      revalidateAndBindClaudeSubscriptionAttemptBudget(
+        { ...terminalReceipt, attemptBudget: undefined },
+        { ...attemptBudget },
+      ),
+    );
+    await assert.rejects(
+      revalidateAndBindClaudeSubscriptionAttemptBudget(
+        {
+          status: 'blocked',
+          eligibleForAgentRuntime: false,
+          authorityGranted: ['unexpected'],
+        },
+        attemptBudget,
+      ),
+    );
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('cannot bind after a marker drifts following an earlier point-in-time validation', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-subscription-attempt-bind-drift-test-'),
+  );
+  const markerPath = path.join(stateRoot, 'claude-subscription-scratch-attempt-v1.consumed.json');
+  try {
+    await chmod(stateRoot, 0o700);
+    const attemptBudget = await consumeClaudeSubscriptionAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    await revalidateClaudeSubscriptionAttemptBudget(attemptBudget);
+    await rm(markerPath);
+    const terminalReceipt = {
+      status: 'blocked',
+      eligibleForAgentRuntime: false,
+      authorityGranted: [],
+    };
+    await assert.rejects(
+      revalidateAndBindClaudeSubscriptionAttemptBudget(terminalReceipt, attemptBudget),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_DRIFTED',
+    );
+    assert.equal(Object.hasOwn(terminalReceipt, 'attemptBudget'), false);
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('builds a customization-disabled tool-free subscription CLI contract', () => {
+  const arguments_ = buildClaudeSubscriptionCliArguments({ modelId: MODEL_ID });
+  assert.deepEqual(arguments_.slice(0, 2), ['-p', '--safe-mode']);
+  assert.deepEqual(
+    arguments_.slice(arguments_.indexOf('--tools'), arguments_.indexOf('--tools') + 2),
+    ['--tools', ''],
+  );
+  assert.deepEqual(
+    arguments_.slice(arguments_.indexOf('--mcp-config'), arguments_.indexOf('--mcp-config') + 2),
+    ['--mcp-config', '{"mcpServers":{}}'],
+  );
+  assert.ok(arguments_.includes('--strict-mcp-config'));
+  assert.ok(arguments_.includes('--no-session-persistence'));
+  assert.ok(arguments_.includes('--disable-slash-commands'));
+  assert.ok(arguments_.includes('--system-prompt'));
+  assert.ok(arguments_.includes('--prompt-suggestions'));
+  assert.ok(arguments_.includes('false'));
+  assert.equal(arguments_.includes('--permission-mode'), false);
+  assert.equal(arguments_.at(-1), '--verbose');
+  assert.equal(
+    arguments_.some((value) => value === '--bare'),
+    false,
+  );
+});
+
+test('builds an allowlisted environment without injected provider credentials', () => {
+  const environment = buildClaudeSubscriptionEnvironment({
+    home: '/private/qualification-home',
+    workingDirectory: '/private/qualification-work',
+    proxyPort: 43_219,
+    nonce: NONCE,
+  });
+  assert.deepEqual(Object.keys(environment).sort(), [
+    'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC',
+    'CLAUDE_CODE_PROXY_RESOLVES_HOSTS',
+    'CLAUDE_CODE_SKIP_PROMPT_HISTORY',
+    'CLAUDE_CODE_TMPDIR',
+    'DISABLE_AUTOUPDATER',
+    'DISABLE_ERROR_REPORTING',
+    'DISABLE_PROMPT_CACHING',
+    'DISABLE_TELEMETRY',
+    'HOME',
+    'HTTPS_PROXY',
+    'HTTP_PROXY',
+    'LANG',
+    'NO_PROXY',
+    'PATH',
+    'TMPDIR',
+  ]);
+  assert.match(environment.HTTPS_PROXY, /^http:\/\/qualification:[^@]+@127\.0\.0\.1:43219$/);
+  assert.equal(environment.HTTP_PROXY, environment.HTTPS_PROXY);
+  assert.equal(environment.NO_PROXY, '');
+  assert.equal(environment.CLAUDE_CODE_TMPDIR, '/private/qualification-work');
+  assert.equal(environment.TMPDIR, '/private/qualification-work');
+  assert.equal(
+    Object.keys(environment).some((key) => /^ANTHROPIC_/.test(key)),
+    false,
+  );
+  assert.equal(Object.hasOwn(environment, 'CLAUDE_CODE_OAUTH_TOKEN'), false);
+});
+
+test('resolves Claude from explicit host search paths without widening the sandbox child PATH', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'claude-host-path-'));
+  const executable = path.join(directory, 'claude');
+  try {
+    await writeFile(executable, '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+    await chmod(executable, 0o700);
+    assert.equal(resolveClaudePath(undefined, { searchPaths: [executable] }), executable);
+
+    const environment = buildClaudeSubscriptionEnvironment({
+      home: '/private/qualification-home',
+      workingDirectory: '/private/qualification-work',
+      proxyPort: 43_219,
+      nonce: NONCE,
+    });
+    assert.equal(environment.PATH, '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin');
+    assert.doesNotMatch(environment.PATH, new RegExp(directory));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('combines only an opaque authority-empty subscription connectivity receipt', () => {
+  const receipt = combineClaudeSubscriptionQualification({
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: 'c'.repeat(64),
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary: {
+      profileSha256: 'd'.repeat(64),
+      exactProxyPortReachable: true,
+      otherLoopbackControlReachable: true,
+      otherLoopbackPortDenied: true,
+      externalNetworkDenied: true,
+      externalNetworkDeniedByPolicy: true,
+      ...SCRATCH_BOUNDARY,
+    },
+    proxy: {
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-connect-proxy-receipt',
+      status: 'incomplete',
+      eligibleForAgentRuntime: false,
+      target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+      tunnels: { attempted: 1, accepted: 1, oneUseNonce: true },
+      bytes: { clientToUpstream: 1, upstreamToClient: 1 },
+      tls: { intercepted: false, contentsObservable: false },
+      retention: { headers: false, payload: false, credential: false },
+      blockingReasons: [
+        'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
+        'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
+        'KEYCHAIN_SIDE_EFFECTS_UNATTESTED',
+        'MANAGED_POLICY_BOUNDARY_UNATTESTED',
+        'BROAD_HOST_READ_SURFACE_UNATTESTED',
+      ],
+      authorityGranted: [],
+    },
+    output: {
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-output-qualification',
+      status: 'incomplete',
+      modelId: MODEL_ID,
+      freshSession: true,
+      sessionIdSha256: '1'.repeat(64),
+      eventTypes: ['system:init', 'assistant', 'result:success'],
+      stream: { sha256: '2'.repeat(64), byteLength: 1 },
+      output: {
+        sha256: sha256(CLAUDE_SUBSCRIPTION_PROBE_TEXT),
+        byteLength: Buffer.byteLength(CLAUDE_SUBSCRIPTION_PROBE_TEXT),
+      },
+      stderrSha256: '3'.repeat(64),
+      authorityGranted: [],
+    },
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  });
+  assert.equal(receipt.status, 'incomplete');
+  assert.equal(receipt.eligibleForAgentRuntime, false);
+  assert.equal(receipt.authentication.mode, 'subscription-oauth');
+  assert.equal(receipt.transport.tlsIntercepted, false);
+  assert.equal(receipt.transport.requestEnvelopeAttested, false);
+  assert.equal(receipt.sandbox.writesOutsideScratchDenied, true);
+  assert.equal(receipt.sandbox.scratch.fresh, true);
+  assert.equal(receipt.sandbox.scratch.external, true);
+  assert.equal(receipt.sandbox.scratch.mode, '0700');
+  assert.equal(receipt.sandbox.scratch.writeAllowed, true);
+  assert.equal(receipt.sandbox.scratch.rootStructuralMutationDenied, true);
+  assert.equal(receipt.sandbox.scratch.identityPreservedBeforeCleanup, true);
+  assert.equal(receipt.sandbox.subprocessCreationDenied, true);
+  assert.equal(Object.hasOwn(receipt.sandbox, 'fileWritesDenied'), false);
+  assert.equal(receipt.output.modelId, MODEL_ID);
+  assert.deepEqual(receipt.authorityGranted, []);
+  assert.deepEqual(receipt.blockingReasons, [
+    'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
+    'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
+    'KEYCHAIN_SIDE_EFFECTS_UNATTESTED',
+    'MANAGED_POLICY_BOUNDARY_UNATTESTED',
+    'BROAD_HOST_READ_SURFACE_UNATTESTED',
+    'CONTROLLER_SOURCE_IDENTITY_UNATTESTED',
+    'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
+  ]);
+  assert.doesNotMatch(JSON.stringify(receipt), /subscription-probe-nonce|\/private\//);
+});
+
+test('rejects drifted success proxy cardinality, nonce, authority, and output fields', () => {
+  const boundary = {
+    profileSha256: 'd'.repeat(64),
+    exactProxyPortReachable: true,
+    otherLoopbackControlReachable: true,
+    otherLoopbackPortDenied: true,
+    externalNetworkDenied: true,
+    externalNetworkDeniedByPolicy: true,
+    ...SCRATCH_BOUNDARY,
+  };
+  const proxy = {
+    schemaVersion: 1,
+    kind: 'skill-learning-claude-connect-proxy-receipt',
+    status: 'incomplete',
+    eligibleForAgentRuntime: false,
+    target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+    tunnels: { attempted: 1, accepted: 1, oneUseNonce: true },
+    bytes: { clientToUpstream: 1, upstreamToClient: 1 },
+    tls: { intercepted: false, contentsObservable: false },
+    retention: { headers: false, payload: false, credential: false },
+    blockingReasons: [
+      'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
+      'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
+      'KEYCHAIN_SIDE_EFFECTS_UNATTESTED',
+      'MANAGED_POLICY_BOUNDARY_UNATTESTED',
+      'BROAD_HOST_READ_SURFACE_UNATTESTED',
+    ],
+    authorityGranted: [],
+  };
+  const output = {
+    schemaVersion: 1,
+    kind: 'skill-learning-claude-output-qualification',
+    status: 'incomplete',
+    modelId: MODEL_ID,
+    freshSession: true,
+    sessionIdSha256: '1'.repeat(64),
+    eventTypes: ['system:init', 'assistant', 'result:success'],
+    stream: { sha256: '2'.repeat(64), byteLength: 1 },
+    output: {
+      sha256: sha256(CLAUDE_SUBSCRIPTION_PROBE_TEXT),
+      byteLength: Buffer.byteLength(CLAUDE_SUBSCRIPTION_PROBE_TEXT),
+    },
+    stderrSha256: '3'.repeat(64),
+    authorityGranted: [],
+  };
+  const base = {
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: 'c'.repeat(64),
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary,
+    proxy,
+    output,
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  };
+  for (const mutation of [
+    { proxy: { ...proxy, tunnels: { attempted: 99, accepted: 1, oneUseNonce: true } } },
+    { proxy: { ...proxy, tunnels: { attempted: 1, accepted: 1, oneUseNonce: false } } },
+    { proxy: { ...proxy, authorityGranted: ['unexpected'] } },
+    { output: { ...output, authorityGranted: ['unexpected'] } },
+    { output: { ...output, rawPayload: 'sensitive-canary' } },
+    { managedPolicy: { ...base.managedPolicy, rawPolicyPath: '/private/sensitive' } },
+  ]) {
+    assert.throws(() => combineClaudeSubscriptionQualification({ ...base, ...mutation }));
+  }
+});
+
+test('classifies local managed policy without retaining paths or policy bytes', () => {
+  assert.deepEqual(
+    classifyClaudeManagedPolicy({
+      managedSettingsPresent: false,
+      managedSettingsDropInsPresent: false,
+      managedMcpPresent: false,
+      managedMemoryPresent: false,
+      macosManagedPreferencePresent: false,
+    }),
+    {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  );
+  assert.deepEqual(
+    classifyClaudeManagedPolicy({
+      managedSettingsPresent: true,
+      managedSettingsDropInsPresent: false,
+      managedMcpPresent: false,
+      managedMemoryPresent: false,
+      macosManagedPreferencePresent: false,
+    }),
+    {
+      localFilePolicyAbsent: false,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  );
+});
+
+test('proves one writable scratch root while denying sibling and symlink-escape writes', async () => {
+  if (process.platform !== 'darwin') return;
+  const sockets = new Set();
+  const proxyListener = net.createServer((socket) => {
+    sockets.add(socket);
+    socket.once('close', () => sockets.delete(socket));
+    socket.end();
+  });
+  const proxyPort = await listen(proxyListener);
+  const scratch = await provisionClaudeSubscriptionScratchRoot();
+  try {
+    const receipt = await probeClaudeSubscriptionSandboxBoundary({ proxyPort, scratch });
+    assert.equal(receipt.exactProxyPortReachable, true);
+    assert.equal(receipt.otherLoopbackControlReachable, true);
+    assert.equal(receipt.otherLoopbackPortDenied, true);
+    assert.equal(receipt.externalNetworkDenied, true);
+    assert.equal(receipt.externalNetworkDeniedByPolicy, true);
+    assert.equal(receipt.scratchRootFresh, true);
+    assert.equal(receipt.scratchRootExternal, true);
+    assert.equal(receipt.scratchRootMode0700, true);
+    assert.equal(receipt.scratchWriteAllowed, true);
+    assert.equal(receipt.outsideScratchWriteDenied, true);
+    assert.equal(receipt.symlinkEscapeDenied, true);
+    assert.equal(receipt.traversalWriteDenied, true);
+    assert.equal(receipt.hardLinkEscapeDenied, true);
+    assert.equal(receipt.crossRootRenameDenied, true);
+    assert.equal(receipt.scratchRootStructuralMutationDenied, true);
+    assert.equal(receipt.subprocessCreationControlAllowed, true);
+    assert.equal(receipt.subprocessCreationDenied, true);
+    assert.equal(receipt.outsideScratchArtifactAbsent, true);
+    assert.equal(receipt.scratchProbeArtifactsRemoved, true);
+    assert.deepEqual(await readdir(scratch.path), []);
+    assert.doesNotMatch(JSON.stringify(receipt), new RegExp(scratch.path));
+  } finally {
+    for (const socket of sockets) socket.destroy();
+    await closeServer(proxyListener);
+    await rm(scratch.path, { recursive: true, force: true });
+  }
+});
+
+test('rejects drifted model and incomplete boundary receipts', () => {
+  assert.throws(() => buildClaudeSubscriptionCliArguments({ modelId: 'sonnet' }));
+  assert.throws(() =>
+    combineClaudeSubscriptionQualification({
+      runtimeSha256: DIGEST,
+      processIdentitySha256: DIGEST,
+      sandboxProfileSha256: DIGEST,
+      boundary: { exactProxyPortReachable: true },
+      proxy: { status: 'incomplete' },
+      output: { status: 'incomplete', modelId: MODEL_ID },
+      managedPolicy: {},
+    }),
+  );
+});
+
+test('reports a blocking proxy boundary before a generic child-process failure', () => {
+  assert.equal(
+    selectClaudeSubscriptionFailureCode({
+      processCode: 'CLAUDE_PROCESS_FAILED',
+      proxyReceipt: { status: 'blocked', code: 'CLAUDE_PROXY_NONCE_REUSED' },
+    }),
+    'CLAUDE_PROXY_NONCE_REUSED',
+  );
+  assert.equal(
+    selectClaudeSubscriptionFailureCode({
+      processCode: 'CLAUDE_PROCESS_FAILED',
+      proxyReceipt: { status: 'incomplete' },
+    }),
+    'CLAUDE_PROCESS_FAILED',
+  );
+});
+
+test('builds a sanitized authority-empty receipt for terminal process failures', () => {
+  const receipt = buildClaudeSubscriptionBlockedReceipt({
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: 'c'.repeat(64),
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary: {
+      profileSha256: 'd'.repeat(64),
+      exactProxyPortReachable: true,
+      otherLoopbackControlReachable: true,
+      otherLoopbackPortDenied: true,
+      externalNetworkDenied: true,
+      externalNetworkDeniedByPolicy: true,
+      ...SCRATCH_BOUNDARY,
+    },
+    proxyReceipt: {
+      status: 'blocked',
+      code: 'CLAUDE_PROXY_NO_TUNNEL',
+      target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+      tunnels: { attempted: 0, accepted: 0, oneUseNonce: true },
+      bytes: { clientToUpstream: 0, upstreamToClient: 0 },
+      tls: { intercepted: false, contentsObservable: false },
+      retention: { headers: false, payload: false, credential: false },
+      authorityGranted: [],
+    },
+    processFailure: {
+      code: 'CLAUDE_PROCESS_FAILED',
+      diagnostics: {
+        exitStatus: 1,
+        signalCategory: null,
+        stdoutByteLength: 0,
+        stdoutSha256: sha256(''),
+        stderrByteLength: 83,
+        stderrSha256: 'e'.repeat(64),
+      },
+    },
+    processStarted: true,
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  });
+  assert.equal(receipt.status, 'blocked');
+  assert.equal(receipt.eligibleForAgentRuntime, false);
+  assert.equal(receipt.failure.code, 'CLAUDE_PROCESS_FAILED');
+  assert.equal(receipt.failure.processCode, 'CLAUDE_PROCESS_FAILED');
+  assert.equal(receipt.failure.proxyCode, 'CLAUDE_PROXY_NO_TUNNEL');
+  assert.equal(receipt.process.started, true);
+  assert.equal(receipt.process.exitStatus, 1);
+  assert.equal(receipt.transport.proxy.tunnels.accepted, 0);
+  assert.ok(receipt.blockingReasons.includes('CONTROLLER_SOURCE_IDENTITY_UNATTESTED'));
+  assert.deepEqual(receipt.authorityGranted, []);
+  assert.doesNotMatch(JSON.stringify(receipt), /subscription-probe-nonce|sensitive|\/private\//);
+});
+
+test('rejects unsafe proxy claims and mismatched sandbox profiles in blocked receipts', () => {
+  const base = {
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: 'c'.repeat(64),
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary: {
+      profileSha256: 'd'.repeat(64),
+      exactProxyPortReachable: true,
+      otherLoopbackControlReachable: true,
+      otherLoopbackPortDenied: true,
+      externalNetworkDenied: true,
+      externalNetworkDeniedByPolicy: true,
+      ...SCRATCH_BOUNDARY,
+    },
+    proxyReceipt: {
+      status: 'blocked',
+      code: 'CLAUDE_PROXY_NO_TUNNEL',
+      target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+      tunnels: { attempted: 0, accepted: 0, oneUseNonce: true },
+      bytes: { clientToUpstream: 0, upstreamToClient: 0 },
+      tls: { intercepted: false, contentsObservable: false },
+      retention: { headers: false, payload: false, credential: false },
+      authorityGranted: [],
+    },
+    processFailure: {
+      code: 'CLAUDE_PROCESS_FAILED',
+      diagnostics: {
+        exitStatus: 1,
+        signalCategory: null,
+        stdoutByteLength: 0,
+        stdoutSha256: sha256(''),
+        stderrByteLength: 1,
+        stderrSha256: 'e'.repeat(64),
+      },
+    },
+    processStarted: true,
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  };
+  for (const mutation of [
+    {
+      proxyReceipt: {
+        ...base.proxyReceipt,
+        tunnels: { attempted: 0, accepted: 0, oneUseNonce: false },
+      },
+    },
+    {
+      proxyReceipt: { ...base.proxyReceipt, tls: { intercepted: true, contentsObservable: true } },
+    },
+    {
+      proxyReceipt: {
+        ...base.proxyReceipt,
+        retention: { headers: true, payload: true, credential: true },
+      },
+    },
+    {
+      proxyReceipt: {
+        ...base.proxyReceipt,
+        tunnels: { attempted: 1, accepted: 1, oneUseNonce: true },
+      },
+    },
+    { boundary: { ...base.boundary, profileSha256: 'f'.repeat(64) } },
+    { boundary: { ...base.boundary, otherLoopbackControlReachable: false } },
+    { boundary: { ...base.boundary, externalNetworkDeniedByPolicy: false } },
+    { managedPolicy: { ...base.managedPolicy, rawPolicyPath: '/private/sensitive' } },
+  ]) {
+    assert.throws(() => buildClaudeSubscriptionBlockedReceipt({ ...base, ...mutation }));
+  }
+  const pendingUpstream = buildClaudeSubscriptionBlockedReceipt({
+    ...base,
+    proxyReceipt: {
+      ...base.proxyReceipt,
+      tunnels: { attempted: 1, accepted: 0, oneUseNonce: true },
+    },
+  });
+  assert.equal(pendingUpstream.transport.proxy.tunnels.attempted, 1);
+  assert.equal(pendingUpstream.transport.proxy.tunnels.accepted, 0);
+});
+
+test('does not claim a fresh process identity when spawn never produced a pid', () => {
+  const receipt = buildClaudeSubscriptionBlockedReceipt({
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: null,
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary: {
+      profileSha256: 'd'.repeat(64),
+      exactProxyPortReachable: true,
+      otherLoopbackControlReachable: true,
+      otherLoopbackPortDenied: true,
+      externalNetworkDenied: true,
+      externalNetworkDeniedByPolicy: true,
+      ...SCRATCH_BOUNDARY,
+    },
+    proxyReceipt: undefined,
+    processFailure: {
+      code: 'CLAUDE_PROCESS_START_FAILED',
+      diagnostics: {
+        exitStatus: null,
+        signalCategory: null,
+        stdoutByteLength: 0,
+        stdoutSha256: sha256(''),
+        stderrByteLength: 0,
+        stderrSha256: sha256(''),
+      },
+    },
+    processStarted: false,
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+  });
+  assert.equal(receipt.process.started, false);
+  assert.equal(receipt.process.fresh, false);
+  assert.equal(Object.hasOwn(receipt.process, 'identitySha256'), false);
+});
+
+test('rejects inconsistent process-start and exit diagnostics', () => {
+  const boundary = {
+    profileSha256: 'd'.repeat(64),
+    exactProxyPortReachable: true,
+    otherLoopbackControlReachable: true,
+    otherLoopbackPortDenied: true,
+    externalNetworkDenied: true,
+    externalNetworkDeniedByPolicy: true,
+    ...SCRATCH_BOUNDARY,
+  };
+  const managedPolicy = {
+    localFilePolicyAbsent: true,
+    localManagedMemoryAbsent: true,
+    macosManagedPreferenceAbsent: true,
+    serverManagedPolicyUnattested: true,
+  };
+  const emptyDiagnostics = {
+    exitStatus: null,
+    signalCategory: null,
+    stdoutByteLength: 0,
+    stdoutSha256: sha256(''),
+    stderrByteLength: 0,
+    stderrSha256: sha256(''),
+  };
+  const base = {
+    runtimeSha256: 'b'.repeat(64),
+    processIdentitySha256: null,
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary,
+    proxyReceipt: undefined,
+    processFailure: { code: 'CLAUDE_PROCESS_START_FAILED', diagnostics: emptyDiagnostics },
+    processStarted: false,
+    managedPolicy,
+  };
+  assert.throws(() =>
+    buildClaudeSubscriptionBlockedReceipt({
+      ...base,
+      processFailure: {
+        ...base.processFailure,
+        diagnostics: { ...emptyDiagnostics, exitStatus: 1 },
+      },
+    }),
+  );
+  assert.throws(() =>
+    buildClaudeSubscriptionBlockedReceipt({
+      ...base,
+      processStarted: true,
+      processIdentitySha256: 'c'.repeat(64),
+    }),
+  );
+  assert.throws(() =>
+    buildClaudeSubscriptionBlockedReceipt({
+      ...base,
+      processStarted: true,
+      processIdentitySha256: 'c'.repeat(64),
+      processFailure: {
+        code: 'CLAUDE_PROCESS_FAILED',
+        diagnostics: { ...emptyDiagnostics, exitStatus: 0 },
+      },
+    }),
+  );
+  const outputReceipt = buildClaudeSubscriptionBlockedReceipt({
+    ...base,
+    processStarted: true,
+    processIdentitySha256: 'c'.repeat(64),
+    proxyReceipt: {
+      status: 'incomplete',
+      target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+      tunnels: { attempted: 1, accepted: 1, oneUseNonce: true },
+      bytes: { clientToUpstream: 1, upstreamToClient: 1 },
+      tls: { intercepted: false, contentsObservable: false },
+      retention: { headers: false, payload: false, credential: false },
+      authorityGranted: [],
+    },
+    processFailure: {
+      code: 'CLAUDE_SUBSCRIPTION_OUTPUT_FIREWALL_BLOCKED',
+      diagnostics: { ...emptyDiagnostics, exitStatus: 0 },
+    },
+  });
+  assert.equal(outputReceipt.failure.source, 'output');
+  assert.equal(outputReceipt.failure.evidenceCode, 'CLAUDE_SUBSCRIPTION_OUTPUT_FIREWALL_BLOCKED');
+  assert.equal(Object.hasOwn(outputReceipt.failure, 'processCode'), false);
+});
+
+test('preserves terminal evidence when cleanup later fails', () => {
+  const receipt = {
+    status: 'blocked',
+    eligibleForAgentRuntime: false,
+    failure: { code: 'CLAUDE_PROCESS_FAILED' },
+    blockingReasons: ['CLAUDE_PROCESS_FAILED'],
+    authorityGranted: [],
+  };
+  const result = applyClaudeSubscriptionCleanupResult(receipt, {
+    succeeded: false,
+    attemptBudgetRevalidatedDuringBinding: true,
+    scratchIdentityPreserved: true,
+    scratchRemoved: false,
+  });
+  assert.equal(result, receipt);
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.cleanup.succeeded, false);
+  assert.equal(result.cleanup.attemptBudgetRevalidatedDuringBinding, true);
+  assert.equal(result.cleanup.scratchIdentityPreserved, true);
+  assert.equal(result.cleanup.scratchRemoved, false);
+  assert.equal(result.cleanup.secureErasureClaimed, false);
+  assert.equal(result.failure.code, 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED');
+  assert.equal(result.failure.prior.code, 'CLAUDE_PROCESS_FAILED');
+  assert.deepEqual(result.authorityGranted, []);
+  assert.equal(result.blockingReasons[0], 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED');
+  assert.throws(() =>
+    applyClaudeSubscriptionCleanupResult(receipt, {
+      succeeded: true,
+      attemptBudgetRevalidatedDuringBinding: true,
+      scratchIdentityPreserved: true,
+      scratchRemoved: false,
+    }),
+  );
+  const drifted = applyClaudeSubscriptionCleanupResult(
+    {
+      status: 'blocked',
+      eligibleForAgentRuntime: false,
+      failure: { code: 'CLAUDE_PROCESS_FAILED' },
+      blockingReasons: ['CLAUDE_PROCESS_FAILED'],
+      authorityGranted: [],
+    },
+    {
+      succeeded: false,
+      attemptBudgetRevalidatedDuringBinding: false,
+      attemptBudgetFailureCode: 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_DRIFTED',
+      scratchIdentityPreserved: true,
+      scratchRemoved: true,
+    },
+  );
+  assert.equal(drifted.failure.code, 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_DRIFTED');
+  assert.equal(
+    drifted.cleanup.attemptBudgetFailureCode,
+    'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_DRIFTED',
+  );
+});
+
+test('serializes primary and cleanup failure codes without leaking other error fields', () => {
+  const error = Object.assign(new Error('sensitive message'), {
+    code: 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED',
+    primaryCode: 'CLAUDE_PROCESS_FAILED',
+    cleanupCode: 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED',
+    path: '/private/sensitive-path',
+  });
+  assert.deepEqual(sanitizeClaudeSubscriptionError(error), {
+    code: 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED',
+    primaryCode: 'CLAUDE_PROCESS_FAILED',
+    cleanupCode: 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED',
+  });
+});

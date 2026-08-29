@@ -145,7 +145,7 @@ export function combineClaudeHostSandboxReceipts({ observation, replay, boundary
   }
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: 'skill-learning-claude-host-sandbox-qualification',
     status: 'incomplete',
     eligibleForAgentRuntime: false,
@@ -168,12 +168,19 @@ export function combineClaudeHostSandboxReceipts({ observation, replay, boundary
       exactReplay: true,
       sha256: sha256(canonicalJson(observation.expected)),
     },
+    authentication: {
+      mode: 'bare',
+      acceptedAnthropicCredentialSources: ['ANTHROPIC_API_KEY', 'apiKeyHelper'],
+      thirdPartyProviderCredentials: ['Bedrock', 'Vertex', 'Foundry'],
+      oauthAndKeychainRead: false,
+      productionCredentialPresented: false,
+    },
     loadedSkillPacket: verifiedSkillPacket,
     observation: { broker: observation.broker, output: observation.output },
     replay: { broker: replay.broker, output: replay.output },
     blockingReasons: [
       'PRODUCTION_TRANSPORT_UNQUALIFIED',
-      'PROVIDER_CREDENTIAL_UNAVAILABLE',
+      'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
       'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
       'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
     ],
@@ -261,9 +268,23 @@ export function collectBoundedProcess(
     const stderr = [];
     let stdoutBytes = 0;
     let stderrBytes = 0;
+    const stdoutDigest = createHash('sha256');
+    const stderrDigest = createHash('sha256');
     let terminalError;
     let settled = false;
     let killTimer;
+    const attachDiagnostics = (error, status, signal) => {
+      error.diagnostics = Object.freeze({
+        exitStatus: Number.isInteger(status) ? status : null,
+        signalCategory:
+          signal === 'SIGTERM' || signal === 'SIGKILL' ? signal : signal ? 'OTHER_SIGNAL' : null,
+        stdoutByteLength: stdoutBytes,
+        stdoutSha256: stdoutDigest.digest('hex'),
+        stderrByteLength: stderrBytes,
+        stderrSha256: stderrDigest.digest('hex'),
+      });
+      return error;
+    };
     const finish = (callback) => {
       if (settled) return;
       settled = true;
@@ -284,6 +305,7 @@ export function collectBoundedProcess(
     }, timeoutMs);
 
     child.stdout.on('data', (chunk) => {
+      stdoutDigest.update(chunk);
       stdoutBytes += chunk.byteLength;
       if (stdoutBytes > maxStdoutBytes) {
         terminate(
@@ -295,6 +317,7 @@ export function collectBoundedProcess(
       } else if (!terminalError) stdout.push(chunk);
     });
     child.stderr.on('data', (chunk) => {
+      stderrDigest.update(chunk);
       stderrBytes += chunk.byteLength;
       if (stderrBytes > maxStderrBytes) {
         terminate(
@@ -305,24 +328,32 @@ export function collectBoundedProcess(
     child.once('error', () =>
       finish(() =>
         reject(
-          new ClaudeHostSandboxError(
-            'CLAUDE_PROCESS_START_FAILED',
-            'Claude process could not start',
+          attachDiagnostics(
+            new ClaudeHostSandboxError(
+              'CLAUDE_PROCESS_START_FAILED',
+              'Claude process could not start',
+            ),
+            null,
+            null,
           ),
         ),
       ),
     );
     child.once('close', (status, signal) => {
       if (terminalError) {
-        finish(() => reject(terminalError));
+        finish(() => reject(attachDiagnostics(terminalError, status, signal)));
         return;
       }
       if (status !== 0 || signal) {
         finish(() =>
           reject(
-            new ClaudeHostSandboxError(
-              'CLAUDE_PROCESS_FAILED',
-              `Claude process failed with status ${status ?? 'signal'}`,
+            attachDiagnostics(
+              new ClaudeHostSandboxError(
+                'CLAUDE_PROCESS_FAILED',
+                `Claude process failed with status ${status ?? 'signal'}`,
+              ),
+              status,
+              signal,
             ),
           ),
         );
@@ -331,6 +362,7 @@ export function collectBoundedProcess(
       finish(() =>
         resolve({
           stdout: Buffer.concat(stdout),
+          stderrByteLength: stderrBytes,
           stderrSha256: sha256(Buffer.concat(stderr)),
         }),
       );

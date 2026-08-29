@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-claude-subscription-scratch-post-run-erratum",
+  "recordedAt": "2026-08-29T14:09:55Z",
+  "status": "blocked",
+  "eligibleForAgentRuntime": false,
+  "historicalReceipt": {
+    "sha256": "b82ded023261d866ebe9ddce22774cab0b10330916b4263c09b15d3b3e27b881",
+    "immutable": true,
+    "status": "blocked",
+    "authorityGranted": []
+  },
+  "corrections": {
+    "subprocessCreation": {
+      "historicalDirectProofAdmissible": false,
+      "reason": "The historical probe used stdio ignore, so opening /dev/null could fail before process creation was attempted.",
+      "postRunOfflineControl": {
+        "profileDifference": "removed-exactly-deny-process-fork",
+        "pipeStdioUsed": true,
+        "controlSpawnAllowed": true,
+        "sandboxedSpawnDenied": true,
+        "focusedTestsPassed": 24,
+        "focusedTestsTotal": 24
+      }
+    },
+    "attemptBudget": {
+      "historicalTerminalRevalidationPerformed": false,
+      "currentMarkerAttestation": {
+        "regularFile": true,
+        "mode": "0600",
+        "currentUserOwned": true,
+        "stateRootMode": "0700",
+        "stateRootCurrentUserOwned": true,
+        "markerSha256": "1f3e990811e146c934648dc4df9aab1c6b666e59c34b632aff1cf66bfcca39cd",
+        "attemptIdSha256MatchesHistoricalReceipt": true,
+        "authorityGranted": []
+      },
+      "currentStateIsHistoricalLifecycleProof": false,
+      "futureControllerRequiresFileAndParentSync": true,
+      "futureControllerRequiresTerminalByteAndIdentityRevalidationDuringBinding": true,
+      "futureControllerClaimsPersistenceAfterBinding": false
+    },
+    "processIdentity": {
+      "historicalIdentityEmpiricallyReversibleToBoundedPid": true,
+      "futureControllerUsesUnretainedRandomNoncePseudonym": true
+    },
+    "sourceProvenance": {
+      "historicalControllerSourceIdentityBound": false,
+      "postRunSourceHashesAreHistoricalProof": false,
+      "postRunSourceSha256": {
+        "subscriptionSandbox": "48ac7c61e64571db6ef7b58be42758775fe285182a36c5443a9a5a500e1067be",
+        "connectProxy": "2547e09326f775456e33e5874db76a556923166e7f0db5b8d3d38dc6038e0036",
+        "qualificationEntrypoint": "f738f541c303e8c4e4965f5c1f32dba1fee8bcfcb98708753c81dd033825e7da"
+      }
+    }
+  },
+  "unchangedHistoricalFacts": {
+    "connectTunnelsAttempted": 1,
+    "connectTunnelsAccepted": 1,
+    "clientToUpstreamBytes": 6217,
+    "upstreamToClientBytes": 4137,
+    "processExitStatus": 1,
+    "admissibleModelResponse": false,
+    "rawOutputRetained": false,
+    "scratchRootPresentAfterCleanup": false
+  },
+  "blockingReasons": [
+    "CLAUDE_PROCESS_FAILED",
+    "HISTORICAL_SUBPROCESS_CREATION_PROOF_INADMISSIBLE",
+    "HISTORICAL_ATTEMPT_BUDGET_TERMINAL_REVALIDATION_ABSENT",
+    "OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED",
+    "CONTROLLER_SOURCE_IDENTITY_UNATTESTED",
+    "BROAD_HOST_READ_SURFACE_UNATTESTED",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ],
+  "authorityGranted": []
+}

@@ -142,16 +142,24 @@ test('combines two distinct fresh-process receipts only when observed bytes repl
     skillPacket,
   });
 
+  assert.equal(receipt.schemaVersion, 2);
   assert.equal(receipt.status, 'incomplete');
   assert.equal(receipt.eligibleForAgentRuntime, false);
   assert.equal(receipt.freshProcesses.count, 2);
   assert.equal(receipt.freshProcesses.distinct, true);
   assert.equal(receipt.executionEnvelope.exactReplay, true);
   assert.equal(receipt.loadedSkillPacket.treeSha256, skillPacket.receipt.treeSha256);
+  assert.deepEqual(receipt.authentication, {
+    mode: 'bare',
+    acceptedAnthropicCredentialSources: ['ANTHROPIC_API_KEY', 'apiKeyHelper'],
+    thirdPartyProviderCredentials: ['Bedrock', 'Vertex', 'Foundry'],
+    oauthAndKeychainRead: false,
+    productionCredentialPresented: false,
+  });
   assert.deepEqual(receipt.authorityGranted, []);
   assert.deepEqual(receipt.blockingReasons, [
     'PRODUCTION_TRANSPORT_UNQUALIFIED',
-    'PROVIDER_CREDENTIAL_UNAVAILABLE',
+    'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
     'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
     'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
   ]);
@@ -218,6 +226,9 @@ test('keeps the tracked live report hash-only, authority-empty, and bound to the
   assert.equal(report.sandbox.fileWritesDenied, true);
   assert.equal(report.executionEnvelope.promptBodiesRetained, false);
   assert.equal(report.output.rawStreamRetained, false);
+  assert.equal(report.authentication, undefined);
+  assert.ok(report.blockingReasons.includes('PROVIDER_CREDENTIAL_UNAVAILABLE'));
+  assert.ok(!report.blockingReasons.includes('QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE'));
   const currentPacket = await buildSkillQualificationPacket({
     repositoryRoot: fileURLToPath(new URL('../', import.meta.url)),
     skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
@@ -226,6 +237,52 @@ test('keeps the tracked live report hash-only, authority-empty, and bound to the
   assert.equal(report.loadedSkillPacket.treeSha256, currentPacket.receipt.treeSha256);
   assert.deepEqual(report.loadedSkillPacket.entries, currentPacket.receipt.entries);
   assert.doesNotMatch(text, /CLAUDE_OFFLINE_QUALIFICATION_OK|fake-token|\/Users\//);
+});
+
+test('binds the later bare-auth readiness receipt to immutable offline evidence', async () => {
+  const reportUrl = new URL(
+    '../plans/260827-1837-skill-learning-loop/reports/claude-host-offline-qualification.json',
+    import.meta.url,
+  );
+  const readinessUrl = new URL(
+    '../plans/260827-1837-skill-learning-loop/reports/claude-bare-auth-readiness.json',
+    import.meta.url,
+  );
+  const offlineBytes = await readFile(reportUrl);
+  const readinessText = await readFile(readinessUrl, 'utf8');
+  const readiness = JSON.parse(readinessText);
+
+  assert.equal(
+    sha256(offlineBytes),
+    'd1e739a5538a0784ebdca29e1879b94fbc2c1d24489d7a947ef9d8b792274d5e',
+  );
+  assert.equal(readiness.status, 'blocked');
+  assert.equal(readiness.eligibleForAgentRuntime, false);
+  assert.equal(readiness.decision.phase3Go, false);
+  assert.equal(readiness.previousOfflineQualification.recordedAt, '2026-08-29T03:07:07Z');
+  assert.equal(readiness.previousOfflineQualification.sha256, sha256(offlineBytes));
+  assert.deepEqual(readiness.qualifiedBoundary.acceptedAnthropicCredentialSources, [
+    'ANTHROPIC_API_KEY',
+    'apiKeyHelper',
+  ]);
+  assert.deepEqual(readiness.qualifiedBoundary.thirdPartyProviderCredentials, [
+    'Bedrock',
+    'Vertex',
+    'Foundry',
+  ]);
+  assert.equal(readiness.hostObservation.authStatusObserved, true);
+  assert.equal(readiness.hostObservation.trackedAuthMetadataOnly, true);
+  assert.equal(readiness.hostObservation.rawAccountIdentifiersObservedEarlier, true);
+  assert.equal(readiness.hostObservation.rawAccountIdentifiersRetainedInTrackedArtifacts, false);
+  assert.equal(readiness.hostObservation.credentialValuesExposedToControllerOrRetained, false);
+  assert.deepEqual(readiness.authorityGranted, []);
+  assert.deepEqual(readiness.blockingReasons, [
+    'PRODUCTION_TRANSPORT_UNQUALIFIED',
+    'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
+    'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
+    'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
+  ]);
+  assert.doesNotMatch(readinessText, /\/Users\/|[\w.+-]+@[\w.-]+|sk-ant-|org_[a-z0-9]/i);
 });
 
 test('waits for a timed-out child to exit and escalates when SIGTERM is ignored', async () => {
@@ -246,6 +303,42 @@ test('waits for a timed-out child to exit and escalates when SIGTERM is ignored'
     (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_PROCESS_TIMEOUT',
   );
   assert.notEqual(child.exitCode ?? child.signalCode, null);
+});
+
+test('retains only bounded hashes and exit metadata when a child fails', async () => {
+  const stdout = 'sensitive-output-canary';
+  const stderr = 'sensitive-error-canary';
+  const child = spawn(
+    process.execPath,
+    [
+      '-e',
+      `process.stdout.write(${JSON.stringify(stdout)}); process.stderr.write(${JSON.stringify(stderr)}); process.exit(7);`,
+    ],
+    { stdio: ['pipe', 'pipe', 'pipe'] },
+  );
+  await assert.rejects(
+    () =>
+      collectBoundedProcess(child, {
+        maxStdoutBytes: 1024,
+        maxStderrBytes: 1024,
+        timeoutMs: 1_000,
+        input: Buffer.alloc(0),
+      }),
+    (error) => {
+      assert.ok(error instanceof ClaudeHostSandboxError);
+      assert.equal(error.code, 'CLAUDE_PROCESS_FAILED');
+      assert.deepEqual(error.diagnostics, {
+        exitStatus: 7,
+        signalCategory: null,
+        stdoutByteLength: Buffer.byteLength(stdout),
+        stdoutSha256: sha256(stdout),
+        stderrByteLength: Buffer.byteLength(stderr),
+        stderrSha256: sha256(stderr),
+      });
+      assert.doesNotMatch(JSON.stringify(error.diagnostics), /sensitive-/);
+      return true;
+    },
+  );
 });
 
 test('bounds the broker receipt wait after a successful child exit', async () => {

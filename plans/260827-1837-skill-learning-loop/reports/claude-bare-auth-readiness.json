@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-claude-bare-auth-readiness",
+  "recordedAt": "2026-08-29T14:45:04+07:00",
+  "status": "blocked",
+  "eligibleForAgentRuntime": false,
+  "claudeCode": {
+    "version": "2.1.241",
+    "runtimeSha256": "1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d",
+    "relevantHelpSha256": "7d6d7405cc3ec306df48a3694adc156218f2a38c9d33b3292b92c15f14900fd5"
+  },
+  "qualifiedBoundary": {
+    "mode": "bare",
+    "toolsDisabled": true,
+    "sessionPersistence": false,
+    "acceptedAnthropicCredentialSources": ["ANTHROPIC_API_KEY", "apiKeyHelper"],
+    "thirdPartyProviderCredentials": ["Bedrock", "Vertex", "Foundry"],
+    "oauthAndKeychainRead": false
+  },
+  "previousOfflineQualification": {
+    "recordedAt": "2026-08-29T03:07:07Z",
+    "sha256": "d1e739a5538a0784ebdca29e1879b94fbc2c1d24489d7a947ef9d8b792274d5e"
+  },
+  "hostObservation": {
+    "authStatusObserved": true,
+    "trackedAuthMetadataOnly": true,
+    "rawAccountIdentifiersObservedEarlier": true,
+    "rawAccountIdentifiersRetainedInTrackedArtifacts": false,
+    "subscriptionLoggedIn": true,
+    "subscriptionAuthMethod": "claude.ai",
+    "subscriptionType": "pro",
+    "anthropicApiKeyEnvironmentPresent": false,
+    "explicitApiKeyHelperConfiguredForQualifiedRunner": false,
+    "cloudProviderSelectionEnvironmentPresent": false,
+    "credentialValuesExposedToControllerOrRetained": false
+  },
+  "decision": {
+    "liveNonBareRunAuthorized": false,
+    "setupTokenInvoked": false,
+    "credentialMutationPerformed": false,
+    "phase3Go": false
+  },
+  "blockingReasons": [
+    "PRODUCTION_TRANSPORT_UNQUALIFIED",
+    "QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE",
+    "AUTHENTICATED_MODEL_IDENTITY_UNATTESTED",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ],
+  "documentation": [
+    "https://code.claude.com/docs/en/authentication",
+    "https://code.claude.com/docs/en/sandboxing"
+  ],
+  "authorityGranted": []
+}

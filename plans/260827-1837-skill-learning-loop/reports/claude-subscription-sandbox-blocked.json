@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-claude-subscription-sandbox-blocked-checkpoint",
+  "recordedAt": "2026-08-29T08:55:56Z",
+  "status": "blocked",
+  "eligibleForAgentRuntime": false,
+  "decision": {
+    "phase2Complete": false,
+    "phase3Go": false,
+    "additionalLiveProbeAuthorized": false
+  },
+  "runtime": {
+    "version": "2.1.241",
+    "sha256": "1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "inadmissible",
+      "processCode": "CLAUDE_PROCESS_FAILED",
+      "proxyReceiptRetained": false,
+      "rawStdoutRetained": false,
+      "rawStderrRetained": false,
+      "credentialOrPayloadRetained": false
+    },
+    {
+      "attempt": 2,
+      "status": "blocked",
+      "failure": {
+        "code": "CLAUDE_PROCESS_FAILED",
+        "source": "process",
+        "evidenceCode": "CLAUDE_PROCESS_FAILED",
+        "processCode": "CLAUDE_PROCESS_FAILED",
+        "proxyCode": "CLAUDE_PROXY_NO_TUNNEL",
+        "operatorObservedCause": "TEMP_DIRECTORY_MKDIR_DENIED_BEFORE_NETWORK",
+        "causeAttestedByDurableReceipt": false
+      },
+      "process": {
+        "exitStatus": 1,
+        "signalCategory": null,
+        "stdout": {
+          "byteLength": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "byteLength": 83,
+          "sha256": "789378de9554fc63c8565997c0ea79f1038f320c945c65dce8b7538ec84dc4bd",
+          "retained": false
+        }
+      },
+      "sandbox": {
+        "profileSha256": "0c3aad2f28a56a2573bce80bc8004a90844e69ddd01d2ee10eb1334bca83e88d",
+        "fileWritesDenied": true,
+        "directNetworkDenied": true,
+        "exactProxyPortOnly": true,
+        "otherLoopbackDenied": true,
+        "positiveControls": {
+          "otherLoopbackReachableOutsideSandbox": true,
+          "externalNetworkReachableOutsideSandbox": true
+        }
+      },
+      "transport": {
+        "authority": "api.anthropic.com:443",
+        "connectAttempts": 0,
+        "connectAccepted": 0,
+        "clientToUpstreamBytes": 0,
+        "upstreamToClientBytes": 0,
+        "tlsIntercepted": false,
+        "headersRetained": false,
+        "payloadRetained": false,
+        "credentialRetained": false
+      }
+    }
+  ],
+  "managedPolicy": {
+    "localFilePolicyAbsent": true,
+    "localManagedMemoryAbsent": true,
+    "macosManagedPreferenceAbsent": true,
+    "serverManagedPolicyUnattested": true
+  },
+  "blockingReasons": [
+    "CLAUDE_PROCESS_FAILED",
+    "CLAUDE_SUBSCRIPTION_PROCESS_FAILED_BEFORE_TUNNEL",
+    "CLAUDE_SAFE_MODE_TEMP_WRITE_CLASSIFICATION_UNATTESTED",
+    "OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED",
+    "SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED",
+    "KEYCHAIN_SIDE_EFFECTS_UNATTESTED",
+    "MANAGED_POLICY_BOUNDARY_UNATTESTED",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ],
+  "authorityGranted": []
+}

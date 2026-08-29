@@ -1,0 +1,230 @@
+import assert from 'node:assert/strict';
+import net from 'node:net';
+import test from 'node:test';
+
+import {
+  ClaudeConnectProxyError,
+  buildClaudeSubscriptionSandboxProfile,
+  buildProxyAuthorization,
+  parseClaudeConnectAuthority,
+  startClaudeConnectProxy,
+} from './lib/skill-learning-claude-connect-proxy.mjs';
+
+const NONCE = 'qualification-nonce-1234567890';
+
+function listen(server) {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      server.off('error', reject);
+      resolve(server.address().port);
+    });
+  });
+}
+
+function connect(port) {
+  return new Promise((resolve, reject) => {
+    const socket = net.createConnection({ host: '127.0.0.1', port });
+    socket.once('connect', () => resolve(socket));
+    socket.once('error', reject);
+  });
+}
+
+function readUntil(socket, marker) {
+  return new Promise((resolve, reject) => {
+    let buffered = Buffer.alloc(0);
+    const onData = (chunk) => {
+      buffered = Buffer.concat([buffered, chunk]);
+      const index = buffered.indexOf(marker);
+      if (index === -1) return;
+      cleanup();
+      resolve({
+        before: buffered.subarray(0, index + marker.byteLength),
+        after: buffered.subarray(index + marker.byteLength),
+      });
+    };
+    const onError = (error) => {
+      cleanup();
+      reject(error);
+    };
+    const onClose = () => {
+      cleanup();
+      reject(new Error('socket closed before marker'));
+    };
+    const cleanup = () => {
+      socket.off('data', onData);
+      socket.off('error', onError);
+      socket.off('close', onClose);
+    };
+    socket.on('data', onData);
+    socket.once('error', onError);
+    socket.once('close', onClose);
+  });
+}
+
+async function closeServer(server) {
+  await new Promise((resolve, reject) =>
+    server.close((error) => (error ? reject(error) : resolve())),
+  );
+}
+
+test('accepts only the exact Anthropic TLS authority', () => {
+  assert.deepEqual(parseClaudeConnectAuthority('api.anthropic.com:443'), {
+    host: 'api.anthropic.com',
+    port: 443,
+  });
+  for (const authority of [
+    'api.anthropic.com',
+    'api.anthropic.com:444',
+    'api.anthropic.com.:443',
+    'API.ANTHROPIC.COM:443',
+    'user@api.anthropic.com:443',
+    '127.0.0.1:443',
+    '[::1]:443',
+    'api.anthropic.com:443 extra',
+    'api.anthropic.com:443\r\nHost: attacker.invalid',
+  ]) {
+    assert.throws(
+      () => parseClaudeConnectAuthority(authority),
+      (error) =>
+        error instanceof ClaudeConnectProxyError && error.code === 'CLAUDE_PROXY_TARGET_DENIED',
+    );
+  }
+});
+
+test('builds an exact-port sandbox with one exact writable scratch root', () => {
+  const scratchRoot = '/private/var/folders/qualification/scratch-root';
+  const profile = buildClaudeSubscriptionSandboxProfile(43_219, scratchRoot);
+  assert.match(profile, /\(deny file-write\*\)/);
+  assert.match(profile, /\(deny process-fork\)/);
+  assert.match(
+    profile,
+    /\(allow file-write\* \(subpath "\/private\/var\/folders\/qualification\/scratch-root"\)\)/,
+  );
+  assert.match(profile, /\(deny network\*\)/);
+  assert.match(profile, /localhost:43219/);
+  assert.doesNotMatch(profile, /localhost:\*/);
+  assert.throws(
+    () => buildClaudeSubscriptionSandboxProfile(0, scratchRoot),
+    (error) => error instanceof ClaudeConnectProxyError,
+  );
+  for (const invalidRoot of [
+    undefined,
+    'relative/scratch',
+    '/private/var/folders/qualification/scratch"\n(allow file-write*)',
+  ]) {
+    assert.throws(
+      () => buildClaudeSubscriptionSandboxProfile(43_219, invalidRoot),
+      (error) => error instanceof ClaudeConnectProxyError,
+    );
+  }
+  assert.throws(
+    () => buildClaudeSubscriptionSandboxProfile(43_219, '/'),
+    (error) => error instanceof ClaudeConnectProxyError,
+  );
+});
+
+test('tunnels one authenticated opaque connection and emits only sanitized metadata', async () => {
+  const upstreamSockets = new Set();
+  const upstream = net.createServer((socket) => {
+    upstreamSockets.add(socket);
+    socket.once('close', () => upstreamSockets.delete(socket));
+    socket.pipe(socket);
+  });
+  const upstreamPort = await listen(upstream);
+  const proxy = await startClaudeConnectProxy({
+    host: '127.0.0.1',
+    port: 0,
+    nonce: NONCE,
+    connectUpstream: () => net.createConnection({ host: '127.0.0.1', port: upstreamPort }),
+  });
+  const client = await connect(proxy.port);
+  try {
+    const responsePromise = readUntil(client, Buffer.from('\r\n\r\n'));
+    client.write(
+      [
+        'CONNECT api.anthropic.com:443 HTTP/1.1',
+        'Host: api.anthropic.com:443',
+        `Proxy-Authorization: ${buildProxyAuthorization(NONCE)}`,
+        '',
+        '',
+      ].join('\r\n'),
+    );
+    const response = await responsePromise;
+    assert.match(response.before.toString('ascii'), /^HTTP\/1\.1 200/);
+
+    const echoedPromise = readUntil(client, Buffer.from('opaque-payload'));
+    client.write('opaque-payload');
+    await echoedPromise;
+    client.end();
+    await new Promise((resolve) => client.once('close', resolve));
+
+    const receipt = await proxy.close();
+    const serialized = JSON.stringify(receipt);
+    assert.equal(receipt.status, 'incomplete');
+    assert.equal(receipt.eligibleForAgentRuntime, false);
+    assert.equal(receipt.target.authority, 'api.anthropic.com:443');
+    assert.equal(receipt.tunnels.accepted, 1);
+    assert.equal(receipt.tls.intercepted, false);
+    assert.equal(receipt.retention.headers, false);
+    assert.equal(receipt.retention.payload, false);
+    assert.ok(receipt.blockingReasons.includes('BROAD_HOST_READ_SURFACE_UNATTESTED'));
+    assert.deepEqual(receipt.authorityGranted, []);
+    assert.doesNotMatch(serialized, new RegExp(NONCE));
+    assert.doesNotMatch(serialized, /opaque-payload/);
+  } finally {
+    client.destroy();
+    for (const socket of upstreamSockets) socket.destroy();
+    await proxy.close();
+    await closeServer(upstream);
+  }
+});
+
+test('rejects wrong proxy auth and never opens the upstream tunnel', async () => {
+  let dialCount = 0;
+  const proxy = await startClaudeConnectProxy({
+    host: '127.0.0.1',
+    port: 0,
+    nonce: NONCE,
+    connectUpstream: () => {
+      dialCount += 1;
+      return net.createConnection({ host: '127.0.0.1', port: 9 });
+    },
+  });
+  const client = await connect(proxy.port);
+  try {
+    const responsePromise = readUntil(client, Buffer.from('\r\n\r\n'));
+    client.write(
+      [
+        'CONNECT api.anthropic.com:443 HTTP/1.1',
+        'Host: api.anthropic.com:443',
+        `Proxy-Authorization: ${buildProxyAuthorization(`${NONCE}-wrong`)}`,
+        '',
+        '',
+      ].join('\r\n'),
+    );
+    const response = await responsePromise;
+    assert.match(response.before.toString('ascii'), /^HTTP\/1\.1 407/);
+    assert.equal(dialCount, 0);
+    const receipt = await proxy.close();
+    assert.equal(receipt.status, 'blocked');
+    assert.equal(receipt.code, 'CLAUDE_PROXY_AUTH_INVALID');
+    assert.doesNotMatch(JSON.stringify(receipt), new RegExp(NONCE));
+  } finally {
+    client.destroy();
+    await proxy.close();
+  }
+});
+
+test('refuses non-loopback listeners and unsafe policies before binding', async () => {
+  await assert.rejects(
+    () => startClaudeConnectProxy({ host: '0.0.0.0', port: 0, nonce: NONCE }),
+    (error) =>
+      error instanceof ClaudeConnectProxyError && error.code === 'CLAUDE_PROXY_OPTIONS_INVALID',
+  );
+  await assert.rejects(
+    () => startClaudeConnectProxy({ host: '127.0.0.1', port: 0, nonce: 'short' }),
+    (error) =>
+      error instanceof ClaudeConnectProxyError && error.code === 'CLAUDE_PROXY_OPTIONS_INVALID',
+  );
+});

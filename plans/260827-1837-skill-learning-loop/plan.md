@@ -69,11 +69,11 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 
 ## Success Criteria
 
-- [ ] At least five sanitized cases cover readability, complete thoughts, running-example continuity, Trust, and failure handling.
-- [ ] At least one additional visual case covers manifest validation, asset hashes, private-prompt exclusion, visible owner review, and unresolved `blocked` behavior before the controller claims support for `blog-visuals`.
-- [ ] Learning events distinguish `skill-gap`, `tool-bug`, `input-gap`, `execution-miss`, `model-variance`, `human-preference`, and `external-failure`.
-- [ ] Corpus and deterministic eval code are immutable after candidate creation; any change creates a new version and invalidates the cycle.
-- [ ] The controller refuses direct observation-to-promotion, stale hashes, mutable corpus, unapproved candidates, unverifiable execution receipts, forbidden paths, or hidden regressions.
+- [x] At least five sanitized cases cover readability, complete thoughts, running-example continuity, Trust, and failure handling.
+- [x] At least one additional visual case covers manifest validation, asset hashes, private-prompt exclusion, visible owner review, and unresolved `blocked` behavior before the controller claims support for `blog-visuals`.
+- [x] Learning events distinguish `skill-gap`, `tool-bug`, `input-gap`, `execution-miss`, `model-variance`, `human-preference`, and `external-failure`.
+- [x] Corpus and deterministic eval code are immutable after candidate creation; any change creates a new version and invalidates the cycle.
+- [x] The controller refuses direct observation-to-promotion, stale hashes, mutable corpus, unapproved candidates, unverifiable execution receipts, forbidden paths, or hidden regressions.
 - [ ] Every A/B arm proves its loaded skill/reference hashes and comparable execution manifest. Two predeclared counterbalanced pairs per case complete with zero material candidate regressions; no discretionary reruns.
 - [ ] Complete A/B artifacts and mapping remain outside Git/worktrees with enforced permissions and retention through the monitoring/rollback window; tracked reports contain sanitized hashes, bounded rationale, and receipts only.
 - [ ] Independent audit evidence proves a separate run, frozen auditor bytes, opaque input, and write isolation.
@@ -161,6 +161,32 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - Decision: Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO`. Production transport, provider identity, trusted approval ingress, and production artifact receipts remain absent; no related unchecked item is closed.
 - Authority: no owner approval, runtime eligibility, promotion, home sync, publication, plan completion, commit, or push is claimed.
 - Evidence: [offline Claude host qualification](./reports/claude-host-offline-qualification.json), [private-store host provisioning](./reports/private-store-host-provisioning.json), and [PM checkpoint](./reports/pm-260829-1025-claude-host-offline-checkpoint.md).
+
+### Qualified bare-auth checkpoint — 2026-08-29
+
+- The host is logged in through a Claude subscription, but the exact qualified runtime uses `--bare`. Claude Code 2.1.241 documents that this mode never reads OAuth, Keychain, or `CLAUDE_CODE_OAUTH_TOKEN`; only `ANTHROPIC_API_KEY`, an explicit `apiKeyHelper`, or a separately qualified cloud-provider path can authenticate it.
+- No `ANTHROPIC_API_KEY`, explicit helper for the qualified runner, or cloud-provider selection was present in the name-only host scan. No credential value, Keychain item, setup token, login state, or provider configuration was created, copied, or changed.
+- A non-bare subscription run would be a new execution boundary and cannot produce admissible Phase 2 evidence without a separate qualification cycle. Production transport and authenticated model identity therefore remain blocked under `QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE`.
+- Phase 2 stays `Blocked`; Phase 3 stays `Pending` and `NO-GO`. Generic continuation is not the later nonce-bound owner approval.
+- Evidence: [bare-auth readiness](./reports/claude-bare-auth-readiness.json) and [PM checkpoint](./reports/pm-260829-1445-bare-auth-blocked-checkpoint.md).
+
+### Subscription safe-mode checkpoint — 2026-08-29
+
+- The exact-port macOS sandbox and one-use CONNECT proxy passed focused tests, but two bounded qualification attempts did not produce an eligible model run. Attempt 1 is inadmissible because the original error path discarded the proxy receipt. Attempt 2 retained a sanitized blocked receipt proving the process stopped before any CONNECT tunnel or provider/model call. A separate offline diagnostic indicated a denied temporary-directory creation, but the durable receipt does not independently attest that exact cause.
+- The final receipt records `CLAUDE_PROCESS_FAILED`, `CLAUDE_PROXY_NO_TUNNEL`, `0` attempted/accepted tunnels, no raw stdout/stderr, no retained credentials/headers/payloads, `eligibleForAgentRuntime: false`, and `authorityGranted: []`. No further live attempt was authorized at that checkpoint.
+- The owner later explicitly authorized one new qualification invocation with one fresh confined scratch root. The authorization is bounded to scratch-root write confinement, negative tests, and one exact-target tunnel attempt; it grants no credential change, request-envelope attestation, A/B, approval, promotion, sync, publication, Phase 2 completion, or Phase 3 authority.
+- The one-shot attempt marker is consumed before scratch/proxy creation, cannot be refunded, and is not trusted approval evidence. Pre-live focused tests pass `22/22`; aggregate `pnpm test:skills` passes `216/216`. Phase 2 remains `Blocked` and Phase 3 remains `Pending`/`NO-GO` regardless of marker output until all remaining gates close.
+- Verification: `pnpm test:skills` `214/214`; broader `pnpm test` `232/232`; lint, formatting, and diff checks clean. Final reviewer decision is `GO` for this blocked checkpoint only, not runtime qualification or Phase 3.
+- Evidence: [subscription safe-mode blocked checkpoint](./reports/claude-subscription-sandbox-blocked.json) and [PM checkpoint](./reports/pm-260829-1619-subscription-sandbox-blocked-checkpoint.md).
+
+### Confined scratch-root blocked outcome — 2026-08-29
+
+- The one owner-authorized scratch-root attempt is consumed and cannot be retried. It opened one accepted exact-target CONNECT tunnel (`1/1`, 6217/4137 opaque bytes), then Claude exited `1`; no admissible model response or raw output body was retained. Scratch cleanup succeeded and the root is absent.
+- The historical receipt remains immutable, blocked, runtime-ineligible, and authority-empty. A separate erratum records that its subprocess denial was ambiguous, its process identity was empirically reversible within a bounded PID space, terminal marker revalidation was absent, and controller source identity was not bound. Current marker integrity is only a post-run state check, not retroactive lifecycle proof.
+- Future-only offline hardening passes focused Claude host/proxy/subscription tests `35/35`, `pnpm test:skills` `219/219` (`173` Node + `46` Vitest), and `pnpm test` `232/232`. Revalidation now occurs inside authority-empty binding, drift keeps its specific failure code, and receipts claim only revalidation during binding—not indefinite persistence.
+- Session code review verdict is `GO` for the blocked checkpoint with no actionable findings. The review validates the post-live hardening within its stated scope; it is not a tracked signed approval and does not upgrade historical evidence or grant authority.
+- No credential or Keychain change, retry, A/B generation, approval evidence, promotion, mirror/home sync, publication, commit, or push was performed or authorized. Opaque TLS, broad host reads, controller source provenance, production artifacts, and trusted user-role approval ingress remain open. Phase 2 stays `Blocked`; Phase 3 stays `Pending` and `NO-GO`.
+- Evidence: [historical scratch qualification](./reports/claude-subscription-scratch-qualification.json) and [post-run erratum](./reports/claude-subscription-scratch-post-run-erratum.json).
 
 ## Red Team Review
 

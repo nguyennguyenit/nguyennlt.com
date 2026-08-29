@@ -1,0 +1,304 @@
+import { timingSafeEqual } from 'node:crypto';
+import http from 'node:http';
+import net from 'node:net';
+import path from 'node:path';
+
+const TARGET_AUTHORITY = 'api.anthropic.com:443';
+const MAX_HEADER_BYTES = 8 * 1024;
+const DEFAULT_MAX_TUNNEL_BYTES = 32 * 1024 * 1024;
+const DEFAULT_TUNNEL_TIMEOUT_MS = 120_000;
+
+export class ClaudeConnectProxyError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = 'ClaudeConnectProxyError';
+    this.code = code;
+  }
+}
+
+function fail(code, message) {
+  throw new ClaudeConnectProxyError(code, message);
+}
+
+function equalSecret(left, right) {
+  if (typeof left !== 'string' || typeof right !== 'string') return false;
+  const leftBytes = Buffer.from(left);
+  const rightBytes = Buffer.from(right);
+  return leftBytes.byteLength === rightBytes.byteLength && timingSafeEqual(leftBytes, rightBytes);
+}
+
+export function parseClaudeConnectAuthority(authority) {
+  if (authority !== TARGET_AUTHORITY) {
+    fail('CLAUDE_PROXY_TARGET_DENIED', 'CONNECT target is not allowlisted');
+  }
+  return { host: 'api.anthropic.com', port: 443 };
+}
+
+export function buildProxyAuthorization(nonce) {
+  if (typeof nonce !== 'string' || nonce.length < 24 || nonce.length > 256) {
+    fail('CLAUDE_PROXY_OPTIONS_INVALID', 'proxy nonce policy is invalid');
+  }
+  return `Basic ${Buffer.from(`qualification:${nonce}`).toString('base64')}`;
+}
+
+export function buildClaudeSubscriptionSandboxProfile(proxyPort, scratchRoot) {
+  const scratchRootValid =
+    typeof scratchRoot === 'string' &&
+    scratchRoot.length > 1 &&
+    scratchRoot.length <= 1_024 &&
+    path.isAbsolute(scratchRoot) &&
+    path.normalize(scratchRoot) === scratchRoot &&
+    /^\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+$/.test(scratchRoot);
+  if (!Number.isInteger(proxyPort) || proxyPort < 1 || proxyPort > 65_535 || !scratchRootValid) {
+    fail('CLAUDE_PROXY_OPTIONS_INVALID', 'proxy port policy is invalid');
+  }
+  return [
+    '(version 1)',
+    '(allow default)',
+    '(deny file-write*)',
+    `(allow file-write* (literal "${scratchRoot}"))`,
+    `(allow file-write* (subpath "${scratchRoot}"))`,
+    `(deny file-write-mode (literal "${scratchRoot}"))`,
+    `(deny file-write-owner (literal "${scratchRoot}"))`,
+    `(deny file-write-unlink (literal "${scratchRoot}"))`,
+    '(deny process-fork)',
+    '(deny network*)',
+    `(allow network-outbound (remote ip "localhost:${proxyPort}"))`,
+  ].join('');
+}
+
+function headerCount(request, name) {
+  let count = 0;
+  for (let index = 0; index < request.rawHeaders.length; index += 2) {
+    if (request.rawHeaders[index]?.toLowerCase() === name) count += 1;
+  }
+  return count;
+}
+
+function writeConnectError(socket, statusCode, reason) {
+  if (!socket.destroyed) {
+    socket.end(
+      `HTTP/1.1 ${statusCode} ${reason}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`,
+    );
+  }
+}
+
+function defaultConnectUpstream({ host, port }) {
+  return net.createConnection({ host, port });
+}
+
+function sanitizedReceipt({ status, code, attempts, accepted, bytes }) {
+  return {
+    schemaVersion: 1,
+    kind: 'skill-learning-claude-connect-proxy-receipt',
+    status,
+    ...(code ? { code } : {}),
+    eligibleForAgentRuntime: false,
+    target: { authority: TARGET_AUTHORITY, exactAllowlist: true },
+    tunnels: { attempted: attempts, accepted, oneUseNonce: true },
+    bytes: {
+      clientToUpstream: bytes.clientToUpstream,
+      upstreamToClient: bytes.upstreamToClient,
+    },
+    tls: { intercepted: false, contentsObservable: false },
+    retention: { headers: false, payload: false, credential: false },
+    blockingReasons: [
+      'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
+      'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
+      'KEYCHAIN_SIDE_EFFECTS_UNATTESTED',
+      'MANAGED_POLICY_BOUNDARY_UNATTESTED',
+      'BROAD_HOST_READ_SURFACE_UNATTESTED',
+    ],
+    authorityGranted: [],
+  };
+}
+
+export async function startClaudeConnectProxy({
+  host,
+  port,
+  nonce,
+  connectUpstream = defaultConnectUpstream,
+  maxTunnelBytes = DEFAULT_MAX_TUNNEL_BYTES,
+  tunnelTimeoutMs = DEFAULT_TUNNEL_TIMEOUT_MS,
+}) {
+  if (
+    host !== '127.0.0.1' ||
+    !Number.isInteger(port) ||
+    port < 0 ||
+    port > 65_535 ||
+    typeof nonce !== 'string' ||
+    nonce.length < 24 ||
+    nonce.length > 256 ||
+    typeof connectUpstream !== 'function' ||
+    !Number.isInteger(maxTunnelBytes) ||
+    maxTunnelBytes < 1_024 ||
+    maxTunnelBytes > 128 * 1024 * 1024 ||
+    !Number.isInteger(tunnelTimeoutMs) ||
+    tunnelTimeoutMs < 1_000 ||
+    tunnelTimeoutMs > 300_000
+  ) {
+    fail('CLAUDE_PROXY_OPTIONS_INVALID', 'CONNECT proxy options are invalid');
+  }
+
+  const expectedAuthorization = buildProxyAuthorization(nonce);
+  const clientSockets = new Set();
+  const upstreamSockets = new Set();
+  const bytes = { clientToUpstream: 0, upstreamToClient: 0 };
+  let attempts = 0;
+  let accepted = 0;
+  let consumed = false;
+  let blockedCode;
+  let closePromise;
+
+  const block = (code) => {
+    blockedCode ??= code;
+  };
+
+  const server = http.createServer({ maxHeaderSize: MAX_HEADER_BYTES }, (_request, response) => {
+    block('CLAUDE_PROXY_NON_CONNECT_REQUEST');
+    response.writeHead(405, { connection: 'close', 'content-length': '0' });
+    response.end();
+  });
+
+  server.on('connect', (request, clientSocket, head) => {
+    attempts += 1;
+    clientSockets.add(clientSocket);
+    clientSocket.once('close', () => clientSockets.delete(clientSocket));
+
+    let target;
+    try {
+      target = parseClaudeConnectAuthority(request.url);
+    } catch (error) {
+      block(error.code ?? 'CLAUDE_PROXY_TARGET_DENIED');
+      writeConnectError(clientSocket, 403, 'Forbidden');
+      return;
+    }
+    if (
+      request.method !== 'CONNECT' ||
+      headerCount(request, 'proxy-authorization') !== 1 ||
+      headerCount(request, 'host') > 1 ||
+      !equalSecret(request.headers['proxy-authorization'], expectedAuthorization)
+    ) {
+      block('CLAUDE_PROXY_AUTH_INVALID');
+      writeConnectError(clientSocket, 407, 'Proxy Authentication Required');
+      return;
+    }
+    if (consumed) {
+      block('CLAUDE_PROXY_NONCE_REUSED');
+      writeConnectError(clientSocket, 409, 'Conflict');
+      return;
+    }
+    consumed = true;
+
+    let upstreamSocket;
+    try {
+      upstreamSocket = connectUpstream(target);
+    } catch {
+      block('CLAUDE_PROXY_UPSTREAM_CONNECT_FAILED');
+      writeConnectError(clientSocket, 502, 'Bad Gateway');
+      return;
+    }
+    if (!(upstreamSocket instanceof net.Socket)) {
+      block('CLAUDE_PROXY_UPSTREAM_INVALID');
+      writeConnectError(clientSocket, 502, 'Bad Gateway');
+      return;
+    }
+    upstreamSockets.add(upstreamSocket);
+    upstreamSocket.once('close', () => upstreamSockets.delete(upstreamSocket));
+
+    const closeTunnel = (code) => {
+      if (code) block(code);
+      clientSocket.destroy();
+      upstreamSocket.destroy();
+    };
+    const relay = (chunk, destination, direction) => {
+      bytes[direction] += chunk.byteLength;
+      if (bytes[direction] > maxTunnelBytes) {
+        closeTunnel('CLAUDE_PROXY_TUNNEL_TOO_LARGE');
+        return;
+      }
+      if (!destination.destroyed) destination.write(chunk);
+    };
+    const timer = setTimeout(() => closeTunnel('CLAUDE_PROXY_TUNNEL_TIMEOUT'), tunnelTimeoutMs);
+    timer.unref?.();
+    const clearTimer = () => clearTimeout(timer);
+    clientSocket.once('close', clearTimer);
+    upstreamSocket.once('close', clearTimer);
+    clientSocket.once('error', () => closeTunnel('CLAUDE_PROXY_CLIENT_FAILED'));
+    upstreamSocket.once('error', () => closeTunnel('CLAUDE_PROXY_UPSTREAM_CONNECT_FAILED'));
+    clientSocket.on('data', (chunk) => relay(chunk, upstreamSocket, 'clientToUpstream'));
+    upstreamSocket.on('data', (chunk) => relay(chunk, clientSocket, 'upstreamToClient'));
+    clientSocket.once('end', () => upstreamSocket.end());
+    upstreamSocket.once('end', () => clientSocket.end());
+
+    upstreamSocket.once('connect', () => {
+      accepted += 1;
+      clientSocket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+      if (head.byteLength > 0) relay(head, upstreamSocket, 'clientToUpstream');
+    });
+  });
+
+  server.on('clientError', (_error, socket) => {
+    block('CLAUDE_PROXY_HTTP_INVALID');
+    writeConnectError(socket, 400, 'Bad Request');
+  });
+  server.on('connection', (socket) => {
+    clientSockets.add(socket);
+    socket.once('close', () => clientSockets.delete(socket));
+  });
+
+  await new Promise((resolve, reject) => {
+    const onError = (error) => {
+      server.off('listening', onListening);
+      reject(error);
+    };
+    const onListening = () => {
+      server.off('error', onError);
+      resolve();
+    };
+    server.once('error', onError);
+    server.once('listening', onListening);
+    server.listen(port, host);
+  });
+  const address = server.address();
+  if (!address || typeof address === 'string') {
+    await new Promise((resolve) => server.close(resolve));
+    fail('CLAUDE_PROXY_LISTEN_FAILED', 'CONNECT proxy did not bind a TCP port');
+  }
+
+  return {
+    host,
+    port: address.port,
+    close: () => {
+      if (closePromise) return closePromise;
+      closePromise = new Promise((resolve, reject) => {
+        const finish = (error) => {
+          for (const socket of clientSockets) socket.destroy();
+          for (const socket of upstreamSockets) socket.destroy();
+          if (error) {
+            reject(error);
+            return;
+          }
+          const code = blockedCode ?? (accepted === 0 ? 'CLAUDE_PROXY_NO_TUNNEL' : undefined);
+          resolve(
+            sanitizedReceipt({
+              status: code ? 'blocked' : 'incomplete',
+              code,
+              attempts,
+              accepted,
+              bytes,
+            }),
+          );
+        };
+        if (!server.listening) {
+          finish();
+          return;
+        }
+        server.close(finish);
+        for (const socket of clientSockets) socket.destroy();
+        for (const socket of upstreamSockets) socket.destroy();
+      });
+      return closePromise;
+    },
+  };
+}

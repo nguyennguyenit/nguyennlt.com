@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-claude-subscription-sandbox-attempt",
+  "status": "blocked",
+  "eligibleForAgentRuntime": false,
+  "attemptBudget": {
+    "schemaVersion": 1,
+    "kind": "skill-learning-claude-subscription-attempt-budget",
+    "consumed": true,
+    "oneShot": true,
+    "attemptIdSha256": "b92d6fefda8a2caaf96266c275dfd6b75ff7acddc4dde9758ee12e8177a52476",
+    "trustedOwnerApprovalAttested": false,
+    "authorityGranted": []
+  },
+  "failure": {
+    "code": "CLAUDE_PROCESS_FAILED",
+    "source": "process",
+    "evidenceCode": "CLAUDE_PROCESS_FAILED",
+    "processCode": "CLAUDE_PROCESS_FAILED"
+  },
+  "runtime": {
+    "sha256": "1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d"
+  },
+  "process": {
+    "started": true,
+    "fresh": true,
+    "identitySha256": "4f8a3a429bb1b156768ad764a2bb7d4d19247e6d5ac2d19150f477f81a94b65c",
+    "exitStatus": 1,
+    "signalCategory": null,
+    "stdout": {
+      "byteLength": 3329,
+      "sha256": "745f2fe7929193f47b18fa9bfc8273d67d7b5f45492e26d7d1472bf1c2a538cb"
+    },
+    "stderr": {
+      "byteLength": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    }
+  },
+  "sandbox": {
+    "profileSha256": "9c91218af0560c7938a1bbc1f789870933c8d20ca1a9f457edd56b119153b850",
+    "writesOutsideScratchDenied": true,
+    "directNetworkDenied": true,
+    "exactProxyPortOnly": true,
+    "otherLoopbackDenied": true,
+    "subprocessCreationDenied": true,
+    "scratch": {
+      "identitySha256": "12808e42f4776741703b26ba43c3ed50fe4e4fe52c007efc8b70aaf198479ea5",
+      "fresh": true,
+      "external": true,
+      "mode": "0700",
+      "writeAllowed": true,
+      "traversalDenied": true,
+      "symlinkEscapeDenied": true,
+      "hardLinkEscapeDenied": true,
+      "crossRootRenameDenied": true,
+      "rootStructuralMutationDenied": true,
+      "emptyBeforeChild": true,
+      "identityPreservedBeforeCleanup": true
+    },
+    "positiveControls": {
+      "otherLoopbackReachableOutsideSandbox": true
+    }
+  },
+  "authentication": {
+    "mode": "subscription-oauth",
+    "credentialInjectedByController": false,
+    "credentialRetained": false,
+    "keychainSideEffectsAttested": false
+  },
+  "transport": {
+    "proxy": {
+      "status": "incomplete",
+      "target": {
+        "authority": "api.anthropic.com:443",
+        "exactAllowlist": true
+      },
+      "tunnels": {
+        "attempted": 1,
+        "accepted": 1,
+        "oneUseNonce": true
+      },
+      "bytes": {
+        "clientToUpstream": 6217,
+        "upstreamToClient": 4137
+      },
+      "tls": {
+        "intercepted": false,
+        "contentsObservable": false
+      },
+      "retention": {
+        "headers": false,
+        "payload": false,
+        "credential": false
+      }
+    }
+  },
+  "managedPolicy": {
+    "localFilePolicyAbsent": true,
+    "localManagedMemoryAbsent": true,
+    "macosManagedPreferenceAbsent": true,
+    "serverManagedPolicyUnattested": true
+  },
+  "blockingReasons": [
+    "CLAUDE_PROCESS_FAILED",
+    "OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED",
+    "SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED",
+    "KEYCHAIN_SIDE_EFFECTS_UNATTESTED",
+    "MANAGED_POLICY_BOUNDARY_UNATTESTED",
+    "BROAD_HOST_READ_SURFACE_UNATTESTED",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ],
+  "cleanup": {
+    "attempted": true,
+    "scratchIdentityPreserved": true,
+    "scratchRemoved": true,
+    "secureErasureClaimed": false,
+    "succeeded": true
+  },
+  "authorityGranted": []
+}
