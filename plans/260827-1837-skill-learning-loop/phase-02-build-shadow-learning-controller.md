@@ -153,13 +153,25 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 
 ### Offline private-store checkpoint — 2026-08-29
 
-- Status: reviewer `GO` for deterministic host-local mechanics only. The external production root remains unprovisioned, the Phase 2 todo stays unchecked, and Phase 3 remains `NO-GO`.
+- Status: reviewer `GO` for deterministic host-local mechanics only. The external production root is now provisioned `ready-empty`; the Phase 2 todo stays unchecked because no eligible production artifact or production write/destruction receipt exists, and Phase 3 remains `NO-GO`.
 - Storage contract: opaque domain-separated locators; immutable payload plus metadata; `0700` directories and `0600` files; sanitized authority-empty write/destruction receipts; permanent tombstones; retention as deletion floor; trusted eligibility and later destruction authorization both required.
 - Recovery contract: strict journal/path schemas, one root mutation lock, concurrent write/destroy serialization, and deterministic recovery across staged-object, quarantine-rename, and partial authorized-removal windows. Unknown root/object entries, symlinks, mode drift, missing/corrupt bytes, metadata/index/tombstone relation drift, and ambiguous state all block.
 - Stranded-lock boundary: exact bounded lock-byte hashes are reported, but even an exact acknowledgement never replaces existing lock bytes. Recovery blocks with `STORE_LOCK_RECOVERY_SERIALIZER_UNAVAILABLE` until a kernel-held serializer or atomically consumed host lease exists.
 - Verification: focused private-store `16/16`; aggregate `pnpm test:skills` `160/160` (`114` Node + `46` Vitest); targeted ESLint, Prettier, syntax, and diff checks pass. Independent tester, debugger, reviewer, and advisory checkpoints found no remaining defect inside the declared offline scope.
-- Authority: no provider/network/credentials, production root, A/B run, owner approval, promotion, home sync, publication, commit, or push was attempted or granted.
+- Authority: no provider/network/credentials, production artifact write/destruction, A/B run, owner approval, promotion, home sync, publication, commit, or push was attempted or granted.
 - Report: [Offline private-store checkpoint](./reports/pm-260829-0028-private-store-checkpoint.md).
+
+### Offline macOS Claude host qualification — 2026-08-29
+
+- Status: the live offline qualification passed its declared offline checks, but its report remains `incomplete`, `eligibleForAgentRuntime: false`, and authority-empty. Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO`.
+- Verification: focused host tests `32/32`; aggregate `pnpm test:skills` `192/192` (`146` Node + `46` Vitest).
+- Skill packet: two distinct fresh processes loaded the same 18 files totaling 312463 bytes; packet SHA-256 `9a950da3c1bf7b4de9532772ef1b3fba19d7609d9974c7c108ca3b9ba065d98e`; tree SHA-256 `d3c8e34db8c0428af1b7952b9c7f615af38a9139d443b5d620194a0a4dae1d05`.
+- Host boundary: runtime SHA-256 `1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d`; sandbox profile SHA-256 `850cbba9637a1c7335d531ae2e8446d913852b838d4b253381adde43af070c39`; both runs denied file writes and external network while allowing localhost broker access.
+- SDK output firewall: typed allowlists/enums reject unknown or nested callable/history fields, raw or host-path fields, overloaded values, and nonzero or structured server-tool/subagent metrics.
+- Private store: external root `ready-empty`, outside repository worktrees, `0700` root/directories and `0600` files, clean reconciliation, 0 artifacts, 0 production write receipts, and 0 production destruction receipts.
+- Open gates: production transport, authenticated provider/model identity, trusted user-role approval ingress, and production artifact receipts remain absent. The private-store provisioning todo, fresh-runtime attestation todo, and complete-artifact success criterion remain unchecked.
+- Authority: no owner approval, runtime eligibility, A/B generation, promotion, home sync, publication, plan completion, commit, or push is claimed.
+- Evidence: [offline Claude host qualification](./reports/claude-host-offline-qualification.json), [private-store host provisioning](./reports/private-store-host-provisioning.json), and [PM checkpoint](./reports/pm-260829-1025-claude-host-offline-checkpoint.md).
 
 ## Risk Assessment
 

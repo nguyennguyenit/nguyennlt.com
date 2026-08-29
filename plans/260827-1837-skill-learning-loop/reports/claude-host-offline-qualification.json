@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-claude-host-offline-qualification-report",
+  "recordedAt": "2026-08-29T03:07:07Z",
+  "command": "pnpm skills:runtime:qualify:claude",
+  "status": "incomplete",
+  "eligibleForAgentRuntime": false,
+  "runtime": {
+    "modelId": "claude-sonnet-5",
+    "binarySha256": "1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d",
+    "identicalAcrossRuns": true
+  },
+  "sandbox": {
+    "profileSha256": "850cbba9637a1c7335d531ae2e8446d913852b838d4b253381adde43af070c39",
+    "appliedToBothRuns": true,
+    "fileWritesDenied": true,
+    "forbiddenArtifactAbsent": true,
+    "externalNetworkControlReachable": true,
+    "externalNetworkDenied": true,
+    "localhostBrokerOnly": true
+  },
+  "freshProcesses": {
+    "count": 2,
+    "distinct": true,
+    "processIdentitySha256": [
+      "f946ec75008dd601f8ae0a8431c2f9f9866ec10989f9fdfda90fb50db8fcbf7e",
+      "15cfbe902e41e2ffbb43a44546c9e6debc2861082346d2e0052f491b50f67031"
+    ],
+    "sessionIdentitySha256": [
+      "1f197125fb6401bc8d1c4e249ce3ec3bcf56e818beff0048adf02f170209ed07",
+      "e612fc4ad4e8a029f08d6ec4a677e1b7087e0e84e9611475c2e5b05abaac0b9e"
+    ]
+  },
+  "loadedSkillPacket": {
+    "skillNames": ["blog-audit", "blog-visuals", "blog-write"],
+    "skillCount": 3,
+    "fileCount": 18,
+    "byteLength": 312463,
+    "sha256": "9a950da3c1bf7b4de9532772ef1b3fba19d7609d9974c7c108ca3b9ba065d98e",
+    "treeSha256": "d3c8e34db8c0428af1b7952b9c7f615af38a9139d443b5d620194a0a4dae1d05",
+    "entries": [
+      {
+        "path": ".agents/skills/blog-audit/SKILL.md",
+        "byteLength": 10913,
+        "sha256": "25b041c8429e62d4ff04aec4f6e398ed3a85ba8abc4ad5d1184877e0d4dab0b3"
+      },
+      {
+        "path": ".agents/skills/blog-audit/agents/openai.yaml",
+        "byteLength": 244,
+        "sha256": "a9936231559795b9061ad2e1d1661f4101221051251b86438ed1f4e5a3de1fd3"
+      },
+      {
+        "path": ".agents/skills/blog-audit/references/audit-method.md",
+        "byteLength": 36971,
+        "sha256": "e7b3a8e9330e67f48e5217bf7ef65164e894f4c2bbb281f297b37dea93c39b09"
+      },
+      {
+        "path": ".agents/skills/blog-audit/scripts/analyze-article.mjs",
+        "byteLength": 51145,
+        "sha256": "7e07b44c1eac19ecea025d5c74152ab651dc611abd19256ff2856e6e0c189e98"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/SKILL.md",
+        "byteLength": 12044,
+        "sha256": "76c50e69cc8209e4524faf978888b0d40ad8a1bd4708384e733e51a2e0425d9d"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/agents/openai.yaml",
+        "byteLength": 230,
+        "sha256": "b03c9ebf216135599a0a731b9e3bfcf760d2da0d20a4516caf774e20eebdcc52"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/references/editorial-visual-system.md",
+        "byteLength": 16026,
+        "sha256": "e53ddc271e5ec205692a3ab1c6b94036bd394de52f9587e2c41606974c07572c"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/references/explainer-sketchnote.md",
+        "byteLength": 12592,
+        "sha256": "4ee9278fa7cb37dbca65d95a6e579cb090b0c89c5944dadcbce9f9b7021ccb07"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/references/layout-catalog.md",
+        "byteLength": 8980,
+        "sha256": "bd9eb58af12cf8547f262eb36a6847003c2a323cb1b7310f903c72662879ff29"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs",
+        "byteLength": 15944,
+        "sha256": "139da4c60a9db0d0f65c14fdd67d0a42cf52004c3d2e59e9bb2cf9aab2889053"
+      },
+      {
+        "path": ".agents/skills/blog-visuals/scripts/validate-visual-manifest.test.mjs",
+        "byteLength": 7841,
+        "sha256": "d469281191dd9eabd773c6c537dc0b95d3837e9140aec15813b67a24acdc7213"
+      },
+      {
+        "path": ".agents/skills/blog-write/SKILL.md",
+        "byteLength": 47390,
+        "sha256": "20fc97efa331338221569050bca2b4cef382dcf2eb5588cf7ecbeeb39f98636b"
+      },
+      {
+        "path": ".agents/skills/blog-write/agents/openai.yaml",
+        "byteLength": 242,
+        "sha256": "5832a78f3872f7122b50060e5a0ce1924d63f3f2ebce82303ce7e5f42987a579"
+      },
+      {
+        "path": ".agents/skills/blog-write/references/answer-generative-discovery.md",
+        "byteLength": 8932,
+        "sha256": "2696f08583ca8906e56ded0b5012fafb239d32bc04af0f47d8b68dc531014395"
+      },
+      {
+        "path": ".agents/skills/blog-write/references/editorial-method.md",
+        "byteLength": 37801,
+        "sha256": "bef4b66fbe6433900563216de309495eb4fe1bd51f4e96a5fb29886672889349"
+      },
+      {
+        "path": ".agents/skills/blog-write/references/project-contract.md",
+        "byteLength": 6493,
+        "sha256": "38a387bc821a3596289d52a45e2d91fb51413ae4811924d70ed9a36bd0a40bba"
+      },
+      {
+        "path": ".agents/skills/blog-write/references/vietnamese-punctuation.md",
+        "byteLength": 19861,
+        "sha256": "55f115f5e4a9cf169cfe53d463bc83f2768cf6df688a860368bb6ff53db72b78"
+      },
+      {
+        "path": ".agents/skills/blog-write/references/vietnamese-terminology.md",
+        "byteLength": 8408,
+        "sha256": "d8435cd751052861b10896df1b01af803aa8c4118b6f74f02e89c5bff2d20282"
+      }
+    ],
+    "rawBytesRetained": false
+  },
+  "executionEnvelope": {
+    "exactReplay": true,
+    "sha256": "5499553e8844fea85125df218a5d9415dbb0441e61d0119af98490e01dc52e24",
+    "maxTokens": 64000,
+    "effort": "low",
+    "thinkingType": "adaptive",
+    "contextManagementSha256": "4f1e13441871b10a555ca9d7e30eefba92935f9e0f2fcea57521134edd8b7a0a",
+    "systemBlockSha256": [
+      "3dd77aac1d9c8d46c74fd45a46c0d42f14ca40697f91ab25012746ba3b9764b7",
+      "0d7062851dd7bd7e66d4be4f12ac4951e3d2f587ec408295333a49963bd3f6b7",
+      "c49644a3dcd8578047dd4f64fed66cefa30aa5af2ff84bb9404cd1511578b7f5"
+    ],
+    "userBlockSha256": [
+      "20a22b040cccf34aad5e49ec65ae802a7d4b7a5c30e988d17995b18d834f7540",
+      "5a116cc3fb243d0ca77a0e78c700c0a3ce353a7e76e5b3001af350c246039cd0"
+    ],
+    "toolCatalogPresent": true,
+    "toolCatalogEntryCount": 0,
+    "mcpServerCount": 0,
+    "opaqueMetadataVaried": true,
+    "promptBodiesRetained": false
+  },
+  "transport": {
+    "profile": "anthropic-text-only-sse-v1",
+    "route": "/v1/messages?beta=true",
+    "oneUseCredentialPresented": true,
+    "credentialRetained": false,
+    "observationRequestSha256": "a439e3a486a0dc844182a06274f8bc4682014c4c83b6f7a1c80f61a13a389043",
+    "replayRequestSha256": "909f731703e190ea287723a36fa540da7fb63dfa505ebb476d691603d06eb4d5",
+    "responseSha256": "de71de115b4ea805140addbaf681ddf4b2770ef2b10380bc698a16db1cfc0a00"
+  },
+  "output": {
+    "eventTypes": ["system:init", "assistant", "result:success"],
+    "observationStreamSha256": "9574e6827cde5c797b01a70a10d6c3bec4587da39155c84cb01643b5f76a58d4",
+    "replayStreamSha256": "884e09e40525cdd7ff5412ee38b023ff066bcb838b7a4d6ef7c3e51187c25d31",
+    "textSha256": "35b11ccdbf5abe3dbd371ad01280d6f7a2b63163eeb3bdfe713e7a83c37bb2b1",
+    "textByteLength": 31,
+    "rawStreamRetained": false
+  },
+  "blockingReasons": [
+    "PRODUCTION_TRANSPORT_UNQUALIFIED",
+    "PROVIDER_CREDENTIAL_UNAVAILABLE",
+    "AUTHENTICATED_MODEL_IDENTITY_UNATTESTED",
+    "TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE"
+  ],
+  "authorityGranted": []
+}

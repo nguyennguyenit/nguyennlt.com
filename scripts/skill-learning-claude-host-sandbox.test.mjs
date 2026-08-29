@@ -1,0 +1,288 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import {
+  ClaudeHostSandboxError,
+  buildClaudeCliArguments,
+  buildClaudeSandboxProfile,
+  collectBoundedProcess,
+  combineClaudeHostSandboxReceipts,
+  readRuntimeSha256,
+  waitForBrokerReceipt,
+} from './lib/skill-learning-claude-host-sandbox.mjs';
+import { canonicalJson } from './lib/skill-learning-contract.mjs';
+import { buildSkillQualificationPacket } from './lib/skill-learning-skill-packet.mjs';
+
+const MODEL_ID = 'claude-sonnet-5';
+const DIGEST = 'a'.repeat(64);
+
+function sha256(value) {
+  return createHash('sha256').update(value).digest('hex');
+}
+
+function expectedEnvelope(overrides = {}) {
+  return {
+    modelId: MODEL_ID,
+    maxTokens: 64_000,
+    effort: 'low',
+    thinkingType: 'adaptive',
+    contextManagementSha256: DIGEST,
+    systemBlocks: [{ byteLength: 10, sha256: DIGEST }],
+    userBlocks: [{ byteLength: 11, sha256: DIGEST }],
+    ...overrides,
+  };
+}
+
+function runReceipt(processIdentitySha256, expected = expectedEnvelope()) {
+  return {
+    processIdentitySha256,
+    runtimeSha256: 'b'.repeat(64),
+    sandboxProfileSha256: 'c'.repeat(64),
+    broker: { status: 'incomplete' },
+    output: { status: 'incomplete' },
+    expected,
+  };
+}
+
+function boundaryReceipt(overrides = {}) {
+  return {
+    profileSha256: 'c'.repeat(64),
+    fileWriteDenied: true,
+    forbiddenArtifactAbsent: true,
+    externalNetworkControlReachable: true,
+    externalNetworkDenied: true,
+    localhostBrokerObserved: true,
+    ...overrides,
+  };
+}
+
+function lockedSkillPacket() {
+  const entries = [
+    {
+      path: '.agents/skills/blog-audit/SKILL.md',
+      content: 'audit contract\n',
+    },
+    {
+      path: '.agents/skills/blog-write/SKILL.md',
+      content: 'writer contract\n',
+    },
+  ].map((entry) => ({
+    ...entry,
+    byteLength: Buffer.byteLength(entry.content),
+    sha256: sha256(entry.content),
+  }));
+  const packetBytes = Buffer.from(
+    canonicalJson({
+      schemaVersion: 1,
+      kind: 'skill-learning-locked-skill-packet',
+      skills: ['blog-audit', 'blog-write'],
+      entries,
+    }),
+  );
+  const receiptEntries = entries.map(({ path: filePath, byteLength, sha256: digest }) => ({
+    path: filePath,
+    byteLength,
+    sha256: digest,
+  }));
+  return {
+    packetBytes,
+    receipt: {
+      schemaVersion: 1,
+      kind: 'skill-learning-locked-skill-packet-receipt',
+      skillNames: ['blog-audit', 'blog-write'],
+      skillCount: 2,
+      fileCount: 2,
+      byteLength: packetBytes.byteLength,
+      sha256: sha256(packetBytes),
+      treeSha256: sha256(canonicalJson(receiptEntries)),
+      entries: receiptEntries,
+      rawBytesRetained: false,
+      authorityGranted: [],
+    },
+  };
+}
+
+test('builds the exact read-only localhost-only sandbox and tool-free Claude CLI', () => {
+  const profile = buildClaudeSandboxProfile();
+  assert.match(profile, /\(deny file-write\*\)/);
+  assert.match(profile, /\(deny network\*\)/);
+  assert.match(profile, /\(allow network-outbound \(remote ip "localhost:\*"\)\)/);
+
+  const arguments_ = buildClaudeCliArguments({ modelId: MODEL_ID });
+  assert.deepEqual(arguments_.slice(0, 2), ['-p', '--bare']);
+  assert.deepEqual(
+    arguments_.slice(arguments_.indexOf('--tools'), arguments_.indexOf('--tools') + 2),
+    ['--tools', ''],
+  );
+  assert.deepEqual(
+    arguments_.slice(arguments_.indexOf('--mcp-config'), arguments_.indexOf('--mcp-config') + 2),
+    ['--mcp-config', '{"mcpServers":{}}'],
+  );
+  assert.ok(arguments_.includes('--no-session-persistence'));
+  assert.ok(arguments_.includes('--strict-mcp-config'));
+  assert.ok(arguments_.includes('stream-json'));
+  assert.equal(
+    arguments_.some((value) => /packet|skill|return only/i.test(value)),
+    false,
+  );
+});
+
+test('combines two distinct fresh-process receipts only when observed bytes replay exactly', () => {
+  const skillPacket = lockedSkillPacket();
+  const receipt = combineClaudeHostSandboxReceipts({
+    observation: runReceipt('d'.repeat(64)),
+    replay: runReceipt('e'.repeat(64)),
+    boundary: boundaryReceipt(),
+    skillPacket,
+  });
+
+  assert.equal(receipt.status, 'incomplete');
+  assert.equal(receipt.eligibleForAgentRuntime, false);
+  assert.equal(receipt.freshProcesses.count, 2);
+  assert.equal(receipt.freshProcesses.distinct, true);
+  assert.equal(receipt.executionEnvelope.exactReplay, true);
+  assert.equal(receipt.loadedSkillPacket.treeSha256, skillPacket.receipt.treeSha256);
+  assert.deepEqual(receipt.authorityGranted, []);
+  assert.deepEqual(receipt.blockingReasons, [
+    'PRODUCTION_TRANSPORT_UNQUALIFIED',
+    'PROVIDER_CREDENTIAL_UNAVAILABLE',
+    'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
+    'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
+  ]);
+  assert.doesNotMatch(JSON.stringify(receipt), /private eval packet|fake-token|writer contract/);
+});
+
+test('fails closed on reused process identity or request-envelope drift', () => {
+  assert.throws(
+    () =>
+      combineClaudeHostSandboxReceipts({
+        observation: runReceipt('d'.repeat(64)),
+        replay: runReceipt('d'.repeat(64)),
+        boundary: boundaryReceipt(),
+        skillPacket: lockedSkillPacket(),
+      }),
+    (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_PROCESS_REUSED',
+  );
+  assert.throws(
+    () =>
+      combineClaudeHostSandboxReceipts({
+        observation: runReceipt('d'.repeat(64)),
+        replay: runReceipt('e'.repeat(64), expectedEnvelope({ maxTokens: 1 })),
+        boundary: boundaryReceipt(),
+        skillPacket: lockedSkillPacket(),
+      }),
+    (error) =>
+      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_ENVELOPE_REPLAY_DRIFT',
+  );
+  assert.throws(
+    () =>
+      combineClaudeHostSandboxReceipts({
+        observation: runReceipt('d'.repeat(64)),
+        replay: runReceipt('e'.repeat(64)),
+        skillPacket: lockedSkillPacket(),
+      }),
+    (error) =>
+      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_BOUNDARY_PROBE_INVALID',
+  );
+  assert.throws(
+    () =>
+      combineClaudeHostSandboxReceipts({
+        observation: runReceipt('d'.repeat(64)),
+        replay: runReceipt('e'.repeat(64)),
+        boundary: boundaryReceipt(),
+      }),
+    (error) =>
+      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_SKILL_PACKET_INVALID',
+  );
+});
+
+test('keeps the tracked live report hash-only, authority-empty, and bound to the sandbox profile', async () => {
+  const reportUrl = new URL(
+    '../plans/260827-1837-skill-learning-loop/reports/claude-host-offline-qualification.json',
+    import.meta.url,
+  );
+  const text = await readFile(reportUrl, 'utf8');
+  const report = JSON.parse(text);
+
+  assert.equal(report.status, 'incomplete');
+  assert.equal(report.eligibleForAgentRuntime, false);
+  assert.deepEqual(report.authorityGranted, []);
+  assert.equal(report.sandbox.profileSha256, sha256(buildClaudeSandboxProfile()));
+  assert.equal(report.sandbox.externalNetworkDenied, true);
+  assert.equal(report.sandbox.fileWritesDenied, true);
+  assert.equal(report.executionEnvelope.promptBodiesRetained, false);
+  assert.equal(report.output.rawStreamRetained, false);
+  const currentPacket = await buildSkillQualificationPacket({
+    repositoryRoot: fileURLToPath(new URL('../', import.meta.url)),
+    skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
+  });
+  assert.equal(report.loadedSkillPacket.sha256, currentPacket.receipt.sha256);
+  assert.equal(report.loadedSkillPacket.treeSha256, currentPacket.receipt.treeSha256);
+  assert.deepEqual(report.loadedSkillPacket.entries, currentPacket.receipt.entries);
+  assert.doesNotMatch(text, /CLAUDE_OFFLINE_QUALIFICATION_OK|fake-token|\/Users\//);
+});
+
+test('waits for a timed-out child to exit and escalates when SIGTERM is ignored', async () => {
+  const child = spawn(
+    process.execPath,
+    ['-e', "process.on('SIGTERM', () => {}); setInterval(() => {}, 1000);"],
+    { stdio: ['pipe', 'pipe', 'pipe'] },
+  );
+  await assert.rejects(
+    () =>
+      collectBoundedProcess(child, {
+        maxStdoutBytes: 1024,
+        maxStderrBytes: 1024,
+        timeoutMs: 50,
+        killGraceMs: 50,
+        input: Buffer.alloc(0),
+      }),
+    (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_PROCESS_TIMEOUT',
+  );
+  assert.notEqual(child.exitCode ?? child.signalCode, null);
+});
+
+test('bounds the broker receipt wait after a successful child exit', async () => {
+  const startedAt = Date.now();
+  await assert.rejects(
+    () => waitForBrokerReceipt(new Promise(() => {}), 25),
+    (error) =>
+      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_BROKER_RECEIPT_TIMEOUT',
+  );
+  assert.ok(Date.now() - startedAt < 1_000);
+});
+
+test('observes runtime bytes independently for each launch', async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'claude-runtime-hash-'));
+  const runtimePath = path.join(directory, 'claude');
+  try {
+    await writeFile(runtimePath, 'runtime-one');
+    const first = await readRuntimeSha256(runtimePath);
+    await writeFile(runtimePath, 'runtime-two');
+    const second = await readRuntimeSha256(runtimePath);
+    assert.notEqual(first, second);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('fails closed when independently observed runtime bytes drift between launches', () => {
+  const observation = runReceipt('d'.repeat(64));
+  const replay = { ...runReceipt('e'.repeat(64)), runtimeSha256: 'f'.repeat(64) };
+  assert.throws(
+    () =>
+      combineClaudeHostSandboxReceipts({
+        observation,
+        replay,
+        boundary: boundaryReceipt(),
+        skillPacket: lockedSkillPacket(),
+      }),
+    (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_RUNTIME_DRIFT',
+  );
+});

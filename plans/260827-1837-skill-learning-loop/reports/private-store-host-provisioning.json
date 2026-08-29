@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "skill-learning-private-store-host-provisioning-report",
+  "observedAt": "2026-08-28T18:13:34Z",
+  "status": "ready-empty",
+  "privateStoreRootHash": "8d217a0c6589bf661bd149c3410e9ea0c2451a731a735f63774ac0478fe83f9d",
+  "outsideRepositoryWorktrees": true,
+  "reconciliation": {
+    "status": "clean",
+    "recovered": []
+  },
+  "layout": {
+    "rootMode": "0700",
+    "fileMode": "0600",
+    "entries": {
+      "format.json": "0600",
+      "idempotency": "0700",
+      "objects": "0700",
+      "operations": "0700",
+      "quarantine": "0700",
+      "tombstones": "0700"
+    }
+  },
+  "artifacts": {
+    "liveCount": 0,
+    "productionWriteReceipts": 0,
+    "productionDestructionReceipts": 0,
+    "rawBodiesTracked": false
+  },
+  "retentionAndDeletion": {
+    "mechanicsImplemented": true,
+    "retentionIsDeletionFloorOnly": true,
+    "trustedEligibilityRequired": true,
+    "laterHostAuthorizationRequired": true,
+    "productionDeletionAuthorityAvailable": false
+  },
+  "blockingReasons": [
+    "NO_ELIGIBLE_PRODUCTION_ARTIFACTS",
+    "ROLLBACK_WINDOW_CLOSURE_UNAVAILABLE",
+    "TRUSTED_DESTRUCTION_AUTHORIZATION_UNAVAILABLE"
+  ],
+  "authorityGranted": []
+}

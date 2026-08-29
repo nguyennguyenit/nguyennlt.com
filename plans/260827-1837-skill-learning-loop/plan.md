@@ -152,6 +152,16 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - Reconciled stale references: 4 — storage path, provider boundary, approval artifact path, and controller write allowlist.
 - Unresolved contradictions: 0.
 
+### Offline macOS host checkpoint — 2026-08-29
+
+- Validation: focused host tests `32/32`; `pnpm test:skills` `192/192` (`146` Node + `46` Vitest); live offline qualification passed its declared offline checks.
+- Runtime evidence: two distinct fresh processes loaded the same 18-file, 312463-byte packet (`9a950da3c1bf7b4de9532772ef1b3fba19d7609d9974c7c108ca3b9ba065d98e`; tree `d3c8e34db8c0428af1b7952b9c7f615af38a9139d443b5d620194a0a4dae1d05`) under runtime `1495eb7c42d3b4451f5f1cd38b6d498d22a4a38c802bc2be5c1cf1795e64820d` and sandbox profile `850cbba9637a1c7335d531ae2e8446d913852b838d4b253381adde43af070c39`.
+- SDK output firewall: typed allowlists/enums reject unknown or nested callable/history fields, raw or host-path fields, overloaded values, and nonzero or structured server-tool/subagent metrics.
+- Private-store evidence: the external root is `ready-empty`, outside repository worktrees, permissioned `0700`/`0600`, and reconciled cleanly; it contains 0 artifacts, 0 production write receipts, and 0 production destruction receipts.
+- Decision: Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO`. Production transport, provider identity, trusted approval ingress, and production artifact receipts remain absent; no related unchecked item is closed.
+- Authority: no owner approval, runtime eligibility, promotion, home sync, publication, plan completion, commit, or push is claimed.
+- Evidence: [offline Claude host qualification](./reports/claude-host-offline-qualification.json), [private-store host provisioning](./reports/private-store-host-provisioning.json), and [PM checkpoint](./reports/pm-260829-1025-claude-host-offline-checkpoint.md).
+
 ## Red Team Review
 
 ### Session 1 — 2026-08-27
