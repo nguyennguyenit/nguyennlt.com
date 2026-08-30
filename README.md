@@ -34,6 +34,7 @@ pnpm skills:check:freeze      # verify historical 14-path + operational 13-path 
 pnpm skills:check:freeze -- --baseline-root <absolute-path> --candidate-root <absolute-path>
 pnpm skills:host:probe        # read-only host capability check; add -- --provision once
 pnpm skills:runtime:qualify -- --request <absolute-json> <immutable-runtime-identity-flags>
+pnpm skills:runtime:attest-source # offline import-only source receipt from clean committed bytes
 pnpm test:skills              # controller, promotion, sync, analyzer, and visual tests
 ```
 
@@ -70,6 +71,11 @@ exact pre/post buffers, and fully validates bounded JSON/SSE output before deliv
 network or credential transport and remains incomplete evidence, never production qualification.
 Its fake sink reports a post-consumption hash; a mismatch prevents a successful receipt but cannot
 prove production zero-delivery or a sole trusted output channel.
+The macOS source attester imports the host entrypoint twice in fresh Seatbelt-confined processes,
+denies network and writes, and binds the exact loaded file bytes to the Git commit/tree, package and
+lockfile bytes, Node executable, and trace policy. It requires a clean committed checkout. The
+receipt remains import-only and execution-unbound, and dependency-install integrity is explicitly
+unverified; the host combiner accepts only a receipt observed in the same controller process.
 The promotion CLI likewise refuses caller-selected ticket files until a trusted controller-ticket
 resolver is available; the low-level transaction module remains covered by deterministic recovery
 tests but is not an authorization boundary by itself.

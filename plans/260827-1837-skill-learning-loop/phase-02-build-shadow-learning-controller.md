@@ -209,6 +209,15 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - The exact historical result remains `blocked`, `eligibleForAgentRuntime: false`, and `authorityGranted: []`. Opaque TLS cannot prove request/model-call cardinality, broad host reads and source provenance remain unattested, no retry is authorized, Phase 2 remains `Blocked`, and Phase 3 remains `Pending`/`NO-GO`.
 - Evidence: [historical scratch qualification](./reports/claude-subscription-scratch-qualification.json) and [post-run erratum](./reports/claude-subscription-scratch-post-run-erratum.json).
 
+### Source-attested host receipt checkpoint — 2026-08-30
+
+- The new offline source preflight imports the exact host-controller entrypoint twice in fresh Seatbelt-confined Node processes, rejects import-time process/network/file-write side effects, and verifies all observed repository module bytes against the same Git HEAD/tree. It also binds the Node executable and exact allowlisted external module bytes without retaining absolute paths or source text.
+- The host combiner accepts only the same recursively frozen receipt object created and locally observed by the attestor; a structurally valid clone is rejected. Source provenance is validated before platform/runtime resolution, sandbox probing, or child launch.
+- Receipt boundaries stay fail-closed: nested source schema version 1, outer host schema version 3, `traceMode: import-only`, `executionBound: false`, `modelExecutionObserved: false`, `dependencyInstallIntegrityVerified: false`, `eligibleForAgentRuntime: false`, and `authorityGranted: []`.
+- Verification passes focused `22/22`, aggregate skills `231/231` (`185` Node + `46` Vitest), project tests `232/232`, plus check/lint/format/diff gates. Independent advice, tester, debugger, and final reviewer found no remaining issue inside this offline slice.
+- The live CLI intentionally returns `SOURCE_ATTESTATION_HEAD_DRIFT` while these new source files are uncommitted. After a separately approved implementation commit, a clean-HEAD offline run may create a new receipt; it still cannot prove model execution or dependency-install integrity and cannot upgrade the consumed historical attempt.
+- No Claude/provider, credential/Keychain, or scratch attempt was invoked. Phase 2 remains `Blocked`, Phase 3 remains `NO-GO`, and all three open Phase 2 items remain unchecked. Report: [source-attestation checkpoint](./reports/pm-260830-0241-source-attestation-v2-checkpoint.md).
+
 ## Risk Assessment
 
 | Risk                                     | Signal                                                        | Mitigation / response                                                                           |

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import test from 'node:test';
+import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -13,14 +13,18 @@ import {
   buildClaudeSandboxProfile,
   collectBoundedProcess,
   combineClaudeHostSandboxReceipts,
+  qualifyClaudeHostSandbox,
   readRuntimeSha256,
   waitForBrokerReceipt,
 } from './lib/skill-learning-claude-host-sandbox.mjs';
 import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import { buildSkillQualificationPacket } from './lib/skill-learning-skill-packet.mjs';
+import { attestControllerSource } from './lib/skill-learning-source-attestation.mjs';
 
 const MODEL_ID = 'claude-sonnet-5';
 const DIGEST = 'a'.repeat(64);
+let observedSourceAttestation;
+let sourceFixtureRoot;
 
 function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -108,6 +112,63 @@ function lockedSkillPacket() {
   };
 }
 
+function git(repositoryRoot, arguments_) {
+  const result = spawnSync('git', ['-C', repositoryRoot, ...arguments_], {
+    encoding: 'utf8',
+    env: { LANG: 'C.UTF-8', PATH: '/usr/bin:/bin' },
+  });
+  assert.equal(result.status, 0, result.stderr);
+}
+
+before(async () => {
+  if (process.platform !== 'darwin') return;
+  sourceFixtureRoot = await mkdtemp(path.join(tmpdir(), 'host-source-attestation-fixture-'));
+  const sourceRoot = path.dirname(fileURLToPath(import.meta.url));
+  await mkdir(path.join(sourceFixtureRoot, 'scripts/lib'), { recursive: true });
+  for (const relativePath of [
+    'scripts/lib/skill-learning-source-attestation.mjs',
+    'scripts/lib/skill-learning-source-trace-child.mjs',
+  ]) {
+    await writeFile(
+      path.join(sourceFixtureRoot, relativePath),
+      await readFile(path.join(sourceRoot, relativePath.replace('scripts/', ''))),
+    );
+  }
+  await writeFile(
+    path.join(sourceFixtureRoot, 'scripts/skill-learning-claude-host-qualification.mjs'),
+    "import path from 'node:path';\nvoid path;\n",
+  );
+  await writeFile(
+    path.join(sourceFixtureRoot, 'package.json'),
+    '{"name":"fixture","type":"module"}\n',
+  );
+  await writeFile(path.join(sourceFixtureRoot, 'pnpm-lock.yaml'), 'lockfileVersion: 9.0\n');
+  git(sourceFixtureRoot, ['init', '-q']);
+  git(sourceFixtureRoot, ['add', '.']);
+  git(sourceFixtureRoot, [
+    '-c',
+    'user.name=Fixture',
+    '-c',
+    'user.email=fixture@example.invalid',
+    'commit',
+    '-qm',
+    'fixture',
+  ]);
+  observedSourceAttestation = await attestControllerSource({
+    repositoryRoot: sourceFixtureRoot,
+    timeoutMs: 5_000,
+  });
+});
+
+after(async () => {
+  if (sourceFixtureRoot) await rm(sourceFixtureRoot, { recursive: true, force: true });
+});
+
+function sourceAttestation() {
+  assert.ok(observedSourceAttestation);
+  return observedSourceAttestation;
+}
+
 test('builds the exact read-only localhost-only sandbox and tool-free Claude CLI', () => {
   const profile = buildClaudeSandboxProfile();
   assert.match(profile, /\(deny file-write\*\)/);
@@ -133,82 +194,113 @@ test('builds the exact read-only localhost-only sandbox and tool-free Claude CLI
   );
 });
 
-test('combines two distinct fresh-process receipts only when observed bytes replay exactly', () => {
-  const skillPacket = lockedSkillPacket();
-  const receipt = combineClaudeHostSandboxReceipts({
-    observation: runReceipt('d'.repeat(64)),
-    replay: runReceipt('e'.repeat(64)),
-    boundary: boundaryReceipt(),
-    skillPacket,
-  });
+test(
+  'combines two distinct fresh-process receipts only when observed bytes replay exactly',
+  { skip: process.platform !== 'darwin' },
+  () => {
+    const skillPacket = lockedSkillPacket();
+    const receipt = combineClaudeHostSandboxReceipts({
+      observation: runReceipt('d'.repeat(64)),
+      replay: runReceipt('e'.repeat(64)),
+      boundary: boundaryReceipt(),
+      skillPacket,
+      sourceAttestation: sourceAttestation(),
+    });
 
-  assert.equal(receipt.schemaVersion, 2);
-  assert.equal(receipt.status, 'incomplete');
-  assert.equal(receipt.eligibleForAgentRuntime, false);
-  assert.equal(receipt.freshProcesses.count, 2);
-  assert.equal(receipt.freshProcesses.distinct, true);
-  assert.equal(receipt.executionEnvelope.exactReplay, true);
-  assert.equal(receipt.loadedSkillPacket.treeSha256, skillPacket.receipt.treeSha256);
-  assert.deepEqual(receipt.authentication, {
-    mode: 'bare',
-    acceptedAnthropicCredentialSources: ['ANTHROPIC_API_KEY', 'apiKeyHelper'],
-    thirdPartyProviderCredentials: ['Bedrock', 'Vertex', 'Foundry'],
-    oauthAndKeychainRead: false,
-    productionCredentialPresented: false,
-  });
-  assert.deepEqual(receipt.authorityGranted, []);
-  assert.deepEqual(receipt.blockingReasons, [
-    'PRODUCTION_TRANSPORT_UNQUALIFIED',
-    'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
-    'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
-    'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
-  ]);
-  assert.doesNotMatch(JSON.stringify(receipt), /private eval packet|fake-token|writer contract/);
+    assert.equal(receipt.schemaVersion, 3);
+    assert.equal(receipt.status, 'incomplete');
+    assert.equal(receipt.eligibleForAgentRuntime, false);
+    assert.equal(receipt.freshProcesses.count, 2);
+    assert.equal(receipt.freshProcesses.distinct, true);
+    assert.equal(receipt.executionEnvelope.exactReplay, true);
+    assert.equal(receipt.loadedSkillPacket.treeSha256, skillPacket.receipt.treeSha256);
+    assert.equal(receipt.controllerSource.traceMode, 'import-only');
+    assert.equal(receipt.controllerSource.executionBound, false);
+    assert.equal(receipt.controllerSource.dependencyInstallIntegrityVerified, false);
+    assert.deepEqual(receipt.authentication, {
+      mode: 'bare',
+      acceptedAnthropicCredentialSources: ['ANTHROPIC_API_KEY', 'apiKeyHelper'],
+      thirdPartyProviderCredentials: ['Bedrock', 'Vertex', 'Foundry'],
+      oauthAndKeychainRead: false,
+      productionCredentialPresented: false,
+    });
+    assert.deepEqual(receipt.authorityGranted, []);
+    assert.deepEqual(receipt.blockingReasons, [
+      'SOURCE_ATTESTATION_NOT_BOUND_TO_MODEL_EXECUTION',
+      'SOURCE_DEPENDENCY_INSTALL_INTEGRITY_UNVERIFIED',
+      'PRODUCTION_TRANSPORT_UNQUALIFIED',
+      'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
+      'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
+      'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
+    ]);
+    assert.doesNotMatch(JSON.stringify(receipt), /private eval packet|fake-token|writer contract/);
+  },
+);
+
+test('rejects unattested source before resolving or launching a runtime', async () => {
+  await assert.rejects(
+    () =>
+      qualifyClaudeHostSandbox({
+        claudePath: '/must-not-be-resolved',
+        lockedSkillPacket: lockedSkillPacket(),
+        sourceAttestation: {},
+      }),
+    (error) =>
+      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_SOURCE_ATTESTATION_INVALID',
+  );
 });
 
-test('fails closed on reused process identity or request-envelope drift', () => {
-  assert.throws(
-    () =>
-      combineClaudeHostSandboxReceipts({
-        observation: runReceipt('d'.repeat(64)),
-        replay: runReceipt('d'.repeat(64)),
-        boundary: boundaryReceipt(),
-        skillPacket: lockedSkillPacket(),
-      }),
-    (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_PROCESS_REUSED',
-  );
-  assert.throws(
-    () =>
-      combineClaudeHostSandboxReceipts({
-        observation: runReceipt('d'.repeat(64)),
-        replay: runReceipt('e'.repeat(64), expectedEnvelope({ maxTokens: 1 })),
-        boundary: boundaryReceipt(),
-        skillPacket: lockedSkillPacket(),
-      }),
-    (error) =>
-      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_ENVELOPE_REPLAY_DRIFT',
-  );
-  assert.throws(
-    () =>
-      combineClaudeHostSandboxReceipts({
-        observation: runReceipt('d'.repeat(64)),
-        replay: runReceipt('e'.repeat(64)),
-        skillPacket: lockedSkillPacket(),
-      }),
-    (error) =>
-      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_BOUNDARY_PROBE_INVALID',
-  );
-  assert.throws(
-    () =>
-      combineClaudeHostSandboxReceipts({
-        observation: runReceipt('d'.repeat(64)),
-        replay: runReceipt('e'.repeat(64)),
-        boundary: boundaryReceipt(),
-      }),
-    (error) =>
-      error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_SKILL_PACKET_INVALID',
-  );
-});
+test(
+  'fails closed on reused process identity or request-envelope drift',
+  { skip: process.platform !== 'darwin' },
+  () => {
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          observation: runReceipt('d'.repeat(64)),
+          replay: runReceipt('d'.repeat(64)),
+          boundary: boundaryReceipt(),
+          skillPacket: lockedSkillPacket(),
+          sourceAttestation: sourceAttestation(),
+        }),
+      (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_PROCESS_REUSED',
+    );
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          observation: runReceipt('d'.repeat(64)),
+          replay: runReceipt('e'.repeat(64), expectedEnvelope({ maxTokens: 1 })),
+          boundary: boundaryReceipt(),
+          skillPacket: lockedSkillPacket(),
+          sourceAttestation: sourceAttestation(),
+        }),
+      (error) =>
+        error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_ENVELOPE_REPLAY_DRIFT',
+    );
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          observation: runReceipt('d'.repeat(64)),
+          replay: runReceipt('e'.repeat(64)),
+          skillPacket: lockedSkillPacket(),
+          sourceAttestation: sourceAttestation(),
+        }),
+      (error) =>
+        error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_BOUNDARY_PROBE_INVALID',
+    );
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          observation: runReceipt('d'.repeat(64)),
+          replay: runReceipt('e'.repeat(64)),
+          boundary: boundaryReceipt(),
+          sourceAttestation: sourceAttestation(),
+        }),
+      (error) =>
+        error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_SKILL_PACKET_INVALID',
+    );
+  },
+);
 
 test('keeps the tracked live report hash-only, authority-empty, and bound to the sandbox profile', async () => {
   const reportUrl = new URL(
@@ -365,17 +457,59 @@ test('observes runtime bytes independently for each launch', async () => {
   }
 });
 
-test('fails closed when independently observed runtime bytes drift between launches', () => {
-  const observation = runReceipt('d'.repeat(64));
-  const replay = { ...runReceipt('e'.repeat(64)), runtimeSha256: 'f'.repeat(64) };
-  assert.throws(
-    () =>
-      combineClaudeHostSandboxReceipts({
-        observation,
-        replay,
-        boundary: boundaryReceipt(),
-        skillPacket: lockedSkillPacket(),
-      }),
-    (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_RUNTIME_DRIFT',
-  );
-});
+test(
+  'fails closed when independently observed runtime bytes drift between launches',
+  { skip: process.platform !== 'darwin' },
+  () => {
+    const observation = runReceipt('d'.repeat(64));
+    const replay = { ...runReceipt('e'.repeat(64)), runtimeSha256: 'f'.repeat(64) };
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          observation,
+          replay,
+          boundary: boundaryReceipt(),
+          skillPacket: lockedSkillPacket(),
+          sourceAttestation: sourceAttestation(),
+        }),
+      (error) => error instanceof ClaudeHostSandboxError && error.code === 'CLAUDE_RUNTIME_DRIFT',
+    );
+  },
+);
+
+test(
+  'requires a valid full source attestation before emitting schema v3',
+  { skip: process.platform !== 'darwin' },
+  () => {
+    const base = {
+      observation: runReceipt('d'.repeat(64)),
+      replay: runReceipt('e'.repeat(64)),
+      boundary: boundaryReceipt(),
+      skillPacket: lockedSkillPacket(),
+    };
+    assert.throws(
+      () => combineClaudeHostSandboxReceipts(base),
+      (error) =>
+        error instanceof ClaudeHostSandboxError &&
+        error.code === 'CLAUDE_SOURCE_ATTESTATION_INVALID',
+    );
+    const tampered = { ...sourceAttestation(), digestSha256: 'f'.repeat(64) };
+    assert.throws(
+      () => combineClaudeHostSandboxReceipts({ ...base, sourceAttestation: tampered }),
+      (error) =>
+        error instanceof ClaudeHostSandboxError &&
+        error.code === 'CLAUDE_SOURCE_ATTESTATION_INVALID',
+    );
+    const structurallyValidClone = JSON.parse(JSON.stringify(sourceAttestation()));
+    assert.throws(
+      () =>
+        combineClaudeHostSandboxReceipts({
+          ...base,
+          sourceAttestation: structurallyValidClone,
+        }),
+      (error) =>
+        error instanceof ClaudeHostSandboxError &&
+        error.code === 'CLAUDE_SOURCE_ATTESTATION_INVALID',
+    );
+  },
+);

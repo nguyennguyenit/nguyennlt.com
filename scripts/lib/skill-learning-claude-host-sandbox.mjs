@@ -9,6 +9,7 @@ import { canonicalJson } from './skill-learning-contract.mjs';
 import { startClaudeOfflineBroker } from './skill-learning-claude-offline-broker.mjs';
 import { qualifyClaudeSdkStream } from './skill-learning-claude-runtime.mjs';
 import { verifySkillQualificationPacket } from './skill-learning-skill-packet.mjs';
+import { verifyLocallyObservedSourceAttestationReceipt } from './skill-learning-source-attestation.mjs';
 
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 const MODEL_ID_PATTERN = /^claude-[a-z0-9-]{3,80}$/;
@@ -118,7 +119,21 @@ function validateBoundaryReceipt(boundary, profileSha256) {
   }
 }
 
-export function combineClaudeHostSandboxReceipts({ observation, replay, boundary, skillPacket }) {
+function validateSourceAttestation(sourceAttestation) {
+  try {
+    return verifyLocallyObservedSourceAttestationReceipt(sourceAttestation);
+  } catch {
+    fail('CLAUDE_SOURCE_ATTESTATION_INVALID', 'Claude controller source attestation is invalid');
+  }
+}
+
+export function combineClaudeHostSandboxReceipts({
+  observation,
+  replay,
+  boundary,
+  skillPacket,
+  sourceAttestation,
+}) {
   validateRunReceipt(observation, 'observation');
   validateRunReceipt(replay, 'replay');
   validateBoundaryReceipt(boundary, observation.sandboxProfileSha256);
@@ -131,6 +146,7 @@ export function combineClaudeHostSandboxReceipts({ observation, replay, boundary
   } catch {
     fail('CLAUDE_SKILL_PACKET_INVALID', 'Claude locked skill packet is invalid');
   }
+  const verifiedSourceAttestation = validateSourceAttestation(sourceAttestation);
   if (observation.processIdentitySha256 === replay.processIdentitySha256) {
     fail('CLAUDE_PROCESS_REUSED', 'Claude qualification must use two distinct fresh processes');
   }
@@ -145,7 +161,7 @@ export function combineClaudeHostSandboxReceipts({ observation, replay, boundary
   }
 
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     kind: 'skill-learning-claude-host-sandbox-qualification',
     status: 'incomplete',
     eligibleForAgentRuntime: false,
@@ -176,9 +192,12 @@ export function combineClaudeHostSandboxReceipts({ observation, replay, boundary
       productionCredentialPresented: false,
     },
     loadedSkillPacket: verifiedSkillPacket,
+    controllerSource: verifiedSourceAttestation,
     observation: { broker: observation.broker, output: observation.output },
     replay: { broker: replay.broker, output: replay.output },
     blockingReasons: [
+      'SOURCE_ATTESTATION_NOT_BOUND_TO_MODEL_EXECUTION',
+      'SOURCE_DEPENDENCY_INSTALL_INTEGRITY_UNVERIFIED',
       'PRODUCTION_TRANSPORT_UNQUALIFIED',
       'QUALIFIED_BARE_PROVIDER_AUTH_UNAVAILABLE',
       'AUTHENTICATED_MODEL_IDENTITY_UNATTESTED',
@@ -504,12 +523,14 @@ function resolveClaudePath(explicitPath) {
 export async function qualifyClaudeHostSandbox({
   claudePath,
   lockedSkillPacket,
+  sourceAttestation,
   modelId = 'claude-sonnet-5',
   timeoutMs = DEFAULT_TIMEOUT_MS,
 } = {}) {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1_000 || timeoutMs > 300_000) {
     fail('CLAUDE_TIMEOUT_POLICY_INVALID', 'Claude timeout policy is invalid');
   }
+  validateSourceAttestation(sourceAttestation);
   if (process.platform !== 'darwin') {
     fail('CLAUDE_SANDBOX_UNAVAILABLE', 'this qualification requires the macOS sandbox boundary');
   }
@@ -566,6 +587,7 @@ export async function qualifyClaudeHostSandbox({
       replay,
       boundary,
       skillPacket: lockedSkillPacket,
+      sourceAttestation,
     });
   } finally {
     await chmod(workingDirectory, 0o700).catch(() => {});

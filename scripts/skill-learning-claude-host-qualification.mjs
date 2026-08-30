@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { qualifyClaudeHostSandbox } from './lib/skill-learning-claude-host-sandbox.mjs';
 import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import { buildSkillQualificationPacket } from './lib/skill-learning-skill-packet.mjs';
+import { attestControllerSource } from './lib/skill-learning-source-attestation.mjs';
 
 async function main() {
   if (process.argv.length !== 2) {
@@ -17,7 +18,8 @@ async function main() {
     repositoryRoot,
     skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
   });
-  const receipt = await qualifyClaudeHostSandbox({ lockedSkillPacket });
+  const sourceAttestation = await attestControllerSource({ repositoryRoot });
+  const receipt = await qualifyClaudeHostSandbox({ lockedSkillPacket, sourceAttestation });
   process.stdout.write(`${canonicalJson(receipt)}\n`);
 }
 

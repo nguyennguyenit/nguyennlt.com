@@ -188,6 +188,15 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - No credential or Keychain change, retry, A/B generation, approval evidence, promotion, mirror/home sync, publication, commit, or push was performed or authorized. Opaque TLS, broad host reads, controller source provenance, production artifacts, and trusted user-role approval ingress remain open. Phase 2 stays `Blocked`; Phase 3 stays `Pending` and `NO-GO`.
 - Evidence: [historical scratch qualification](./reports/claude-subscription-scratch-qualification.json) and [post-run erratum](./reports/claude-subscription-scratch-post-run-erratum.json).
 
+### Source-attested host receipt checkpoint — 2026-08-30
+
+- A deterministic offline preflight now imports the host controller twice in fresh macOS Seatbelt-confined Node processes and binds the exact committed repository modules, Node executable bytes, and allowlisted external module bytes. The preflight explicitly remains `import-only`, `executionBound: false`, `modelExecutionObserved: false`, and authority-empty.
+- The existing outer host-receipt schema was already version 2, so the source-bound contract advances that outer receipt to schema version 3; the nested source-attestation receipt starts at schema version 1. Dependency install/lock integrity remains explicitly unverified even though the observed loaded bytes are bound.
+- TDD and adversarial validation pass: focused source/host tests `22/22`; `pnpm test:skills` `231/231` (`185` Node + `46` Vitest); `pnpm test` `232/232`; check, lint, formatting, and diff gates pass. Final review is `GO` for this bounded offline slice.
+- No Claude/provider call, credential or Keychain access, scratch-root retry, model execution, A/B generation, approval evidence, promotion, sync, publication, commit, or push occurred. The consumed scratch attempt and historical receipt remain unchanged; the historical receipt SHA-256 is `d1e739a5538a0784ebdca29e1879b94fbc2c1d24489d7a947ef9d8b792274d5e`.
+- A live source receipt cannot be emitted from the current dirty implementation worktree: the CLI correctly fails closed with `SOURCE_ATTESTATION_HEAD_DRIFT`. It can be generated only after the implementation is separately approved and committed, against that clean committed HEAD.
+- Decision: Phase 2 remains `Blocked`; Phase 3 remains `Pending` and `NO-GO`. No open Phase 2 item is closed. Evidence: [source-attestation checkpoint](./reports/pm-260830-0241-source-attestation-v2-checkpoint.md).
+
 ## Red Team Review
 
 ### Session 1 — 2026-08-27
