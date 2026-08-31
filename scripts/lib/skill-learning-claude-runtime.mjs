@@ -582,8 +582,8 @@ function validateSdkInitSchema(init) {
     }
   }
   for (const key of ['agents', 'capabilities']) {
-    if (Object.hasOwn(init, key) && !assertBoundedStringArray(init[key])) {
-      fail('CLAUDE_OUTPUT_SCHEMA_UNRECOGNIZED', `Claude SDK init ${key} is invalid`);
+    if (Object.hasOwn(init, key) && !assertBoundedStringArray(init[key], { empty: true })) {
+      fail('CLAUDE_OUTPUT_CALLABLE_SIGNAL', `Claude SDK init ${key} must be empty`);
     }
   }
   for (const key of [
@@ -793,7 +793,7 @@ export function qualifyClaudeSdkStream(
   if (
     !MODEL_ID_PATTERN.test(modelId ?? '') ||
     !Number.isInteger(maxOutputBytes) ||
-    !['default', 'bypassPermissions'].includes(permissionMode)
+    !['default', 'bypassPermissions', 'dontAsk'].includes(permissionMode)
   ) {
     fail('CLAUDE_OUTPUT_POLICY_INVALID', 'Claude SDK output policy is invalid');
   }

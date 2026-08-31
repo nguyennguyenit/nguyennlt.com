@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmod, lstat, mkdtemp, readdir, realpath, rm, writeFile } from 'node:fs/promises';
+import {
+  chmod,
+  lstat,
+  mkdtemp,
+  readFile,
+  readdir,
+  realpath,
+  rename,
+  rm,
+  writeFile,
+} from 'node:fs/promises';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -15,11 +26,18 @@ import {
   buildClaudeSubscriptionEnvironment,
   classifyClaudeManagedPolicy,
   combineClaudeSubscriptionQualification,
+  combineClaudeSubscriptionTrustedAdapterQualification,
   consumeClaudeSubscriptionAttemptBudget,
+  consumeClaudeSubscriptionTrustedAdapterAttemptBudget,
+  createClaudeSubscriptionRuntimeSnapshot,
   createClaudeSubscriptionProcessIdentitySha256,
   probeClaudeSubscriptionSandboxBoundary,
   provisionClaudeSubscriptionScratchRoot,
+  qualifyClaudeSubscriptionTrustedAdapterObservation,
+  removeClaudeSubscriptionRuntimeSnapshot,
+  revalidateClaudeSubscriptionRuntimeSnapshot,
   revalidateAndBindClaudeSubscriptionAttemptBudget,
+  revalidateAndBindClaudeSubscriptionTrustedAdapterAttemptBudget,
   revalidateClaudeSubscriptionAttemptBudget,
   resolveClaudePath,
   sanitizeClaudeSubscriptionError,
@@ -31,6 +49,16 @@ const MODEL_ID = 'claude-sonnet-5';
 const DIGEST = 'a'.repeat(64);
 const NONCE = 'subscription-probe-nonce-123456789';
 const ATTEMPT_ID = '27a8a96f-09df-4ea7-86e9-4048f3f96917';
+const CODE_SIGNATURE_TEXT = `Executable=/Applications/Claude Code
+Identifier=com.anthropic.claude-code
+Format=Mach-O thin (arm64)
+CandidateCDHash sha256=0fadbfdbde2ec86d378e99689630f8f9aa53d56f
+Authority=Developer ID Application: Anthropic PBC (Q6L2SF6YDW)
+Authority=Developer ID Certification Authority
+Authority=Apple Root CA
+TeamIdentifier=Q6L2SF6YDW
+CDHash=0fadbfdbde2ec86d378e99689630f8f9aa53d56f
+`;
 const SCRATCH_BOUNDARY = {
   scratchRootIdentitySha256: 'e'.repeat(64),
   outsideScratchControlWritable: true,
@@ -50,6 +78,87 @@ const SCRATCH_BOUNDARY = {
   scratchRootIdentityPreserved: true,
   scratchProbeArtifactsRemoved: true,
 };
+
+function suppliedTrustedAdapterObservation() {
+  return qualifyClaudeSubscriptionTrustedAdapterObservation({
+    runtimeSha256: 'b'.repeat(64),
+    versionBytes: Buffer.from('2.1.251 (Claude Code)\n'),
+    authStatusBytes: Buffer.from(
+      JSON.stringify({
+        loggedIn: true,
+        authMethod: 'claude.ai',
+        apiProvider: 'firstParty',
+        analyticsDisabled: false,
+        projectsDirectory: '/Users/example/.claude/projects',
+        email: 'private@example.com',
+        orgId: 'private-org-id',
+        orgName: 'Private Organization',
+        subscriptionType: 'pro',
+      }),
+    ),
+    codeSignatureBytes: Buffer.from(CODE_SIGNATURE_TEXT),
+    codeSignatureVerified: true,
+  });
+}
+
+function trustedAdapterQualificationInput(adapterAttestation) {
+  return {
+    runtimeSha256: adapterAttestation.runtime.sha256,
+    processIdentitySha256: 'c'.repeat(64),
+    sandboxProfileSha256: 'd'.repeat(64),
+    boundary: {
+      profileSha256: 'd'.repeat(64),
+      exactProxyPortReachable: true,
+      otherLoopbackControlReachable: true,
+      otherLoopbackPortDenied: true,
+      externalNetworkDenied: true,
+      externalNetworkDeniedByPolicy: true,
+      ...SCRATCH_BOUNDARY,
+    },
+    proxy: {
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-connect-proxy-receipt',
+      status: 'incomplete',
+      eligibleForAgentRuntime: false,
+      target: { authority: 'api.anthropic.com:443', exactAllowlist: true },
+      tunnels: { attempted: 1, accepted: 1, oneUseNonce: true },
+      bytes: { clientToUpstream: 1, upstreamToClient: 1 },
+      tls: { intercepted: false, contentsObservable: false },
+      retention: { headers: false, payload: false, credential: false },
+      blockingReasons: [
+        'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
+        'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
+        'KEYCHAIN_SIDE_EFFECTS_UNATTESTED',
+        'MANAGED_POLICY_BOUNDARY_UNATTESTED',
+        'BROAD_HOST_READ_SURFACE_UNATTESTED',
+      ],
+      authorityGranted: [],
+    },
+    output: {
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-output-qualification',
+      status: 'incomplete',
+      modelId: MODEL_ID,
+      freshSession: true,
+      sessionIdSha256: '1'.repeat(64),
+      eventTypes: ['system:init', 'assistant', 'result:success'],
+      stream: { sha256: '2'.repeat(64), byteLength: 1 },
+      output: {
+        sha256: createHash('sha256').update(CLAUDE_SUBSCRIPTION_PROBE_TEXT).digest('hex'),
+        byteLength: Buffer.byteLength(CLAUDE_SUBSCRIPTION_PROBE_TEXT),
+      },
+      stderrSha256: '3'.repeat(64),
+      authorityGranted: [],
+    },
+    managedPolicy: {
+      localFilePolicyAbsent: true,
+      localManagedMemoryAbsent: true,
+      macosManagedPreferenceAbsent: true,
+      serverManagedPolicyUnattested: true,
+    },
+    adapterAttestation,
+  };
+}
 
 function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -120,6 +229,175 @@ test('requires one explicit attempt id and atomically exhausts the controller bu
   } finally {
     await rm(stateRoot, { recursive: true, force: true });
   }
+});
+
+test('routes trusted adapter qualification through an explicit CLI mode', () => {
+  assert.deepEqual(
+    parseClaudeSubscriptionQualificationArguments([
+      '--trusted-adapter',
+      '--attempt-id',
+      ATTEMPT_ID,
+    ]),
+    { attemptId: ATTEMPT_ID, trustedAdapter: true },
+  );
+  for (const arguments_ of [
+    ['--trusted-adapter', ATTEMPT_ID],
+    ['--trusted-adapter', '--attempt-id', 'not-a-uuid'],
+    ['--trusted-adapter', '--attempt-id', ATTEMPT_ID, '--extra'],
+  ]) {
+    assert.throws(() => parseClaudeSubscriptionQualificationArguments(arguments_));
+  }
+});
+
+test('uses a distinct one-shot budget for the trusted adapter without retrying scratch history', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-trusted-adapter-attempt-test-'),
+  );
+  try {
+    await chmod(stateRoot, 0o700);
+    const historical = await consumeClaudeSubscriptionAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    const trusted = await consumeClaudeSubscriptionTrustedAdapterAttemptBudget({
+      attemptId: '5c16e0fa-2cff-45bc-bf37-663bdd6f26f0',
+      stateRoot,
+    });
+    assert.equal(historical.kind, 'skill-learning-claude-subscription-attempt-budget');
+    assert.equal(trusted.kind, 'skill-learning-claude-subscription-trusted-adapter-attempt-budget');
+    assert.equal((await readdir(stateRoot)).length, 2);
+    await assert.rejects(
+      consumeClaudeSubscriptionTrustedAdapterAttemptBudget({
+        attemptId: 'a69aa839-8562-47a3-a562-a4e6f5d321fb',
+        stateRoot,
+      }),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_EXHAUSTED',
+    );
+    const terminalReceipt = {
+      status: 'qualified',
+      eligibleForAgentRuntime: false,
+      authorityGranted: [],
+    };
+    await revalidateAndBindClaudeSubscriptionTrustedAdapterAttemptBudget(terminalReceipt, trusted);
+    assert.equal(terminalReceipt.attemptBudget.kind, trusted.kind);
+    await assert.rejects(
+      revalidateAndBindClaudeSubscriptionAttemptBudget(
+        {
+          status: 'qualified',
+          eligibleForAgentRuntime: false,
+          authorityGranted: [],
+        },
+        historical,
+      ),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_RECEIPT_INVALID',
+    );
+    await assert.rejects(
+      revalidateAndBindClaudeSubscriptionAttemptBudget(
+        {
+          status: 'qualified',
+          eligibleForAgentRuntime: false,
+          authorityGranted: [],
+        },
+        trusted,
+      ),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_RECEIPT_INVALID',
+    );
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('executes and codesigns one stable runtime snapshot then rejects path replacement', async (t) => {
+  if (process.platform !== 'darwin') return t.skip('macOS runtime snapshot contract');
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-runtime-snapshot-test-'),
+  );
+  let snapshot;
+  try {
+    await chmod(stateRoot, 0o700);
+    snapshot = await createClaudeSubscriptionRuntimeSnapshot({
+      runtimePath: process.execPath,
+      stateRoot,
+    });
+    const before = await revalidateClaudeSubscriptionRuntimeSnapshot(snapshot);
+    assert.deepEqual(before, snapshot.observation);
+
+    const execution = spawnSync(snapshot.executablePath, ['--version'], { encoding: 'utf8' });
+    assert.equal(execution.status, 0);
+    assert.equal(execution.stdout, `${process.version}\n`);
+    assert.equal(execution.stderr, '');
+    const display = spawnSync('/usr/bin/codesign', ['-dv', '--verbose=4', snapshot.executablePath]);
+    const verification = spawnSync('/usr/bin/codesign', [
+      '--verify',
+      '--deep',
+      '--strict',
+      snapshot.executablePath,
+    ]);
+    assert.equal(display.status, 0);
+    assert.equal(verification.status, 0);
+
+    const replacementPath = path.join(snapshot.snapshotRoot, 'replacement');
+    await writeFile(replacementPath, await readFile('/bin/cat'), { mode: 0o500 });
+    await rename(replacementPath, snapshot.executablePath);
+    await assert.rejects(
+      revalidateClaudeSubscriptionRuntimeSnapshot(snapshot),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_DRIFTED',
+    );
+  } finally {
+    if (snapshot) await removeClaudeSubscriptionRuntimeSnapshot(snapshot);
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('consumes the trusted budget before host observation and forbids a second home context', async () => {
+  const source = await readFile(
+    new URL('./lib/skill-learning-claude-subscription-sandbox.mjs', import.meta.url),
+    'utf8',
+  );
+  const functionStart = source.indexOf(
+    'export async function qualifyClaudeSubscriptionTrustedAdapterSandbox',
+  );
+  const functionSource = source.slice(functionStart);
+  const consumeIndex = functionSource.indexOf(
+    'consumeClaudeSubscriptionTrustedAdapterAttemptBudget',
+  );
+  const atomicityGuardIndex = functionSource.indexOf(
+    'CLAUDE_SUBSCRIPTION_EXECUTION_PATH_ATOMICITY_UNRESOLVED',
+  );
+  const observeIndex = functionSource.indexOf('openClaudeSubscriptionTrustedAdapterRuntimeLease');
+
+  assert.ok(functionStart >= 0);
+  assert.match(source, /const TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_ACCEPTED = true;/);
+  assert.ok(atomicityGuardIndex >= 0);
+  assert.ok(consumeIndex > atomicityGuardIndex);
+  assert.ok(consumeIndex >= 0);
+  assert.ok(observeIndex > consumeIndex);
+  assert.match(functionSource, /const hostHome = homedir\(\)/);
+  assert.match(functionSource, /home !== hostHome/);
+  assert.match(functionSource, /home: hostHome/);
+
+  const observationStart = source.indexOf(
+    'async function openClaudeSubscriptionTrustedAdapterRuntimeLease',
+  );
+  const observationEnd = source.indexOf(
+    'function verifyClaudeSubscriptionTrustedAdapterAttestation',
+    observationStart,
+  );
+  const observationSource = source.slice(observationStart, observationEnd);
+  const signatureIndex = observationSource.indexOf("'/usr/bin/codesign'");
+  const signatureValidationIndex = observationSource.indexOf(
+    'validateClaudeSubscriptionCodeSignature',
+  );
+  const versionIndex = observationSource.indexOf("['--version']");
+
+  assert.ok(observationStart >= 0);
+  assert.ok(signatureIndex >= 0);
+  assert.ok(signatureValidationIndex > signatureIndex);
+  assert.ok(versionIndex > signatureValidationIndex);
+  assert.doesNotMatch(
+    observationSource,
+    /removeClaudeSubscriptionRuntimeSnapshot\(runtimeLease\)\.catch/,
+  );
 });
 
 test('rejects a replaced one-shot marker before terminal receipt binding', async () => {
@@ -229,6 +507,7 @@ test('cannot bind after a marker drifts following an earlier point-in-time valid
 test('builds a customization-disabled tool-free subscription CLI contract', () => {
   const arguments_ = buildClaudeSubscriptionCliArguments({ modelId: MODEL_ID });
   assert.deepEqual(arguments_.slice(0, 2), ['-p', '--safe-mode']);
+  assert.ok(arguments_.includes('--restricted'));
   assert.deepEqual(
     arguments_.slice(arguments_.indexOf('--tools'), arguments_.indexOf('--tools') + 2),
     ['--tools', ''],
@@ -243,12 +522,122 @@ test('builds a customization-disabled tool-free subscription CLI contract', () =
   assert.ok(arguments_.includes('--system-prompt'));
   assert.ok(arguments_.includes('--prompt-suggestions'));
   assert.ok(arguments_.includes('false'));
-  assert.equal(arguments_.includes('--permission-mode'), false);
+  assert.deepEqual(
+    arguments_.slice(
+      arguments_.indexOf('--permission-mode'),
+      arguments_.indexOf('--permission-mode') + 2,
+    ),
+    ['--permission-mode', 'dontAsk'],
+  );
   assert.equal(arguments_.at(-1), '--verbose');
   assert.equal(
     arguments_.some((value) => value === '--bare'),
     false,
   );
+});
+
+test('sanitizes a locally observed first-party subscription adapter attestation', () => {
+  const attestation = qualifyClaudeSubscriptionTrustedAdapterObservation({
+    runtimeSha256: 'b'.repeat(64),
+    versionBytes: Buffer.from('2.1.251 (Claude Code)\n'),
+    authStatusBytes: Buffer.from(
+      JSON.stringify({
+        loggedIn: true,
+        authMethod: 'claude.ai',
+        apiProvider: 'firstParty',
+        analyticsDisabled: false,
+        projectsDirectory: '/Users/example/.claude/projects',
+        email: 'private@example.com',
+        orgId: 'private-org-id',
+        orgName: 'Private Organization',
+        subscriptionType: 'pro',
+      }),
+    ),
+    codeSignatureBytes: Buffer.from(CODE_SIGNATURE_TEXT),
+    codeSignatureVerified: true,
+  });
+
+  assert.equal(attestation.status, 'incomplete');
+  assert.equal(attestation.evidenceSource, 'supplied-unattested');
+  assert.equal(attestation.adapterEligible, false);
+  assert.equal(attestation.runtime.sha256, 'b'.repeat(64));
+  assert.equal(attestation.runtime.binaryHashBound, true);
+  assert.equal(attestation.authentication.mode, 'subscription-oauth');
+  assert.equal(attestation.authentication.apiProvider, 'firstParty');
+  assert.equal(attestation.authentication.subscriptionType, 'pro');
+  assert.equal(attestation.authentication.credentialObservedByController, false);
+  assert.equal(attestation.authentication.personalFieldsRetained, false);
+  assert.equal(attestation.trust.tlsRequestOpaqueAccepted, true);
+  assert.equal(attestation.trust.sameUidPathMutationExcluded, true);
+  assert.equal(attestation.codeSignature.verified, true);
+  assert.equal(attestation.codeSignature.teamIdentifier, 'Q6L2SF6YDW');
+  assert.deepEqual(attestation.blockingReasons, ['HOST_OBSERVATION_UNATTESTED']);
+  assert.deepEqual(attestation.authorityGranted, []);
+  assert.doesNotMatch(JSON.stringify(attestation), /private@example|private-org|\/Users\/example/);
+});
+
+test('rejects drifted, ambiguous, non-subscription, or secret-bearing adapter status', () => {
+  const base = {
+    loggedIn: true,
+    authMethod: 'claude.ai',
+    apiProvider: 'firstParty',
+    analyticsDisabled: false,
+    projectsDirectory: '/Users/example/.claude/projects',
+    email: 'private@example.com',
+    orgId: 'private-org-id',
+    orgName: 'Private Organization',
+    subscriptionType: 'pro',
+  };
+  const options = (authStatusBytes) => ({
+    runtimeSha256: 'b'.repeat(64),
+    versionBytes: Buffer.from('2.1.251 (Claude Code)\n'),
+    authStatusBytes,
+    codeSignatureBytes: Buffer.from(CODE_SIGNATURE_TEXT),
+    codeSignatureVerified: true,
+  });
+  for (const status of [
+    { ...base, loggedIn: false },
+    { ...base, authMethod: 'console' },
+    { ...base, apiProvider: 'thirdParty' },
+    { ...base, subscriptionType: 'api' },
+    { ...base, apiKey: 'forbidden-secret' },
+  ]) {
+    assert.throws(() =>
+      qualifyClaudeSubscriptionTrustedAdapterObservation(
+        options(Buffer.from(JSON.stringify(status))),
+      ),
+    );
+  }
+  assert.throws(() =>
+    qualifyClaudeSubscriptionTrustedAdapterObservation(
+      options(
+        Buffer.from(
+          JSON.stringify(base).replace('"loggedIn":true', '"loggedIn":false,"loggedIn":true'),
+        ),
+      ),
+    ),
+  );
+  for (const evidence of [
+    { ...options(Buffer.from(JSON.stringify(base))), codeSignatureVerified: false },
+    {
+      ...options(Buffer.from(JSON.stringify(base))),
+      codeSignatureBytes: Buffer.from(
+        CODE_SIGNATURE_TEXT.replace('TeamIdentifier=Q6L2SF6YDW', 'TeamIdentifier=FORGEDTEAM'),
+      ),
+    },
+    {
+      ...options(Buffer.from(JSON.stringify(base))),
+      codeSignatureBytes: Buffer.from(
+        CODE_SIGNATURE_TEXT.replace('Anthropic PBC', 'Untrusted Publisher'),
+      ),
+    },
+    {
+      ...options(Buffer.from(JSON.stringify(base))),
+      versionBytes: Buffer.from('Claude Code unknown\n'),
+    },
+  ]) {
+    assert.throws(() => qualifyClaudeSubscriptionTrustedAdapterObservation(evidence));
+  }
 });
 
 test('builds an allowlisted environment without injected provider credentials', () => {
@@ -390,6 +779,28 @@ test('combines only an opaque authority-empty subscription connectivity receipt'
     'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
   ]);
   assert.doesNotMatch(JSON.stringify(receipt), /subscription-probe-nonce|\/private\//);
+});
+
+test('rejects component-only trusted-adapter laundering outside the host runner', () => {
+  const supplied = suppliedTrustedAdapterObservation();
+  const cloned = JSON.parse(JSON.stringify(supplied));
+  for (const input of [
+    trustedAdapterQualificationInput(supplied),
+    trustedAdapterQualificationInput(cloned),
+    { ...trustedAdapterQualificationInput(supplied), runtimeSha256: 'f'.repeat(64) },
+    {
+      ...trustedAdapterQualificationInput(supplied),
+      adapterAttestation: {
+        ...supplied,
+        trust: { ...supplied.trust, tlsRequestOpaqueAccepted: false },
+      },
+    },
+  ]) {
+    assert.throws(
+      () => combineClaudeSubscriptionTrustedAdapterQualification(input),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_EXECUTION_UNATTESTED',
+    );
+  }
 });
 
 test('rejects drifted success proxy cardinality, nonce, authority, and output fields', () => {
@@ -833,6 +1244,7 @@ test('rejects inconsistent process-start and exit diagnostics', () => {
 test('preserves terminal evidence when cleanup later fails', () => {
   const receipt = {
     status: 'blocked',
+    adapterEligible: true,
     eligibleForAgentRuntime: false,
     failure: { code: 'CLAUDE_PROCESS_FAILED' },
     blockingReasons: ['CLAUDE_PROCESS_FAILED'],
@@ -846,6 +1258,7 @@ test('preserves terminal evidence when cleanup later fails', () => {
   });
   assert.equal(result, receipt);
   assert.equal(result.status, 'blocked');
+  assert.equal(result.adapterEligible, false);
   assert.equal(result.cleanup.succeeded, false);
   assert.equal(result.cleanup.attemptBudgetRevalidatedDuringBinding, true);
   assert.equal(result.cleanup.scratchIdentityPreserved, true);

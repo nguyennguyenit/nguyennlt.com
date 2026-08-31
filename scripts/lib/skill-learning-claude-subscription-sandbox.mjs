@@ -24,6 +24,7 @@ import {
 } from './skill-learning-claude-connect-proxy.mjs';
 import { collectBoundedProcess, readRuntimeSha256 } from './skill-learning-claude-host-sandbox.mjs';
 import { qualifyClaudeSdkStream } from './skill-learning-claude-runtime.mjs';
+import { inspectJsonDuplicateKeys } from '../skill-learning-runtime-qualification.mjs';
 
 const MODEL_ID_PATTERN = /^claude-[a-z0-9-]{3,80}$/;
 const ATTEMPT_ID_PATTERN =
@@ -31,10 +32,17 @@ const ATTEMPT_ID_PATTERN =
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 const SYSTEM_PROMPT =
   'You are a text-only evaluation runtime. Follow the user instruction exactly. Do not use tools.';
+const SUBSCRIPTION_PERMISSION_MODE = 'dontAsk';
 const DEFAULT_TIMEOUT_MS = 120_000;
 const MAX_STDOUT_BYTES = 16 * 1024 * 1024;
 const MAX_STDERR_BYTES = 256 * 1024;
 const attemptBudgetEvidence = new WeakMap();
+const trustedAdapterRuntimeLeases = new WeakMap();
+const runtimeSnapshots = new WeakSet();
+const trustedAdapterHostExecutionCapability = Symbol('trusted-adapter-host-execution');
+const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true });
+const MAX_RUNTIME_BYTES = 512 * 1024 * 1024;
+const TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_ACCEPTED = true;
 
 export const CLAUDE_SUBSCRIPTION_PROBE_TEXT = 'CLAUDE_SUBSCRIPTION_SANDBOX_OK';
 
@@ -209,11 +217,24 @@ function defaultClaudeSubscriptionAttemptStateRoot() {
   );
 }
 
-export async function consumeClaudeSubscriptionAttemptBudget({
+async function consumeClaudeSubscriptionAttemptBudgetWithPolicy({
   attemptId,
-  stateRoot = defaultClaudeSubscriptionAttemptStateRoot(),
+  stateRoot,
+  receiptKind,
+  markerFilename,
 }) {
-  if (!ATTEMPT_ID_PATTERN.test(attemptId ?? '') || !path.isAbsolute(stateRoot)) {
+  if (
+    !ATTEMPT_ID_PATTERN.test(attemptId ?? '') ||
+    !path.isAbsolute(stateRoot) ||
+    ![
+      'skill-learning-claude-subscription-attempt-budget',
+      'skill-learning-claude-subscription-trusted-adapter-attempt-budget',
+    ].includes(receiptKind) ||
+    ![
+      'claude-subscription-scratch-attempt-v1.consumed.json',
+      'claude-subscription-trusted-adapter-attempt-v1.consumed.json',
+    ].includes(markerFilename)
+  ) {
     fail('CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID', 'attempt budget input is invalid');
   }
   const [canonicalRoot, stat, currentWorktree, gitAncestor] = await Promise.all([
@@ -236,14 +257,14 @@ export async function consumeClaudeSubscriptionAttemptBudget({
   }
   const receipt = {
     schemaVersion: 1,
-    kind: 'skill-learning-claude-subscription-attempt-budget',
+    kind: receiptKind,
     consumed: true,
     oneShot: true,
     attemptIdSha256: sha256(attemptId),
     trustedOwnerApprovalAttested: false,
     authorityGranted: [],
   };
-  const markerPath = path.join(stateRoot, 'claude-subscription-scratch-attempt-v1.consumed.json');
+  const markerPath = path.join(stateRoot, markerFilename);
   const markerBytes = Buffer.from(`${canonicalJson(receipt)}\n`, 'utf8');
   let handle;
   try {
@@ -294,6 +315,30 @@ export async function consumeClaudeSubscriptionAttemptBudget({
     markerBytesSha256: sha256(markerBytes),
   });
   return receipt;
+}
+
+export async function consumeClaudeSubscriptionAttemptBudget({
+  attemptId,
+  stateRoot = defaultClaudeSubscriptionAttemptStateRoot(),
+}) {
+  return consumeClaudeSubscriptionAttemptBudgetWithPolicy({
+    attemptId,
+    stateRoot,
+    receiptKind: 'skill-learning-claude-subscription-attempt-budget',
+    markerFilename: 'claude-subscription-scratch-attempt-v1.consumed.json',
+  });
+}
+
+export async function consumeClaudeSubscriptionTrustedAdapterAttemptBudget({
+  attemptId,
+  stateRoot = defaultClaudeSubscriptionAttemptStateRoot(),
+}) {
+  return consumeClaudeSubscriptionAttemptBudgetWithPolicy({
+    attemptId,
+    stateRoot,
+    receiptKind: 'skill-learning-claude-subscription-trusted-adapter-attempt-budget',
+    markerFilename: 'claude-subscription-trusted-adapter-attempt-v1.consumed.json',
+  });
 }
 
 async function withRevalidatedClaudeSubscriptionAttemptBudget(receipt, onValidated) {
@@ -378,10 +423,15 @@ export async function revalidateClaudeSubscriptionAttemptBudget(receipt) {
   return attestation;
 }
 
-export async function revalidateAndBindClaudeSubscriptionAttemptBudget(receipt, attemptBudget) {
+async function revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
+  receipt,
+  attemptBudget,
+  expectedKind,
+  allowedStatuses,
+) {
   if (
     !isRecord(receipt) ||
-    !['blocked', 'incomplete'].includes(receipt.status) ||
+    !allowedStatuses.includes(receipt.status) ||
     receipt.eligibleForAgentRuntime !== false ||
     !Array.isArray(receipt.authorityGranted) ||
     receipt.authorityGranted.length !== 0 ||
@@ -397,7 +447,7 @@ export async function revalidateAndBindClaudeSubscriptionAttemptBudget(receipt, 
       'authorityGranted',
     ]) ||
     attemptBudget.schemaVersion !== 1 ||
-    attemptBudget.kind !== 'skill-learning-claude-subscription-attempt-budget' ||
+    attemptBudget.kind !== expectedKind ||
     attemptBudget.consumed !== true ||
     attemptBudget.oneShot !== true ||
     !SHA256_PATTERN.test(attemptBudget.attemptIdSha256 ?? '') ||
@@ -412,7 +462,7 @@ export async function revalidateAndBindClaudeSubscriptionAttemptBudget(receipt, 
     await withRevalidatedClaudeSubscriptionAttemptBudget(attemptBudget, () => {
       receipt.attemptBudget = {
         schemaVersion: 1,
-        kind: 'skill-learning-claude-subscription-attempt-budget',
+        kind: expectedKind,
         consumed: true,
         oneShot: true,
         attemptIdSha256: attemptBudget.attemptIdSha256,
@@ -427,6 +477,27 @@ export async function revalidateAndBindClaudeSubscriptionAttemptBudget(receipt, 
     if (bound) delete receipt.attemptBudget;
     throw error;
   }
+}
+
+export async function revalidateAndBindClaudeSubscriptionAttemptBudget(receipt, attemptBudget) {
+  return revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
+    receipt,
+    attemptBudget,
+    'skill-learning-claude-subscription-attempt-budget',
+    ['blocked', 'incomplete'],
+  );
+}
+
+export async function revalidateAndBindClaudeSubscriptionTrustedAdapterAttemptBudget(
+  receipt,
+  attemptBudget,
+) {
+  return revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
+    receipt,
+    attemptBudget,
+    'skill-learning-claude-subscription-trusted-adapter-attempt-budget',
+    ['blocked', 'incomplete', 'qualified'],
+  );
 }
 
 export function createClaudeSubscriptionProcessIdentitySha256(pid) {
@@ -452,6 +523,7 @@ export function buildClaudeSubscriptionCliArguments({ modelId }) {
   return [
     '-p',
     '--safe-mode',
+    '--restricted',
     '--model',
     modelId,
     '--effort',
@@ -467,6 +539,8 @@ export function buildClaudeSubscriptionCliArguments({ modelId }) {
     '{"mcpServers":{}}',
     '--prompt-suggestions',
     'false',
+    '--permission-mode',
+    SUBSCRIPTION_PERMISSION_MODE,
     '--max-turns',
     '1',
     '--system-prompt',
@@ -475,6 +549,650 @@ export function buildClaudeSubscriptionCliArguments({ modelId }) {
     'stream-json',
     '--verbose',
   ];
+}
+
+export async function readClaudeSubscriptionRuntimeLease(runtimeHandle) {
+  if (
+    !runtimeHandle ||
+    !Number.isInteger(runtimeHandle.fd) ||
+    runtimeHandle.fd < 0 ||
+    typeof runtimeHandle.stat !== 'function' ||
+    typeof runtimeHandle.read !== 'function'
+  ) {
+    fail('CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_INVALID', 'trusted adapter runtime lease is invalid');
+  }
+  try {
+    const stat = await runtimeHandle.stat({ bigint: true });
+    if (!stat.isFile() || stat.size < 1n || stat.size > BigInt(MAX_RUNTIME_BYTES)) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_INVALID',
+        'trusted adapter runtime lease is not a bounded regular file',
+      );
+    }
+    const byteLength = Number(stat.size);
+    const digest = createHash('sha256');
+    const buffer = Buffer.allocUnsafe(Math.min(64 * 1024, byteLength));
+    let position = 0;
+    while (position < byteLength) {
+      const length = Math.min(buffer.byteLength, byteLength - position);
+      const { bytesRead } = await runtimeHandle.read(buffer, 0, length, position);
+      if (bytesRead < 1) {
+        fail(
+          'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_DRIFTED',
+          'trusted adapter runtime lease changed while hashing',
+        );
+      }
+      digest.update(buffer.subarray(0, bytesRead));
+      position += bytesRead;
+    }
+    return {
+      sha256: digest.digest('hex'),
+      byteLength,
+      identitySha256: sha256(
+        canonicalJson({
+          device: String(stat.dev),
+          inode: String(stat.ino),
+          byteLength,
+        }),
+      ),
+    };
+  } catch (error) {
+    if (error?.code?.startsWith('CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_')) throw error;
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_INVALID',
+      'trusted adapter runtime lease cannot be observed',
+    );
+  }
+}
+
+function runtimeSnapshotIdentitySha256(stat) {
+  return sha256(
+    canonicalJson({
+      device: String(stat.dev),
+      inode: String(stat.ino),
+      byteLength: Number(stat.size),
+    }),
+  );
+}
+
+export async function createClaudeSubscriptionRuntimeSnapshot({ runtimePath, stateRoot }) {
+  if (
+    process.platform !== 'darwin' ||
+    typeof runtimePath !== 'string' ||
+    !path.isAbsolute(runtimePath) ||
+    typeof stateRoot !== 'string' ||
+    !path.isAbsolute(stateRoot) ||
+    constants.O_NOFOLLOW === undefined
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_INVALID',
+      'trusted adapter runtime snapshot options are invalid',
+    );
+  }
+  const [canonicalStateRoot, stateStat, resolvedRuntimePath] = await Promise.all([
+    realpath(stateRoot),
+    lstat(stateRoot),
+    realpath(resolveClaudePath(runtimePath)),
+  ]);
+  const uid = process.getuid?.();
+  if (
+    canonicalStateRoot !== stateRoot ||
+    !stateStat.isDirectory() ||
+    stateStat.isSymbolicLink() ||
+    stateStat.uid !== uid ||
+    (stateStat.mode & 0o777) !== 0o700
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_INVALID',
+      'trusted adapter runtime snapshot root is invalid',
+    );
+  }
+  const snapshotRoot = await mkdtemp(path.join(stateRoot, 'claude-runtime-snapshot-'));
+  const executablePath = path.join(snapshotRoot, 'claude');
+  let sourceHandle;
+  let destinationHandle;
+  let runtimeHandle;
+  try {
+    await chmod(snapshotRoot, 0o700);
+    sourceHandle = await open(resolvedRuntimePath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const source = await readClaudeSubscriptionRuntimeLease(sourceHandle);
+    destinationHandle = await open(
+      executablePath,
+      constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW,
+      0o500,
+    );
+    const buffer = Buffer.allocUnsafe(Math.min(64 * 1024, source.byteLength));
+    let position = 0;
+    while (position < source.byteLength) {
+      const length = Math.min(buffer.byteLength, source.byteLength - position);
+      const { bytesRead } = await sourceHandle.read(buffer, 0, length, position);
+      if (bytesRead < 1) {
+        fail(
+          'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_DRIFTED',
+          'trusted adapter source changed while snapshotting',
+        );
+      }
+      let written = 0;
+      while (written < bytesRead) {
+        const result = await destinationHandle.write(
+          buffer,
+          written,
+          bytesRead - written,
+          position + written,
+        );
+        if (result.bytesWritten < 1) {
+          fail(
+            'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_INVALID',
+            'trusted adapter runtime snapshot write failed',
+          );
+        }
+        written += result.bytesWritten;
+      }
+      position += bytesRead;
+    }
+    await destinationHandle.chmod(0o500);
+    await destinationHandle.sync();
+    await destinationHandle.close();
+    destinationHandle = undefined;
+    await sourceHandle.close();
+    sourceHandle = undefined;
+    runtimeHandle = await open(executablePath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const observation = await readClaudeSubscriptionRuntimeLease(runtimeHandle);
+    if (observation.sha256 !== source.sha256 || observation.byteLength !== source.byteLength) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_DRIFTED',
+        'trusted adapter runtime snapshot bytes drifted',
+      );
+    }
+    const snapshot = Object.freeze({
+      schemaVersion: 1,
+      kind: 'skill-learning-claude-subscription-runtime-snapshot',
+      snapshotRoot,
+      executablePath,
+      runtimeHandle,
+      observation: Object.freeze(observation),
+    });
+    runtimeSnapshots.add(snapshot);
+    await revalidateClaudeSubscriptionRuntimeSnapshot(snapshot);
+    return snapshot;
+  } catch (error) {
+    let cleanupFailed = false;
+    for (const handle of [runtimeHandle, destinationHandle, sourceHandle]) {
+      if (!handle) continue;
+      try {
+        await handle.close();
+      } catch {
+        cleanupFailed = true;
+      }
+    }
+    try {
+      await rm(snapshotRoot, { recursive: true, force: true });
+    } catch {
+      cleanupFailed = true;
+    }
+    if (cleanupFailed) {
+      throw buildCleanupError(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_CLEANUP_FAILED',
+        'trusted adapter runtime snapshot construction cleanup failed',
+        error,
+      );
+    }
+    throw error;
+  }
+}
+
+export async function revalidateClaudeSubscriptionRuntimeSnapshot(snapshot) {
+  if (
+    !runtimeSnapshots.has(snapshot) ||
+    !Object.isFrozen(snapshot) ||
+    !hasExactKeys(snapshot, [
+      'schemaVersion',
+      'kind',
+      'snapshotRoot',
+      'executablePath',
+      'runtimeHandle',
+      'observation',
+    ]) ||
+    snapshot.schemaVersion !== 1 ||
+    snapshot.kind !== 'skill-learning-claude-subscription-runtime-snapshot' ||
+    path.dirname(snapshot.executablePath) !== snapshot.snapshotRoot ||
+    path.basename(snapshot.executablePath) !== 'claude'
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_INVALID',
+      'trusted adapter runtime snapshot is invalid',
+    );
+  }
+  try {
+    const [rootRealpath, executableRealpath, rootStat, executableStat, entries, current] =
+      await Promise.all([
+        realpath(snapshot.snapshotRoot),
+        realpath(snapshot.executablePath),
+        lstat(snapshot.snapshotRoot, { bigint: true }),
+        lstat(snapshot.executablePath, { bigint: true }),
+        readdir(snapshot.snapshotRoot),
+        readClaudeSubscriptionRuntimeLease(snapshot.runtimeHandle),
+      ]);
+    const uid = BigInt(process.getuid?.());
+    if (
+      rootRealpath !== snapshot.snapshotRoot ||
+      executableRealpath !== snapshot.executablePath ||
+      !rootStat.isDirectory() ||
+      rootStat.isSymbolicLink() ||
+      rootStat.uid !== uid ||
+      Number(rootStat.mode & 0o777n) !== 0o700 ||
+      !executableStat.isFile() ||
+      executableStat.isSymbolicLink() ||
+      executableStat.uid !== uid ||
+      Number(executableStat.mode & 0o777n) !== 0o500 ||
+      runtimeSnapshotIdentitySha256(executableStat) !== current.identitySha256 ||
+      canonicalJson(current) !== canonicalJson(snapshot.observation) ||
+      canonicalJson(entries) !== canonicalJson(['claude'])
+    ) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_DRIFTED',
+        'trusted adapter runtime snapshot drifted',
+      );
+    }
+    return current;
+  } catch (error) {
+    if (error?.code?.startsWith('CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_')) throw error;
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_DRIFTED',
+      'trusted adapter runtime snapshot cannot be revalidated',
+    );
+  }
+}
+
+export async function removeClaudeSubscriptionRuntimeSnapshot(snapshot) {
+  if (!runtimeSnapshots.has(snapshot)) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_INVALID',
+      'trusted adapter runtime snapshot is not locally owned',
+    );
+  }
+  let cleanupFailed = false;
+  try {
+    await snapshot.runtimeHandle.close();
+  } catch {
+    cleanupFailed = true;
+  }
+  try {
+    await rm(snapshot.snapshotRoot, { recursive: true, force: true });
+  } catch {
+    cleanupFailed = true;
+  }
+  if (cleanupFailed) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_CLEANUP_FAILED',
+      'trusted adapter runtime snapshot cleanup failed',
+    );
+  }
+  runtimeSnapshots.delete(snapshot);
+}
+
+function validateClaudeSubscriptionCodeSignature(codeSignatureBytes, codeSignatureVerified) {
+  let codeSignature;
+  try {
+    codeSignature = UTF8_DECODER.decode(codeSignatureBytes);
+  } catch {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter code signature is not valid UTF-8',
+    );
+  }
+  const signatureLines = codeSignature.split(/\r?\n/).filter(Boolean);
+  const signatureValue = (name) =>
+    signatureLines.find((line) => line.startsWith(`${name}=`))?.slice(name.length + 1);
+  const authorityLines = signatureLines
+    .filter((line) => line.startsWith('Authority='))
+    .map((line) => line.slice('Authority='.length));
+  const cdHash = signatureValue('CDHash');
+  if (
+    codeSignatureVerified !== true ||
+    signatureValue('Identifier') !== 'com.anthropic.claude-code' ||
+    signatureValue('TeamIdentifier') !== 'Q6L2SF6YDW' ||
+    authorityLines[0] !== 'Developer ID Application: Anthropic PBC (Q6L2SF6YDW)' ||
+    !authorityLines.includes('Developer ID Certification Authority') ||
+    !authorityLines.includes('Apple Root CA') ||
+    !/^[a-f0-9]{40}$/.test(cdHash ?? '')
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter code signature is not the accepted Anthropic identity',
+    );
+  }
+  return { cdHash };
+}
+
+function buildClaudeSubscriptionTrustedAdapterObservation({
+  runtimeSha256,
+  versionBytes,
+  authStatusBytes,
+  codeSignatureBytes,
+  codeSignatureVerified,
+  hostObserved,
+}) {
+  if (
+    !SHA256_PATTERN.test(runtimeSha256 ?? '') ||
+    !(versionBytes instanceof Uint8Array) ||
+    versionBytes.byteLength < 1 ||
+    versionBytes.byteLength > 256 ||
+    !(authStatusBytes instanceof Uint8Array) ||
+    authStatusBytes.byteLength < 1 ||
+    authStatusBytes.byteLength > 16 * 1024 ||
+    !(codeSignatureBytes instanceof Uint8Array) ||
+    codeSignatureBytes.byteLength < 1 ||
+    codeSignatureBytes.byteLength > 16 * 1024 ||
+    typeof codeSignatureVerified !== 'boolean' ||
+    typeof hostObserved !== 'boolean'
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter attestation input is invalid',
+    );
+  }
+  let version;
+  let authText;
+  let authStatus;
+  try {
+    version = UTF8_DECODER.decode(versionBytes).trim();
+    authText = UTF8_DECODER.decode(authStatusBytes);
+    if (inspectJsonDuplicateKeys(authText).duplicateKeyCount !== 0) throw new Error('ambiguous');
+    authStatus = JSON.parse(authText);
+  } catch {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter status is not unambiguous UTF-8 JSON',
+    );
+  }
+  const { cdHash } = validateClaudeSubscriptionCodeSignature(
+    codeSignatureBytes,
+    codeSignatureVerified,
+  );
+  const authKeys = [
+    'analyticsDisabled',
+    'apiProvider',
+    'authMethod',
+    'email',
+    'loggedIn',
+    'orgId',
+    'orgName',
+    'projectsDirectory',
+    'subscriptionType',
+  ];
+  const boundedPrivateString = (value) =>
+    typeof value === 'string' &&
+    value.length > 0 &&
+    value.length <= 1024 &&
+    !/[\u0000-\u001F\u007F]/.test(value);
+  if (
+    !/^\d+\.\d+\.\d+ \(Claude Code\)$/.test(version) ||
+    !hasExactKeys(authStatus, authKeys) ||
+    authStatus.loggedIn !== true ||
+    authStatus.authMethod !== 'claude.ai' ||
+    authStatus.apiProvider !== 'firstParty' ||
+    typeof authStatus.analyticsDisabled !== 'boolean' ||
+    !['pro', 'max'].includes(authStatus.subscriptionType) ||
+    !path.isAbsolute(authStatus.projectsDirectory ?? '') ||
+    ![authStatus.projectsDirectory, authStatus.email, authStatus.orgId, authStatus.orgName].every(
+      boundedPrivateString,
+    )
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter is not an authenticated first-party subscription runtime',
+    );
+  }
+  const receipt = {
+    schemaVersion: 1,
+    kind: 'skill-learning-claude-subscription-trusted-adapter-attestation',
+    status: hostObserved ? 'qualified' : 'incomplete',
+    evidenceSource: hostObserved ? 'host-observed' : 'supplied-unattested',
+    adapterEligible: hostObserved,
+    runtime: Object.freeze({
+      sha256: runtimeSha256,
+      versionSha256: sha256(version),
+      binaryHashBound: true,
+    }),
+    codeSignature: Object.freeze({
+      verified: true,
+      identifier: 'com.anthropic.claude-code',
+      teamIdentifier: 'Q6L2SF6YDW',
+      authority: 'Developer ID Application: Anthropic PBC',
+      cdHash,
+    }),
+    authentication: Object.freeze({
+      mode: 'subscription-oauth',
+      apiProvider: 'firstParty',
+      subscriptionType: authStatus.subscriptionType,
+      credentialObservedByController: false,
+      credentialRetained: false,
+      personalFieldsRetained: false,
+    }),
+    trust: Object.freeze({
+      basis: 'owner-accepted-first-party-cli-signature-and-binary-hash',
+      binaryHashBound: true,
+      officialCodeSignatureBound: true,
+      tlsRequestOpaqueAccepted: true,
+      sameUidPathMutationExcluded: true,
+    }),
+    blockingReasons: Object.freeze(hostObserved ? [] : ['HOST_OBSERVATION_UNATTESTED']),
+    authorityGranted: Object.freeze([]),
+  };
+  Object.freeze(receipt);
+  return receipt;
+}
+
+export function qualifyClaudeSubscriptionTrustedAdapterObservation(evidence) {
+  return buildClaudeSubscriptionTrustedAdapterObservation({ ...evidence, hostObserved: false });
+}
+
+function runClaudeAdapterHostCommand(command, arguments_, { home, timeoutMs = 10_000 } = {}) {
+  if (typeof home !== 'string' || !path.isAbsolute(home)) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_HOST_OBSERVATION_FAILED',
+      'trusted adapter host observation options are invalid',
+    );
+  }
+  const result = spawnSync(command, arguments_, {
+    encoding: null,
+    env: {
+      HOME: home,
+      LANG: 'C.UTF-8',
+      PATH: '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+    },
+    maxBuffer: 64 * 1024,
+    timeout: timeoutMs,
+  });
+  if (
+    result.error ||
+    result.status !== 0 ||
+    result.signal !== null ||
+    !(result.stdout instanceof Uint8Array) ||
+    !(result.stderr instanceof Uint8Array)
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_HOST_OBSERVATION_FAILED',
+      'trusted adapter host observation failed',
+    );
+  }
+  return result;
+}
+
+async function openClaudeSubscriptionTrustedAdapterRuntimeLease({ claudePath, home, stateRoot }) {
+  const resolvedClaudePath = await realpath(resolveClaudePath(claudePath));
+  const runtimeLease = await createClaudeSubscriptionRuntimeSnapshot({
+    runtimePath: resolvedClaudePath,
+    stateRoot,
+  });
+  try {
+    const runtime = await revalidateClaudeSubscriptionRuntimeSnapshot(runtimeLease);
+    const commandOptions = { home };
+    const signature = runClaudeAdapterHostCommand(
+      '/usr/bin/codesign',
+      ['-dv', '--verbose=4', runtimeLease.executablePath],
+      commandOptions,
+    );
+    const signatureVerification = runClaudeAdapterHostCommand(
+      '/usr/bin/codesign',
+      ['--verify', '--deep', '--strict', runtimeLease.executablePath],
+      commandOptions,
+    );
+    if (
+      signature.stdout.byteLength !== 0 ||
+      signatureVerification.stdout.byteLength !== 0 ||
+      signatureVerification.stderr.byteLength !== 0
+    ) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_HOST_OBSERVATION_FAILED',
+        'trusted adapter host observation produced unexpected output',
+      );
+    }
+    validateClaudeSubscriptionCodeSignature(signature.stderr, true);
+    await revalidateClaudeSubscriptionRuntimeSnapshot(runtimeLease);
+    const version = runClaudeAdapterHostCommand(
+      runtimeLease.executablePath,
+      ['--version'],
+      commandOptions,
+    );
+    const authStatus = runClaudeAdapterHostCommand(
+      runtimeLease.executablePath,
+      ['auth', 'status'],
+      commandOptions,
+    );
+    if (version.stderr.byteLength !== 0 || authStatus.stderr.byteLength !== 0) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_HOST_OBSERVATION_FAILED',
+        'trusted adapter host observation produced unexpected output',
+      );
+    }
+    const revalidatedRuntime = await revalidateClaudeSubscriptionRuntimeSnapshot(runtimeLease);
+    if (canonicalJson(revalidatedRuntime) !== canonicalJson(runtime)) {
+      fail(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_DRIFTED',
+        'trusted adapter runtime changed during host observation',
+      );
+    }
+    const attestation = buildClaudeSubscriptionTrustedAdapterObservation({
+      runtimeSha256: runtime.sha256,
+      versionBytes: version.stdout,
+      authStatusBytes: authStatus.stdout,
+      codeSignatureBytes: signature.stderr,
+      codeSignatureVerified: true,
+      hostObserved: true,
+    });
+    trustedAdapterRuntimeLeases.set(attestation, runtimeLease);
+    return { attestation, runtimeLease };
+  } catch (error) {
+    try {
+      await removeClaudeSubscriptionRuntimeSnapshot(runtimeLease);
+    } catch {
+      throw buildCleanupError(
+        'CLAUDE_SUBSCRIPTION_RUNTIME_SNAPSHOT_CLEANUP_FAILED',
+        'trusted adapter runtime snapshot observation cleanup failed',
+        error,
+      );
+    }
+    throw error;
+  }
+}
+
+function verifyClaudeSubscriptionTrustedAdapterAttestation(attestation, runtimeSha256) {
+  if (
+    !trustedAdapterRuntimeLeases.has(attestation) ||
+    !Object.isFrozen(attestation) ||
+    !hasExactKeys(attestation, [
+      'schemaVersion',
+      'kind',
+      'status',
+      'evidenceSource',
+      'adapterEligible',
+      'runtime',
+      'codeSignature',
+      'authentication',
+      'trust',
+      'blockingReasons',
+      'authorityGranted',
+    ]) ||
+    attestation.schemaVersion !== 1 ||
+    attestation.kind !== 'skill-learning-claude-subscription-trusted-adapter-attestation' ||
+    attestation.status !== 'qualified' ||
+    attestation.evidenceSource !== 'host-observed' ||
+    attestation.adapterEligible !== true ||
+    !hasExactKeys(attestation.runtime, ['sha256', 'versionSha256', 'binaryHashBound']) ||
+    attestation.runtime.sha256 !== runtimeSha256 ||
+    !SHA256_PATTERN.test(attestation.runtime.versionSha256 ?? '') ||
+    attestation.runtime.binaryHashBound !== true ||
+    !hasExactKeys(attestation.codeSignature, [
+      'verified',
+      'identifier',
+      'teamIdentifier',
+      'authority',
+      'cdHash',
+    ]) ||
+    attestation.codeSignature.verified !== true ||
+    attestation.codeSignature.identifier !== 'com.anthropic.claude-code' ||
+    attestation.codeSignature.teamIdentifier !== 'Q6L2SF6YDW' ||
+    attestation.codeSignature.authority !== 'Developer ID Application: Anthropic PBC' ||
+    !/^[a-f0-9]{40}$/.test(attestation.codeSignature.cdHash ?? '') ||
+    !hasExactKeys(attestation.authentication, [
+      'mode',
+      'apiProvider',
+      'subscriptionType',
+      'credentialObservedByController',
+      'credentialRetained',
+      'personalFieldsRetained',
+    ]) ||
+    attestation.authentication.mode !== 'subscription-oauth' ||
+    attestation.authentication.apiProvider !== 'firstParty' ||
+    !['pro', 'max'].includes(attestation.authentication.subscriptionType) ||
+    attestation.authentication.credentialObservedByController !== false ||
+    attestation.authentication.credentialRetained !== false ||
+    attestation.authentication.personalFieldsRetained !== false ||
+    !hasExactKeys(attestation.trust, [
+      'basis',
+      'binaryHashBound',
+      'officialCodeSignatureBound',
+      'tlsRequestOpaqueAccepted',
+      'sameUidPathMutationExcluded',
+    ]) ||
+    attestation.trust.basis !== 'owner-accepted-first-party-cli-signature-and-binary-hash' ||
+    attestation.trust.binaryHashBound !== true ||
+    attestation.trust.officialCodeSignatureBound !== true ||
+    attestation.trust.tlsRequestOpaqueAccepted !== true ||
+    attestation.trust.sameUidPathMutationExcluded !== true ||
+    !Array.isArray(attestation.blockingReasons) ||
+    attestation.blockingReasons.length !== 0 ||
+    !Array.isArray(attestation.authorityGranted) ||
+    attestation.authorityGranted.length !== 0
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_ATTESTATION_INVALID',
+      'trusted adapter attestation is invalid or not locally observed',
+    );
+  }
+  return attestation;
+}
+
+async function revalidateClaudeSubscriptionTrustedAdapterRuntimeLease(attestation, runtimeLease) {
+  if (
+    trustedAdapterRuntimeLeases.get(attestation) !== runtimeLease ||
+    !runtimeSnapshots.has(runtimeLease)
+  ) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_INVALID',
+      'trusted adapter runtime lease is not locally observed',
+    );
+  }
+  const current = await revalidateClaudeSubscriptionRuntimeSnapshot(runtimeLease);
+  if (canonicalJson(current) !== canonicalJson(runtimeLease.observation)) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_RUNTIME_LEASE_DRIFTED',
+      'trusted adapter runtime lease changed before execution',
+    );
+  }
+  return current;
 }
 
 export function buildClaudeSubscriptionEnvironment({ home, workingDirectory, proxyPort, nonce }) {
@@ -1115,6 +1833,102 @@ export function combineClaudeSubscriptionQualification({
   };
 }
 
+export function combineClaudeSubscriptionTrustedAdapterQualification({
+  runtimeSha256,
+  processIdentitySha256,
+  sandboxProfileSha256,
+  boundary,
+  proxy,
+  output,
+  managedPolicy,
+  adapterAttestation,
+  _hostExecutionCapability,
+}) {
+  if (_hostExecutionCapability !== trustedAdapterHostExecutionCapability) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_EXECUTION_UNATTESTED',
+      'trusted adapter qualification requires the host execution path',
+    );
+  }
+  const verifiedAttestation = verifyClaudeSubscriptionTrustedAdapterAttestation(
+    adapterAttestation,
+    runtimeSha256,
+  );
+  const connectivity = combineClaudeSubscriptionQualification({
+    runtimeSha256,
+    processIdentitySha256,
+    sandboxProfileSha256,
+    boundary,
+    proxy,
+    output,
+    managedPolicy,
+  });
+
+  return {
+    schemaVersion: 2,
+    kind: 'skill-learning-claude-subscription-trusted-adapter-qualification',
+    status: 'qualified',
+    qualificationScope: 'provider-adapter-only',
+    adapterEligible: true,
+    eligibleForAgentRuntime: false,
+    runtime: {
+      sha256: runtimeSha256,
+      versionSha256: verifiedAttestation.runtime.versionSha256,
+      binaryHashBound: true,
+    },
+    codeSignature: {
+      verified: true,
+      identifier: verifiedAttestation.codeSignature.identifier,
+      teamIdentifier: verifiedAttestation.codeSignature.teamIdentifier,
+      authority: verifiedAttestation.codeSignature.authority,
+      cdHash: verifiedAttestation.codeSignature.cdHash,
+    },
+    process: connectivity.process,
+    sandbox: connectivity.sandbox,
+    authentication: {
+      mode: 'subscription-oauth',
+      apiProvider: 'firstParty',
+      subscriptionType: verifiedAttestation.authentication.subscriptionType,
+      credentialBoundary: 'trusted-adapter-internal',
+      credentialObservedByController: false,
+      credentialRetained: false,
+      personalFieldsRetained: false,
+    },
+    transport: {
+      authority: 'api.anthropic.com:443',
+      exactNetwork: true,
+      tlsIntercepted: false,
+      tlsRequestOpaque: true,
+      tlsRequestOpaqueAccepted: true,
+      componentReceiptSha256: connectivity.transport.proxyReceiptSha256,
+    },
+    managedPolicy: connectivity.managedPolicy,
+    output: connectivity.output,
+    gates: {
+      toolFree: true,
+      exactNetwork: true,
+      freshProcess: true,
+      outputFirewall: true,
+      privateStoreRequired: true,
+      privateStoreSatisfied: false,
+    },
+    residualRisks: [
+      'TRUSTED_ADAPTER_TLS_REQUEST_OPAQUE',
+      'TRUSTED_ADAPTER_INTERNAL_SUBSCRIPTION_AUTH',
+      'TRUSTED_ADAPTER_HOST_READ_SURFACE',
+      'TRUSTED_ADAPTER_SERVER_MANAGED_POLICY_UNATTESTED',
+      'TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_OUTSIDE_THREAT_MODEL',
+    ],
+    blockingReasons: [
+      'SOURCE_ATTESTATION_NOT_BOUND_TO_MODEL_EXECUTION',
+      'SOURCE_DEPENDENCY_INSTALL_INTEGRITY_UNVERIFIED',
+      'PRODUCTION_ARTIFACT_RECEIPT_MISSING',
+      'TRUSTED_USER_ROLE_APPROVAL_INGRESS_UNAVAILABLE',
+    ],
+    authorityGranted: [],
+  };
+}
+
 export function selectClaudeSubscriptionFailureCode({ processCode, proxyReceipt }) {
   if (
     isRecord(proxyReceipt) &&
@@ -1388,6 +2202,7 @@ export function applyClaudeSubscriptionCleanupResult(
   const priorFailure = receipt.failure;
   receipt.status = 'blocked';
   receipt.eligibleForAgentRuntime = false;
+  if (Object.hasOwn(receipt, 'adapterEligible')) receipt.adapterEligible = false;
   const failureCode = sanitizedAttemptBudgetFailureCode ?? 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED';
   receipt.failure = {
     code: failureCode,
@@ -1443,6 +2258,7 @@ export async function qualifyClaudeSubscriptionSandbox({
   modelId = 'claude-sonnet-5',
   timeoutMs = DEFAULT_TIMEOUT_MS,
   attemptId,
+  _trustedAdapterRun,
 } = {}) {
   if (
     process.platform !== 'darwin' ||
@@ -1456,7 +2272,24 @@ export async function qualifyClaudeSubscriptionSandbox({
   ) {
     fail('CLAUDE_SUBSCRIPTION_OPTIONS_INVALID', 'subscription qualification options are invalid');
   }
-  const attemptBudget = await consumeClaudeSubscriptionAttemptBudget({ attemptId });
+  const trustedAdapterRun =
+    isRecord(_trustedAdapterRun) &&
+    hasExactKeys(_trustedAdapterRun, [
+      'capability',
+      'adapterAttestation',
+      'attemptBudget',
+      'runtimeLease',
+    ]) &&
+    _trustedAdapterRun.capability === trustedAdapterHostExecutionCapability;
+  if (_trustedAdapterRun !== undefined && !trustedAdapterRun) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_EXECUTION_UNATTESTED',
+      'trusted adapter host execution capability is invalid',
+    );
+  }
+  const attemptBudget = trustedAdapterRun
+    ? _trustedAdapterRun.attemptBudget
+    : await consumeClaudeSubscriptionAttemptBudget({ attemptId });
   const managedPolicy = await inspectClaudeManagedPolicy();
   if (
     !managedPolicy.localFilePolicyAbsent ||
@@ -1469,8 +2302,20 @@ export async function qualifyClaudeSubscriptionSandbox({
     );
   }
 
-  const resolvedClaudePath = await realpath(resolveClaudePath(claudePath));
-  const runtimeSha256 = await readRuntimeSha256(resolvedClaudePath);
+  let resolvedClaudePath;
+  let runtimeLease;
+  let runtimeSha256;
+  if (trustedAdapterRun) {
+    runtimeLease = _trustedAdapterRun.runtimeLease;
+    const runtime = await revalidateClaudeSubscriptionTrustedAdapterRuntimeLease(
+      _trustedAdapterRun.adapterAttestation,
+      runtimeLease,
+    );
+    runtimeSha256 = runtime.sha256;
+  } else {
+    resolvedClaudePath = await realpath(resolveClaudePath(claudePath));
+    runtimeSha256 = await readRuntimeSha256(resolvedClaudePath);
+  }
   const scratch = await provisionClaudeSubscriptionScratchRoot();
   const nonce = randomBytes(32).toString('hex');
   let proxy;
@@ -1486,9 +2331,23 @@ export async function qualifyClaudeSubscriptionSandbox({
     });
     const sandboxProfileSha256 = sha256(profile);
     await inspectScratchRoot(scratch, { requireEmpty: true });
+    if (trustedAdapterRun) {
+      await revalidateClaudeSubscriptionTrustedAdapterRuntimeLease(
+        _trustedAdapterRun.adapterAttestation,
+        runtimeLease,
+      );
+    }
+    const runtimeExecution = {
+      executable: trustedAdapterRun ? runtimeLease.executablePath : resolvedClaudePath,
+    };
     const child = spawn(
       '/usr/bin/sandbox-exec',
-      ['-p', profile, resolvedClaudePath, ...buildClaudeSubscriptionCliArguments({ modelId })],
+      [
+        '-p',
+        profile,
+        runtimeExecution.executable,
+        ...buildClaudeSubscriptionCliArguments({ modelId }),
+      ],
       {
         cwd: scratch.path,
         env: buildClaudeSubscriptionEnvironment({
@@ -1512,6 +2371,12 @@ export async function qualifyClaudeSubscriptionSandbox({
         timeoutMs,
         input: Buffer.from(`Return exactly ${CLAUDE_SUBSCRIPTION_PROBE_TEXT} and nothing else.`),
       });
+      if (trustedAdapterRun) {
+        await revalidateClaudeSubscriptionTrustedAdapterRuntimeLease(
+          _trustedAdapterRun.adapterAttestation,
+          runtimeLease,
+        );
+      }
     } catch (error) {
       let proxyReceipt;
       try {
@@ -1566,7 +2431,7 @@ export async function qualifyClaudeSubscriptionSandbox({
         ...qualifyClaudeSdkStream(processResult.stdout, {
           modelId,
           maxOutputBytes: MAX_STDOUT_BYTES,
-          permissionMode: 'default',
+          permissionMode: SUBSCRIPTION_PERMISSION_MODE,
         }),
         stderrSha256: processResult.stderrSha256,
       };
@@ -1593,15 +2458,27 @@ export async function qualifyClaudeSubscriptionSandbox({
       });
       return terminalReceipt;
     }
-    terminalReceipt = combineClaudeSubscriptionQualification({
-      runtimeSha256,
-      processIdentitySha256,
-      sandboxProfileSha256,
-      boundary,
-      proxy: proxyReceipt,
-      output,
-      managedPolicy,
-    });
+    terminalReceipt = trustedAdapterRun
+      ? combineClaudeSubscriptionTrustedAdapterQualification({
+          runtimeSha256,
+          processIdentitySha256,
+          sandboxProfileSha256,
+          boundary,
+          proxy: proxyReceipt,
+          output,
+          managedPolicy,
+          adapterAttestation: _trustedAdapterRun.adapterAttestation,
+          _hostExecutionCapability: trustedAdapterHostExecutionCapability,
+        })
+      : combineClaudeSubscriptionQualification({
+          runtimeSha256,
+          processIdentitySha256,
+          sandboxProfileSha256,
+          boundary,
+          proxy: proxyReceipt,
+          output,
+          managedPolicy,
+        });
     return terminalReceipt;
   } catch (error) {
     primaryError = error;
@@ -1622,7 +2499,14 @@ export async function qualifyClaudeSubscriptionSandbox({
       let attemptBudgetRevalidatedDuringBinding = false;
       let attemptBudgetFailureCode;
       try {
-        await revalidateAndBindClaudeSubscriptionAttemptBudget(terminalReceipt, attemptBudget);
+        if (trustedAdapterRun) {
+          await revalidateAndBindClaudeSubscriptionTrustedAdapterAttemptBudget(
+            terminalReceipt,
+            attemptBudget,
+          );
+        } else {
+          await revalidateAndBindClaudeSubscriptionAttemptBudget(terminalReceipt, attemptBudget);
+        }
         attemptBudgetRevalidatedDuringBinding = true;
       } catch (error) {
         attemptBudgetFailureCode = safeClaudeErrorCode(
@@ -1645,5 +2529,58 @@ export async function qualifyClaudeSubscriptionSandbox({
         primaryError,
       );
     }
+  }
+}
+
+export async function qualifyClaudeSubscriptionTrustedAdapterSandbox({
+  claudePath,
+  home = homedir(),
+  modelId = 'claude-sonnet-5',
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  attemptId,
+} = {}) {
+  const hostHome = homedir();
+  if (
+    process.platform !== 'darwin' ||
+    !MODEL_ID_PATTERN.test(modelId ?? '') ||
+    !Number.isInteger(timeoutMs) ||
+    timeoutMs < 1_000 ||
+    timeoutMs > 300_000 ||
+    typeof home !== 'string' ||
+    !path.isAbsolute(home) ||
+    home !== hostHome ||
+    !ATTEMPT_ID_PATTERN.test(attemptId ?? '')
+  ) {
+    fail('CLAUDE_SUBSCRIPTION_OPTIONS_INVALID', 'subscription qualification options are invalid');
+  }
+  if (!TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_ACCEPTED) {
+    fail(
+      'CLAUDE_SUBSCRIPTION_EXECUTION_PATH_ATOMICITY_UNRESOLVED',
+      'trusted adapter execution path atomicity is unresolved',
+    );
+  }
+  const attemptBudget = await consumeClaudeSubscriptionTrustedAdapterAttemptBudget({ attemptId });
+  const { attestation: adapterAttestation, runtimeLease } =
+    await openClaudeSubscriptionTrustedAdapterRuntimeLease({
+      claudePath,
+      home: hostHome,
+      stateRoot: defaultClaudeSubscriptionAttemptStateRoot(),
+    });
+  try {
+    return await qualifyClaudeSubscriptionSandbox({
+      home: hostHome,
+      modelId,
+      timeoutMs,
+      attemptId,
+      _trustedAdapterRun: {
+        capability: trustedAdapterHostExecutionCapability,
+        adapterAttestation,
+        attemptBudget,
+        runtimeLease,
+      },
+    });
+  } finally {
+    trustedAdapterRuntimeLeases.delete(adapterAttestation);
+    await removeClaudeSubscriptionRuntimeSnapshot(runtimeLease);
   }
 }

@@ -259,11 +259,26 @@ test('binds the declared permission mode instead of accepting output drift', () 
   );
 });
 
+test('accepts the non-interactive dontAsk permission mode only when explicitly declared', () => {
+  const events = sdkStreamFixture().toString('utf8').trim().split('\n').map(JSON.parse);
+  events[0].permissionMode = 'dontAsk';
+  const bytes = Buffer.from(`${events.map(line).join('\n')}\n`);
+
+  const receipt = qualifyClaudeSdkStream(bytes, {
+    modelId: MODEL_ID,
+    permissionMode: 'dontAsk',
+  });
+  assert.equal(receipt.status, 'incomplete');
+  assert.throws(() => qualifyClaudeSdkStream(bytes, { modelId: MODEL_ID }));
+});
+
 test('rejects output tools, MCP servers, callable content, extra models, and extra events', () => {
   const base = sdkStreamFixture().toString('utf8').trim().split('\n').map(JSON.parse);
   const cases = [
     { 0: { ...base[0], tools: ['Read'] } },
     { 0: { ...base[0], mcp_servers: [{ name: 'x', status: 'connected' }] } },
+    { 0: { ...base[0], agents: ['writer'] } },
+    { 0: { ...base[0], capabilities: ['delegation'] } },
     {
       1: {
         ...base[1],

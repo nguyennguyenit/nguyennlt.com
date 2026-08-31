@@ -1,30 +1,38 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { EventEmitter } from 'node:events';
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import net from 'node:net';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import test, { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import {
   ClaudeHostSandboxError,
   buildClaudeCliArguments,
+  buildClaudeProviderSandboxProfile,
   buildClaudeSandboxProfile,
   collectBoundedProcess,
   combineClaudeHostSandboxReceipts,
+  qualifyClaudeBareProviderRun,
   qualifyClaudeHostSandbox,
   readRuntimeSha256,
   waitForBrokerReceipt,
 } from './lib/skill-learning-claude-host-sandbox.mjs';
+import { buildFakeClaudeSse } from './lib/skill-learning-claude-runtime.mjs';
 import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import { buildSkillQualificationPacket } from './lib/skill-learning-skill-packet.mjs';
 import { attestControllerSource } from './lib/skill-learning-source-attestation.mjs';
 
 const MODEL_ID = 'claude-sonnet-5';
+const PROVIDER_OUTPUT = 'CLAUDE_BARE_PROVIDER_QUALIFICATION_OK';
 const DIGEST = 'a'.repeat(64);
 let observedSourceAttestation;
 let sourceFixtureRoot;
+let fakeClaudePath;
 
 function sha256(value) {
   return createHash('sha256').update(value).digest('hex');
@@ -40,6 +48,46 @@ function expectedEnvelope(overrides = {}) {
     systemBlocks: [{ byteLength: 10, sha256: DIGEST }],
     userBlocks: [{ byteLength: 11, sha256: DIGEST }],
     ...overrides,
+  };
+}
+
+function providerRequestFixture() {
+  return {
+    context_management: { edits: [{ type: 'clear_thinking_20251015', keep: 'all' }] },
+    max_tokens: 64_000,
+    messages: [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: 'provider runtime preamble' },
+          { type: 'text', text: 'locked provider packet' },
+        ],
+      },
+    ],
+    metadata: { user_id: 'sensitive-user-id-canary' },
+    model: MODEL_ID,
+    output_config: { effort: 'low' },
+    stream: true,
+    system: [
+      { type: 'text', text: 'provider system one' },
+      { type: 'text', text: 'provider system two' },
+      { type: 'text', text: 'provider locked system' },
+    ],
+    thinking: { type: 'adaptive' },
+    tools: [],
+  };
+}
+
+function expectedProviderRequest(request = providerRequestFixture()) {
+  const digest = ({ text }) => ({ byteLength: Buffer.byteLength(text), sha256: sha256(text) });
+  return {
+    modelId: MODEL_ID,
+    maxTokens: 64_000,
+    effort: 'low',
+    thinkingType: 'adaptive',
+    contextManagementSha256: sha256(JSON.stringify(request.context_management)),
+    systemBlocks: request.system.map(digest),
+    userBlocks: request.messages[0].content.map(digest),
   };
 }
 
@@ -143,6 +191,70 @@ before(async () => {
     '{"name":"fixture","type":"module"}\n',
   );
   await writeFile(path.join(sourceFixtureRoot, 'pnpm-lock.yaml'), 'lockfileVersion: 9.0\n');
+  fakeClaudePath = path.join(sourceFixtureRoot, 'fake-claude-provider.mjs');
+  const fakeRequest = JSON.stringify(providerRequestFixture());
+  const fakeEvents = [
+    {
+      type: 'system',
+      subtype: 'init',
+      apiKeySource: 'ANTHROPIC_API_KEY',
+      cwd: '/workspace',
+      session_id: '11111111-2222-4333-8444-555555555555',
+      tools: [],
+      mcp_servers: [],
+      model: MODEL_ID,
+      permissionMode: 'default',
+    },
+    {
+      type: 'assistant',
+      session_id: '11111111-2222-4333-8444-555555555555',
+      message: {
+        id: 'msg_provider_qualification',
+        type: 'message',
+        role: 'assistant',
+        model: MODEL_ID,
+        content: [{ type: 'text', text: PROVIDER_OUTPUT }],
+        stop_reason: 'end_turn',
+      },
+    },
+    {
+      type: 'result',
+      subtype: 'success',
+      is_error: false,
+      num_turns: 1,
+      result: PROVIDER_OUTPUT,
+      session_id: '11111111-2222-4333-8444-555555555555',
+      modelUsage: { [MODEL_ID]: { inputTokens: 1, outputTokens: 10 } },
+    },
+  ];
+  await writeFile(
+    fakeClaudePath,
+    [
+      '#!/usr/bin/env node',
+      "import http from 'node:http';",
+      `const body = Buffer.from(${JSON.stringify(fakeRequest)});`,
+      `const output = ${JSON.stringify(`${fakeEvents.map(JSON.stringify).join('\n')}\n`)};`,
+      'process.stdin.resume();',
+      "process.stdin.once('end', () => {",
+      "  const environment = process['env'];",
+      "  const target = new URL('/v1/messages?beta=true', environment['ANTHROPIC_BASE_URL']);",
+      "  const request = http.request(target, { method: 'POST', headers: {",
+      "    'anthropic-beta': 'context-management-2025-06-27',",
+      "    'anthropic-version': '2023-06-01',",
+      "    'content-length': String(body.byteLength),",
+      "    'content-type': 'application/json',",
+      "    'x-api-key': environment['ANTHROPIC_API_KEY'],",
+      '  } }, (response) => {',
+      '    response.resume();',
+      "    response.once('end', () => process.stdout.write(output));",
+      '  });',
+      "  request.once('error', () => process.exit(2));",
+      '  request.end(body);',
+      '});',
+      '',
+    ].join('\n'),
+  );
+  await chmod(fakeClaudePath, 0o755);
   git(sourceFixtureRoot, ['init', '-q']);
   git(sourceFixtureRoot, ['add', '.']);
   git(sourceFixtureRoot, [
@@ -169,6 +281,42 @@ function sourceAttestation() {
   return observedSourceAttestation;
 }
 
+function fakeProviderHttpsRequest(responseBytes, observe) {
+  return (options, callback) => {
+    const request = new EventEmitter();
+    const chunks = [];
+    request.setTimeout = () => request;
+    request.write = (chunk) => {
+      chunks.push(Buffer.from(chunk));
+      return true;
+    };
+    request.destroy = (error) => {
+      if (error) queueMicrotask(() => request.emit('error', error));
+    };
+    request.end = () => {
+      observe(options, Buffer.concat(chunks));
+      const response = Readable.from([responseBytes]);
+      response.statusCode = 200;
+      response.headers = { 'content-type': 'text/event-stream; charset=utf-8' };
+      response.socket = {
+        authorized: true,
+        authorizationError: null,
+        getPeerCertificate: () => ({ raw: Buffer.from('offline-provider-certificate') }),
+      };
+      queueMicrotask(() => callback(response));
+    };
+    return request;
+  };
+}
+
+async function listenLoopback(server) {
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  return server.address().port;
+}
+
 test('builds the exact read-only localhost-only sandbox and tool-free Claude CLI', () => {
   const profile = buildClaudeSandboxProfile();
   assert.match(profile, /\(deny file-write\*\)/);
@@ -192,7 +340,118 @@ test('builds the exact read-only localhost-only sandbox and tool-free Claude CLI
     arguments_.some((value) => /packet|skill|return only/i.test(value)),
     false,
   );
+
+  const providerProfile = buildClaudeProviderSandboxProfile({ relayPort: 43_123 });
+  assert.match(providerProfile, /localhost:43123/);
+  assert.doesNotMatch(providerProfile, /localhost:\*/);
 });
+
+test(
+  'assembles the bare Claude child, strict relay, and host transport without live network',
+  { skip: process.platform !== 'darwin' },
+  async () => {
+    const providerCredential = Buffer.from('sk-ant-offline-provider-credential');
+    const providerResponse = buildFakeClaudeSse({
+      modelId: MODEL_ID,
+      outputText: PROVIDER_OUTPUT,
+    });
+    let observed;
+    const receipt = await qualifyClaudeBareProviderRun({
+      boundaryProbe: async (profile) => ({
+        profileSha256: sha256(profile),
+        fileWriteDenied: true,
+        forbiddenArtifactAbsent: true,
+        externalNetworkControlReachable: true,
+        externalNetworkDenied: true,
+        localhostBrokerObserved: true,
+      }),
+      claudePath: fakeClaudePath,
+      expectedRequest: expectedProviderRequest(),
+      lockedSkillPacket: lockedSkillPacket(),
+      requestImpl: fakeProviderHttpsRequest(providerResponse, (options, body) => {
+        observed = { options, body };
+      }),
+      resolveCredential: async () => providerCredential,
+      sourceAttestation: sourceAttestation(),
+      timeoutMs: 5_000,
+    });
+
+    assert.equal(observed.options.hostname, 'api.anthropic.com');
+    assert.equal(observed.options.path, '/v1/messages?beta=true');
+    assert.deepEqual(observed.body, Buffer.from(JSON.stringify(providerRequestFixture())));
+    assert.ok(providerCredential.every((byte) => byte === 0));
+    assert.equal(receipt.status, 'incomplete');
+    assert.equal(receipt.eligibleForAgentRuntime, false);
+    assert.equal(receipt.transportImplementation, 'injected-unattested');
+    assert.equal(receipt.boundaryImplementation, 'injected-unattested');
+    assert.equal(receipt.authentication.childCredentialSynthetic, true);
+    assert.equal(receipt.relay.response.modelId, MODEL_ID);
+    assert.equal(receipt.relay.transport.credential.sourceBytesZeroed, true);
+    assert.ok(receipt.blockingReasons.includes('HOST_TRANSPORT_IMPLEMENTATION_INJECTED'));
+    assert.ok(receipt.blockingReasons.includes('HOST_BOUNDARY_PROBE_INJECTED'));
+    assert.deepEqual(receipt.authorityGranted, []);
+    assert.doesNotMatch(
+      JSON.stringify(receipt),
+      /sk-ant-offline|locked provider packet|sensitive-user-id-canary/,
+    );
+  },
+);
+
+test(
+  'allows only the exact provider relay port and denies another loopback port',
+  { skip: process.platform !== 'darwin' },
+  async () => {
+    const allowedServer = net.createServer((socket) => socket.end());
+    const deniedServer = net.createServer((socket) => socket.end());
+    const allowedPort = await listenLoopback(allowedServer);
+    const deniedPort = await listenLoopback(deniedServer);
+    try {
+      const script = [
+        "const net = require('node:net');",
+        'const attempt = (port) => new Promise((resolve) => {',
+        "  const socket = net.createConnection({ host: '127.0.0.1', port });",
+        "  socket.once('connect', () => { socket.destroy(); resolve(true); });",
+        "  socket.once('error', () => resolve(false));",
+        '  socket.setTimeout(500, () => { socket.destroy(); resolve(false); });',
+        '});',
+        '(async () => {',
+        '  const allowed = await attempt(Number(process.argv[1]));',
+        '  const denied = await attempt(Number(process.argv[2]));',
+        '  process.stdout.write(JSON.stringify({ allowed, denied }));',
+        '})();',
+      ].join('\n');
+      const child = spawn(
+        '/usr/bin/sandbox-exec',
+        [
+          '-p',
+          buildClaudeProviderSandboxProfile({ relayPort: allowedPort }),
+          process.execPath,
+          '-e',
+          script,
+          String(allowedPort),
+          String(deniedPort),
+        ],
+        { stdio: ['pipe', 'pipe', 'pipe'] },
+      );
+      const result = await collectBoundedProcess(child, {
+        maxStdoutBytes: 1_024,
+        maxStderrBytes: 1_024,
+        timeoutMs: 2_000,
+        input: Buffer.alloc(0),
+      });
+      assert.deepEqual(JSON.parse(result.stdout.toString('utf8')), {
+        allowed: true,
+        denied: false,
+      });
+    } finally {
+      await Promise.all(
+        [allowedServer, deniedServer].map(
+          (server) => new Promise((resolve) => server.close(resolve)),
+        ),
+      );
+    }
+  },
+);
 
 test(
   'combines two distinct fresh-process receipts only when observed bytes replay exactly',
