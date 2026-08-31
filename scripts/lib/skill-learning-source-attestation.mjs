@@ -547,10 +547,38 @@ async function findPackageRoot(filePath) {
     const manifestPath = path.join(current, 'package.json');
     try {
       const bytes = await readFile(manifestPath);
-      return { root: current, bytes };
+      let manifest;
+      try {
+        manifest = JSON.parse(bytes);
+      } catch {
+        fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package metadata is malformed');
+      }
+      if (!isRecord(manifest)) {
+        fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package metadata is malformed');
+      }
+      const hasName = Object.hasOwn(manifest, 'name');
+      const hasVersion = Object.hasOwn(manifest, 'version');
+      if (hasName !== hasVersion) {
+        fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package identity is incomplete');
+      }
+      if (!hasName) {
+        current = path.dirname(current);
+        continue;
+      }
+      if (
+        typeof manifest.name !== 'string' ||
+        manifest.name.length === 0 ||
+        typeof manifest.version !== 'string' ||
+        manifest.version.length === 0
+      ) {
+        fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package identity is invalid');
+      }
+      return { root: current, bytes, manifest };
     } catch (error) {
-      if (error.code !== 'ENOENT')
+      if (error.code !== 'ENOENT') {
+        if (error instanceof SourceAttestationError) throw error;
         fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package metadata is unreadable');
+      }
     }
     current = path.dirname(current);
   }
@@ -605,12 +633,7 @@ async function normalizeTrace(repositoryRoot, trace, expectedEntrypointUrl) {
     const packageRoot = await findPackageRoot(absolutePath);
     if (!contained(packageRoot.root, absolutePath))
       fail('SOURCE_ATTESTATION_PACKAGE_ESCAPE', 'external module escapes package root');
-    let manifest;
-    try {
-      manifest = JSON.parse(packageRoot.bytes);
-    } catch {
-      fail('SOURCE_ATTESTATION_PACKAGE_INVALID', 'package metadata is malformed');
-    }
+    const manifest = packageRoot.manifest;
     if (ALLOWED_EXTERNAL_PACKAGES.get(manifest.name) !== manifest.version) {
       fail('SOURCE_ATTESTATION_PACKAGE_UNEXPECTED', 'external package is not allowlisted');
     }

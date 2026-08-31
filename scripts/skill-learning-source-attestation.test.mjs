@@ -266,14 +266,22 @@ async function createCommittedFixture({
     'fixture',
   ]);
   if (externalPackage) {
-    await mkdir(path.join(repositoryRoot, 'node_modules/zod'), { recursive: true });
+    await mkdir(path.join(repositoryRoot, 'node_modules/zod/v4/core'), { recursive: true });
     await writeFile(
       path.join(repositoryRoot, 'node_modules/zod/package.json'),
       '{"name":"zod","version":"4.3.6","type":"module","exports":"./index.js"}\n',
     );
     await writeFile(
       path.join(repositoryRoot, 'node_modules/zod/index.js'),
-      'export const z = {};\n',
+      "export { nested as z } from './v4/core/index.js';\n",
+    );
+    await writeFile(
+      path.join(repositoryRoot, 'node_modules/zod/v4/core/package.json'),
+      '{"type":"module"}\n',
+    );
+    await writeFile(
+      path.join(repositoryRoot, 'node_modules/zod/v4/core/index.js'),
+      'export const nested = {};\n',
     );
   }
   return repositoryRoot;
@@ -399,11 +407,34 @@ test(
     const repositoryRoot = await createCommittedFixture({ externalPackage: true });
     try {
       const receipt = await attestControllerSource({ repositoryRoot, timeoutMs: 5_000 });
-      assert.equal(receipt.externalModules.length, 1);
+      assert.equal(receipt.externalModules.length, 2);
       assert.equal(receipt.externalModules[0].identity, 'zod@4.3.6:index.js:module');
       assert.equal(receipt.externalModules[0].packageName, 'zod');
       assert.equal(receipt.externalModules[0].version, '4.3.6');
+      assert.equal(receipt.externalModules[1].identity, 'zod@4.3.6:v4/core/index.js:module');
       assert.doesNotMatch(JSON.stringify(receipt), /node_modules|\.pnpm|\/private\//);
+    } finally {
+      await rm(repositoryRoot, { recursive: true, force: true });
+    }
+  },
+);
+
+test(
+  'rejects partial package identity in a nested package scope',
+  { skip: process.platform !== 'darwin' },
+  async () => {
+    const repositoryRoot = await createCommittedFixture({ externalPackage: true });
+    try {
+      await writeFile(
+        path.join(repositoryRoot, 'node_modules/zod/v4/core/package.json'),
+        '{"name":"zod","type":"module"}\n',
+      );
+      await assert.rejects(
+        () => attestControllerSource({ repositoryRoot, timeoutMs: 5_000 }),
+        (error) =>
+          error instanceof SourceAttestationError &&
+          error.code === 'SOURCE_ATTESTATION_PACKAGE_INVALID',
+      );
     } finally {
       await rm(repositoryRoot, { recursive: true, force: true });
     }
