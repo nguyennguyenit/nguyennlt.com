@@ -238,6 +238,15 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Adversarial swap/restore reproduced one remaining host limitation: a hostile same-UID process can replace the real snapshot pathname only during `spawn` and restore it before post-check. macOS offers no usable atomic execute-by-handle path here. On 2026-08-31 the owner explicitly excluded hostile same-UID path mutation from the trusted-host threat model; the runner records `TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_OUTSIDE_THREAT_MODEL` and enables the bounded policy without weakening any other gate. Signature validation still precedes all CLI execution, and snapshot cleanup failures remain unsuppressed.
 - Source-to-model binding, dependency-install integrity, production artifact/private-store receipts, and trusted approval ingress remain open. All three Phase 2 checkboxes stay unchecked; Phase 3 remains `NO-GO`.
 
+### Trusted adapter live blocked outcome — 2026-09-01
+
+- The owner authorized one trusted live qualification against clean source commit `83ed94d598a92fc1ebb247a9ea3d99a14bf285bc`. The dedicated marker was absent before the run, consumed before Claude/auth observation, revalidated during receipt binding, and is now permanently exhausted. No retry occurred.
+- The signed runtime started fresh inside the exact-port sandbox and opened one accepted opaque tunnel to `api.anthropic.com:443` (`8235` client-to-upstream bytes; `4138` upstream-to-client bytes). Claude exited `1`; the terminal result is `blocked` with `CLAUDE_PROCESS_FAILED` and remains runtime-ineligible and authority-empty.
+- The output firewall retained only a 3351-byte stdout digest and an empty stderr digest. It retained no raw output, credential, headers, or payload, so the exact CLI/provider error cannot be recovered or inferred safely.
+- Scratch cleanup succeeded and no runtime-snapshot residue remained. The controller neither injected nor retained a credential; Keychain side effects remain unattested.
+- The separately generated clean-HEAD import-only source receipt was not bound into the live attempt. The terminal receipt explicitly retains `CONTROLLER_SOURCE_IDENTITY_UNATTESTED`; dependency integrity, production artifact/private-store receipts, and trusted approval ingress also remain open.
+- Decision: Phase 2 remains `Blocked` at `19/22`; Phase 3 remains `Pending`/`NO-GO` at `1/22`. Evidence: [trusted live receipt](./reports/claude-subscription-trusted-adapter-qualification.json) and [PM checkpoint](./reports/pm-260901-0125-trusted-adapter-live-blocked-checkpoint.md).
+
 ## Risk Assessment
 
 | Risk                                     | Signal                                                        | Mitigation / response                                                                           |

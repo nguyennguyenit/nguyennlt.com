@@ -214,6 +214,14 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - Accepted residual risks are recorded rather than hidden: the trusted CLI owns subscription authentication and its host-read surface, TLS request bytes are not observable, and server-managed policy remains unattested. On 2026-08-31 the owner explicitly excluded hostile same-UID path mutation from this trusted-host threat model; the reproducible swap/restore race remains documented as `TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_OUTSIDE_THREAT_MODEL`, not silently claimed away. The policy flag is now enabled, while signature-before-execution, snapshot revalidation, cleanup, exact-network, output-firewall, and one-shot gates remain mandatory. Source-to-model binding, dependency integrity, a production artifact receipt, and trusted user-role approval ingress also remain blockers.
 - Offline focused tests pass `43/43`, including non-empty agent/capability rejection, a real signed-executable snapshot execution plus codesign/path-replacement regression, pre-observation budget order, and single-home-context regressions. No Claude/provider call, auth/Keychain access from tests, new attempt-marker consumption, A/B run, approval evidence, promotion, sync, publication, commit, or push occurred. Phase 2 remains `Blocked` at `19/22`; Phase 3 remains `Pending`/`NO-GO` at `1/22`.
 
+### Trusted subscription adapter live blocked outcome — 2026-09-01
+
+- The owner authorized exactly one live qualification against clean source commit `83ed94d598a92fc1ebb247a9ea3d99a14bf285bc`. The dedicated marker was consumed before Claude/auth observation, revalidated during terminal binding, and cannot be retried.
+- The signed runtime started in a fresh process under the exact-port sandbox and opened one accepted opaque TLS tunnel to `api.anthropic.com:443`, then exited `1`. The sanitized receipt records `CLAUDE_PROCESS_FAILED`, runtime ineligibility, and empty authority.
+- Cleanup succeeded with no scratch or runtime-snapshot residue. No raw output, credential, headers, or payload were retained; the exact process error is therefore unavailable by design.
+- The clean-HEAD import-only source receipt remained separate and was not execution-bound. Dependency integrity, production artifact/private-store receipts, and trusted approval ingress also remain open.
+- Decision: Phase 2 remains `Blocked` at `19/22`; Phase 3 remains `Pending`/`NO-GO` at `1/22`. Evidence: [trusted live receipt](./reports/claude-subscription-trusted-adapter-qualification.json) and [PM checkpoint](./reports/pm-260901-0125-trusted-adapter-live-blocked-checkpoint.md).
+
 ## Red Team Review
 
 ### Session 1 — 2026-08-27
