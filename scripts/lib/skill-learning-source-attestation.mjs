@@ -9,7 +9,9 @@ import { canonicalJson } from './skill-learning-contract.mjs';
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 const GIT_OID_PATTERN = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
 const VERSION_PATTERN = /^v\d+\.\d+\.\d+$/;
-const ENTRYPOINT_PATH = 'scripts/skill-learning-claude-host-qualification.mjs';
+const DEFAULT_ENTRYPOINT_PATH = 'scripts/skill-learning-claude-host-qualification.mjs';
+const SUBSCRIPTION_ENTRYPOINT_PATH = 'scripts/skill-learning-claude-subscription-qualification.mjs';
+const ALLOWED_ENTRYPOINT_PATHS = new Set([DEFAULT_ENTRYPOINT_PATH, SUBSCRIPTION_ENTRYPOINT_PATH]);
 const TRACE_CHILD_PATH = 'scripts/lib/skill-learning-source-trace-child.mjs';
 const COORDINATOR_PATH = 'scripts/lib/skill-learning-source-attestation.mjs';
 const MAX_TRACE_BYTES = 4 * 1024 * 1024;
@@ -173,7 +175,10 @@ function validateReceiptFields(receipt, includesDigest) {
   }
   requireDigest(receipt.repository.packageJsonSha256, 'SOURCE_ATTESTATION_REPOSITORY_INVALID');
   requireDigest(receipt.repository.pnpmLockSha256, 'SOURCE_ATTESTATION_REPOSITORY_INVALID');
-  validateFileBinding(receipt.entrypoint, ENTRYPOINT_PATH, 'SOURCE_ATTESTATION_ENTRYPOINT_INVALID');
+  validateFileBinding(receipt.entrypoint, undefined, 'SOURCE_ATTESTATION_ENTRYPOINT_INVALID');
+  if (!ALLOWED_ENTRYPOINT_PATHS.has(receipt.entrypoint.path)) {
+    fail('SOURCE_ATTESTATION_ENTRYPOINT_INVALID', 'source attestation entrypoint is invalid');
+  }
   validateTrackedBinding(
     receipt.traceBootstrap,
     TRACE_CHILD_PATH,
@@ -344,7 +349,9 @@ function validateReceiptFields(receipt, includesDigest) {
   ) {
     fail('SOURCE_ATTESTATION_TRACE_INVALID', 'source trace summary does not bind module bytes');
   }
-  const entrypoint = receipt.repositoryModules.find((module) => module.path === ENTRYPOINT_PATH);
+  const entrypoint = receipt.repositoryModules.find(
+    (module) => module.path === receipt.entrypoint.path,
+  );
   if (!entrypoint || canonicalJson(entrypoint) !== canonicalJson(receipt.entrypoint)) {
     fail(
       'SOURCE_ATTESTATION_ENTRYPOINT_INVALID',
@@ -393,6 +400,60 @@ export function verifyLocallyObservedSourceAttestationReceipt(receipt) {
     );
   }
   return binding;
+}
+
+export function compareLocallyObservedSourceAttestationInterval({
+  before,
+  after,
+  expectedEntrypointPath,
+}) {
+  if (
+    before === after ||
+    !ALLOWED_ENTRYPOINT_PATHS.has(expectedEntrypointPath) ||
+    before?.entrypoint?.path !== expectedEntrypointPath ||
+    after?.entrypoint?.path !== expectedEntrypointPath
+  ) {
+    fail('SOURCE_ATTESTATION_INTERVAL_INVALID', 'source attestation interval inputs are invalid');
+  }
+  const beforeBinding = verifyLocallyObservedSourceAttestationReceipt(before);
+  const afterBinding = verifyLocallyObservedSourceAttestationReceipt(after);
+  const repositoryBytesStable =
+    beforeBinding.headCommit === afterBinding.headCommit &&
+    beforeBinding.headTree === afterBinding.headTree &&
+    before.repository.packageJsonSha256 === after.repository.packageJsonSha256 &&
+    before.repository.pnpmLockSha256 === after.repository.pnpmLockSha256 &&
+    canonicalJson(before.repositoryModules) === canonicalJson(after.repositoryModules);
+  const dependencyBytesStable =
+    canonicalJson(before.externalModules) === canonicalJson(after.externalModules);
+  const traceStable =
+    beforeBinding.entrypointSha256 === afterBinding.entrypointSha256 &&
+    beforeBinding.moduleSetSha256 === afterBinding.moduleSetSha256 &&
+    beforeBinding.fileModuleCount === afterBinding.fileModuleCount &&
+    beforeBinding.fileModuleByteLength === afterBinding.fileModuleByteLength;
+  if (!repositoryBytesStable || !dependencyBytesStable || !traceStable) {
+    fail(
+      'SOURCE_ATTESTATION_INTERVAL_DRIFT',
+      'source or dependency bytes changed across the observed interval',
+    );
+  }
+  return deepFreeze({
+    schemaVersion: 1,
+    kind: 'skill-learning-source-attestation-interval',
+    entrypointPath: expectedEntrypointPath,
+    preDigestSha256: beforeBinding.digestSha256,
+    postDigestSha256: afterBinding.digestSha256,
+    headCommit: beforeBinding.headCommit,
+    headTree: beforeBinding.headTree,
+    entrypointSha256: beforeBinding.entrypointSha256,
+    moduleSetSha256: beforeBinding.moduleSetSha256,
+    fileModuleCount: beforeBinding.fileModuleCount,
+    fileModuleByteLength: beforeBinding.fileModuleByteLength,
+    stableAcrossInterval: true,
+    repositoryBytesStable: true,
+    dependencyBytesStable: true,
+    dependencyInstallIntegrityVerified: false,
+    authorityGranted: [],
+  });
 }
 
 function escapeSandboxLiteral(value) {
@@ -658,9 +719,16 @@ async function normalizeTrace(repositoryRoot, trace, expectedEntrypointUrl) {
   return { repositoryModules, externalModules, builtins };
 }
 
-export async function attestControllerSource({ repositoryRoot, timeoutMs = 10_000 } = {}) {
+export async function attestControllerSource({
+  repositoryRoot,
+  entrypointPath = DEFAULT_ENTRYPOINT_PATH,
+  timeoutMs = 10_000,
+} = {}) {
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 100 || timeoutMs > 30_000) {
     fail('SOURCE_TRACE_TIMEOUT_INVALID', 'source trace timeout policy is invalid');
+  }
+  if (!ALLOWED_ENTRYPOINT_PATHS.has(entrypointPath)) {
+    fail('SOURCE_ATTESTATION_ENTRYPOINT_INVALID', 'source attestation entrypoint is invalid');
   }
   if (process.platform !== 'darwin') {
     fail('SOURCE_TRACE_SANDBOX_UNAVAILABLE', 'source trace requires the macOS sandbox boundary');
@@ -681,14 +749,14 @@ export async function attestControllerSource({ repositoryRoot, timeoutMs = 10_00
     .trim();
   const packageBinding = await trackedHeadBinding(root, 'package.json');
   const lockBinding = await trackedHeadBinding(root, 'pnpm-lock.yaml');
-  const entrypoint = await trackedHeadBinding(root, ENTRYPOINT_PATH, true);
+  const entrypoint = await trackedHeadBinding(root, entrypointPath, true);
   const traceBootstrap = await trackedHeadBinding(root, TRACE_CHILD_PATH);
   const coordinator = await trackedHeadBinding(root, COORDINATOR_PATH);
   const nodeExecutable = await realpath(process.execPath);
   const nodeExecutableSha256 = sha256(await readFile(nodeExecutable));
   const sandboxProfile = buildTraceSandboxProfile(nodeExecutable);
   const traceChildPath = path.join(root, TRACE_CHILD_PATH);
-  const entrypointUrl = pathToFileURL(path.join(root, ENTRYPOINT_PATH)).href;
+  const entrypointUrl = pathToFileURL(path.join(root, entrypointPath)).href;
   const firstRaw = runTrace(root, traceChildPath, entrypointUrl, timeoutMs, sandboxProfile);
   const first = await normalizeTrace(root, firstRaw, entrypointUrl);
   const secondRaw = runTrace(root, traceChildPath, entrypointUrl, timeoutMs, sandboxProfile);
@@ -705,7 +773,7 @@ export async function attestControllerSource({ repositoryRoot, timeoutMs = 10_00
     fail('SOURCE_ATTESTATION_GIT_DRIFT', 'repository identity changed during tracing');
   const finalPackageBinding = await trackedHeadBinding(root, 'package.json');
   const finalLockBinding = await trackedHeadBinding(root, 'pnpm-lock.yaml');
-  const finalEntrypoint = await trackedHeadBinding(root, ENTRYPOINT_PATH, true);
+  const finalEntrypoint = await trackedHeadBinding(root, entrypointPath, true);
   const finalTraceBootstrap = await trackedHeadBinding(root, TRACE_CHILD_PATH);
   const finalCoordinator = await trackedHeadBinding(root, COORDINATOR_PATH);
   if (

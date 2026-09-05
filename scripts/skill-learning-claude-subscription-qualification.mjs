@@ -6,12 +6,14 @@ import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import {
   qualifyClaudeSubscriptionSandbox,
   qualifyClaudeSubscriptionTrustedAdapterSandbox,
+  qualifyClaudeSubscriptionTrustedHostAdapterV2,
   sanitizeClaudeSubscriptionError,
 } from './lib/skill-learning-claude-subscription-sandbox.mjs';
 
 export function parseClaudeSubscriptionQualificationArguments(arguments_) {
   const trustedAdapter = arguments_[0] === '--trusted-adapter';
-  const offset = trustedAdapter ? 1 : 0;
+  const trustedHostAdapterV2 = arguments_[0] === '--trusted-host-adapter-v2';
+  const offset = trustedAdapter || trustedHostAdapterV2 ? 1 : 0;
   if (
     arguments_.length !== offset + 2 ||
     arguments_[offset] !== '--attempt-id' ||
@@ -27,14 +29,17 @@ export function parseClaudeSubscriptionQualificationArguments(arguments_) {
   return {
     attemptId: arguments_[offset + 1],
     ...(trustedAdapter ? { trustedAdapter: true } : {}),
+    ...(trustedHostAdapterV2 ? { trustedHostAdapterV2: true } : {}),
   };
 }
 
 async function main() {
   const options = parseClaudeSubscriptionQualificationArguments(process.argv.slice(2));
-  const receipt = options.trustedAdapter
-    ? await qualifyClaudeSubscriptionTrustedAdapterSandbox({ attemptId: options.attemptId })
-    : await qualifyClaudeSubscriptionSandbox(options);
+  const receipt = options.trustedHostAdapterV2
+    ? await qualifyClaudeSubscriptionTrustedHostAdapterV2({ attemptId: options.attemptId })
+    : options.trustedAdapter
+      ? await qualifyClaudeSubscriptionTrustedAdapterSandbox({ attemptId: options.attemptId })
+      : await qualifyClaudeSubscriptionSandbox(options);
   process.stdout.write(`${canonicalJson(receipt)}\n`);
   if (receipt.status === 'blocked') process.exitCode = 1;
 }

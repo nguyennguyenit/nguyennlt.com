@@ -34,6 +34,7 @@ pnpm skills:check:freeze      # verify historical 14-path + operational 13-path 
 pnpm skills:check:freeze -- --baseline-root <absolute-path> --candidate-root <absolute-path>
 pnpm skills:host:probe        # read-only host capability check; add -- --provision once
 pnpm skills:runtime:qualify -- --request <absolute-json> <immutable-runtime-identity-flags>
+pnpm skills:runtime:qualify:claude-subscription-trusted-host-v2 -- --attempt-id <uuid>
 pnpm skills:runtime:attest-source # offline import-only source receipt from clean committed bytes
 pnpm test:skills              # controller, promotion, sync, analyzer, and visual tests
 ```
@@ -76,6 +77,19 @@ denies network and writes, and binds the exact loaded file bytes to the Git comm
 lockfile bytes, Node executable, and trace policy. It requires a clean committed checkout. The
 receipt remains import-only and execution-unbound, and dependency-install integrity is explicitly
 unverified; the host combiner accepts only a receipt observed in the same controller process.
+The trusted-host subscription qualifier is a separately authorized live operation through the
+official Anthropic-signed Claude Code adapter outside Seatbelt. It binds and revalidates the exact
+executable hash and signature, controller source, loaded skill/reference bytes, and CLI argument
+vector. Its one-shot marker is consumed before CLI or authentication observation, and every live v2
+attempt requires separate explicit owner authorization.
+
+This adapter trusts the signed CLI not to bypass its one-use proxy: it does not claim kernel-enforced
+direct-network denial or host-filesystem isolation, and its TLS request remains opaque. The process
+is fresh and one-turn with empty tool, MCP, agent, and customization surfaces and no session
+persistence. Output-firewall and external private-store gates remain mandatory. Even a successful
+adapter qualification is provider-adapter-only; it neither opens Phase 3 nor grants A/B, promotion,
+or publication authority, and production-artifact/private-store plus trusted user-role approval
+gates must still pass independently.
 The promotion CLI likewise refuses caller-selected ticket files until a trusted controller-ticket
 resolver is available; the low-level transaction module remains covered by deterministic recovery
 tests but is not an authorization boundary by itself.

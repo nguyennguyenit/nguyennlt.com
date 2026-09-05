@@ -11,6 +11,7 @@ import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import {
   SourceAttestationError,
   attestControllerSource,
+  compareLocallyObservedSourceAttestationInterval,
   verifySourceAttestationReceiptStructure,
 } from './lib/skill-learning-source-attestation.mjs';
 
@@ -250,6 +251,10 @@ async function createCommittedFixture({
     ].join('\n'),
   );
   await writeFile(
+    path.join(repositoryRoot, 'scripts/skill-learning-claude-subscription-qualification.mjs'),
+    "import { fixtureValue } from './lib/example.mjs';\nif (fixtureValue !== 1) throw new Error('fixture invalid');\n",
+  );
+  await writeFile(
     path.join(repositoryRoot, 'package.json'),
     '{"name":"fixture","type":"module"}\n',
   );
@@ -315,6 +320,57 @@ test(
       );
       assert.equal(verified.digestSha256, receipt.digestSha256);
       assert.doesNotMatch(JSON.stringify(receipt), new RegExp(repositoryRoot));
+    } finally {
+      await rm(repositoryRoot, { recursive: true, force: true });
+    }
+  },
+);
+
+test(
+  'binds the subscription entrypoint and compares two locally observed source intervals',
+  { skip: process.platform !== 'darwin' },
+  async () => {
+    const repositoryRoot = await createCommittedFixture();
+    const entrypointPath = 'scripts/skill-learning-claude-subscription-qualification.mjs';
+    try {
+      const before = await attestControllerSource({
+        repositoryRoot,
+        entrypointPath,
+        timeoutMs: 5_000,
+      });
+      const after = await attestControllerSource({
+        repositoryRoot,
+        entrypointPath,
+        timeoutMs: 5_000,
+      });
+      const interval = compareLocallyObservedSourceAttestationInterval({
+        before,
+        after,
+        expectedEntrypointPath: entrypointPath,
+      });
+
+      assert.equal(before.entrypoint.path, entrypointPath);
+      assert.equal(interval.kind, 'skill-learning-source-attestation-interval');
+      assert.equal(interval.entrypointPath, entrypointPath);
+      assert.equal(interval.stableAcrossInterval, true);
+      assert.equal(interval.repositoryBytesStable, true);
+      assert.equal(interval.dependencyBytesStable, true);
+      assert.equal(interval.dependencyInstallIntegrityVerified, false);
+      assert.equal(interval.preDigestSha256, before.digestSha256);
+      assert.equal(interval.postDigestSha256, after.digestSha256);
+      assert.deepEqual(interval.authorityGranted, []);
+
+      await assert.rejects(
+        () =>
+          attestControllerSource({
+            repositoryRoot,
+            entrypointPath: 'scripts/not-allowlisted.mjs',
+            timeoutMs: 5_000,
+          }),
+        (error) =>
+          error instanceof SourceAttestationError &&
+          error.code === 'SOURCE_ATTESTATION_ENTRYPOINT_INVALID',
+      );
     } finally {
       await rm(repositoryRoot, { recursive: true, force: true });
     }

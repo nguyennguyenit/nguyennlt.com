@@ -24,11 +24,15 @@ import {
   buildClaudeSubscriptionBlockedReceipt,
   buildClaudeSubscriptionCliArguments,
   buildClaudeSubscriptionEnvironment,
+  buildClaudeSubscriptionTrustedHostBoundaryV2,
   classifyClaudeManagedPolicy,
   combineClaudeSubscriptionQualification,
   combineClaudeSubscriptionTrustedAdapterQualification,
+  combineClaudeSubscriptionTrustedHostAdapterV2Qualification,
   consumeClaudeSubscriptionAttemptBudget,
   consumeClaudeSubscriptionTrustedAdapterAttemptBudget,
+  consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget,
+  consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally,
   createClaudeSubscriptionRuntimeSnapshot,
   createClaudeSubscriptionProcessIdentitySha256,
   probeClaudeSubscriptionSandboxBoundary,
@@ -38,6 +42,7 @@ import {
   revalidateClaudeSubscriptionRuntimeSnapshot,
   revalidateAndBindClaudeSubscriptionAttemptBudget,
   revalidateAndBindClaudeSubscriptionTrustedAdapterAttemptBudget,
+  revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget,
   revalidateClaudeSubscriptionAttemptBudget,
   resolveClaudePath,
   sanitizeClaudeSubscriptionError,
@@ -249,6 +254,24 @@ test('routes trusted adapter qualification through an explicit CLI mode', () => 
   }
 });
 
+test('routes the trusted host adapter v2 through a distinct CLI mode', () => {
+  assert.deepEqual(
+    parseClaudeSubscriptionQualificationArguments([
+      '--trusted-host-adapter-v2',
+      '--attempt-id',
+      ATTEMPT_ID,
+    ]),
+    { attemptId: ATTEMPT_ID, trustedHostAdapterV2: true },
+  );
+  for (const arguments_ of [
+    ['--trusted-host-adapter-v2', ATTEMPT_ID],
+    ['--trusted-host-adapter-v2', '--attempt-id', 'not-a-uuid'],
+    ['--trusted-host-adapter-v2', '--attempt-id', ATTEMPT_ID, '--extra'],
+  ]) {
+    assert.throws(() => parseClaudeSubscriptionQualificationArguments(arguments_));
+  }
+});
+
 test('uses a distinct one-shot budget for the trusted adapter without retrying scratch history', async () => {
   const stateRoot = await mkdtemp(
     path.join(await realpath(tmpdir()), 'claude-trusted-adapter-attempt-test-'),
@@ -305,6 +328,330 @@ test('uses a distinct one-shot budget for the trusted adapter without retrying s
   } finally {
     await rm(stateRoot, { recursive: true, force: true });
   }
+});
+
+test('uses a distinct v2 one-shot budget without touching either v1 marker', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-trusted-host-adapter-v2-attempt-test-'),
+  );
+  try {
+    await chmod(stateRoot, 0o700);
+    const v1 = await consumeClaudeSubscriptionTrustedAdapterAttemptBudget({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    const v2 = await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+      attemptId: '5c16e0fa-2cff-45bc-bf37-663bdd6f26f0',
+      stateRoot,
+    });
+    assert.equal(v1.kind, 'skill-learning-claude-subscription-trusted-adapter-attempt-budget');
+    assert.equal(
+      v2.kind,
+      'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
+    );
+    assert.deepEqual((await readdir(stateRoot)).sort(), [
+      'claude-subscription-trusted-adapter-attempt-v1.consumed.json',
+      'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
+    ]);
+    await assert.rejects(
+      consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+        attemptId: 'a69aa839-8562-47a3-a562-a4e6f5d321fb',
+        stateRoot,
+      }),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_EXHAUSTED',
+    );
+    const terminalReceipt = {
+      status: 'qualified',
+      eligibleForAgentRuntime: false,
+      authorityGranted: [],
+    };
+    await revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget(terminalReceipt, v2);
+    assert.equal(terminalReceipt.attemptBudget.kind, v2.kind);
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('keeps partial v2 marker consumption exhausted and recoverable', async () => {
+  for (const faultStage of ['marker-write', 'marker-fsync', 'state-root-fsync', 'marker-lstat']) {
+    const stateRoot = await mkdtemp(
+      path.join(await realpath(tmpdir()), `claude-v2-budget-${faultStage}-`),
+    );
+    try {
+      await chmod(stateRoot, 0o700);
+      let failure;
+      await assert.rejects(
+        consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+          attemptId: ATTEMPT_ID,
+          stateRoot,
+          faultInjection: async (stage) => {
+            if (stage === faultStage) throw new Error('injected attempt-budget fault');
+          },
+        }),
+        (error) => {
+          failure = error;
+          return error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_FAILED';
+        },
+      );
+      assert.deepEqual(failure.attemptBudget, {
+        schemaVersion: 1,
+        kind: 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
+        consumed: true,
+        oneShot: true,
+        attemptIdSha256: sha256(ATTEMPT_ID),
+        trustedOwnerApprovalAttested: false,
+        authorityGranted: [],
+      });
+      const entries = await readdir(stateRoot);
+      assert.deepEqual(entries, [
+        'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
+      ]);
+      const marker = await lstat(path.join(stateRoot, entries[0]));
+      assert.equal(marker.isFile(), true);
+      assert.equal(marker.mode & 0o777, 0o600);
+      await assert.rejects(
+        revalidateClaudeSubscriptionAttemptBudget(failure.attemptBudget),
+        (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE',
+      );
+      await assert.rejects(
+        consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+          attemptId: '5c16e0fa-2cff-45bc-bf37-663bdd6f26f0',
+          stateRoot,
+        }),
+        (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_EXHAUSTED',
+      );
+    } finally {
+      await rm(stateRoot, { recursive: true, force: true });
+    }
+  }
+});
+
+test('terminalizes every partial v2 marker failure without runtime authority', async () => {
+  for (const faultStage of ['marker-write', 'marker-fsync', 'state-root-fsync', 'marker-lstat']) {
+    const stateRoot = await mkdtemp(
+      path.join(await realpath(tmpdir()), `claude-v2-terminal-${faultStage}-`),
+    );
+    try {
+      await chmod(stateRoot, 0o700);
+      const result = await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally({
+        attemptId: ATTEMPT_ID,
+        stateRoot,
+        faultInjection: async (stage) => {
+          if (stage === faultStage) throw new Error('injected attempt-budget fault');
+        },
+      });
+      assert.equal(Object.hasOwn(result, 'attemptBudget'), false);
+      assert.equal(result.terminalReceipt.status, 'blocked');
+      assert.equal(result.terminalReceipt.adapterEligible, false);
+      assert.equal(result.terminalReceipt.eligibleForAgentRuntime, false);
+      assert.deepEqual(result.terminalReceipt.authorityGranted, []);
+      assert.deepEqual(result.terminalReceipt.failure, {
+        code: 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE',
+        prior: {
+          code: 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_FAILED',
+          stage: 'attempt-budget-consumption',
+        },
+      });
+      assert.deepEqual(result.terminalReceipt.cleanup, {
+        attempted: true,
+        attemptBudgetRevalidatedDuringBinding: false,
+        attemptBudgetFailureCode: 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE',
+        scratchProvisioned: false,
+        scratchIdentityPreserved: false,
+        scratchRemoved: false,
+        secureErasureClaimed: false,
+        succeeded: false,
+      });
+      assert.deepEqual(result.terminalReceipt.blockingReasons.slice(0, 2), [
+        'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE',
+        'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_FAILED',
+      ]);
+      assert.deepEqual(await readdir(stateRoot), [
+        'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
+      ]);
+    } finally {
+      await rm(stateRoot, { recursive: true, force: true });
+    }
+  }
+});
+
+test('sanitizes invalid preflight evidence instead of laundering it or losing terminal receipt', async () => {
+  const stateRoot = await mkdtemp(
+    path.join(await realpath(tmpdir()), 'claude-v2-terminal-invalid-preflight-'),
+  );
+  try {
+    await chmod(stateRoot, 0o700);
+    const result = await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+      faultInjection: async (stage) => {
+        if (stage === 'marker-write') throw new Error('injected attempt-budget fault');
+      },
+      sourceBefore: {
+        attemptBudget: { forged: true },
+        nested: { authorityGranted: ['promotion'] },
+      },
+      skillBefore: { secret: 'must-not-survive' },
+      invocation: { authorityGranted: ['FORGED_RUNTIME_AUTHORITY'] },
+    });
+    assert.equal(result.terminalReceipt.status, 'blocked');
+    assert.equal(result.terminalReceipt.eligibleForAgentRuntime, false);
+    assert.deepEqual(result.terminalReceipt.authorityGranted, []);
+    assert.equal(Object.hasOwn(result.terminalReceipt, 'attemptBudget'), false);
+    assert.doesNotMatch(
+      JSON.stringify(result.terminalReceipt),
+      /forged|promotion|must-not-survive|FORGED_RUNTIME_AUTHORITY/,
+    );
+    assert.equal(
+      result.terminalReceipt.cleanup.attemptBudgetFailureCode,
+      'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE',
+    );
+    assert.deepEqual(await readdir(stateRoot), [
+      'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
+    ]);
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('rejects fault injection against the default live attempt state before invoking it', async () => {
+  let injectionCalled = false;
+  await assert.rejects(
+    consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally({
+      attemptId: ATTEMPT_ID,
+      faultInjection: async () => {
+        injectionCalled = true;
+      },
+    }),
+    (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID',
+  );
+  assert.equal(injectionCalled, false);
+});
+
+test('describes the signed-host v2 boundary without Seatbelt enforcement claims', () => {
+  const boundary = buildClaudeSubscriptionTrustedHostBoundaryV2({
+    scratchRootIdentitySha256: 'e'.repeat(64),
+  });
+  assert.deepEqual(boundary, {
+    schemaVersion: 1,
+    kind: 'skill-learning-claude-trusted-host-boundary',
+    networkBoundary: 'trusted-signed-adapter',
+    proxyNonBypassTrusted: true,
+    directNetworkDenied: false,
+    hostFilesystemIsolation: false,
+    writesOutsideScratchDenied: false,
+    scratch: {
+      identitySha256: 'e'.repeat(64),
+      fresh: true,
+      external: true,
+      mode: '0700',
+    },
+    authorityGranted: [],
+  });
+  assert.equal(Object.hasOwn(boundary, 'exactNetwork'), false);
+  assert.equal(Object.hasOwn(boundary, 'sandboxProfileSha256'), false);
+});
+
+test('keeps v2 qualification host-only and orders source/skill binding around direct execution', async () => {
+  assert.throws(
+    () => combineClaudeSubscriptionTrustedHostAdapterV2Qualification({}),
+    (error) => error.code === 'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_EXECUTION_UNATTESTED',
+  );
+
+  const source = await readFile(
+    new URL('./lib/skill-learning-claude-subscription-sandbox.mjs', import.meta.url),
+    'utf8',
+  );
+  const functionStart = source.indexOf(
+    'export async function qualifyClaudeSubscriptionTrustedHostAdapterV2',
+  );
+  const functionSource = source.slice(functionStart);
+  const consumeIndex = functionSource.indexOf(
+    'consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget',
+  );
+  const modelLockIndex = functionSource.indexOf("modelId !== 'claude-sonnet-5'");
+  const sourceBeforeIndex = functionSource.indexOf(
+    'const sourceBefore = await attestControllerSource',
+  );
+  const skillBeforeIndex = functionSource.indexOf(
+    'const skillBefore = await buildSkillQualificationPacket',
+  );
+  const invocationIndex = functionSource.indexOf(
+    'const invocation = buildClaudeSubscriptionTrustedHostInvocationV2',
+  );
+  const runtimeObservationIndex = functionSource.indexOf(
+    'await openClaudeSubscriptionTrustedAdapterRuntimeLease',
+  );
+  const terminalConsumeIndex = functionSource.indexOf(
+    'consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally',
+  );
+  const resourceTryIndex = functionSource.indexOf('try {', terminalConsumeIndex);
+  const spawnIndex = functionSource.indexOf('const child = spawn(');
+  const sandboxExecIndex = functionSource.indexOf("'/usr/bin/sandbox-exec'");
+  const sourceAfterIndex = functionSource.indexOf(
+    'const sourceAfter = await attestControllerSource',
+  );
+  const skillAfterIndex = functionSource.indexOf(
+    'const skillAfter = await buildSkillQualificationPacket',
+  );
+
+  assert.ok(functionStart >= 0);
+  assert.ok(modelLockIndex >= 0);
+  assert.ok(modelLockIndex < sourceBeforeIndex);
+  assert.ok(consumeIndex >= 0);
+  assert.ok(sourceBeforeIndex >= 0);
+  assert.ok(skillBeforeIndex > sourceBeforeIndex);
+  assert.ok(invocationIndex > skillBeforeIndex);
+  assert.ok(consumeIndex > invocationIndex);
+  assert.ok(terminalConsumeIndex === consumeIndex);
+  assert.ok(resourceTryIndex > consumeIndex);
+  assert.ok(runtimeObservationIndex > consumeIndex);
+  assert.ok(runtimeObservationIndex > resourceTryIndex);
+  assert.ok(spawnIndex > skillBeforeIndex);
+  assert.match(
+    functionSource,
+    /const child = spawn\(\s*runtimeLease\.executablePath,\s*invocation\.arguments_/,
+  );
+  assert.equal(sandboxExecIndex, -1);
+  assert.ok(sourceAfterIndex > spawnIndex);
+  assert.ok(skillAfterIndex > sourceAfterIndex);
+  assert.match(functionSource, /directNetworkDenied !== false/);
+  assert.match(functionSource, /hostFilesystemIsolation !== false/);
+  assert.doesNotMatch(functionSource, /exactNetwork: true/);
+  assert.match(
+    functionSource,
+    /terminalReceipt = buildClaudeSubscriptionTrustedHostAdapterV2PreterminalReceipt/,
+  );
+  assert.match(
+    functionSource,
+    /revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget/,
+  );
+  assert.match(functionSource, /if \(attemptBudgetResult\.terminalReceipt\) return/);
+  assert.doesNotMatch(functionSource, /buildFailureReceipt:/);
+
+  const blockedBuilderStart = source.indexOf(
+    'function buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt',
+  );
+  const blockedBuilderSource = source.slice(blockedBuilderStart, functionStart);
+  assert.ok(blockedBuilderStart >= 0);
+  assert.match(blockedBuilderSource, /modelExecutionObserved: false/);
+  assert.doesNotMatch(blockedBuilderSource, /modelExecutionObserved: processStarted/);
+  assert.match(blockedBuilderSource, /proxy\.status === 'incomplete'/);
+  assert.match(blockedBuilderSource, /proxy\.tunnels\.attempted === 1/);
+  assert.match(blockedBuilderSource, /proxy\.tunnels\.accepted === 1/);
+  assert.match(blockedBuilderSource, /proxyReceiptPresent: proxyComponentValid/);
+
+  const terminalHelperStart = source.indexOf(
+    'export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally',
+  );
+  const terminalHelperEnd = source.indexOf(
+    'async function withRevalidatedClaudeSubscriptionAttemptBudget',
+    terminalHelperStart,
+  );
+  const terminalHelperSource = source.slice(terminalHelperStart, terminalHelperEnd);
+  assert.ok(terminalHelperStart >= 0);
+  assert.ok(terminalHelperEnd > terminalHelperStart);
+  assert.doesNotMatch(terminalHelperSource, /sourceBefore|skillBefore|invocation/);
 });
 
 test('executes and codesigns one stable runtime snapshot then rejects path replacement', async (t) => {
@@ -515,6 +862,10 @@ test('builds a customization-disabled tool-free subscription CLI contract', () =
   assert.deepEqual(
     arguments_.slice(arguments_.indexOf('--mcp-config'), arguments_.indexOf('--mcp-config') + 2),
     ['--mcp-config', '{"mcpServers":{}}'],
+  );
+  assert.deepEqual(
+    arguments_.slice(arguments_.indexOf('--agents'), arguments_.indexOf('--agents') + 2),
+    ['--agents', '{}'],
   );
   assert.ok(arguments_.includes('--strict-mcp-config'));
   assert.ok(arguments_.includes('--no-session-persistence'));
@@ -1242,6 +1593,27 @@ test('rejects inconsistent process-start and exit diagnostics', () => {
 });
 
 test('preserves terminal evidence when cleanup later fails', () => {
+  const beforeScratch = applyClaudeSubscriptionCleanupResult(
+    {
+      status: 'blocked',
+      eligibleForAgentRuntime: false,
+      failure: { code: 'CLAUDE_SUBSCRIPTION_MANAGED_POLICY_PRESENT' },
+      blockingReasons: ['CLAUDE_SUBSCRIPTION_MANAGED_POLICY_PRESENT'],
+      authorityGranted: [],
+    },
+    {
+      succeeded: true,
+      attemptBudgetRevalidatedDuringBinding: true,
+      scratchProvisioned: false,
+      scratchIdentityPreserved: false,
+      scratchRemoved: false,
+    },
+  );
+  assert.equal(beforeScratch.cleanup.succeeded, true);
+  assert.equal(beforeScratch.cleanup.scratchProvisioned, false);
+  assert.equal(beforeScratch.cleanup.scratchIdentityPreserved, false);
+  assert.equal(beforeScratch.cleanup.scratchRemoved, false);
+
   const receipt = {
     status: 'blocked',
     adapterEligible: true,
