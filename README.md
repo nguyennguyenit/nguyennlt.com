@@ -86,15 +86,39 @@ attempt requires separate explicit owner authorization.
 This adapter trusts the signed CLI not to bypass its one-use proxy: it does not claim kernel-enforced
 direct-network denial or host-filesystem isolation, and its TLS request remains opaque. The process
 is fresh and one-turn with empty tool, MCP, agent, and customization surfaces and no session
-persistence. Output-firewall and external private-store gates remain mandatory. Even a successful
+persistence. Its constructed environment explicitly sets `ENABLE_CLAUDEAI_MCP_SERVERS=false`
+to disable Claude.ai cloud connector discovery, in addition to the strict empty MCP configuration
+([official MCP documentation](https://code.claude.com/docs/en/mcp)). Authentication remains
+Claude.ai Pro/Max subscription OAuth; no provider API key is injected. This setting does not
+prove live network behavior or resolve the historical target denial.
+Output-firewall and external private-store gates remain mandatory. Even a successful
 adapter qualification is provider-adapter-only; it neither opens Phase 3 nor grants A/B, promotion,
 or publication authority, and production-artifact/private-store plus trusted user-role approval
 gates must still pass independently.
 Blocked trusted-host terminal receipts also include `transport.targetDiagnostics`: a bounded label
 for the first rejected CONNECT target (API port/hostname spelling or `other-target-redacted`).
+Exact documented platform, account, sign-in, connector and download service hosts also receive
+fixed labels, while remaining denied by the original API-only proxy. See the [official network requirements](https://code.claude.com/docs/en/network-config).
 The label never retains an unknown target, header, payload, or credential. It is a local observation
 made before proxy authentication, not authenticated endpoint evidence. It does not relax the exact
 allowlist, restore a consumed attempt, or qualify the runtime. Historical receipts are unchanged.
+The separate `startClaudeSubscriptionConnectProxy` entrypoint implements the owner-approved
+subscription transport policy: exact `api.anthropic.com:443`, `claude.ai:443` and
+`platform.claude.com:443`, one reserved connection per authority and at most three total.
+Reservations precede dialing, survive upstream failure, and are never replenished. Once a policy
+failure occurs, further CONNECT requests are denied. Tunnel lifetime is capped at 120 seconds;
+the byte budget remains aggregate. Its schema-2 receipt records exact targets and per-host counts
+without payloads or credentials, and remains runtime-ineligible. Legacy qualification commands
+still use the original API-only policy and consumed attempt markers. The explicit
+`node scripts/skill-learning-claude-subscription-qualification.mjs --subscription-network-host --attempt-id <uuid>`
+mode binds this transport into the signed host lifecycle. It accepts no runtime, timeout or budget
+overrides and uses the fixed `claude-subscription-network-host-attempt-v1.consumed.json` marker.
+Its schema-4 terminal receipt binds the network policy and actual component hash; success requires
+an accepted API tunnel and no failed/pending reservations. Source, skill, OAuth attestation, output
+firewall and cleanup gates remain required. Partial marker failures preserve terminal evidence;
+consumption is never reset. This is a separately authorized live operation with a fixed 120-second
+model-process ceiling, not an automatic retry or API-key fallback. The transport export itself
+neither launches Claude nor changes subscription authentication.
 The SDK parser also exposes `deliverClaudeSdkOutput` for an explicitly supplied host-owned sink.
 It delivers final text only after complete stream validation and sanitizes sink failures. The
 `persistClaudeSdkArtifact` bridge uses a provisioned external private store and verifies reopened

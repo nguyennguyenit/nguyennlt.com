@@ -2,10 +2,16 @@ import { timingSafeEqual } from 'node:crypto';
 import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
+import { canonicalJson } from './skill-learning-contract.mjs';
 
 const targetDiagnosticReaders = new WeakMap();
 
 const TARGET_AUTHORITY = 'api.anthropic.com:443';
+const SUBSCRIPTION_AUTHORITIES = Object.freeze([
+  TARGET_AUTHORITY,
+  'claude.ai:443',
+  'platform.claude.com:443',
+]);
 const MAX_HEADER_BYTES = 8 * 1024;
 const DEFAULT_MAX_TUNNEL_BYTES = 32 * 1024 * 1024;
 const DEFAULT_TUNNEL_TIMEOUT_MS = 120_000;
@@ -42,7 +48,21 @@ function rejectedTargetCategory(authority) {
   if (/^api\.anthropic\.com:0+443$/.test(authority)) return 'api-noncanonical-port';
   if (/^api\.anthropic\.com:[0-9]{1,5}$/.test(authority)) return 'api-other-port';
   if (/^api\.anthropic\.com\.?:443$/i.test(authority)) return 'api-noncanonical-host';
-  return 'other-target-redacted';
+  // Classification only; recognizing a service never grants access to that authority.
+  switch (authority) {
+    case 'platform.claude.com:443':
+      return 'documented-platform-host';
+    case 'claude.ai:443':
+      return 'documented-account-host';
+    case 'claude.com:443':
+      return 'documented-signin-host';
+    case 'mcp-proxy.anthropic.com:443':
+      return 'documented-connector-host';
+    case 'downloads.claude.ai:443':
+      return 'documented-download-host';
+    default:
+      return 'other-target-redacted';
+  }
 }
 
 export function readClaudeConnectTargetDiagnostics(proxy) {
@@ -131,14 +151,25 @@ function sanitizedReceipt({ status, code, attempts, accepted, bytes }) {
   };
 }
 
-export async function startClaudeConnectProxy({
-  host,
-  port,
-  nonce,
-  connectUpstream = defaultConnectUpstream,
-  maxTunnelBytes = DEFAULT_MAX_TUNNEL_BYTES,
-  tunnelTimeoutMs = DEFAULT_TUNNEL_TIMEOUT_MS,
-}) {
+export function startClaudeConnectProxy(options) {
+  return startConnectProxy(options, false);
+}
+
+export function startClaudeSubscriptionConnectProxy(options) {
+  return startConnectProxy(options, true);
+}
+
+async function startConnectProxy(
+  {
+    host,
+    port,
+    nonce,
+    connectUpstream = defaultConnectUpstream,
+    maxTunnelBytes = DEFAULT_MAX_TUNNEL_BYTES,
+    tunnelTimeoutMs = DEFAULT_TUNNEL_TIMEOUT_MS,
+  },
+  subscriptionPolicy,
+) {
   if (
     host !== '127.0.0.1' ||
     !Number.isInteger(port) ||
@@ -153,7 +184,7 @@ export async function startClaudeConnectProxy({
     maxTunnelBytes > 128 * 1024 * 1024 ||
     !Number.isInteger(tunnelTimeoutMs) ||
     tunnelTimeoutMs < 1_000 ||
-    tunnelTimeoutMs > 300_000
+    tunnelTimeoutMs > (subscriptionPolicy ? 120_000 : 300_000)
   ) {
     fail('CLAUDE_PROXY_OPTIONS_INVALID', 'CONNECT proxy options are invalid');
   }
@@ -164,7 +195,11 @@ export async function startClaudeConnectProxy({
   const bytes = { clientToUpstream: 0, upstreamToClient: 0 };
   let attempts = 0;
   let accepted = 0;
-  let consumed = false;
+  const allowedAuthorities = subscriptionPolicy ? SUBSCRIPTION_AUTHORITIES : [TARGET_AUTHORITY];
+  const reservedAuthorities = new Set();
+  const acceptedByAuthority = Object.fromEntries(
+    allowedAuthorities.map((authority) => [authority, 0]),
+  );
   let blockedCode;
   let firstRejectedTargetCategory = null;
   let closePromise;
@@ -184,9 +219,20 @@ export async function startClaudeConnectProxy({
     clientSockets.add(clientSocket);
     clientSocket.once('close', () => clientSockets.delete(clientSocket));
 
+    if (subscriptionPolicy && blockedCode) {
+      writeConnectError(clientSocket, 403, 'Forbidden');
+      return;
+    }
     let target;
     try {
-      target = parseClaudeConnectAuthority(request.url);
+      if (subscriptionPolicy) {
+        if (!allowedAuthorities.includes(request.url)) {
+          fail('CLAUDE_PROXY_TARGET_DENIED', 'CONNECT target is not allowlisted');
+        }
+        target = { host: request.url.slice(0, -4), port: 443 };
+      } else {
+        target = parseClaudeConnectAuthority(request.url);
+      }
     } catch (error) {
       firstRejectedTargetCategory ??= rejectedTargetCategory(request.url);
       block(error.code ?? 'CLAUDE_PROXY_TARGET_DENIED');
@@ -203,12 +249,15 @@ export async function startClaudeConnectProxy({
       writeConnectError(clientSocket, 407, 'Proxy Authentication Required');
       return;
     }
-    if (consumed) {
+    if (
+      reservedAuthorities.has(request.url) ||
+      reservedAuthorities.size >= allowedAuthorities.length
+    ) {
       block('CLAUDE_PROXY_NONCE_REUSED');
       writeConnectError(clientSocket, 409, 'Conflict');
       return;
     }
-    consumed = true;
+    reservedAuthorities.add(request.url);
 
     let upstreamSocket;
     try {
@@ -253,6 +302,7 @@ export async function startClaudeConnectProxy({
 
     upstreamSocket.once('connect', () => {
       accepted += 1;
+      acceptedByAuthority[request.url] += 1;
       clientSocket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
       if (head.byteLength > 0) relay(head, upstreamSocket, 'clientToUpstream');
     });
@@ -300,15 +350,34 @@ export async function startClaudeConnectProxy({
             return;
           }
           const code = blockedCode ?? (accepted === 0 ? 'CLAUDE_PROXY_NO_TUNNEL' : undefined);
-          resolve(
-            sanitizedReceipt({
-              status: code ? 'blocked' : 'incomplete',
-              code,
-              attempts,
+          const receipt = sanitizedReceipt({
+            status: code ? 'blocked' : 'incomplete',
+            code,
+            attempts,
+            accepted,
+            bytes,
+          });
+          if (subscriptionPolicy) {
+            receipt.schemaVersion = 2;
+            receipt.target = { authorities: [...SUBSCRIPTION_AUTHORITIES], exactAllowlist: true };
+            receipt.tunnels = {
+              attempted: attempts,
               accepted,
-              bytes,
-            }),
-          );
+              maxAccepted: 3,
+              oneUseNoncePerAuthority: true,
+              timeoutMs: tunnelTimeoutMs,
+              byAuthority: Object.fromEntries(
+                allowedAuthorities.map((authority) => [
+                  authority,
+                  {
+                    reserved: reservedAuthorities.has(authority) ? 1 : 0,
+                    accepted: acceptedByAuthority[authority],
+                  },
+                ]),
+              ),
+            };
+          }
+          resolve(receipt);
         };
         if (!server.listening) {
           finish();
@@ -323,4 +392,82 @@ export async function startClaudeConnectProxy({
   };
   targetDiagnosticReaders.set(proxy, () => firstRejectedTargetCategory);
   return proxy;
+}
+
+export function claudeSubscriptionNetworkPolicy() {
+  return {
+    authorities: [...SUBSCRIPTION_AUTHORITIES],
+    maxAccepted: 3,
+    maxPerAuthority: 1,
+    processTimeoutMs: 120000,
+  };
+}
+
+// Validate evidence shape only; authenticity comes from the local host execution path.
+export function validateClaudeSubscriptionProxyReceipt(receipt, requireSuccess = false) {
+  try {
+    const { tunnels, bytes, status, code } = receipt;
+    const integer = (value) => Number.isSafeInteger(value) && value >= 0;
+    if (
+      !['blocked', 'incomplete'].includes(status) ||
+      (status === 'blocked' ? !/^CLAUDE_PROXY_[A-Z0-9_]+$/.test(code ?? '') : code !== undefined) ||
+      !integer(tunnels.attempted) ||
+      !integer(tunnels.accepted) ||
+      tunnels.accepted > 3 ||
+      tunnels.accepted > tunnels.attempted ||
+      tunnels.timeoutMs !== 120000 ||
+      !integer(bytes.clientToUpstream) ||
+      !integer(bytes.upstreamToClient)
+    )
+      return false;
+    let reserved = 0;
+    let accepted = 0;
+    const counts = {};
+    for (const authority of SUBSCRIPTION_AUTHORITIES) {
+      const count = tunnels.byAuthority[authority];
+      if (
+        ![0, 1].includes(count.reserved) ||
+        ![0, 1].includes(count.accepted) ||
+        count.accepted > count.reserved
+      )
+        return false;
+      reserved += count.reserved;
+      accepted += count.accepted;
+      counts[authority] = { reserved: count.reserved, accepted: count.accepted };
+    }
+    if (
+      accepted !== tunnels.accepted ||
+      reserved > tunnels.attempted ||
+      (status === 'incomplete' && accepted === 0) ||
+      (requireSuccess &&
+        (status !== 'incomplete' ||
+          accepted !== reserved ||
+          tunnels.attempted !== reserved ||
+          counts[TARGET_AUTHORITY].accepted !== 1))
+    )
+      return false;
+    const expected = sanitizedReceipt({
+      status,
+      code,
+      attempts: tunnels.attempted,
+      accepted,
+      bytes: {
+        clientToUpstream: bytes.clientToUpstream,
+        upstreamToClient: bytes.upstreamToClient,
+      },
+    });
+    expected.schemaVersion = 2;
+    expected.target = { authorities: [...SUBSCRIPTION_AUTHORITIES], exactAllowlist: true };
+    expected.tunnels = {
+      attempted: tunnels.attempted,
+      accepted,
+      maxAccepted: 3,
+      oneUseNoncePerAuthority: true,
+      timeoutMs: 120000,
+      byAuthority: counts,
+    };
+    return canonicalJson(receipt) === canonicalJson(expected);
+  } catch {
+    return false;
+  }
 }

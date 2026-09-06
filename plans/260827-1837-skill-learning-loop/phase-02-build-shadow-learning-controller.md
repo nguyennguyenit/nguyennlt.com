@@ -326,3 +326,49 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Offline tests cover distinct budget/reuse refusal, partial marker failures, live-root fault-hook denial, override refusal and qualified-result demotion. Focused subscription/source 52/52; full skills 281/281; application unit 232/232; deterministic 20/20; mirrors, Astro, lint and build pass.
 - Diagnostic live marker absent; consumed v2 marker and prior receipt unchanged. No live invocation, auth observation, retry, A/B, approval or promotion performed. Phase 2 remains Blocked 19/22; Phase 3 remains Pending/NO-GO 1/22.
 - Primary-project scope/review packet: `/Users/plateau/Project/nguyennlt.com/plans/260906-1116-diagnostic-runner/`. The next live run requires separate owner confirmation on the committed checkpoint and fixed scope.
+
+
+### Authorized diagnostic live result — 2026-09-06
+
+- One owner-approved diagnostic ran on clean `5da7e5e01fc62d10a2e61a5aa5ae1e24a9083ca3`. Result blocked: `CLAUDE_PROXY_TARGET_DENIED` with `CLAUDE_PROCESS_TIMEOUT`. First rejected target category is `other-target-redacted`; actual target and authenticated origin remain unknown. No accepted proxy tunnel/model response attested.
+- Source, dependencies and skill packet stable; cleanup succeeded and no runtime snapshot residue remained. The diagnostic marker is consumed and revalidated; old v2 marker unchanged. No retry or allowlist change occurred.
+- [Diagnostic terminal receipt](./reports/claude-subscription-diagnostic-attempt-v1.json), SHA-256 `c5d8c239fbb1beb75bf9aaf494dbeb5db055efd668705106d6db287821aca050`. Adapter/runtime-ineligible and authority-empty. Phase 2 stays Blocked 19/22; Phase 3 stays Pending/NO-GO 1/22.
+
+
+### Documented public-target classification — 2026-09-06
+
+- Official network documentation identifies subscription authentication endpoints outside the API-only allowlist; this is a policy compatibility concern, not proof of the historical rejected target. Added finite diagnostic labels for five exact public service hosts, still denied with zero upstream dials.
+- Focused tests 48/48 and full skills 281/281 pass; no live call or marker change. Actual denied hostname remains unknown. Main phase gates unchanged.
+- Owner decision packet: `/Users/plateau/Project/nguyennlt.com/plans/260906-1146-public-target-diagnostics/findings-and-decision.md`. It proposes either retaining API-only policy for another separately approved diagnostic, or reviewing an authentication-aware bounded policy. No network scope change is implemented.
+
+
+### Owner subscription-authentication constraint — 2026-09-06
+
+- Owner clarified: use official Claude Code through Claude.ai subscription OAuth; direct API/API-key access is a fallback only if that approach is demonstrated infeasible. Current target denial/timeout is not such proof. No automatic API fallback on error.
+- Code check confirms the selected runner requires Claude.ai Pro/Max status and uses explicit credential-free subprocess environments, leaving token handling inside the CLI. Four focused environment/attestation/routing tests plus the negative non-subscription-status test pass offline.
+- An API hostname is a network destination, not a billing/authentication choice. Pending endpoint-policy proposals retain the subscription CLI path. No auth observation, network-policy change or live retry occurred in this check.
+
+
+### Subscription connector isolation — 2026-09-06
+
+- Explicitly disabled Claude.ai cloud MCP discovery in the constructed subprocess environment with `ENABLE_CLAUDEAI_MCP_SERVERS=false`, supplementing strict empty MCP config. Official MCP/environment documentation supports the switch; its key is present in installed CLI 2.1.251. Static presence is not runtime enforcement evidence.
+- RED: environment-contract test failed before implementation. GREEN: focused subscription/proxy 48/48; aggregate skill tests 281/281. Both runtime launch callers use the environment directly; no credential inheritance or API fallback was introduced. Formatting and diff checks pass. Local review only.
+- Old v2 and diagnostic consumed-marker digests remain identical. No live/auth invocation, attempt creation, network expansion, or promotion occurred. Main phase gates remain unchanged.
+- Report and remaining network decision: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1213-subscription-connector-isolation.md`.
+
+
+### Approved subscription network policy — 2026-09-06
+
+- Owner agreed to implement/test exact API, Claude.ai and platform TLS hosts: one reserved tunnel per host, three total. Added explicit subscription proxy entrypoint; 120-second tunnel ceiling, aggregate bytes, reservation before dialing, no retry after failure. Old API-only entrypoint and historical commands remain unchanged.
+- Schema-2 transport receipts expose exact policy and per-host counts without payloads/credentials; runtime eligibility remains false. Integration into a new host runtime/attempt is still required. OAuth policy unchanged.
+- Focused 53/53; aggregate skills 286/286; lint, mirrors, format/diff pass. Local review only. Both consumed markers unchanged. No live call, new budget, commit or promotion. Phase 2 remains Blocked 19/22; Phase 3 Pending/NO-GO 1/22.
+- Primary report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-subscription-network-policy.md`.
+
+
+### Subscription network host integration — 2026-09-06
+
+- Added explicit `--subscription-network-host --attempt-id <uuid>` mode. Shared signed-host lifecycle selects the approved three-host proxy, fixed 120-second process timeout and distinct nonrenewable marker. Legacy v2/diagnostic commands retain their old policy and budgets.
+- Schema-2 transport validation checks exact policy/keys/counts; success requires the API tunnel and no failed/pending reservations. Schema-4 terminal identity binds policy and actual transport hash, including budget-failure and preterminal paths. OAuth, source/skill/runtime binding, output firewall and cleanup remain enforced; full runtime eligibility remains false.
+- Offline: focused 68/68; skills 289/289; unit 232/232; deterministic 20/20; mirrors, lint, Astro (0 errors/warnings), build (39 pages), format/diff pass. Local review only. Live path is not yet qualified. New live marker absent; both old consumed markers byte-identical. No Claude/auth invocation.
+- Main gates unchanged: Phase 1 16/16, Phase 2 Blocked 19/22, Phase 3 Pending/NO-GO 1/22. New runtime qualification still needs an explicitly authorized exact-source live attempt, followed by production artifacts/private-store and trusted user-role ingress.
+- Primary report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1224-subscription-host-runner.md`.

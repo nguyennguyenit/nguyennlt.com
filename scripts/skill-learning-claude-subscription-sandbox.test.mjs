@@ -20,6 +20,8 @@ import test from 'node:test';
 import { canonicalJson } from './lib/skill-learning-contract.mjs';
 import {
   CLAUDE_SUBSCRIPTION_PROBE_TEXT,
+  consumeClaudeSubscriptionNetworkBudgetTerminally,
+  qualifyClaudeSubscriptionNetworkHost,
   applyClaudeSubscriptionCleanupResult,
   buildClaudeSubscriptionBlockedReceipt,
   buildClaudeSubscriptionCliArguments,
@@ -1001,6 +1003,7 @@ test('builds an allowlisted environment without injected provider credentials', 
     'DISABLE_ERROR_REPORTING',
     'DISABLE_PROMPT_CACHING',
     'DISABLE_TELEMETRY',
+    'ENABLE_CLAUDEAI_MCP_SERVERS',
     'HOME',
     'HTTPS_PROXY',
     'HTTP_PROXY',
@@ -1012,6 +1015,7 @@ test('builds an allowlisted environment without injected provider credentials', 
   assert.match(environment.HTTPS_PROXY, /^http:\/\/qualification:[^@]+@127\.0\.0\.1:43219$/);
   assert.equal(environment.HTTP_PROXY, environment.HTTPS_PROXY);
   assert.equal(environment.NO_PROXY, '');
+  assert.equal(environment.ENABLE_CLAUDEAI_MCP_SERVERS, 'false');
   assert.equal(environment.CLAUDE_CODE_TMPDIR, '/private/qualification-work');
   assert.equal(environment.TMPDIR, '/private/qualification-work');
   assert.equal(
@@ -1789,4 +1793,93 @@ test('diagnostic rejects runtime overrides and live-root fault injection before 
     (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID',
   );
   assert.equal(called, false);
+});
+
+test('routes subscription network mode and rejects runtime overrides before observation', async () => {
+  assert.deepEqual(
+    parseClaudeSubscriptionQualificationArguments([
+      '--subscription-network-host',
+      '--attempt-id',
+      ATTEMPT_ID,
+    ]),
+    { attemptId: ATTEMPT_ID, subscriptionNetwork: true },
+  );
+  for (const extra of [
+    { timeoutMs: 300000 },
+    { stateRoot: '/tmp/elsewhere' },
+    { claudePath: '/bin/true' },
+    { diagnostic: true },
+  ]) {
+    await assert.rejects(
+      () => qualifyClaudeSubscriptionNetworkHost({ attemptId: ATTEMPT_ID, ...extra }),
+      { code: 'CLAUDE_SUBSCRIPTION_OPTIONS_INVALID' },
+    );
+  }
+});
+
+test('subscription network attempt has a separate nonrenewable budget and terminal fault evidence', async () => {
+  for (const point of [null, 'marker-write', 'marker-fsync', 'state-root-fsync', 'marker-lstat']) {
+    const stateRoot = await mkdtemp(path.join(await realpath(tmpdir()), 'claude-network-budget-'));
+    try {
+      const result = await consumeClaudeSubscriptionNetworkBudgetTerminally({
+        attemptId: ATTEMPT_ID,
+        stateRoot,
+        ...(point
+          ? {
+              faultInjection: (stage) => {
+                if (stage === point) throw new Error('private-fault');
+              },
+            }
+          : {}),
+      });
+      assert.deepEqual(await readdir(stateRoot), [
+        'claude-subscription-network-host-attempt-v1.consumed.json',
+      ]);
+      if (point) {
+        assert.equal(result.terminalReceipt.status, 'blocked');
+        assert.equal(
+          result.terminalReceipt.kind,
+          'skill-learning-claude-subscription-network-host-attempt',
+        );
+        assert.equal(result.terminalReceipt.transport.networkPolicy.maxAccepted, 3);
+        assert.equal(Object.hasOwn(result.terminalReceipt.transport, 'authority'), false);
+        assert.equal(result.terminalReceipt.adapterEligible, false);
+        assert.doesNotMatch(JSON.stringify(result.terminalReceipt), /private-fault/);
+      } else
+        assert.equal(
+          result.attemptBudget.kind,
+          'skill-learning-claude-subscription-network-host-attempt-budget',
+        );
+      await assert.rejects(() =>
+        consumeClaudeSubscriptionNetworkBudgetTerminally({ attemptId: ATTEMPT_ID, stateRoot }),
+      );
+    } finally {
+      await rm(stateRoot, { recursive: true, force: true });
+    }
+  }
+});
+
+test('subscription network budget rejects live-root fault hooks before invocation', async () => {
+  let invoked = false;
+  await assert.rejects(
+    () =>
+      consumeClaudeSubscriptionNetworkBudgetTerminally({
+        attemptId: ATTEMPT_ID,
+        faultInjection: () => {
+          invoked = true;
+        },
+      }),
+    { code: 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID' },
+  );
+  assert.equal(invoked, false);
+  for (const extra of ['--state-root', '--timeout-ms', '--trusted-host-adapter-v2']) {
+    assert.throws(() =>
+      parseClaudeSubscriptionQualificationArguments([
+        '--subscription-network-host',
+        '--attempt-id',
+        ATTEMPT_ID,
+        extra,
+      ]),
+    );
+  }
 });

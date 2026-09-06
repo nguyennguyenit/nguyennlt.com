@@ -23,6 +23,9 @@ import {
   buildClaudeSubscriptionSandboxProfile,
   readClaudeConnectTargetDiagnostics,
   startClaudeConnectProxy,
+  startClaudeSubscriptionConnectProxy,
+  validateClaudeSubscriptionProxyReceipt,
+  claudeSubscriptionNetworkPolicy,
 } from './skill-learning-claude-connect-proxy.mjs';
 import { collectBoundedProcess, readRuntimeSha256 } from './skill-learning-claude-host-sandbox.mjs';
 import { qualifyClaudeSdkStream } from './skill-learning-claude-runtime.mjs';
@@ -56,6 +59,8 @@ const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true });
 const MAX_RUNTIME_BYTES = 512 * 1024 * 1024;
 const TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_ACCEPTED = true;
 const SUBSCRIPTION_ENTRYPOINT_PATH = 'scripts/skill-learning-claude-subscription-qualification.mjs';
+const NETWORK_BUDGET_KIND = 'skill-learning-claude-subscription-network-host-attempt-budget';
+const NETWORK_MARKER = 'claude-subscription-network-host-attempt-v1.consumed.json';
 const DIAGNOSTIC_BUDGET_KIND = 'skill-learning-claude-subscription-diagnostic-attempt-budget';
 const DIAGNOSTIC_MARKER = 'claude-subscription-diagnostic-attempt-v1.consumed.json';
 
@@ -255,12 +260,14 @@ async function consumeClaudeSubscriptionAttemptBudgetWithPolicy({
     !path.isAbsolute(stateRoot) ||
     ![
       DIAGNOSTIC_BUDGET_KIND,
+      NETWORK_BUDGET_KIND,
       'skill-learning-claude-subscription-attempt-budget',
       'skill-learning-claude-subscription-trusted-adapter-attempt-budget',
       'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
     ].includes(receiptKind) ||
     ![
       DIAGNOSTIC_MARKER,
+      NETWORK_MARKER,
       'claude-subscription-scratch-attempt-v1.consumed.json',
       'claude-subscription-trusted-adapter-attempt-v1.consumed.json',
       'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
@@ -505,6 +512,26 @@ export async function consumeClaudeSubscriptionDiagnosticBudgetTerminally(option
   return consumeTrustedHostBudgetTerminally(options, true);
 }
 
+export async function consumeClaudeSubscriptionNetworkBudgetTerminally(options) {
+  return consumeTrustedHostBudgetTerminally(options, false, true);
+}
+
+function bindSubscriptionNetworkIdentity(receipt) {
+  receipt.schemaVersion = 4;
+  receipt.kind =
+    receipt.status === 'qualified'
+      ? 'skill-learning-claude-subscription-network-host-qualification'
+      : 'skill-learning-claude-subscription-network-host-attempt';
+  delete receipt.transport.authority;
+  receipt.transport.networkPolicy = claudeSubscriptionNetworkPolicy();
+  receipt.blockingReasons = receipt.blockingReasons.map((reason) =>
+    reason === 'TRUSTED_HOST_ADAPTER_V2_QUALIFICATION_INCOMPLETE'
+      ? 'SUBSCRIPTION_NETWORK_HOST_QUALIFICATION_INCOMPLETE'
+      : reason,
+  );
+  return receipt;
+}
+
 export function restrictClaudeSubscriptionDiagnosticReceipt(receipt) {
   if (
     !isRecord(receipt) ||
@@ -526,28 +553,32 @@ export function restrictClaudeSubscriptionDiagnosticReceipt(receipt) {
 async function consumeTrustedHostBudgetTerminally(
   { attemptId, stateRoot = defaultClaudeSubscriptionAttemptStateRoot(), faultInjection },
   diagnostic,
+  subscriptionNetwork = false,
 ) {
   if (faultInjection !== undefined && stateRoot === defaultClaudeSubscriptionAttemptStateRoot()) {
     fail('CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID', 'attempt budget input is invalid');
   }
-  const budgetKind = diagnostic
-    ? DIAGNOSTIC_BUDGET_KIND
-    : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget';
+  const budgetKind = subscriptionNetwork
+    ? NETWORK_BUDGET_KIND
+    : diagnostic
+      ? DIAGNOSTIC_BUDGET_KIND
+      : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget';
   try {
     return {
-      attemptBudget: diagnostic
-        ? await consumeClaudeSubscriptionAttemptBudgetWithPolicy({
-            attemptId,
-            stateRoot,
-            faultInjection,
-            receiptKind: budgetKind,
-            markerFilename: DIAGNOSTIC_MARKER,
-          })
-        : await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
-            attemptId,
-            stateRoot,
-            faultInjection,
-          }),
+      attemptBudget:
+        diagnostic || subscriptionNetwork
+          ? await consumeClaudeSubscriptionAttemptBudgetWithPolicy({
+              attemptId,
+              stateRoot,
+              faultInjection,
+              receiptKind: budgetKind,
+              markerFilename: subscriptionNetwork ? NETWORK_MARKER : DIAGNOSTIC_MARKER,
+            })
+          : await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+              attemptId,
+              stateRoot,
+              faultInjection,
+            }),
     };
   } catch (error) {
     const attemptBudget = recoverClaudeSubscriptionConsumedAttemptBudget(error, budgetKind);
@@ -587,9 +618,11 @@ async function consumeTrustedHostBudgetTerminally(
       scratchRemoved: false,
     });
     return {
-      terminalReceipt: diagnostic
-        ? restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt)
-        : terminalReceipt,
+      terminalReceipt: subscriptionNetwork
+        ? bindSubscriptionNetworkIdentity(terminalReceipt)
+        : diagnostic
+          ? restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt)
+          : terminalReceipt,
     };
   }
 }
@@ -1581,6 +1614,7 @@ export function buildClaudeSubscriptionEnvironment({ home, workingDirectory, pro
     DISABLE_ERROR_REPORTING: '1',
     DISABLE_PROMPT_CACHING: '1',
     DISABLE_TELEMETRY: '1',
+    ENABLE_CLAUDEAI_MCP_SERVERS: 'false',
     HOME: home,
     HTTP_PROXY: proxyUrl,
     HTTPS_PROXY: proxyUrl,
@@ -2335,7 +2369,10 @@ function buildClaudeSubscriptionTrustedHostSkillIntervalV2({ before, after, syst
   };
 }
 
-function validateClaudeSubscriptionTrustedHostV2Success({ proxy, output, managedPolicy }) {
+function validateClaudeSubscriptionTrustedHostV2Success(
+  { proxy, output, managedPolicy },
+  subscriptionNetwork = false,
+) {
   const proxyBlockingReasons = [
     'OPAQUE_TLS_REQUEST_ENVELOPE_UNATTESTED',
     'SUBSCRIPTION_AUTH_REFRESH_BOUNDARY_UNQUALIFIED',
@@ -2344,45 +2381,47 @@ function validateClaudeSubscriptionTrustedHostV2Success({ proxy, output, managed
     'BROAD_HOST_READ_SURFACE_UNATTESTED',
   ];
   if (
-    !isRecord(proxy) ||
-    !hasExactKeys(proxy, [
-      'schemaVersion',
-      'kind',
-      'status',
-      'eligibleForAgentRuntime',
-      'target',
-      'tunnels',
-      'bytes',
-      'tls',
-      'retention',
-      'blockingReasons',
-      'authorityGranted',
-    ]) ||
-    proxy.schemaVersion !== 1 ||
-    proxy.kind !== 'skill-learning-claude-connect-proxy-receipt' ||
-    proxy.status !== 'incomplete' ||
-    proxy.eligibleForAgentRuntime !== false ||
-    !hasExactKeys(proxy.target, ['authority', 'exactAllowlist']) ||
-    proxy.target.authority !== 'api.anthropic.com:443' ||
-    proxy.target.exactAllowlist !== true ||
-    !hasExactKeys(proxy.tunnels, ['attempted', 'accepted', 'oneUseNonce']) ||
-    proxy.tunnels.attempted !== 1 ||
-    proxy.tunnels.accepted !== 1 ||
-    proxy.tunnels.oneUseNonce !== true ||
-    !hasExactKeys(proxy.bytes, ['clientToUpstream', 'upstreamToClient']) ||
-    ![proxy.bytes.clientToUpstream, proxy.bytes.upstreamToClient].every(
-      (value) => Number.isInteger(value) && value >= 0,
-    ) ||
-    !hasExactKeys(proxy.tls, ['intercepted', 'contentsObservable']) ||
-    proxy.tls.intercepted !== false ||
-    proxy.tls.contentsObservable !== false ||
-    !hasExactKeys(proxy.retention, ['headers', 'payload', 'credential']) ||
-    proxy.retention.headers !== false ||
-    proxy.retention.payload !== false ||
-    proxy.retention.credential !== false ||
-    canonicalJson(proxy.blockingReasons) !== canonicalJson(proxyBlockingReasons) ||
-    !Array.isArray(proxy.authorityGranted) ||
-    proxy.authorityGranted.length !== 0 ||
+    (subscriptionNetwork
+      ? !validateClaudeSubscriptionProxyReceipt(proxy, true)
+      : !isRecord(proxy) ||
+        !hasExactKeys(proxy, [
+          'schemaVersion',
+          'kind',
+          'status',
+          'eligibleForAgentRuntime',
+          'target',
+          'tunnels',
+          'bytes',
+          'tls',
+          'retention',
+          'blockingReasons',
+          'authorityGranted',
+        ]) ||
+        proxy.schemaVersion !== 1 ||
+        proxy.kind !== 'skill-learning-claude-connect-proxy-receipt' ||
+        proxy.status !== 'incomplete' ||
+        proxy.eligibleForAgentRuntime !== false ||
+        !hasExactKeys(proxy.target, ['authority', 'exactAllowlist']) ||
+        proxy.target.authority !== 'api.anthropic.com:443' ||
+        proxy.target.exactAllowlist !== true ||
+        !hasExactKeys(proxy.tunnels, ['attempted', 'accepted', 'oneUseNonce']) ||
+        proxy.tunnels.attempted !== 1 ||
+        proxy.tunnels.accepted !== 1 ||
+        proxy.tunnels.oneUseNonce !== true ||
+        !hasExactKeys(proxy.bytes, ['clientToUpstream', 'upstreamToClient']) ||
+        ![proxy.bytes.clientToUpstream, proxy.bytes.upstreamToClient].every(
+          (value) => Number.isInteger(value) && value >= 0,
+        ) ||
+        !hasExactKeys(proxy.tls, ['intercepted', 'contentsObservable']) ||
+        proxy.tls.intercepted !== false ||
+        proxy.tls.contentsObservable !== false ||
+        !hasExactKeys(proxy.retention, ['headers', 'payload', 'credential']) ||
+        proxy.retention.headers !== false ||
+        proxy.retention.payload !== false ||
+        proxy.retention.credential !== false ||
+        canonicalJson(proxy.blockingReasons) !== canonicalJson(proxyBlockingReasons) ||
+        !Array.isArray(proxy.authorityGranted) ||
+        proxy.authorityGranted.length !== 0) ||
     !isRecord(output) ||
     !hasExactKeys(output, [
       'schemaVersion',
@@ -2450,19 +2489,26 @@ function validateClaudeSubscriptionTrustedHostV2Success({ proxy, output, managed
   };
 }
 
-export function combineClaudeSubscriptionTrustedHostAdapterV2Qualification({
-  runtimeSha256,
-  processIdentitySha256,
-  boundary,
-  proxy,
-  output,
-  managedPolicy,
-  adapterAttestation,
-  sourceInterval,
-  skillInterval,
-  invocation,
-  _hostExecutionCapability,
-} = {}) {
+export function combineClaudeSubscriptionTrustedHostAdapterV2Qualification(options = {}) {
+  return combineTrustedHostQualification(options, false);
+}
+
+function combineTrustedHostQualification(
+  {
+    runtimeSha256,
+    processIdentitySha256,
+    boundary,
+    proxy,
+    output,
+    managedPolicy,
+    adapterAttestation,
+    sourceInterval,
+    skillInterval,
+    invocation,
+    _hostExecutionCapability,
+  } = {},
+  subscriptionNetwork = false,
+) {
   if (_hostExecutionCapability !== trustedHostAdapterV2ExecutionCapability) {
     fail(
       'CLAUDE_SUBSCRIPTION_TRUSTED_ADAPTER_EXECUTION_UNATTESTED',
@@ -2542,11 +2588,14 @@ export function combineClaudeSubscriptionTrustedHostAdapterV2Qualification({
       'trusted host adapter execution binding is invalid',
     );
   }
-  const connectivity = validateClaudeSubscriptionTrustedHostV2Success({
-    proxy,
-    output,
-    managedPolicy,
-  });
+  const connectivity = validateClaudeSubscriptionTrustedHostV2Success(
+    {
+      proxy,
+      output,
+      managedPolicy,
+    },
+    subscriptionNetwork,
+  );
   return {
     schemaVersion: 3,
     kind: 'skill-learning-claude-subscription-trusted-host-adapter-v2-qualification',
@@ -3290,18 +3339,21 @@ export async function qualifyClaudeSubscriptionTrustedAdapterSandbox({
   }
 }
 
-function buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt({
-  runtimeSha256,
-  processIdentitySha256,
-  processStarted,
-  processFailure,
-  boundary,
-  proxy,
-  managedPolicy,
-  sourceInterval,
-  skillInterval,
-  invocation,
-}) {
+function buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt(
+  {
+    runtimeSha256,
+    processIdentitySha256,
+    processStarted,
+    processFailure,
+    boundary,
+    proxy,
+    managedPolicy,
+    sourceInterval,
+    skillInterval,
+    invocation,
+  },
+  subscriptionNetwork = false,
+) {
   const processFailureCode = safeClaudeErrorCode(
     processFailure?.code,
     'CLAUDE_SUBSCRIPTION_PROCESS_FAILED',
@@ -3328,34 +3380,36 @@ function buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt({
     );
   }
   const proxyCode = safeClaudeErrorCode(proxy?.code, undefined);
-  const proxyComponentValid =
-    isRecord(proxy) &&
-    ['blocked', 'incomplete'].includes(proxy.status) &&
-    proxy.target?.authority === 'api.anthropic.com:443' &&
-    proxy.target?.exactAllowlist === true &&
-    Number.isInteger(proxy.tunnels?.attempted) &&
-    proxy.tunnels.attempted >= 0 &&
-    Number.isInteger(proxy.tunnels?.accepted) &&
-    proxy.tunnels.accepted >= 0 &&
-    proxy.tunnels.accepted <= proxy.tunnels.attempted &&
-    proxy.tunnels.oneUseNonce === true &&
-    Number.isInteger(proxy.bytes?.clientToUpstream) &&
-    proxy.bytes.clientToUpstream >= 0 &&
-    Number.isInteger(proxy.bytes?.upstreamToClient) &&
-    proxy.bytes.upstreamToClient >= 0 &&
-    proxy.tls?.intercepted === false &&
-    proxy.tls?.contentsObservable === false &&
-    proxy.retention?.headers === false &&
-    proxy.retention?.payload === false &&
-    proxy.retention?.credential === false &&
-    Array.isArray(proxy.authorityGranted) &&
-    proxy.authorityGranted.length === 0 &&
-    (proxy.status !== 'blocked' || proxyCode?.startsWith('CLAUDE_PROXY_'));
-  const proxyObserved =
-    proxyComponentValid &&
-    proxy.status === 'incomplete' &&
-    proxy.tunnels.attempted === 1 &&
-    proxy.tunnels.accepted === 1;
+  const proxyComponentValid = subscriptionNetwork
+    ? validateClaudeSubscriptionProxyReceipt(proxy)
+    : isRecord(proxy) &&
+      ['blocked', 'incomplete'].includes(proxy.status) &&
+      proxy.target?.authority === 'api.anthropic.com:443' &&
+      proxy.target?.exactAllowlist === true &&
+      Number.isInteger(proxy.tunnels?.attempted) &&
+      proxy.tunnels.attempted >= 0 &&
+      Number.isInteger(proxy.tunnels?.accepted) &&
+      proxy.tunnels.accepted >= 0 &&
+      proxy.tunnels.accepted <= proxy.tunnels.attempted &&
+      proxy.tunnels.oneUseNonce === true &&
+      Number.isInteger(proxy.bytes?.clientToUpstream) &&
+      proxy.bytes.clientToUpstream >= 0 &&
+      Number.isInteger(proxy.bytes?.upstreamToClient) &&
+      proxy.bytes.upstreamToClient >= 0 &&
+      proxy.tls?.intercepted === false &&
+      proxy.tls?.contentsObservable === false &&
+      proxy.retention?.headers === false &&
+      proxy.retention?.payload === false &&
+      proxy.retention?.credential === false &&
+      Array.isArray(proxy.authorityGranted) &&
+      proxy.authorityGranted.length === 0 &&
+      (proxy.status !== 'blocked' || proxyCode?.startsWith('CLAUDE_PROXY_'));
+  const proxyObserved = subscriptionNetwork
+    ? validateClaudeSubscriptionProxyReceipt(proxy, true)
+    : proxyComponentValid &&
+      proxy.status === 'incomplete' &&
+      proxy.tunnels.attempted === 1 &&
+      proxy.tunnels.accepted === 1;
   const failureCode =
     proxy !== undefined && !proxyComponentValid
       ? 'CLAUDE_PROXY_RECEIPT_INVALID'
@@ -3601,6 +3655,17 @@ export async function diagnoseClaudeSubscriptionTrustedHost(options) {
   );
 }
 
+export async function qualifyClaudeSubscriptionNetworkHost(options) {
+  if (!isRecord(options) || !hasExactKeys(options, ['attemptId'])) {
+    fail('CLAUDE_SUBSCRIPTION_OPTIONS_INVALID', 'subscription network options are invalid');
+  }
+  return runClaudeSubscriptionTrustedHost(
+    { attemptId: options.attemptId, timeoutMs: DEFAULT_TIMEOUT_MS },
+    false,
+    true,
+  );
+}
+
 async function runClaudeSubscriptionTrustedHost(
   {
     claudePath,
@@ -3610,6 +3675,7 @@ async function runClaudeSubscriptionTrustedHost(
     attemptId,
   } = {},
   diagnostic,
+  subscriptionNetwork = false,
 ) {
   const hostHome = homedir();
   if (
@@ -3643,7 +3709,11 @@ async function runClaudeSubscriptionTrustedHost(
   });
   const systemPrompt = buildClaudeSubscriptionTrustedHostSystemPromptV2(skillBefore);
   const invocation = buildClaudeSubscriptionTrustedHostInvocationV2({ modelId, systemPrompt });
-  const attemptBudgetResult = await consumeTrustedHostBudgetTerminally({ attemptId }, diagnostic);
+  const attemptBudgetResult = await consumeTrustedHostBudgetTerminally(
+    { attemptId },
+    diagnostic,
+    subscriptionNetwork,
+  );
   if (attemptBudgetResult.terminalReceipt) return attemptBudgetResult.terminalReceipt;
   const { attemptBudget } = attemptBudgetResult;
   let adapterAttestation;
@@ -3689,7 +3759,9 @@ async function runClaudeSubscriptionTrustedHost(
       );
     }
     const nonce = randomBytes(32).toString('hex');
-    proxy = await startClaudeConnectProxy({ host: '127.0.0.1', port: 0, nonce });
+    proxy = await (
+      subscriptionNetwork ? startClaudeSubscriptionConnectProxy : startClaudeConnectProxy
+    )({ host: '127.0.0.1', port: 0, nonce });
     await inspectScratchRoot(scratch, { requireEmpty: true });
     const runtime = await revalidateClaudeSubscriptionTrustedAdapterRuntimeLease(
       adapterAttestation,
@@ -3792,31 +3864,37 @@ async function runClaudeSubscriptionTrustedHost(
       systemPrompt,
     });
     terminalReceipt = processFailure
-      ? buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt({
-          runtimeSha256: runtime.sha256,
-          processIdentitySha256,
-          processStarted,
-          processFailure,
-          boundary,
-          proxy: proxyReceipt,
-          managedPolicy,
-          sourceInterval,
-          skillInterval,
-          invocation: invocation.receipt,
-        })
-      : combineClaudeSubscriptionTrustedHostAdapterV2Qualification({
-          runtimeSha256: runtime.sha256,
-          processIdentitySha256,
-          boundary,
-          proxy: proxyReceipt,
-          output,
-          managedPolicy,
-          adapterAttestation,
-          sourceInterval,
-          skillInterval,
-          invocation: invocation.receipt,
-          _hostExecutionCapability: trustedHostAdapterV2ExecutionCapability,
-        });
+      ? buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt(
+          {
+            runtimeSha256: runtime.sha256,
+            processIdentitySha256,
+            processStarted,
+            processFailure,
+            boundary,
+            proxy: proxyReceipt,
+            managedPolicy,
+            sourceInterval,
+            skillInterval,
+            invocation: invocation.receipt,
+          },
+          subscriptionNetwork,
+        )
+      : combineTrustedHostQualification(
+          {
+            runtimeSha256: runtime.sha256,
+            processIdentitySha256,
+            boundary,
+            proxy: proxyReceipt,
+            output,
+            managedPolicy,
+            adapterAttestation,
+            sourceInterval,
+            skillInterval,
+            invocation: invocation.receipt,
+            _hostExecutionCapability: trustedHostAdapterV2ExecutionCapability,
+          },
+          subscriptionNetwork,
+        );
     return terminalReceipt;
   } catch (error) {
     primaryError = error;
@@ -3864,6 +3942,7 @@ async function runClaudeSubscriptionTrustedHost(
       }
     }
     if (terminalReceipt) {
+      if (subscriptionNetwork) bindSubscriptionNetworkIdentity(terminalReceipt);
       if (diagnostic) restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt);
       if ((diagnostic || terminalReceipt.status === 'blocked') && proxy) {
         terminalReceipt.transport.targetDiagnostics = readClaudeConnectTargetDiagnostics(proxy);
@@ -3874,9 +3953,11 @@ async function runClaudeSubscriptionTrustedHost(
         await revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
           terminalReceipt,
           attemptBudget,
-          diagnostic
-            ? DIAGNOSTIC_BUDGET_KIND
-            : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
+          subscriptionNetwork
+            ? NETWORK_BUDGET_KIND
+            : diagnostic
+              ? DIAGNOSTIC_BUDGET_KIND
+              : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
           diagnostic ? ['blocked', 'incomplete'] : ['blocked', 'qualified'],
         );
         attemptBudgetRevalidatedDuringBinding = true;
