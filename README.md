@@ -91,7 +91,13 @@ and validates the request before inference. The sink writes immutable bytes and 
 read-back. The terminal receipt binds the output and storage hashes without embedding the body.
 Retention is a deletion floor only; no automatic deletion or approval authority is granted.
 The smoke artifact does not replace paired evaluation or production retention/approval evidence. Host callers
-can pin that observed model for comparisons and supply a transient output sink; private storage
+can pass `skillSource: { repositoryRoot, expectedPacketSha256 }` to
+`runDirectClaude` or `runDirectClaudeWithArtifact` to bind a separate arm's exact skill packet.
+That mode requires an explicit model ID, rejects path aliases/hash drift before inference,
+rechecks the packet after execution, and records a sanitized file/hash inventory. Storage also
+excludes the selected skill root. The CLI smoke modes retain the controller skill source by default.
+This prepares arm inputs; the frozen controller receipt still requires OS-enforced isolation
+and cannot yet accept this direct-host evidence. Host callers can also supply a transient output sink; private storage
 and independent approval evidence remain separate requirements. This host-trust boundary does
 not claim OS isolation or automatic A/B/promotion/publication eligibility. Source inspection still
 uses the existing read-only dependency tracer; Claude itself runs normally outside that tracer.

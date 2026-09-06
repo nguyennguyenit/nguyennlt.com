@@ -405,3 +405,11 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Retention floor: `2026-10-06T09:26:03.709Z`; expiry does not authorize deletion. No promotion or publication authority, API-key fallback, or automatic retry. Existing historical attempt markers were not changed.
 - Offline validation: 251 Node tests plus 46 Vitest tests, total 297/297; formatting and diff checks pass. Local review checked preflight ordering, immutable metadata, replay/conflict handling, read-back binding and authority preservation.
 - Phase 2 stays Blocked 19/22, Phase 3 Pending 1/22. This completes production storage wiring and a real smoke artifact, not complete paired A/B artifacts. Remaining work: comparable execution integration for the frozen corpus, trusted user-role approval ingress, and retention/deletion authorization integration. Do not require early deletion of the retained smoke to prove storage.
+
+
+### Explicit arm skill sources — 2026-09-06
+
+- Direct host callers can select a canonical skill-source root with an expected packet SHA256 and explicit model ID. Preflight rejects aliases, wrong arm bytes, stale hashes and mutable model labels; the same content lock is rechecked after execution. Receipt includes the sanitized file/hash inventory, and artifact storage excludes the selected source root. Default CLI smoke behavior remains available.
+- RED: missing source-lock export; GREEN: focused direct/storage 7/7, aggregate skills 298/298 (252 Node + 46 Vitest). Final added storage-root exclusion assertion passes focused tests. Lint, Astro check (0 errors/warnings; 11 hints), 39-page build and diff checks pass. Local review only; no live model call, API fallback, skill edits, promotion or publication.
+- All phases reconciled: 16/16, 19/22 Blocked, 1/22 Pending. This satisfies a prerequisite of exact arm execution, not the whole execution gate. Next: reconcile frozen execution-receipt schema and verifyShadowExecution with the already-approved direct-host boundary; their current literals require OS read-only/inference-only evidence and must not be fabricated from direct receipts. Then bind real paired manifests/artifacts and trusted approval ingress.
+- Report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1825-direct-skill-source.md`.

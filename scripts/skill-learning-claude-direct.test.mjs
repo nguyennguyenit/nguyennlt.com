@@ -5,6 +5,8 @@ import {
   buildDirectClaudeArguments,
   parseDirectClaudeResult,
   requireSubscriptionAuth,
+  prepareDirectClaudeSkills,
+  runDirectClaudeWithArtifact,
 } from './lib/skill-learning-claude-direct.mjs';
 
 test('direct CLI preserves normal host paths but removes provider credentials and proxies', () => {
@@ -115,4 +117,71 @@ test('identifies primary generation model separately from auxiliary CLI model us
   events[1].message.model = 'claude-opus-5';
   events[1].message.content = [{ type: 'tool_use', name: 'Write' }];
   assert.throws(() => parseDirectClaudeResult(bytes()));
+});
+
+test('locked skill sources bind exact arm bytes and reject drift before any invocation', async () => {
+  const { mkdtemp, mkdir, writeFile, rm, realpath, symlink } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const path = await import('node:path');
+  const directory = await realpath(await mkdtemp(path.join(tmpdir(), 'direct-skill-source-')));
+  try {
+    for (const arm of ['baseline', 'candidate']) {
+      for (const skill of ['blog-write', 'blog-audit', 'blog-visuals']) {
+        const folder = path.join(directory, arm, '.agents/skills', skill);
+        await mkdir(folder, { recursive: true });
+        await writeFile(path.join(folder, 'reference.txt'), arm + skill);
+      }
+    }
+    const { buildSkillQualificationPacket } = await import('./lib/skill-learning-skill-packet.mjs');
+    const packet = await buildSkillQualificationPacket({
+      repositoryRoot: directory + '/baseline',
+      skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
+    });
+    const skillSource = {
+      repositoryRoot: directory + '/baseline',
+      expectedPacketSha256: packet.receipt.sha256,
+    };
+    const options = { skillSource, modelId: 'claude-opus-5' };
+    const loaded = await prepareDirectClaudeSkills(options);
+    assert.deepEqual(loaded.receipt, packet.receipt);
+    await assert.rejects(
+      runDirectClaudeWithArtifact({
+        ...options,
+        storageOptions: { root: directory + '/baseline/private', forbiddenRoots: [process.cwd()] },
+        request: {
+          artifactId: 'opaque-arm',
+          idempotencyKey: 'opaque-arm',
+          retentionDeadline: new Date(Date.now() + 86400000).toISOString(),
+        },
+      }),
+      { code: 'ROOT_INSIDE_FORBIDDEN_PATH' },
+    );
+    await assert.rejects(prepareDirectClaudeSkills({ skillSource }), {
+      code: 'DIRECT_CLAUDE_SKILL_SOURCE_INVALID',
+    });
+    await assert.rejects(prepareDirectClaudeSkills({ ...options, modelId: 'claude-opus-latest' }), {
+      code: 'DIRECT_CLAUDE_SKILL_SOURCE_INVALID',
+    });
+    await assert.rejects(
+      prepareDirectClaudeSkills({
+        ...options,
+        skillSource: { ...skillSource, repositoryRoot: directory + '/candidate' },
+      }),
+      { code: 'DIRECT_CLAUDE_SKILL_SOURCE_DRIFT' },
+    );
+    await symlink(directory + '/baseline', directory + '/alias');
+    await assert.rejects(
+      prepareDirectClaudeSkills({
+        ...options,
+        skillSource: { ...skillSource, repositoryRoot: directory + '/alias' },
+      }),
+      { code: 'DIRECT_CLAUDE_SKILL_SOURCE_INVALID' },
+    );
+    await writeFile(directory + '/baseline/.agents/skills/blog-write/reference.txt', 'changed');
+    await assert.rejects(prepareDirectClaudeSkills(options), {
+      code: 'DIRECT_CLAUDE_SKILL_SOURCE_DRIFT',
+    });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

@@ -178,11 +178,40 @@ async function invoke(executable, args, env, input, timeoutMs) {
   });
 }
 
+// A host-selected arm is locked by content, independently of the controller source.
+export async function prepareDirectClaudeSkills({ skillSource, modelId } = {}) {
+  let repositoryRoot = root;
+  if (skillSource !== undefined) {
+    if (
+      !skillSource ||
+      typeof skillSource !== 'object' ||
+      Object.keys(skillSource).sort().join(',') !== 'expectedPacketSha256,repositoryRoot' ||
+      typeof skillSource.repositoryRoot !== 'string' ||
+      !path.isAbsolute(skillSource.repositoryRoot) ||
+      !/^[a-f0-9]{64}$/.test(skillSource.expectedPacketSha256 ?? '') ||
+      typeof modelId !== 'string' ||
+      !modelPattern.test(modelId) ||
+      /(?:^|-)(?:latest|default|current|auto)(?:-|$)/i.test(modelId)
+    )
+      fail('DIRECT_CLAUDE_SKILL_SOURCE_INVALID');
+    repositoryRoot = await realpath(skillSource.repositoryRoot);
+    if (repositoryRoot !== skillSource.repositoryRoot) fail('DIRECT_CLAUDE_SKILL_SOURCE_INVALID');
+  }
+  const packet = await buildSkillQualificationPacket({
+    repositoryRoot,
+    skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
+  });
+  if (skillSource && packet.receipt.sha256 !== skillSource.expectedPacketSha256)
+    fail('DIRECT_CLAUDE_SKILL_SOURCE_DRIFT');
+  return packet;
+}
+
 // Host orchestration only; this runner never owns approval, promotion or publication.
 export async function runDirectClaude({
   prompt = 'Reply with exactly OAUTH_CLI_OK. Do not use tools.',
   modelId,
   sink,
+  skillSource,
 } = {}) {
   if (
     typeof prompt !== 'string' ||
@@ -191,15 +220,13 @@ export async function runDirectClaude({
     (sink !== undefined && typeof sink !== 'function')
   )
     fail('DIRECT_CLAUDE_OPTIONS_INVALID');
+  const lockedSkillSource = skillSource === undefined ? undefined : structuredClone(skillSource);
+  const skillsBefore = await prepareDirectClaudeSkills({ skillSource: lockedSkillSource, modelId });
   const args = buildDirectClaudeArguments(modelId);
   const env = buildDirectClaudeEnvironment();
   const executable = await realpath(resolveClaudePath());
   const executableHash = hash(await readFile(executable));
   const sourceBefore = await attestControllerSource({ repositoryRoot: root, entrypointPath });
-  const skillsBefore = await buildSkillQualificationPacket({
-    repositoryRoot: root,
-    skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
-  });
   const input = Buffer.from(
     `The following skill packet is read-only reference. Do not execute tools, edit files, approve, promote or publish anything.\n<skill-packet>\n${skillsBefore.packetBytes.toString('utf8')}\n</skill-packet>\nTask:\n${prompt}`,
   );
@@ -223,7 +250,13 @@ export async function runDirectClaude({
       requestedModel: modelId ?? 'cli-default',
     },
     runtime: { sha256: executableHash },
-    skillPacket: { sha256: skillsBefore.receipt.sha256, promptBound: true },
+    skillPacket: {
+      sha256: skillsBefore.receipt.sha256,
+      promptBound: true,
+      sourceExplicitlyLocked: lockedSkillSource !== undefined,
+      treeSha256: skillsBefore.receipt.treeSha256,
+      entries: skillsBefore.receipt.entries,
+    },
     authorityGranted: [],
     blockingReasons: [
       'PRODUCTION_ARTIFACT_RECEIPT_MISSING',
@@ -253,9 +286,9 @@ export async function runDirectClaude({
       after: sourceAfter,
       expectedEntrypointPath: entrypointPath,
     });
-    const skillsAfter = await buildSkillQualificationPacket({
-      repositoryRoot: root,
-      skillNames: ['blog-write', 'blog-audit', 'blog-visuals'],
+    const skillsAfter = await prepareDirectClaudeSkills({
+      skillSource: lockedSkillSource,
+      modelId,
     });
     if (
       hash(skillsBefore.packetBytes) !== hash(skillsAfter.packetBytes) ||
@@ -307,9 +340,31 @@ export async function runDirectClaude({
   return receipt;
 }
 
-export async function runDirectClaudeWithArtifact({ storageOptions, request, prompt, modelId }) {
-  const sink = createClaudeArtifactSink(storageOptions, request);
-  const run = await runDirectClaude({ prompt, modelId, sink: (bytes) => sink.write(bytes) });
+export async function runDirectClaudeWithArtifact({
+  storageOptions,
+  request,
+  prompt,
+  modelId,
+  skillSource,
+}) {
+  const lockedSkillSource = skillSource === undefined ? undefined : structuredClone(skillSource);
+  if (lockedSkillSource !== undefined)
+    await prepareDirectClaudeSkills({ skillSource: lockedSkillSource, modelId });
+  const sink = createClaudeArtifactSink(
+    lockedSkillSource === undefined
+      ? storageOptions
+      : {
+          ...storageOptions,
+          forbiddenRoots: [...storageOptions.forbiddenRoots, lockedSkillSource.repositoryRoot],
+        },
+    request,
+  );
+  const run = await runDirectClaude({
+    prompt,
+    modelId,
+    skillSource: lockedSkillSource,
+    sink: (bytes) => sink.write(bytes),
+  });
   if (run.status !== 'completed') return run;
   const artifact = sink.receipt();
   if (artifact.sha256 !== run.output.sha256 || artifact.byteLength !== run.output.byteLength)
