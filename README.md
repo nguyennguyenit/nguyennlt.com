@@ -83,7 +83,14 @@ model for the initial probe. It removes injected provider credentials/proxies an
 mode before inference. No CONNECT proxy, executable copy or consumed qualification marker is
 involved. Tools, hooks, cloud/local MCP and session persistence are disabled; time/output limits
 remain. Code, skill packet, prompt and executable hashes are bound before/after the run.
-The receipt records the actual model and output hash without printing raw output. Host callers
+The receipt records the actual model and output hash without printing raw output.
+To persist an output in the already-provisioned private store, use
+`node scripts/skill-learning-claude-subscription-qualification.mjs --direct-store <artifact-id> --retain-until <UTC-ISO-deadline>`.
+The host fixes the destination, excludes all current Git worktrees and approval/controller roots,
+and validates the request before inference. The sink writes immutable bytes and verifies a fresh
+read-back. The terminal receipt binds the output and storage hashes without embedding the body.
+Retention is a deletion floor only; no automatic deletion or approval authority is granted.
+The smoke artifact does not replace paired evaluation or production retention/approval evidence. Host callers
 can pin that observed model for comparisons and supply a transient output sink; private storage
 and independent approval evidence remain separate requirements. This host-trust boundary does
 not claim OS isolation or automatic A/B/promotion/publication eligibility. Source inspection still

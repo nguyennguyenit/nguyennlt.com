@@ -1,3 +1,4 @@
+import { createClaudeArtifactSink } from './skill-learning-claude-artifact-delivery.mjs';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, realpath } from 'node:fs/promises';
@@ -304,4 +305,24 @@ export async function runDirectClaude({
     outcome?.stdout.fill(0);
   }
   return receipt;
+}
+
+export async function runDirectClaudeWithArtifact({ storageOptions, request, prompt, modelId }) {
+  const sink = createClaudeArtifactSink(storageOptions, request);
+  const run = await runDirectClaude({ prompt, modelId, sink: (bytes) => sink.write(bytes) });
+  if (run.status !== 'completed') return run;
+  const artifact = sink.receipt();
+  if (artifact.sha256 !== run.output.sha256 || artifact.byteLength !== run.output.byteLength)
+    fail('DIRECT_CLAUDE_ARTIFACT_MISMATCH');
+  run.artifact = artifact;
+  run.output.retained = true;
+  run.output.rawStreamRetained = false;
+  run.blockingReasons = run.blockingReasons.filter(
+    (reason) => reason !== 'PRODUCTION_ARTIFACT_RECEIPT_MISSING',
+  );
+  run.blockingReasons.push(
+    'RETENTION_DESTRUCTION_AUTHORIZATION_UNAVAILABLE',
+    'PAIRED_EVALUATION_REQUIRED',
+  );
+  return run;
 }
