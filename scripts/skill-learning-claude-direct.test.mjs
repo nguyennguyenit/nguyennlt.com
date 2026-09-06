@@ -90,3 +90,29 @@ test('direct result binds the observed model and rejects errors, drift and ambig
   }
   assert.throws(() => parseDirectClaudeResult(Buffer.from('{"type":"result","type":"result"}')));
 });
+
+test('identifies primary generation model separately from auxiliary CLI model usage', () => {
+  const events = [
+    { type: 'system', subtype: 'init', model: 'claude-opus-5' },
+    {
+      type: 'assistant',
+      message: { model: 'claude-opus-5', content: [{ type: 'text', text: 'ok' }] },
+    },
+    {
+      type: 'result',
+      subtype: 'success',
+      is_error: false,
+      num_turns: 1,
+      result: 'ok',
+      modelUsage: { 'claude-opus-5': {}, 'claude-haiku-4-5-20251001': {} },
+      permission_denials: [],
+    },
+  ];
+  const bytes = () => Buffer.from(events.map((e) => JSON.stringify(e)).join('\n'));
+  assert.equal(parseDirectClaudeResult(bytes()).modelId, 'claude-opus-5');
+  events[1].message.model = 'claude-haiku-4-5-20251001';
+  assert.throws(() => parseDirectClaudeResult(bytes()));
+  events[1].message.model = 'claude-opus-5';
+  events[1].message.content = [{ type: 'tool_use', name: 'Write' }];
+  assert.throws(() => parseDirectClaudeResult(bytes()));
+});

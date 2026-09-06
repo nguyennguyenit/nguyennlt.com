@@ -73,7 +73,8 @@ export function buildDirectClaudeArguments(modelId) {
     '--settings',
     '{"disableAllHooks":true}',
     '--output-format',
-    'json',
+    'stream-json',
+    '--verbose',
     ...(modelId ? ['--model', modelId] : []),
   ];
 }
@@ -91,12 +92,57 @@ export function requireSubscriptionAuth(bytes) {
 }
 
 export function parseDirectClaudeResult(bytes, expectedModel) {
-  const result = parseJson(bytes, maxOutputBytes);
+  if (!Buffer.isBuffer(bytes) || bytes.byteLength > maxOutputBytes)
+    fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  let text;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  }
+  const lines = text.trim().split('\n');
+  if (lines.length > 256) fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  const events = lines.map((line) => parseJson(Buffer.from(line), maxOutputBytes));
+  const result = events.at(-1);
+  let primaryModel;
+  if (events.length > 1) {
+    const init = events.filter((event) => event.type === 'system' && event.subtype === 'init');
+    const assistant = events.filter((event) => event.type === 'assistant');
+    if (
+      init.length !== 1 ||
+      events[0] !== init[0] ||
+      !assistant.length ||
+      events.filter((event) => event.type === 'result').length !== 1 ||
+      events.some(
+        (event) => !['system', 'assistant', 'result', 'rate_limit_event'].includes(event.type),
+      ) ||
+      events.some((event) => event.type === 'system' && event !== init[0])
+    )
+      fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+    primaryModel = init[0].model;
+    if (!modelPattern.test(primaryModel ?? '')) fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+    let text = '';
+    for (const event of assistant) {
+      if (event.message?.model !== primaryModel || !Array.isArray(event.message.content))
+        fail('DIRECT_CLAUDE_MODEL_DRIFT');
+      for (const block of event.message.content) {
+        if (!['text', 'thinking', 'redacted_thinking'].includes(block?.type))
+          fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+        if (block.type === 'text') {
+          if (typeof block.text !== 'string') fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+          text += block.text;
+        }
+      }
+    }
+    if (text !== result.result) fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  }
   if (
     result.type !== 'result' ||
     result.subtype !== 'success' ||
     result.is_error !== false ||
     result.num_turns !== 1 ||
+    (result.api_error_status !== undefined && result.api_error_status !== null) ||
+    (result.errors !== undefined && (!Array.isArray(result.errors) || result.errors.length > 0)) ||
     typeof result.result !== 'string' ||
     !result.result.trim() ||
     (result.permission_denials !== undefined &&
@@ -107,9 +153,17 @@ export function parseDirectClaudeResult(bytes, expectedModel) {
   )
     fail('DIRECT_CLAUDE_OUTPUT_INVALID');
   const models = Object.keys(result.modelUsage);
-  if (models.length !== 1 || !modelPattern.test(models[0])) fail('DIRECT_CLAUDE_OUTPUT_INVALID');
-  if (expectedModel && models[0] !== expectedModel) fail('DIRECT_CLAUDE_MODEL_DRIFT');
-  return { modelId: models[0], text: result.result };
+  if (
+    !models.length ||
+    models.length > 8 ||
+    models.some((model) => !modelPattern.test(model)) ||
+    (!primaryModel && models.length !== 1)
+  )
+    fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  primaryModel ??= models[0];
+  if (!models.includes(primaryModel)) fail('DIRECT_CLAUDE_OUTPUT_INVALID');
+  if (expectedModel && primaryModel !== expectedModel) fail('DIRECT_CLAUDE_MODEL_DRIFT');
+  return { modelId: primaryModel, usageModels: models.sort(), text: result.result };
 }
 
 async function invoke(executable, args, env, input, timeoutMs) {
@@ -214,6 +268,7 @@ export async function runDirectClaude({
     const result = parseDirectClaudeResult(outcome.stdout, modelId);
     receipt.output = {
       modelId: result.modelId,
+      usageModels: result.usageModels,
       sha256: hash(result.text),
       byteLength: Buffer.byteLength(result.text),
       retained: false,
