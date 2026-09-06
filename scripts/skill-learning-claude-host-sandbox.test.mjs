@@ -772,3 +772,38 @@ test(
     );
   },
 );
+
+test('opt-in failed-process diagnostics expose fixed envelope labels only', async () => {
+  const stdout = JSON.stringify({
+    type: 'result',
+    subtype: 'error_during_execution',
+    api_error_status: 401,
+    errors: ['private-token-canary'],
+  });
+  const child = spawn(
+    process.execPath,
+    ['-e', `process.stdout.write(${JSON.stringify(stdout)}); process.exit(1);`],
+    { stdio: ['pipe', 'pipe', 'pipe'] },
+  );
+  await assert.rejects(
+    () =>
+      collectBoundedProcess(child, {
+        maxStdoutBytes: 1024,
+        maxStderrBytes: 1024,
+        timeoutMs: 1000,
+        input: Buffer.alloc(0),
+        captureFailureSummary: true,
+      }),
+    (error) => {
+      assert.equal(error.code, 'CLAUDE_PROCESS_FAILED');
+      assert.deepEqual(error.diagnostics.failureSummary, {
+        format: 'jsonl-result',
+        resultSubtype: 'error_during_execution',
+        apiStatusCategory: 'authentication',
+      });
+      assert.equal(Object.isFrozen(error.diagnostics.failureSummary), true);
+      assert.doesNotMatch(JSON.stringify(error), /private-token-canary/);
+      return true;
+    },
+  );
+});

@@ -3435,6 +3435,9 @@ function buildClaudeSubscriptionTrustedHostAdapterV2BlockedReceipt(
       started: processStarted,
       fresh: processStarted,
       ...(processStarted ? { identitySha256: processIdentitySha256 } : {}),
+      ...(subscriptionNetwork && diagnostics.failureSummary
+        ? { failureSummary: diagnostics.failureSummary }
+        : {}),
       exitStatus: diagnostics.exitStatus,
       signalCategory: diagnostics.signalCategory,
       stdout: {
@@ -3784,6 +3787,7 @@ async function runClaudeSubscriptionTrustedHost(
     let processFailure;
     try {
       processResult = await collectBoundedProcess(child, {
+        captureFailureSummary: subscriptionNetwork,
         maxStdoutBytes: MAX_STDOUT_BYTES,
         maxStderrBytes: MAX_STDERR_BYTES,
         timeoutMs,
@@ -3942,7 +3946,12 @@ async function runClaudeSubscriptionTrustedHost(
       }
     }
     if (terminalReceipt) {
-      if (subscriptionNetwork) bindSubscriptionNetworkIdentity(terminalReceipt);
+      if (subscriptionNetwork) {
+        bindSubscriptionNetworkIdentity(terminalReceipt);
+        if (validateClaudeSubscriptionProxyReceipt(proxyReceipt)) {
+          terminalReceipt.transport.tunnels = structuredClone(proxyReceipt.tunnels);
+        }
+      }
       if (diagnostic) restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt);
       if ((diagnostic || terminalReceipt.status === 'blocked') && proxy) {
         terminalReceipt.transport.targetDiagnostics = readClaudeConnectTargetDiagnostics(proxy);

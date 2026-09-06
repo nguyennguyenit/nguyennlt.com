@@ -12,7 +12,10 @@ import {
   createAnthropicProviderTransport,
   startClaudeProviderRelay,
 } from './skill-learning-claude-provider-relay.mjs';
-import { qualifyClaudeSdkStream } from './skill-learning-claude-runtime.mjs';
+import {
+  qualifyClaudeSdkStream,
+  summarizeClaudeFailureStream,
+} from './skill-learning-claude-runtime.mjs';
 import { verifySkillQualificationPacket } from './skill-learning-skill-packet.mjs';
 import { verifyLocallyObservedSourceAttestationReceipt } from './skill-learning-source-attestation.mjs';
 
@@ -299,7 +302,14 @@ async function probeSandboxBoundary(profile) {
 
 export function collectBoundedProcess(
   child,
-  { maxStdoutBytes, maxStderrBytes, timeoutMs, killGraceMs = 500, input },
+  {
+    maxStdoutBytes,
+    maxStderrBytes,
+    timeoutMs,
+    killGraceMs = 500,
+    input,
+    captureFailureSummary = false,
+  },
 ) {
   return new Promise((resolve, reject) => {
     const stdout = [];
@@ -320,6 +330,9 @@ export function collectBoundedProcess(
         stdoutSha256: stdoutDigest.digest('hex'),
         stderrByteLength: stderrBytes,
         stderrSha256: stderrDigest.digest('hex'),
+        ...(captureFailureSummary === true && !terminalError
+          ? { failureSummary: Object.freeze(summarizeClaudeFailureStream(Buffer.concat(stdout))) }
+          : {}),
       });
       return error;
     };

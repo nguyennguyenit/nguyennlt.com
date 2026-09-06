@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import path from 'node:path';
+import { runDirectClaude } from './lib/skill-learning-claude-direct.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { canonicalJson } from './lib/skill-learning-contract.mjs';
@@ -13,6 +14,7 @@ import {
 } from './lib/skill-learning-claude-subscription-sandbox.mjs';
 
 export function parseClaudeSubscriptionQualificationArguments(arguments_) {
+  if (arguments_.length === 1 && arguments_[0] === '--direct') return { direct: true };
   const subscriptionNetwork = arguments_[0] === '--subscription-network-host';
   const diagnostic = arguments_[0] === '--diagnose-trusted-host';
   const trustedAdapter = arguments_[0] === '--trusted-adapter';
@@ -42,15 +44,17 @@ export function parseClaudeSubscriptionQualificationArguments(arguments_) {
 
 async function main() {
   const options = parseClaudeSubscriptionQualificationArguments(process.argv.slice(2));
-  const receipt = options.subscriptionNetwork
-    ? await qualifyClaudeSubscriptionNetworkHost({ attemptId: options.attemptId })
-    : options.diagnostic
-      ? await diagnoseClaudeSubscriptionTrustedHost({ attemptId: options.attemptId })
-      : options.trustedHostAdapterV2
-        ? await qualifyClaudeSubscriptionTrustedHostAdapterV2({ attemptId: options.attemptId })
-        : options.trustedAdapter
-          ? await qualifyClaudeSubscriptionTrustedAdapterSandbox({ attemptId: options.attemptId })
-          : await qualifyClaudeSubscriptionSandbox(options);
+  const receipt = options.direct
+    ? await runDirectClaude()
+    : options.subscriptionNetwork
+      ? await qualifyClaudeSubscriptionNetworkHost({ attemptId: options.attemptId })
+      : options.diagnostic
+        ? await diagnoseClaudeSubscriptionTrustedHost({ attemptId: options.attemptId })
+        : options.trustedHostAdapterV2
+          ? await qualifyClaudeSubscriptionTrustedHostAdapterV2({ attemptId: options.attemptId })
+          : options.trustedAdapter
+            ? await qualifyClaudeSubscriptionTrustedAdapterSandbox({ attemptId: options.attemptId })
+            : await qualifyClaudeSubscriptionSandbox(options);
   process.stdout.write(`${canonicalJson(receipt)}\n`);
   if (receipt.status === 'blocked') process.exitCode = 1;
 }

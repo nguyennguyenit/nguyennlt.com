@@ -359,3 +359,25 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - Offline: focused 68/68; skills 289/289; unit 232/232; deterministic 20/20; mirrors, lint, Astro (0 errors/warnings), build (39 pages), format/diff pass. Local review only. Live path is not yet qualified. New live marker absent; both old consumed markers byte-identical. No Claude/auth invocation.
 - Main gates unchanged: Phase 1 16/16, Phase 2 Blocked 19/22, Phase 3 Pending/NO-GO 1/22. New runtime qualification still needs an explicitly authorized exact-source live attempt, followed by production artifacts/private-store and trusted user-role ingress.
 - Primary report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1224-subscription-host-runner.md`.
+
+
+### Authorized subscription network live result and offline diagnostics — 2026-09-06
+
+- Owner authorized exactly one live invocation on clean `b66d6db6ef9c2c2bc0ae06fc185941a80a1cf615`, attempt `51e54d48-0e58-4150-898e-d5f8d597ac90`. Result `blocked`, `CLAUDE_PROCESS_FAILED`, exit 1, no signal. No timeout or recorded target rejection. Model success not attested; no conclusion that OAuth is impossible.
+- [Terminal receipt](./reports/claude-subscription-network-host-attempt-v1.json), SHA256 `b3d9f8ed8f84d8ecae1dd83fb83fc15e28747d03e757d578463eb29e33761890`. stdout 2922 bytes hash-only, stderr empty. Actual error text and per-host counts were not retained. Source/dependencies/skill packet stable; cleanup succeeded; snapshots absent. Marker consumed, owner/mode/attempt verified, SHA256 `fcb5d63bf9984b7f00b1f3bdbae6736e4ac07831fb08a47bcdcfaa0d2debb388`. No retry.
+- Continued offline: opt-in failed-process JSONL labels retain only fixed subtype/API-status categories, not messages. Malformed, oversized or ambiguous streams become unrecognized. New network terminals project validated per-host reservation/connection counts. Legacy collector diagnostics unchanged. Labels are not authenticated provider evidence. These changes cannot reconstruct the historical failure.
+- Focused 82/82 and aggregate skills 291/291 pass; formatting/diff pass. Local review checked opt-in/default behavior, limits, redaction, actual proxy validation before count projection and unchanged authority. All three consumed markers unchanged after offline work. No new live budget created.
+- Main checklist reconciliation: Phase 1 16/16, Phase 2 Blocked 19/22, Phase 3 Pending/NO-GO 1/22. Report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1233-live-failure-diagnostics.md`.
+
+
+### Direct subscription OAuth CLI confirmed — 2026-09-06
+
+- Owner explicitly requested running the normal Claude CLI outside runner/proxy. Sanitized auth status confirmed Claude.ai Pro/firstParty. Direct default-model prompt returned `OAUTH_CLI_OK`, exit 0, stderr empty. No API key injected or marker reset.
+- OAuth is viable on this host. This is a connectivity diagnostic, not qualified source/skill execution; the differing model/settings/environment/prompt/snapshot/proxy remain candidates for the prior runner failure. Main gates unchanged. Report: `/Users/plateau/Project/nguyennlt.com/plans/reports/diagnostic-260906-1242-direct-oauth-cli.md`.
+
+
+### Owner-approved direct CLI simplification — 2026-09-06
+
+- Owner approved normal installed Claude CLI/OAuth as the preferred runner. New `pnpm skills:runtime:run` / `--direct` path omits CONNECT proxy, executable snapshot and one-shot network marker; old commands/markers remain historical and unchanged. This supersedes requiring proxy qualification before a direct CLI probe.
+- Keep OAuth-only preflight, empty tool/MCP configuration, disabled hooks/session persistence, bounded process/output, source/skill/input/binary before-after hashes, actual-model/output evidence and host-owned sink. No OS isolation, promotion or publication authority is claimed. First run may use CLI default; paired comparisons must pin the observed full model ID.
+- Main gates remain Phase 2 Blocked 19/22 and Phase 3 Pending/NO-GO 1/22 pending verified direct execution and production artifact/approval integration. Implementation report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1425-direct-cli-runner.md`.

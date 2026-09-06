@@ -77,6 +77,20 @@ denies network and writes, and binds the exact loaded file bytes to the Git comm
 lockfile bytes, Node executable, and trace policy. It requires a clean committed checkout. The
 receipt remains import-only and execution-unbound, and dependency-install integrity is explicitly
 unverified; the host combiner accepts only a receipt observed in the same controller process.
+The preferred runner is `pnpm skills:runtime:run` (the CLI's `--direct` mode).
+It uses installed Claude Code directly through Claude.ai Pro/Max OAuth, with the CLI default
+model for the initial probe. It removes injected provider credentials/proxies and checks account
+mode before inference. No CONNECT proxy, executable copy or consumed qualification marker is
+involved. Tools, hooks, cloud/local MCP and session persistence are disabled; time/output limits
+remain. Code, skill packet, prompt and executable hashes are bound before/after the run.
+The receipt records the actual model and output hash without printing raw output. Host callers
+can pin that observed model for comparisons and supply a transient output sink; private storage
+and independent approval evidence remain separate requirements. This host-trust boundary does
+not claim OS isolation or automatic A/B/promotion/publication eligibility. Source inspection still
+uses the existing read-only dependency tracer; Claude itself runs normally outside that tracer.
+
+The older proxy/snapshot qualification paths remain for historical evidence and explicit use;
+they are not prerequisites for trying the preferred runner. Their consumed markers stay consumed.
 The trusted-host subscription qualifier is a separately authorized live operation through the
 official Anthropic-signed Claude Code adapter outside Seatbelt. It binds and revalidates the exact
 executable hash and signature, controller source, loaded skill/reference bytes, and CLI argument
@@ -117,7 +131,11 @@ Its schema-4 terminal receipt binds the network policy and actual component hash
 an accepted API tunnel and no failed/pending reservations. Source, skill, OAuth attestation, output
 firewall and cleanup gates remain required. Partial marker failures preserve terminal evidence;
 consumption is never reset. This is a separately authorized live operation with a fixed 120-second
-model-process ceiling, not an automatic retry or API-key fallback. The transport export itself
+model-process ceiling, not an automatic retry or API-key fallback. Failed-process diagnostics
+for this mode optionally retain only a bounded JSONL result subtype and API-status category;
+malformed/ambiguous output is unrecognized, and arbitrary messages are never retained. These
+labels describe CLI-reported fields, not authenticated provider evidence. Validated transport
+receipts also project the fixed approved-host reservation/connection counts. The transport export itself
 neither launches Claude nor changes subscription authentication.
 The SDK parser also exposes `deliverClaudeSdkOutput` for an explicitly supplied host-owned sink.
 It delivers final text only after complete stream validation and sanitizes sink failures. The

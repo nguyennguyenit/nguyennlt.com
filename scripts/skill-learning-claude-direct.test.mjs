@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  buildDirectClaudeEnvironment,
+  buildDirectClaudeArguments,
+  parseDirectClaudeResult,
+  requireSubscriptionAuth,
+} from './lib/skill-learning-claude-direct.mjs';
+
+test('direct CLI preserves normal host paths but removes provider credentials and proxies', () => {
+  const env = buildDirectClaudeEnvironment({
+    HOME: '/home/user',
+    PATH: '/usr/bin',
+    ANTHROPIC_API_KEY: 'private',
+    ANTHROPIC_BASE_URL: 'private',
+    CLAUDE_CODE_OAUTH_TOKEN: 'private',
+    CLAUDE_CODE_USE_BEDROCK: '1',
+    HTTPS_PROXY: 'private',
+    https_proxy: 'private',
+  });
+  assert.equal(env.HOME, '/home/user');
+  assert.equal(env.PATH, '/usr/bin');
+  assert.equal(env.ENABLE_CLAUDEAI_MCP_SERVERS, 'false');
+  assert.doesNotMatch(JSON.stringify(env), /private/);
+  const args = buildDirectClaudeArguments();
+  assert.equal(args.includes('--model'), false);
+  assert.equal(args.includes('--restricted'), false);
+  assert.equal(args.includes('--safe-mode'), false);
+  assert.deepEqual(JSON.parse(args[args.indexOf('--settings') + 1]), { disableAllHooks: true });
+  assert.deepEqual(buildDirectClaudeArguments('claude-sonnet-4-6').slice(-2), [
+    '--model',
+    'claude-sonnet-4-6',
+  ]);
+});
+
+test('direct preflight accepts subscription OAuth only without returning account fields', () => {
+  const account = {
+    loggedIn: true,
+    authMethod: 'claude.ai',
+    apiProvider: 'firstParty',
+    subscriptionType: 'pro',
+    email: 'private',
+  };
+  assert.deepEqual(requireSubscriptionAuth(Buffer.from(JSON.stringify(account))), {
+    mode: 'subscription-oauth',
+    subscriptionType: 'pro',
+  });
+  for (const change of [
+    { authMethod: 'console' },
+    { subscriptionType: 'api' },
+    { apiProvider: 'thirdParty' },
+    { loggedIn: false },
+  ]) {
+    assert.throws(
+      () => requireSubscriptionAuth(Buffer.from(JSON.stringify({ ...account, ...change }))),
+      { code: 'DIRECT_CLAUDE_SUBSCRIPTION_REQUIRED' },
+    );
+  }
+});
+
+test('direct result binds the observed model and rejects errors, drift and ambiguous output', () => {
+  const result = {
+    type: 'result',
+    subtype: 'success',
+    is_error: false,
+    num_turns: 1,
+    result: 'ok',
+    modelUsage: { 'claude-sonnet-4-6': {} },
+    permission_denials: [],
+  };
+  assert.equal(
+    parseDirectClaudeResult(Buffer.from(JSON.stringify(result))).modelId,
+    'claude-sonnet-4-6',
+  );
+  assert.throws(
+    () => parseDirectClaudeResult(Buffer.from(JSON.stringify(result)), 'claude-other-1'),
+    { code: 'DIRECT_CLAUDE_MODEL_DRIFT' },
+  );
+  for (const change of [
+    { is_error: true },
+    { subtype: 'error_during_execution' },
+    { num_turns: 2 },
+    { permission_denials: [{}] },
+    { modelUsage: {} },
+    { result: '' },
+  ]) {
+    assert.throws(() =>
+      parseDirectClaudeResult(Buffer.from(JSON.stringify({ ...result, ...change }))),
+    );
+  }
+  assert.throws(() => parseDirectClaudeResult(Buffer.from('{"type":"result","type":"result"}')));
+});

@@ -16,6 +16,7 @@ import {
   qualifyClaudeSdkStream,
   deliverClaudeSdkOutput,
   qualificationReceipt,
+  summarizeClaudeFailureStream,
 } from './lib/skill-learning-claude-runtime.mjs';
 
 const MODEL_ID = 'claude-sonnet-5';
@@ -691,4 +692,49 @@ test('requires fresh read-back after a successful store write', async (context) 
   } finally {
     PrivateArtifactStore.prototype.write = originalWrite;
   }
+});
+
+test('summarizes failed SDK envelopes without retaining error messages or unknown values', () => {
+  const stream = Buffer.from(
+    JSON.stringify({
+      type: 'result',
+      subtype: 'error_during_execution',
+      api_error_status: 429,
+      errors: ['private-token'],
+      result: 'private-output',
+    }),
+  );
+  assert.deepEqual(summarizeClaudeFailureStream(stream), {
+    format: 'jsonl-result',
+    resultSubtype: 'error_during_execution',
+    apiStatusCategory: 'rate-limit',
+  });
+  const cases = [
+    Buffer.from('private-error'),
+    Buffer.from('{}\n{'),
+    Buffer.from(stream.toString() + '\n' + stream.toString()),
+    Buffer.alloc(16 * 1024 * 1024 + 1),
+    Buffer.from(Array(258).fill('{}').join('\n')),
+  ];
+  for (const input of cases)
+    assert.deepEqual(summarizeClaudeFailureStream(input), {
+      format: 'unrecognized',
+      resultSubtype: 'unrecognized',
+      apiStatusCategory: 'not-reported',
+    });
+  const unknown = summarizeClaudeFailureStream(
+    Buffer.from(
+      JSON.stringify({
+        type: 'result',
+        subtype: 'private-token',
+        api_error_status: 'private-status',
+      }),
+    ),
+  );
+  assert.deepEqual(unknown, {
+    format: 'jsonl-result',
+    resultSubtype: 'unrecognized',
+    apiStatusCategory: 'not-reported',
+  });
+  assert.doesNotMatch(JSON.stringify(unknown), /private/);
 });

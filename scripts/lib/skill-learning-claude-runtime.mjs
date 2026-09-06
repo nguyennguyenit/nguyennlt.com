@@ -1010,3 +1010,46 @@ export function qualificationReceipt({ runtime, request, output }) {
     authorityGranted: [],
   };
 }
+
+// Diagnostic labels only: never retain arbitrary text from a failed process.
+export function summarizeClaudeFailureStream(bytes) {
+  const unknown = {
+    format: 'unrecognized',
+    resultSubtype: 'unrecognized',
+    apiStatusCategory: 'not-reported',
+  };
+  if (!Buffer.isBuffer(bytes) || bytes.byteLength > 16 * 1024 * 1024) return unknown;
+  try {
+    const lines = bytes.toString('utf8').trim().split('\n');
+    if (lines.length > 256) return unknown;
+    const records = lines.map((line) => JSON.parse(line));
+    const results = records.filter((record) => record?.type === 'result');
+    if (results.length !== 1 || records.at(-1) !== results[0]) return unknown;
+    const result = results[0];
+    const subtype = [
+      'success',
+      'error_during_execution',
+      'error_max_turns',
+      'error_max_budget_usd',
+      'error_max_structured_output_retries',
+    ].includes(result.subtype)
+      ? result.subtype
+      : 'unrecognized';
+    const status = result.api_error_status;
+    const category =
+      status === 401
+        ? 'authentication'
+        : status === 403
+          ? 'authorization'
+          : status === 429
+            ? 'rate-limit'
+            : Number.isInteger(status) && status >= 400 && status < 500
+              ? 'request-rejected'
+              : Number.isInteger(status) && status >= 500 && status < 600
+                ? 'provider-error'
+                : 'not-reported';
+    return { format: 'jsonl-result', resultSubtype: subtype, apiStatusCategory: category };
+  } catch {
+    return unknown;
+  }
+}
