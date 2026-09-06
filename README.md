@@ -90,6 +90,25 @@ persistence. Output-firewall and external private-store gates remain mandatory. 
 adapter qualification is provider-adapter-only; it neither opens Phase 3 nor grants A/B, promotion,
 or publication authority, and production-artifact/private-store plus trusted user-role approval
 gates must still pass independently.
+Blocked trusted-host terminal receipts also include `transport.targetDiagnostics`: a bounded label
+for the first rejected CONNECT target (API port/hostname spelling or `other-target-redacted`).
+The label never retains an unknown target, header, payload, or credential. It is a local observation
+made before proxy authentication, not authenticated endpoint evidence. It does not relax the exact
+allowlist, restore a consumed attempt, or qualify the runtime. Historical receipts are unchanged.
+The SDK parser also exposes `deliverClaudeSdkOutput` for an explicitly supplied host-owned sink.
+It delivers final text only after complete stream validation and sanitizes sink failures. The
+`persistClaudeSdkArtifact` bridge uses a provisioned external private store and verifies reopened
+bytes before returning a hash-bound delivery receipt. The host must supply its full forbidden-root
+inventory. This is local byte-delivery evidence, not proof of model execution or writer isolation;
+receipts remain runtime-ineligible. The live qualifier does not invoke this bridge yet. Trusted
+execution/root binding, production integration, and authenticated owner ingress remain required.
+A separately authorized diagnostic invocation is available as
+`node scripts/skill-learning-claude-subscription-qualification.mjs --diagnose-trusted-host --attempt-id <uuid>`.
+It uses a distinct `claude-subscription-diagnostic-attempt-v1.consumed.json` marker and the same
+signed-host source/snapshot/skill/cleanup checks. The model process timeout is fixed at 120 seconds.
+The result is diagnostic-only and never adapter/runtime-eligible, including successful connections.
+It cannot retry consumed qualification or diagnostic markers; partial marker failures stay exhausted.
+This command still accesses the live CLI/subscription and requires separate owner authorization.
 The promotion CLI likewise refuses caller-selected ticket files until a trusted controller-ticket
 resolver is available; the low-level transaction module remains covered by deterministic recovery
 tests but is not an authorization boundary by itself.

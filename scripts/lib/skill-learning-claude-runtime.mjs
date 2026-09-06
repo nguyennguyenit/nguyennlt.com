@@ -786,7 +786,7 @@ function validateSdkResultSchema(result, modelId) {
   if (Object.hasOwn(result, 'subagent_stats')) validateSdkSubagentStats(result.subagent_stats);
 }
 
-export function qualifyClaudeSdkStream(
+function validateClaudeSdkStream(
   streamBytes,
   { modelId, maxOutputBytes = DEFAULT_MAX_OUTPUT_BYTES, permissionMode = 'default' },
 ) {
@@ -860,7 +860,7 @@ export function qualifyClaudeSdkStream(
   }
   validateSdkResultSchema(result, modelId);
 
-  return {
+  const receipt = {
     schemaVersion: 1,
     kind: 'skill-learning-claude-output-qualification',
     status: 'incomplete',
@@ -872,6 +872,27 @@ export function qualifyClaudeSdkStream(
     output: { sha256: sha256(outputText), byteLength: Buffer.byteLength(outputText) },
     authorityGranted: [],
   };
+  return { receipt, outputText };
+}
+
+export function qualifyClaudeSdkStream(streamBytes, policy) {
+  return validateClaudeSdkStream(streamBytes, policy).receipt;
+}
+
+// The host owns this sink; successful delivery alone does not attest a model process.
+export async function deliverClaudeSdkOutput(streamBytes, policy, sink) {
+  if (typeof sink !== 'function') fail('CLAUDE_OUTPUT_SINK_INVALID', 'output sink is invalid');
+  const { receipt, outputText } = validateClaudeSdkStream(streamBytes, policy);
+  const bytes = Buffer.from(outputText, 'utf8');
+  try {
+    await sink(bytes);
+    return receipt;
+  } catch {
+    fail('CLAUDE_OUTPUT_SINK_FAILED', 'validated output delivery failed');
+  } finally {
+    // Drops this copy only; JavaScript strings and sink-owned copies are not securely erased.
+    bytes.fill(0);
+  }
 }
 
 function equalSecret(left, right) {

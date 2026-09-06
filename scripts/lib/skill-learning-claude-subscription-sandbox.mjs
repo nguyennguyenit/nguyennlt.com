@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalJson } from './skill-learning-contract.mjs';
 import {
   buildClaudeSubscriptionSandboxProfile,
+  readClaudeConnectTargetDiagnostics,
   startClaudeConnectProxy,
 } from './skill-learning-claude-connect-proxy.mjs';
 import { collectBoundedProcess, readRuntimeSha256 } from './skill-learning-claude-host-sandbox.mjs';
@@ -55,6 +56,9 @@ const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true });
 const MAX_RUNTIME_BYTES = 512 * 1024 * 1024;
 const TRUSTED_ADAPTER_SAME_UID_PATH_SWAP_ACCEPTED = true;
 const SUBSCRIPTION_ENTRYPOINT_PATH = 'scripts/skill-learning-claude-subscription-qualification.mjs';
+const DIAGNOSTIC_BUDGET_KIND = 'skill-learning-claude-subscription-diagnostic-attempt-budget';
+const DIAGNOSTIC_MARKER = 'claude-subscription-diagnostic-attempt-v1.consumed.json';
+
 const TRUSTED_HOST_SKILL_NAMES = ['blog-write', 'blog-audit', 'blog-visuals'];
 
 export const CLAUDE_SUBSCRIPTION_PROBE_TEXT = 'CLAUDE_SUBSCRIPTION_SANDBOX_OK';
@@ -250,11 +254,13 @@ async function consumeClaudeSubscriptionAttemptBudgetWithPolicy({
     !ATTEMPT_ID_PATTERN.test(attemptId ?? '') ||
     !path.isAbsolute(stateRoot) ||
     ![
+      DIAGNOSTIC_BUDGET_KIND,
       'skill-learning-claude-subscription-attempt-budget',
       'skill-learning-claude-subscription-trusted-adapter-attempt-budget',
       'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
     ].includes(receiptKind) ||
     ![
+      DIAGNOSTIC_MARKER,
       'claude-subscription-scratch-attempt-v1.consumed.json',
       'claude-subscription-trusted-adapter-attempt-v1.consumed.json',
       'claude-subscription-trusted-host-adapter-attempt-v2.consumed.json',
@@ -474,11 +480,14 @@ function buildClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetFailureReceipt(
 async function observeClaudeSubscriptionTrustedHostAdapterV2IncompleteBinding(
   terminalReceipt,
   attemptBudget,
+  expectedKind = 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
 ) {
   try {
-    await revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget(
+    await revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
       terminalReceipt,
       attemptBudget,
+      expectedKind,
+      ['blocked'],
     );
     return undefined;
   } catch (error) {
@@ -486,24 +495,62 @@ async function observeClaudeSubscriptionTrustedHostAdapterV2IncompleteBinding(
   }
 }
 
-export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally({
-  attemptId,
-  stateRoot = defaultClaudeSubscriptionAttemptStateRoot(),
-  faultInjection,
-}) {
+export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally(
+  options,
+) {
+  return consumeTrustedHostBudgetTerminally(options, false);
+}
+
+export async function consumeClaudeSubscriptionDiagnosticBudgetTerminally(options) {
+  return consumeTrustedHostBudgetTerminally(options, true);
+}
+
+export function restrictClaudeSubscriptionDiagnosticReceipt(receipt) {
+  if (
+    !isRecord(receipt) ||
+    !['blocked', 'qualified', 'incomplete'].includes(receipt.status) ||
+    !Array.isArray(receipt.blockingReasons)
+  ) {
+    fail('CLAUDE_SUBSCRIPTION_DIAGNOSTIC_RECEIPT_INVALID', 'diagnostic receipt is invalid');
+  }
+  receipt.kind = 'skill-learning-claude-subscription-diagnostic';
+  receipt.qualificationScope = 'diagnostic-only';
+  if (receipt.status !== 'blocked') receipt.status = 'incomplete';
+  receipt.adapterEligible = false;
+  receipt.eligibleForAgentRuntime = false;
+  receipt.authorityGranted = [];
+  receipt.blockingReasons = [...new Set([...receipt.blockingReasons, 'DIAGNOSTIC_ONLY'])];
+  return receipt;
+}
+
+async function consumeTrustedHostBudgetTerminally(
+  { attemptId, stateRoot = defaultClaudeSubscriptionAttemptStateRoot(), faultInjection },
+  diagnostic,
+) {
+  if (faultInjection !== undefined && stateRoot === defaultClaudeSubscriptionAttemptStateRoot()) {
+    fail('CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID', 'attempt budget input is invalid');
+  }
+  const budgetKind = diagnostic
+    ? DIAGNOSTIC_BUDGET_KIND
+    : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget';
   try {
     return {
-      attemptBudget: await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
-        attemptId,
-        stateRoot,
-        faultInjection,
-      }),
+      attemptBudget: diagnostic
+        ? await consumeClaudeSubscriptionAttemptBudgetWithPolicy({
+            attemptId,
+            stateRoot,
+            faultInjection,
+            receiptKind: budgetKind,
+            markerFilename: DIAGNOSTIC_MARKER,
+          })
+        : await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget({
+            attemptId,
+            stateRoot,
+            faultInjection,
+          }),
     };
   } catch (error) {
-    const attemptBudget = recoverClaudeSubscriptionConsumedAttemptBudget(
-      error,
-      'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
-    );
+    const attemptBudget = recoverClaudeSubscriptionConsumedAttemptBudget(error, budgetKind);
     if (!attemptBudget) throw error;
     let terminalReceipt =
       buildClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetFailureReceipt(error);
@@ -511,6 +558,7 @@ export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget
       await observeClaudeSubscriptionTrustedHostAdapterV2IncompleteBinding(
         terminalReceipt,
         attemptBudget,
+        budgetKind,
       );
     if (attemptBudgetFailureCode !== 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE') {
       terminalReceipt =
@@ -519,6 +567,7 @@ export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget
         await observeClaudeSubscriptionTrustedHostAdapterV2IncompleteBinding(
           terminalReceipt,
           attemptBudget,
+          budgetKind,
         );
     }
     if (attemptBudgetFailureCode !== 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INCOMPLETE') {
@@ -537,7 +586,11 @@ export async function consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget
       scratchIdentityPreserved: false,
       scratchRemoved: false,
     });
-    return { terminalReceipt };
+    return {
+      terminalReceipt: diagnostic
+        ? restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt)
+        : terminalReceipt,
+    };
   }
 }
 
@@ -3534,13 +3587,30 @@ function buildClaudeSubscriptionTrustedHostAdapterV2PreterminalReceipt({
   };
 }
 
-export async function qualifyClaudeSubscriptionTrustedHostAdapterV2({
-  claudePath,
-  home = homedir(),
-  modelId = 'claude-sonnet-5',
-  timeoutMs = DEFAULT_TIMEOUT_MS,
-  attemptId,
-} = {}) {
+export async function qualifyClaudeSubscriptionTrustedHostAdapterV2(options = {}) {
+  return runClaudeSubscriptionTrustedHost(options, false);
+}
+
+export async function diagnoseClaudeSubscriptionTrustedHost(options) {
+  if (!isRecord(options) || !hasExactKeys(options, ['attemptId'])) {
+    fail('CLAUDE_SUBSCRIPTION_OPTIONS_INVALID', 'diagnostic options are invalid');
+  }
+  return runClaudeSubscriptionTrustedHost(
+    { attemptId: options.attemptId, timeoutMs: DEFAULT_TIMEOUT_MS },
+    true,
+  );
+}
+
+async function runClaudeSubscriptionTrustedHost(
+  {
+    claudePath,
+    home = homedir(),
+    modelId = 'claude-sonnet-5',
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    attemptId,
+  } = {},
+  diagnostic,
+) {
   const hostHome = homedir();
   if (
     process.platform !== 'darwin' ||
@@ -3573,10 +3643,7 @@ export async function qualifyClaudeSubscriptionTrustedHostAdapterV2({
   });
   const systemPrompt = buildClaudeSubscriptionTrustedHostSystemPromptV2(skillBefore);
   const invocation = buildClaudeSubscriptionTrustedHostInvocationV2({ modelId, systemPrompt });
-  const attemptBudgetResult =
-    await consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally({
-      attemptId,
-    });
+  const attemptBudgetResult = await consumeTrustedHostBudgetTerminally({ attemptId }, diagnostic);
   if (attemptBudgetResult.terminalReceipt) return attemptBudgetResult.terminalReceipt;
   const { attemptBudget } = attemptBudgetResult;
   let adapterAttestation;
@@ -3797,12 +3864,20 @@ export async function qualifyClaudeSubscriptionTrustedHostAdapterV2({
       }
     }
     if (terminalReceipt) {
+      if (diagnostic) restrictClaudeSubscriptionDiagnosticReceipt(terminalReceipt);
+      if ((diagnostic || terminalReceipt.status === 'blocked') && proxy) {
+        terminalReceipt.transport.targetDiagnostics = readClaudeConnectTargetDiagnostics(proxy);
+      }
       let attemptBudgetRevalidatedDuringBinding = false;
       let attemptBudgetFailureCode;
       try {
-        await revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget(
+        await revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind(
           terminalReceipt,
           attemptBudget,
+          diagnostic
+            ? DIAGNOSTIC_BUDGET_KIND
+            : 'skill-learning-claude-subscription-trusted-host-adapter-v2-attempt-budget',
+          diagnostic ? ['blocked', 'incomplete'] : ['blocked', 'qualified'],
         );
         attemptBudgetRevalidatedDuringBinding = true;
       } catch (error) {

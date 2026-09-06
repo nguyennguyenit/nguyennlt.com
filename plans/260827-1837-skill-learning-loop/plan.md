@@ -278,3 +278,38 @@ owner-approved bootstrap commit -> immutable corpus/baseline
 - Decision deltas checked: all 15 accepted findings, including the owner-selected external private store and nonce-bound local approval boundary.
 - Reconciled stale references: repo-local storage, approval creation and write ownership, approval/ticket ordering, runtime identity, mutable corpus, fixed paths, blind mapping, audit independence, classification, CI coverage, lifecycle operations, rerun policy, and visual scope.
 - Unresolved contradictions: 0. Bootstrap tracking, runtime isolation/attestation, and trusted user-role ingress remain explicit fail-closed implementation gates rather than assumed capabilities.
+
+
+### Trusted-host v2 authorized live result — 2026-09-05 23:25 +07
+
+- Owner confirmed committing the reviewed offline checkpoint and exactly one live v2 qualification in the current task. Checkpoint commit: `bb9bb906123f913e6a273d7ec88c361a8307cbd1`; tree: `0a7f70ec65153c398f85c86984e4bd130418c18e`. Worktree was clean before execution. This conversational authorization is not a trusted user-role approval-ingress artifact.
+- The v2 marker was absent before invocation and is now consumed, owner-owned, regular, mode `0600`, with its attempt digest matching the terminal receipt. Marker SHA-256: `bd57ac047aec87f809db6fb6d22f04872555f83a480a98b71a9df57d05310fec`. No retry occurred; this budget cannot be reused.
+- Terminal result: `blocked`, `adapterEligible: false`, `eligibleForAgentRuntime: false`, `authorityGranted: []`. Failure: `CLAUDE_PROXY_TARGET_DENIED`; evidence: `CLAUDE_PROCESS_TIMEOUT` after the configured 120-second timeout. The proxy rejected a CONNECT authority unequal to its exact allowlisted authority; the sanitized receipt does not retain the rejected target. No accepted proxy tunnel or successful model execution was attested.
+- Source, dependency bytes, and all three loaded skill packets remained stable across the process interval. Source is now execution-bound, while `modelExecutionObserved` remains false. Dependency installation integrity remains unverified.
+- Output firewall retained stdout length/hash only (`2857` bytes); stderr was empty. No raw output or credentials were retained. Cleanup succeeded, scratch was removed, runtime-snapshot residue count was zero, and the launched qualification process exited.
+- Phase 2 remains `Blocked` at `19/22`; Phase 3 remains `Pending` / `NO-GO`. Production artifact/private-store evidence and trusted user-role approval ingress are still missing. Any further live diagnostic or adapter attempt needs a separately approved scope; do not reset the v2 marker or silently widen the network allowlist.
+- Evidence: [v2 terminal receipt](./reports/claude-subscription-trusted-host-adapter-v2-qualification.json), SHA-256 `99cc0c3d001de0ddd4f36217a27ca734e1f7c66b6cd5d0000ad0aedfb0852192`. Offline focused tests immediately before checkpoint approval passed `47/47`; plan validation and diff checks passed. No push, A/B, promotion, or skill installation occurred.
+
+
+### Offline target diagnostics and completion design — 2026-09-06
+
+- Added fixed-category, locally branded first-rejected-CONNECT diagnostics to blocked host terminal assembly. Existing proxy receipt schema, exact allowlist, eligibility, v2 marker and historical receipt are unchanged. Unknown targets are redacted; diagnostic labels do not authenticate the request origin.
+- Validation: skill tests 269/269; unit tests 232/232; deterministic assertions 20/20; repo mirror, Astro, lint, build and diff checks pass. No live attempt occurred.
+- Artifact sink/read-back, authenticated approval ingress, controller-ticket and home resolver integrations remain design work. Phase 2 remains Blocked at 19/22; Phase 3 remains Pending/NO-GO at 1/22.
+- This host's implementation/design packet is `/Users/plateau/Project/nguyennlt.com/plans/260906-0016-learning-runtime-completion/`; it is stored in the primary project's plans directory under the current session's documentation-location constraint. Code changes are in this controller worktree.
+
+
+### Validated artifact delivery implementation — 2026-09-06
+
+- Shared strict SDK validation now supports final-text delivery to a host-owned sink. A local bridge writes via the existing provisioned private store, reads bytes back through a fresh resolver, and hashes output/storage evidence. Sink errors are sanitized and the old hash-only qualifier receipt is unchanged.
+- Local delivery remains execution-unattested, runtime-ineligible and authority-empty; no production host runner is wired and no production artifact receipt exists. Authenticated owner ingress was not found among current runtime tools; fallback choice remains pending.
+- Verification: focused SDK/store 39/39; skills 276/276; unit 232/232; deterministic 20/20; mirrors, Astro, lint, build pass. Consumed v2 marker and historical receipt remain byte-identical. No live invocation or retry.
+- Primary-project implementation report: `/Users/plateau/Project/nguyennlt.com/plans/260906-0110-validated-artifact-delivery/verification.md`. Phase 2 stays Blocked 19/22 and Phase 3 stays Pending/NO-GO 1/22.
+
+
+### Separate diagnostic runner preparation — 2026-09-06
+
+- Reviewed pending target-diagnostic and artifact-delivery changes locally. Added `--diagnose-trusted-host` with one fixed diagnostic marker/kind and no CLI budget/runtime overrides. Shared host execution preserves source/skill binding, signed snapshot, exact allowlist and cleanup; diagnostic outcomes remain adapter/runtime-ineligible even after successful connectivity.
+- Offline tests cover distinct budget/reuse refusal, partial marker failures, live-root fault-hook denial, override refusal and qualified-result demotion. Focused subscription/source 52/52; full skills 281/281; application unit 232/232; deterministic 20/20; mirrors, Astro, lint and build pass.
+- Diagnostic live marker absent; consumed v2 marker and prior receipt unchanged. No live invocation, auth observation, retry, A/B, approval or promotion performed. Phase 2 remains Blocked 19/22; Phase 3 remains Pending/NO-GO 1/22.
+- Primary-project scope/review packet: `/Users/plateau/Project/nguyennlt.com/plans/260906-1116-diagnostic-runner/`. The next live run requires separate owner confirmation on the committed checkpoint and fixed scope.

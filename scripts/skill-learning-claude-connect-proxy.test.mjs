@@ -7,6 +7,7 @@ import {
   buildClaudeSubscriptionSandboxProfile,
   buildProxyAuthorization,
   parseClaudeConnectAuthority,
+  readClaudeConnectTargetDiagnostics,
   startClaudeConnectProxy,
 } from './lib/skill-learning-claude-connect-proxy.mjs';
 
@@ -227,4 +228,92 @@ test('refuses non-loopback listeners and unsafe policies before binding', async 
     (error) =>
       error instanceof ClaudeConnectProxyError && error.code === 'CLAUDE_PROXY_OPTIONS_INVALID',
   );
+});
+
+test('classifies rejected targets without retaining arbitrary authority bytes or dialing', async () => {
+  const cases = [
+    ['api.anthropic.com', 'api-missing-port'],
+    ['api.anthropic.com:0443', 'api-noncanonical-port'],
+    ['api.anthropic.com:444', 'api-other-port'],
+    ['API.ANTHROPIC.COM:443', 'api-noncanonical-host'],
+    ['api.anthropic.com.:443', 'api-noncanonical-host'],
+    ['private-user-secret.example:443', 'other-target-redacted'],
+    ['user:private-secret@api.anthropic.com:443', 'other-target-redacted'],
+    ['api.anthropic.com.evil.invalid:443', 'other-target-redacted'],
+    ['[::1]:443', 'other-target-redacted'],
+  ];
+  for (const [authority, category] of cases) {
+    let dialCount = 0;
+    const proxy = await startClaudeConnectProxy({
+      host: '127.0.0.1',
+      port: 0,
+      nonce: NONCE,
+      connectUpstream: () => {
+        dialCount += 1;
+        throw new Error('unexpected dial');
+      },
+    });
+    const client = await connect(proxy.port);
+    try {
+      assert.deepEqual(readClaudeConnectTargetDiagnostics(proxy), {
+        schemaVersion: 1,
+        firstRejectedTargetCategory: null,
+      });
+      const response = readUntil(client, Buffer.from('\r\n\r\n'));
+      client.write(`CONNECT ${authority} HTTP/1.1\r\nHost: private-header\r\n\r\n`);
+      assert.match((await response).before.toString(), /^HTTP\/1.1 403/);
+      const receipt = await proxy.close();
+      assert.equal(receipt.code, 'CLAUDE_PROXY_TARGET_DENIED');
+      assert.equal(receipt.tunnels.accepted, 0);
+      assert.equal(dialCount, 0);
+      const diagnostic = readClaudeConnectTargetDiagnostics(proxy);
+      assert.deepEqual(diagnostic, { schemaVersion: 1, firstRejectedTargetCategory: category });
+      diagnostic.firstRejectedTargetCategory = 'private-secret';
+      assert.equal(readClaudeConnectTargetDiagnostics(proxy).firstRejectedTargetCategory, category);
+      assert.doesNotMatch(
+        JSON.stringify([receipt, readClaudeConnectTargetDiagnostics(proxy)]),
+        /private-|user:|evil\.invalid/,
+      );
+      assert.equal('targetDiagnostics' in receipt, false);
+    } finally {
+      client.destroy();
+      await proxy.close();
+    }
+  }
+});
+
+test('diagnostic channel rejects caller-shaped proxy objects', () => {
+  for (const value of [null, {}, { firstRejectedTargetCategory: 'private-secret' }]) {
+    assert.throws(
+      () => readClaudeConnectTargetDiagnostics(value),
+      (error) => error.code === 'CLAUDE_PROXY_DIAGNOSTICS_UNAVAILABLE',
+    );
+  }
+});
+
+test('keeps only the first rejected category across repeated requests', async () => {
+  const proxy = await startClaudeConnectProxy({ host: '127.0.0.1', port: 0, nonce: NONCE });
+  try {
+    for (const authority of ['api.anthropic.com:444', 'private-second.example:443']) {
+      const client = await connect(proxy.port);
+      try {
+        const response = readUntil(client, Buffer.from('\r\n\r\n'));
+        client.write(`CONNECT ${authority} HTTP/1.1\r\n\r\n`);
+        assert.match((await response).before.toString(), /^HTTP\/1.1 403/);
+      } finally {
+        client.destroy();
+      }
+    }
+    assert.equal(
+      readClaudeConnectTargetDiagnostics(proxy).firstRejectedTargetCategory,
+      'api-other-port',
+    );
+    const receipt = await proxy.close();
+    assert.equal(receipt.tunnels.accepted, 0);
+    assert.equal(receipt.tunnels.attempted, 2);
+    assert.equal(receipt.eligibleForAgentRuntime, false);
+    assert.deepEqual(receipt.authorityGranted, []);
+  } finally {
+    await proxy.close();
+  }
 });

@@ -30,6 +30,9 @@ import {
   combineClaudeSubscriptionTrustedAdapterQualification,
   combineClaudeSubscriptionTrustedHostAdapterV2Qualification,
   consumeClaudeSubscriptionAttemptBudget,
+  consumeClaudeSubscriptionDiagnosticBudgetTerminally,
+  restrictClaudeSubscriptionDiagnosticReceipt,
+  diagnoseClaudeSubscriptionTrustedHost,
   consumeClaudeSubscriptionTrustedAdapterAttemptBudget,
   consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget,
   consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally,
@@ -562,13 +565,9 @@ test('keeps v2 qualification host-only and orders source/skill binding around di
     new URL('./lib/skill-learning-claude-subscription-sandbox.mjs', import.meta.url),
     'utf8',
   );
-  const functionStart = source.indexOf(
-    'export async function qualifyClaudeSubscriptionTrustedHostAdapterV2',
-  );
+  const functionStart = source.indexOf('async function runClaudeSubscriptionTrustedHost');
   const functionSource = source.slice(functionStart);
-  const consumeIndex = functionSource.indexOf(
-    'consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudget',
-  );
+  const consumeIndex = functionSource.indexOf('consumeTrustedHostBudgetTerminally');
   const modelLockIndex = functionSource.indexOf("modelId !== 'claude-sonnet-5'");
   const sourceBeforeIndex = functionSource.indexOf(
     'const sourceBefore = await attestControllerSource',
@@ -582,9 +581,7 @@ test('keeps v2 qualification host-only and orders source/skill binding around di
   const runtimeObservationIndex = functionSource.indexOf(
     'await openClaudeSubscriptionTrustedAdapterRuntimeLease',
   );
-  const terminalConsumeIndex = functionSource.indexOf(
-    'consumeClaudeSubscriptionTrustedHostAdapterV2AttemptBudgetTerminally',
-  );
+  const terminalConsumeIndex = functionSource.indexOf('consumeTrustedHostBudgetTerminally');
   const resourceTryIndex = functionSource.indexOf('try {', terminalConsumeIndex);
   const spawnIndex = functionSource.indexOf('const child = spawn(');
   const sandboxExecIndex = functionSource.indexOf("'/usr/bin/sandbox-exec'");
@@ -622,10 +619,7 @@ test('keeps v2 qualification host-only and orders source/skill binding around di
     functionSource,
     /terminalReceipt = buildClaudeSubscriptionTrustedHostAdapterV2PreterminalReceipt/,
   );
-  assert.match(
-    functionSource,
-    /revalidateAndBindClaudeSubscriptionTrustedHostAdapterV2AttemptBudget/,
-  );
+  assert.match(functionSource, /revalidateAndBindClaudeSubscriptionAttemptBudgetWithKind/);
   assert.match(functionSource, /if \(attemptBudgetResult\.terminalReceipt\) return/);
   assert.doesNotMatch(functionSource, /buildFailureReceipt:/);
 
@@ -1683,4 +1677,116 @@ test('serializes primary and cleanup failure codes without leaking other error f
     primaryCode: 'CLAUDE_PROCESS_FAILED',
     cleanupCode: 'CLAUDE_SUBSCRIPTION_CLEANUP_FAILED',
   });
+});
+
+test('parses a diagnostic invocation without exposing budget or runtime overrides', () => {
+  assert.deepEqual(
+    parseClaudeSubscriptionQualificationArguments([
+      '--diagnose-trusted-host',
+      '--attempt-id',
+      ATTEMPT_ID,
+    ]),
+    { attemptId: ATTEMPT_ID, diagnostic: true },
+  );
+  for (const extra of ['--state-root', '--timeout-ms', '--trusted-host-adapter-v2']) {
+    assert.throws(() =>
+      parseClaudeSubscriptionQualificationArguments([
+        '--diagnose-trusted-host',
+        '--attempt-id',
+        ATTEMPT_ID,
+        extra,
+      ]),
+    );
+  }
+});
+
+test('consumes a separate diagnostic budget without touching qualification markers', async () => {
+  const stateRoot = await mkdtemp(path.join(await realpath(tmpdir()), 'claude-diagnostic-budget-'));
+  try {
+    const result = await consumeClaudeSubscriptionDiagnosticBudgetTerminally({
+      attemptId: ATTEMPT_ID,
+      stateRoot,
+    });
+    assert.equal(
+      result.attemptBudget.kind,
+      'skill-learning-claude-subscription-diagnostic-attempt-budget',
+    );
+    assert.deepEqual(await readdir(stateRoot), [
+      'claude-subscription-diagnostic-attempt-v1.consumed.json',
+    ]);
+    await assert.rejects(() =>
+      consumeClaudeSubscriptionDiagnosticBudgetTerminally({ attemptId: ATTEMPT_ID, stateRoot }),
+    );
+  } finally {
+    await rm(stateRoot, { recursive: true, force: true });
+  }
+});
+
+test('preserves terminal diagnostic evidence for every partial budget failure', async () => {
+  for (const point of ['marker-write', 'marker-fsync', 'state-root-fsync', 'marker-lstat']) {
+    const stateRoot = await mkdtemp(
+      path.join(await realpath(tmpdir()), 'claude-diagnostic-fault-'),
+    );
+    try {
+      const { terminalReceipt } = await consumeClaudeSubscriptionDiagnosticBudgetTerminally({
+        attemptId: ATTEMPT_ID,
+        stateRoot,
+        faultInjection: (stage) => {
+          if (stage === point) throw new Error('private-fault');
+        },
+      });
+      assert.equal(terminalReceipt.kind, 'skill-learning-claude-subscription-diagnostic');
+      assert.equal(terminalReceipt.status, 'blocked');
+      assert.equal(terminalReceipt.adapterEligible, false);
+      assert.equal(terminalReceipt.eligibleForAgentRuntime, false);
+      assert.deepEqual(terminalReceipt.authorityGranted, []);
+      assert.doesNotMatch(JSON.stringify(terminalReceipt), /private-fault/);
+      await assert.rejects(() =>
+        consumeClaudeSubscriptionDiagnosticBudgetTerminally({ attemptId: ATTEMPT_ID, stateRoot }),
+      );
+    } finally {
+      await rm(stateRoot, { recursive: true, force: true });
+    }
+  }
+});
+
+test('diagnostic classification strips eligibility even from a qualified result', () => {
+  const receipt = restrictClaudeSubscriptionDiagnosticReceipt({
+    status: 'qualified',
+    adapterEligible: true,
+    eligibleForAgentRuntime: true,
+    authorityGranted: ['promotion'],
+    blockingReasons: [],
+  });
+  assert.equal(receipt.status, 'incomplete');
+  assert.equal(receipt.kind, 'skill-learning-claude-subscription-diagnostic');
+  assert.equal(receipt.adapterEligible, false);
+  assert.equal(receipt.eligibleForAgentRuntime, false);
+  assert.deepEqual(receipt.authorityGranted, []);
+  assert.deepEqual(receipt.blockingReasons, ['DIAGNOSTIC_ONLY']);
+});
+
+test('diagnostic rejects runtime overrides and live-root fault injection before observation', async () => {
+  for (const extra of [
+    { timeoutMs: 300000 },
+    { stateRoot: '/tmp/elsewhere' },
+    { claudePath: '/bin/true' },
+  ]) {
+    await assert.rejects(
+      () => diagnoseClaudeSubscriptionTrustedHost({ attemptId: ATTEMPT_ID, ...extra }),
+      (error) => error.code === 'CLAUDE_SUBSCRIPTION_OPTIONS_INVALID',
+    );
+  }
+  let called = false;
+  await assert.rejects(
+    () =>
+      consumeClaudeSubscriptionDiagnosticBudgetTerminally({
+        attemptId: ATTEMPT_ID,
+        faultInjection: () => {
+          called = true;
+        },
+      }),
+    (error) => error.code === 'CLAUDE_SUBSCRIPTION_ATTEMPT_BUDGET_INVALID',
+  );
+  assert.equal(called, false);
 });

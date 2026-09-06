@@ -1,3 +1,8 @@
+import { mkdtemp, rm, writeFile, chmod, readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { PrivateArtifactStore } from './lib/skill-learning-private-store.mjs';
+import { persistClaudeSdkArtifact } from './lib/skill-learning-claude-artifact-delivery.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
@@ -9,6 +14,7 @@ import {
   qualifyClaudeBrokerRequest,
   qualifyClaudeRequestEnvelope,
   qualifyClaudeSdkStream,
+  deliverClaudeSdkOutput,
   qualificationReceipt,
 } from './lib/skill-learning-claude-runtime.mjs';
 
@@ -521,4 +527,168 @@ test('builds a deterministic text-only fake SSE response and an authority-empty 
       authorityGranted: [],
     },
   );
+});
+
+test('delivers only validated final SDK text and preserves hash-only qualification', async () => {
+  const stream = sdkStreamFixture();
+  let delivered;
+  let finished = false;
+  const receipt = await deliverClaudeSdkOutput(stream, { modelId: MODEL_ID }, async (bytes) => {
+    delivered = bytes;
+    assert.equal(bytes.toString('utf8'), 'FAKE_BROKER_OK');
+    await Promise.resolve();
+    finished = true;
+    return { privateSinkResponse: 'never-export' };
+  });
+  assert.equal(finished, true);
+  assert.deepEqual(receipt, qualifyClaudeSdkStream(stream, { modelId: MODEL_ID }));
+  assert.equal(
+    delivered.every((byte) => byte === 0),
+    true,
+  );
+  assert.doesNotMatch(JSON.stringify(receipt), /FAKE_BROKER_OK|never-export|workspace/);
+});
+
+test('rejects late SDK result errors before any sink call', async () => {
+  let calls = 0;
+  const events = sdkStreamFixture().toString().trim().split('\n').map(JSON.parse);
+  for (const result of [
+    { ...events[2], result: 'mismatch' },
+    { ...events[2], unknown: 'private-secret' },
+  ]) {
+    await assert.rejects(() =>
+      deliverClaudeSdkOutput(sdkStreamFixture({ 2: result }), { modelId: MODEL_ID }, () => {
+        calls += 1;
+      }),
+    );
+  }
+  assert.equal(calls, 0);
+});
+
+test('sanitizes sink failure and clears the transient delivery buffer', async () => {
+  let delivered;
+  await assert.rejects(
+    () =>
+      deliverClaudeSdkOutput(sdkStreamFixture(), { modelId: MODEL_ID }, (bytes) => {
+        delivered = bytes;
+        throw new Error('private-path-and-secret');
+      }),
+    (error) =>
+      error.code === 'CLAUDE_OUTPUT_SINK_FAILED' && !JSON.stringify(error).includes('private-path'),
+  );
+  assert.equal(
+    delivered.every((byte) => byte === 0),
+    true,
+  );
+});
+
+async function deliveryStore(context) {
+  const parent = await mkdtemp(path.join(tmpdir(), 'validated-sdk-artifact-'));
+  context.after(() => rm(parent, { recursive: true, force: true }));
+  const root = path.join(parent, 'store');
+  const options = { root, forbiddenRoots: [process.cwd()] };
+  const store = new PrivateArtifactStore({ ...options, provision: true });
+  return {
+    store,
+    options,
+    request: {
+      artifactId: 'opaque-artifact-001',
+      idempotencyKey: 'opaque-write-001',
+      retentionDeadline: '2027-01-01T00:00:00.000Z',
+    },
+  };
+}
+
+test('persists validated SDK bytes and replays through the real private store without authority', async (context) => {
+  const { store, options, request } = await deliveryStore(context);
+  const receipt = await persistClaudeSdkArtifact(
+    sdkStreamFixture(),
+    { modelId: MODEL_ID },
+    options,
+    request,
+  );
+  const { artifact } = receipt.storage;
+  assert.equal(
+    store
+      .resolve({
+        opaqueLocatorHash: artifact.opaqueLocatorHash,
+        expectedSha256: artifact.sha256,
+        expectedByteLength: artifact.byteLength,
+      })
+      .toString(),
+    'FAKE_BROKER_OK',
+  );
+  assert.equal(receipt.readBackVerified, true);
+  assert.equal(receipt.eligibleForAgentRuntime, false);
+  assert.deepEqual(receipt.authorityGranted, []);
+  assert.equal(receipt.output.output.sha256, artifact.sha256);
+  assert.doesNotMatch(JSON.stringify(receipt), /FAKE_BROKER_OK|workspace/);
+  const replay = await persistClaudeSdkArtifact(
+    sdkStreamFixture(),
+    { modelId: MODEL_ID },
+    options,
+    request,
+  );
+  assert.equal(replay.storage.created, false);
+  assert.deepEqual(replay.storage.artifact, artifact);
+  await assert.rejects(() =>
+    persistClaudeSdkArtifact(sdkStreamFixture(), { modelId: MODEL_ID }, options, {
+      ...request,
+      retentionDeadline: '2027-02-01T00:00:00.000Z',
+    }),
+  );
+});
+
+test('blocks corrupted stored bytes and unsafe store permissions instead of returning delivery success', async (context) => {
+  const { options, request } = await deliveryStore(context);
+  const receipt = await persistClaudeSdkArtifact(
+    sdkStreamFixture(),
+    { modelId: MODEL_ID },
+    options,
+    request,
+  );
+  await writeFile(
+    path.join(options.root, 'objects', receipt.storage.artifact.opaqueLocatorHash, 'payload'),
+    'corrupted',
+  );
+  await assert.rejects(() =>
+    persistClaudeSdkArtifact(sdkStreamFixture(), { modelId: MODEL_ID }, options, request),
+  );
+  await chmod(options.root, 0o777);
+  await assert.rejects(() =>
+    persistClaudeSdkArtifact(sdkStreamFixture(), { modelId: MODEL_ID }, options, request),
+  );
+  await chmod(options.root, 0o700);
+});
+
+test('late parser failure leaves a provisioned store empty', async (context) => {
+  const { options, request } = await deliveryStore(context);
+  const events = sdkStreamFixture().toString().trim().split('\n').map(JSON.parse);
+  const bad = sdkStreamFixture({ 2: { ...events[2], result: 'late-mismatch' } });
+  await assert.rejects(() =>
+    persistClaudeSdkArtifact(bad, { modelId: MODEL_ID }, options, request),
+  );
+  assert.deepEqual(await readdir(path.join(options.root, 'objects')), []);
+  assert.deepEqual(await readdir(path.join(options.root, 'operations')), []);
+});
+
+test('requires fresh read-back after a successful store write', async (context) => {
+  const { options, request } = await deliveryStore(context);
+  const originalWrite = PrivateArtifactStore.prototype.write;
+  PrivateArtifactStore.prototype.write = async function (value) {
+    const result = await originalWrite.call(this, value);
+    await writeFile(
+      path.join(options.root, 'objects', result.artifact.opaqueLocatorHash, 'payload'),
+      'corruption-after-write',
+    );
+    return result;
+  };
+  try {
+    await assert.rejects(
+      () => persistClaudeSdkArtifact(sdkStreamFixture(), { modelId: MODEL_ID }, options, request),
+      (error) => error.code === 'CLAUDE_OUTPUT_SINK_FAILED',
+    );
+  } finally {
+    PrivateArtifactStore.prototype.write = originalWrite;
+  }
 });

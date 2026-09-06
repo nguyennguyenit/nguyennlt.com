@@ -3,6 +3,8 @@ import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 
+const targetDiagnosticReaders = new WeakMap();
+
 const TARGET_AUTHORITY = 'api.anthropic.com:443';
 const MAX_HEADER_BYTES = 8 * 1024;
 const DEFAULT_MAX_TUNNEL_BYTES = 32 * 1024 * 1024;
@@ -32,6 +34,22 @@ export function parseClaudeConnectAuthority(authority) {
     fail('CLAUDE_PROXY_TARGET_DENIED', 'CONNECT target is not allowlisted');
   }
   return { host: 'api.anthropic.com', port: 443 };
+}
+
+// Retain a fixed label only: unknown authorities can contain private hostnames or credentials.
+function rejectedTargetCategory(authority) {
+  if (authority === 'api.anthropic.com') return 'api-missing-port';
+  if (/^api\.anthropic\.com:0+443$/.test(authority)) return 'api-noncanonical-port';
+  if (/^api\.anthropic\.com:[0-9]{1,5}$/.test(authority)) return 'api-other-port';
+  if (/^api\.anthropic\.com\.?:443$/i.test(authority)) return 'api-noncanonical-host';
+  return 'other-target-redacted';
+}
+
+export function readClaudeConnectTargetDiagnostics(proxy) {
+  const read = targetDiagnosticReaders.get(proxy);
+  if (!read)
+    fail('CLAUDE_PROXY_DIAGNOSTICS_UNAVAILABLE', 'local proxy diagnostics are unavailable');
+  return { schemaVersion: 1, firstRejectedTargetCategory: read() };
 }
 
 export function buildProxyAuthorization(nonce) {
@@ -148,6 +166,7 @@ export async function startClaudeConnectProxy({
   let accepted = 0;
   let consumed = false;
   let blockedCode;
+  let firstRejectedTargetCategory = null;
   let closePromise;
 
   const block = (code) => {
@@ -169,6 +188,7 @@ export async function startClaudeConnectProxy({
     try {
       target = parseClaudeConnectAuthority(request.url);
     } catch (error) {
+      firstRejectedTargetCategory ??= rejectedTargetCategory(request.url);
       block(error.code ?? 'CLAUDE_PROXY_TARGET_DENIED');
       writeConnectError(clientSocket, 403, 'Forbidden');
       return;
@@ -266,7 +286,7 @@ export async function startClaudeConnectProxy({
     fail('CLAUDE_PROXY_LISTEN_FAILED', 'CONNECT proxy did not bind a TCP port');
   }
 
-  return {
+  const proxy = {
     host,
     port: address.port,
     close: () => {
@@ -301,4 +321,6 @@ export async function startClaudeConnectProxy({
       return closePromise;
     },
   };
+  targetDiagnosticReaders.set(proxy, () => firstRejectedTargetCategory);
+  return proxy;
 }
