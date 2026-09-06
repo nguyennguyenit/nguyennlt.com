@@ -388,3 +388,11 @@ The controller is durable runtime; skill Markdown remains guidance. No new `skil
 - Owner approved normal installed Claude CLI/OAuth as the preferred runner. New `pnpm skills:runtime:run` / `--direct` path omits CONNECT proxy, executable snapshot and one-shot network marker; old commands/markers remain historical and unchanged. This supersedes requiring proxy qualification before a direct CLI probe.
 - Keep OAuth-only preflight, empty tool/MCP configuration, disabled hooks/session persistence, bounded process/output, source/skill/input/binary before-after hashes, actual-model/output evidence and host-owned sink. No OS isolation, promotion or publication authority is claimed. First run may use CLI default; paired comparisons must pin the observed full model ID.
 - Main gates remain Phase 2 Blocked 19/22 and Phase 3 Pending/NO-GO 1/22 pending verified direct execution and production artifact/approval integration. Implementation report: `/Users/plateau/Project/nguyennlt.com/plans/reports/implementation-260906-1425-direct-cli-runner.md`.
+
+
+### Direct CLI runner verified — 2026-09-06
+
+- Preferred runner implemented at `231380a`, fixed at `041f281`: CLI auxiliary usage must not be mistaken for the primary generation model. Stream initialization and assistant messages now identify the primary model; auxiliary usage is recorded separately.
+- [Successful smoke](./reports/claude-direct-runtime-smoke.json): completed, exit 0, stderr empty; output hash matches `OAUTH_CLI_OK`. Claude.ai Pro OAuth; primary `claude-opus-5`, auxiliary `claude-haiku-4-5-20251001`. Source, skill packet and executable stable. Receipt SHA256 `3555bd911e0b557c2b7dd2644d6e774af764f3d90d19674b43abad15bd5e55d0`. Initial parser-rejected receipt preserved separately.
+- Final aggregate skill tests 295/295. Lint, Astro check, site build, formatting and diff checks passed during implementation. Local review only. Historical markers preserved. No raw output retained or publication authority granted.
+- Simplified runner delivery complete. Main learning-loop gates remain Phase 1 16/16, Phase 2 19/22 Blocked, Phase 3 1/22 Pending. Paired runs must pin the observed primary model. Private production artifacts and trusted approval integration still required.
