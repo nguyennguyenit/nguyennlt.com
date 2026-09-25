@@ -3,7 +3,7 @@ title: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MC
 description: 'Giải thích dễ hiểu bốn ranh giới bảo mật của AI Agent: prompt injection, tool permission, sandbox và MCP, cùng checklist trước khi cấp quyền thật.'
 pubDatetime: 2026-08-25T17:27:01Z
 modDatetime: 2026-08-26T10:29:53Z
-ogImage: /images/blog/security-cho-ai-agent/four-security-boundaries.png
+ogImage: /images/blog/security-cho-ai-agent/four-security-boundaries.webp
 category: AI
 tags: [ai-agent, ai-security, prompt-injection, sandbox, mcp]
 draft: false
@@ -20,7 +20,7 @@ Phần lớn bài viết về chủ đề này dừng lại ở chuyện viết 
 
 Bài này viết cho người dùng phổ thông, không cần biết gì về kiến trúc bảo mật. Cùng mình tìm hiểu bốn ranh giới đó kiểm soát cái gì, vì sao cái này không gánh thay được cái kia, và bạn nên hỏi những gì trước khi trao cho một agent quyền hành động thật.
 
-![Sơ đồ hình nan hoa với thẻ AI Agent ở trung tâm nối tới bốn thẻ ranh giới ngang hàng: prompt injection kiểm soát nội dung, tool permission kiểm soát quyền hành động, sandbox kiểm soát phạm vi thực thi, MCP kiểm soát kết nối tool và dữ liệu.](/images/blog/security-cho-ai-agent/four-security-boundaries.png)
+![Sơ đồ hình nan hoa với thẻ AI Agent ở trung tâm nối tới bốn thẻ ranh giới ngang hàng: prompt injection kiểm soát nội dung, tool permission kiểm soát quyền hành động, sandbox kiểm soát phạm vi thực thi, MCP kiểm soát kết nối tool và dữ liệu.](/images/blog/security-cho-ai-agent/four-security-boundaries.webp)
 
 _Nội dung, quyền hành động, môi trường thực thi và kết nối là bốn lớp khác nhau. Không lớp nào thay thế được lớp nào._
 
@@ -42,7 +42,7 @@ Vậy khi văn bản từ bên ngoài đi vào context của agent, nó bẻ hư
 
 Prompt injection là khi một đoạn văn bản lẽ ra chỉ là dữ liệu để đọc, lại được model hiểu thành chỉ dẫn để làm theo. Cuộc tấn công này không nhất thiết phải bẻ mật khẩu. Người tấn công có thể chỉ cần đặt câu chữ vào đúng chỗ mà agent sẽ đọc tới.
 
-![Sơ đồ luồng từ trái sang phải: một ticket không tin cậy chứa dòng chữ đáng ngờ đi vào context của agent, tạo ra đề xuất hoàn tiền, rồi phải đi qua cổng quyền trước khi trở thành hành động thật.](/images/blog/security-cho-ai-agent/prompt-injection-to-action.png)
+![Sơ đồ luồng từ trái sang phải: một ticket không tin cậy chứa dòng chữ đáng ngờ đi vào context của agent, tạo ra đề xuất hoàn tiền, rồi phải đi qua cổng quyền trước khi trở thành hành động thật.](/images/blog/security-cho-ai-agent/prompt-injection-to-action.webp)
 
 _Prompt injection bắt đầu từ dữ liệu; hậu quả thật hay không phụ thuộc vào quyền hành động phía sau._
 
@@ -62,7 +62,7 @@ Và hậu quả thì chỉ xảy ra khi agent có quyền làm điều đó. Đ�
 
 Tool permission (quyền dùng tool) là tập hợp quy tắc quyết định agent được gọi hành động nào, trong hoàn cảnh nào, và với tham số nào. Nó trả lời đúng một câu hỏi: hành động này có được phép chạy hay không.
 
-![Phễu quyết định từ trên xuống: một tool call đề xuất đi qua ba câu hỏi kiểm tra gồm tool có được phép, tham số có hợp lệ và có cần người duyệt, rồi rẽ thành ba kết quả cho phép, từ chối hoặc chờ duyệt.](/images/blog/security-cho-ai-agent/tool-permission-decision-gate.png)
+![Phễu quyết định từ trên xuống: một tool call đề xuất đi qua ba câu hỏi kiểm tra gồm tool có được phép, tham số có hợp lệ và có cần người duyệt, rồi rẽ thành ba kết quả cho phép, từ chối hoặc chờ duyệt.](/images/blog/security-cho-ai-agent/tool-permission-decision-gate.webp)
 
 _Permission nằm ngoài model: nó có thể cho phép, từ chối hoặc tạm dừng một hành động để chờ người duyệt._
 
@@ -85,7 +85,7 @@ Sandbox là môi trường chạy bị giới hạn, dựng lên để code củ
 
 Cách hiểu dễ nhất là tách ra hai nhóm: thứ sandbox chặn được bằng kỹ thuật, và thứ sandbox hoàn toàn không hiểu.
 
-![So sánh hai cột: bên trái là tool permission với hình cổng quyết định hành động nào được chạy, bên phải là sandbox với hình tường bao giới hạn code chạm tới file, network và tiến trình; phía dưới là ghi chú cần cả hai.](/images/blog/security-cho-ai-agent/tool-permission-versus-sandbox.png)
+![So sánh hai cột: bên trái là tool permission với hình cổng quyết định hành động nào được chạy, bên phải là sandbox với hình tường bao giới hạn code chạm tới file, network và tiến trình; phía dưới là ghi chú cần cả hai.](/images/blog/security-cho-ai-agent/tool-permission-versus-sandbox.webp)
 
 _Permission giữ cửa hành động; sandbox thu nhỏ môi trường thực thi. Hai lớp trả lời hai câu hỏi khác nhau._
 
@@ -118,7 +118,7 @@ Chỗ cần chính xác nằm ở đây. Bản đặc tả MCP ngày 26/3/2025 n
 
 Ba câu hỏi dưới đây là ba lần kiểm tra niềm tin, xếp theo thứ tự nên hỏi.
 
-![Ba trạm kiểm tra nối tiếp nhau: server hỏi nguồn nào, tool hỏi có đổi không, credential hỏi quyền tới đâu, rồi dẫn tới thẻ AI Agent với ghi chú MCP chỉ là lớp kết nối.](/images/blog/security-cho-ai-agent/mcp-three-trust-checks.png)
+![Ba trạm kiểm tra nối tiếp nhau: server hỏi nguồn nào, tool hỏi có đổi không, credential hỏi quyền tới đâu, rồi dẫn tới thẻ AI Agent với ghi chú MCP chỉ là lớp kết nối.](/images/blog/security-cho-ai-agent/mcp-three-trust-checks.webp)
 
 _MCP chuẩn hoá kết nối; niềm tin vẫn phải kiểm tra riêng ở server, tool và credential._
 
@@ -146,7 +146,7 @@ Giờ ghép cả bốn ranh giới vào một luồng công việc để thấy 
 
 Chúng phối hợp bằng cách mỗi lớp chỉ chặn đúng phần của mình, và cùng nhau kéo hậu quả xuống mức chấp nhận được. Không lớp nào một mình đủ, nhưng xếp nối tiếp sẽ giảm khả năng một lỗ hổng đơn lẻ dẫn thẳng tới mất tiền.
 
-![Sáu bước theo luồng rắn trong lưới hai hàng cho ca hoàn tiền: nhận ticket không tin cậy, chỉ đọc đơn hàng, đề xuất chưa chuyển tiền, người duyệt xác nhận, backend kiểm tra lại khi thực thi và ghi log lưu dấu vết.](/images/blog/security-cho-ai-agent/refund-defense-flow.png)
+![Sáu bước theo luồng rắn trong lưới hai hàng cho ca hoàn tiền: nhận ticket không tin cậy, chỉ đọc đơn hàng, đề xuất chưa chuyển tiền, người duyệt xác nhận, backend kiểm tra lại khi thực thi và ghi log lưu dấu vết.](/images/blog/security-cho-ai-agent/refund-defense-flow.webp)
 
 _Mỗi lớp giữ một phần, để một chỉ dẫn sai trong ticket không đi thẳng tới bước chuyển tiền._
 
@@ -169,7 +169,7 @@ Từ luồng này, có thể rút ra một danh sách câu hỏi dùng được 
 
 Bạn không cần đọc được code để dùng danh sách này. Chỉ cần hỏi người đang dựng hệ thống, và nghe xem câu trả lời có cụ thể hay không:
 
-![Lưới sáu thẻ câu hỏi trước khi mở quyền thật: dữ liệu nào không tin cậy, tool được gọi gì, ai duyệt việc nhạy cảm, sandbox chạm file và network nào, server MCP nào được duyệt, credential có quyền hẹp và log có lưu dấu vết không.](/images/blog/security-cho-ai-agent/agent-security-preflight.png)
+![Lưới sáu thẻ câu hỏi trước khi mở quyền thật: dữ liệu nào không tin cậy, tool được gọi gì, ai duyệt việc nhạy cảm, sandbox chạm file và network nào, server MCP nào được duyệt, credential có quyền hẹp và log có lưu dấu vết không.](/images/blog/security-cho-ai-agent/agent-security-preflight.webp)
 
 _Chưa trả lời rõ được sáu nhóm câu hỏi này thì nên giữ agent ở chế độ chỉ đọc._
 

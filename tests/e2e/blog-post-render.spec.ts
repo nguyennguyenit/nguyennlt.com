@@ -267,7 +267,7 @@ test('published AI Agent security article renders its metadata and editorial vis
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://nguyennlt.com/images/blog/security-cho-ai-agent/four-security-boundaries.png',
+    'https://nguyennlt.com/images/blog/security-cho-ai-agent/four-security-boundaries.webp',
   );
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
