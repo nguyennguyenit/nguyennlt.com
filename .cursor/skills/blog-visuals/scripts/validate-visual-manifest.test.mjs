@@ -267,3 +267,16 @@ test("requires the Opus 5 prompt pass for generated raster", () => {
     /Claude Opus 5/,
   );
 });
+
+test("rejects explainer-sketchnote shipped as deterministic SVG boxes", () => {
+  const fakeSketch = validAsset({
+    styleFamily: "explainer-sketchnote",
+    route: "deterministic-svg",
+    format: "svg",
+    assetPath: "public/images/blog/example/overview.svg",
+  });
+  assert.match(
+    validateManifest(manifest([fakeSketch])).errors.join("\n"),
+    /explainer-sketchnote must use the imagegen route/,
+  );
+});
