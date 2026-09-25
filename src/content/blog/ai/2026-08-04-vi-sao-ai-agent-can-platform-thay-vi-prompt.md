@@ -2,7 +2,7 @@
 title: 'Vì sao AI Agent cần một platform, không chỉ một prompt?'
 description: 'Prompt hướng dẫn AI Agent. Platform giúp agent dùng công cụ, giữ trạng thái, kiểm soát rủi ro, đo chất lượng và phục hồi khi lỗi.'
 pubDatetime: 2026-08-04T04:44:08Z
-modDatetime: 2026-08-22T14:00:00.000Z
+modDatetime: 2026-08-25T17:46:47Z
 category: AI
 tags: [ai-agent, agent-platform, llm, orchestration, ai-engineering]
 ogImage: /images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp
@@ -125,6 +125,8 @@ Nhưng có tool chưa phải là có kiểm soát. Platform còn phải trả l�
 - Lỗi tạm thời khác lỗi nghiệp vụ thế nào.
 
 Prompt có thể nhắc model tôn trọng quyền hạn. Nhưng quyền thật phải được thực thi ở nơi model không sửa được luật. [Hướng dẫn kiến trúc agentic AI của AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/govern-architect-agentic-ai/agents-layer.html) xếp identity, authorization và audit trail vào ngay trong lớp agent, cùng với circuit breaker để ngắt khi hành vi vượt ngưỡng an toàn. Tức là coi chúng là thành phần kiến trúc, không phải một đoạn văn trong instructions.
+
+Nếu bạn muốn tách rõ phần nào chặn câu chữ, phần nào chặn hành động và phần nào giới hạn môi trường chạy, xem [Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP](/ai/security-cho-ai-agent).
 
 Với agent hoàn tiền, điều này có nghĩa rất cụ thể: tool `refund` không chạy dưới một credential vạn năng dùng chung, mà chạy dưới danh tính có phạm vi giới hạn, có audit trail ghi lại ai đã kích hoạt, cho đơn hàng nào, ở thời điểm nào.
 

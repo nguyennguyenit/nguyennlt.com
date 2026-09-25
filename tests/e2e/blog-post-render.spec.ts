@@ -60,9 +60,7 @@ test('published GoClaw article renders its metadata and editorial images', async
   await expect(goclawLead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
   await expect(page.getByRole('heading', { name: /Trả lời nhanh/ })).toHaveCount(0);
-  await expect(page.locator('[data-prose]')).toContainText(
-    'Khi mình đọc tài liệu GoClaw',
-  );
+  await expect(page.locator('[data-prose]')).toContainText('Khi mình đọc tài liệu GoClaw');
   await expect(page.locator('[data-prose]')).toContainText(
     'Mình nhìn GoClaw bằng góc Platform Engineering',
   );
@@ -101,13 +99,15 @@ test('published AI Agent vs chatbot article renders its metadata and editorial i
   await expect(lead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
   await expect(lead).toHaveCSS('border-left-style', 'solid');
-  await expect(page.locator('[data-prose]')).toContainText(
-    'Khi mình nhìn một ô chat',
-  );
+  await expect(page.locator('[data-prose]')).toContainText('Khi mình nhìn một ô chat');
   await expect(page.locator('[data-prose]')).toContainText(
     'Mình tách đúng chỗ khác nhau ngay dưới đây',
   );
-  await expect(page.getByRole('navigation', { name: 'Mục lục' }).getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Mục lục' })
+      .getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ }),
+  ).toHaveCount(0);
   await expect(page.locator('[data-image-caption]')).toHaveCount(2);
 });
 
@@ -146,7 +146,9 @@ test('published Harness Engineering article renders its metadata and editorial i
   await expect(page.getByRole('img', { name: /Hai cột: Harness gồm dựng prompt/ })).toBeVisible();
   await expect(page.locator('[data-image-caption]')).toHaveCount(7);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(
+    0,
+  );
   const harnessLead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
   await expect(harnessLead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
@@ -247,6 +249,52 @@ test('published Agent Loop article renders its metadata and editorial visuals', 
   ).toBeVisible();
 });
 
+test('published AI Agent security article renders its metadata and editorial visuals', async ({
+  page,
+}) => {
+  const response = await page.goto('/ai/security-cho-ai-agent');
+  expect(response?.status()).toBe(200);
+
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
+    }),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://nguyennlt.com/ai/security-cho-ai-agent/',
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    'https://nguyennlt.com/images/blog/security-cho-ai-agent/four-security-boundaries.webp',
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+
+  const overview = page.getByRole('img', { name: /Sơ đồ hình nan hoa với thẻ AI Agent/ });
+  await expect(overview).toBeVisible();
+  await expect
+    .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBe(1672);
+  await expect(page.getByRole('img', { name: /Sơ đồ luồng từ trái sang phải/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Phễu quyết định từ trên xuống/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /So sánh hai cột/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Ba trạm kiểm tra nối tiếp nhau/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Sáu bước theo luồng rắn/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Lưới sáu thẻ câu hỏi/ })).toBeVisible();
+  await expect(page.locator('[data-image-caption]')).toHaveCount(7);
+
+  const lead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(lead).toBeVisible();
+  await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
+  await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Câu hỏi thường gặp' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Điều cần nhớ: giới hạn hậu quả/ })).toBeVisible();
+  await expect(page.locator('[data-prose]')).toContainText(
+    'Đây hoàn toàn là tình huống tưởng tượng để minh họa',
+  );
+});
+
 test('published AI agent platform article renders its metadata and editorial image', async ({
   page,
 }) => {
@@ -290,12 +338,18 @@ test('published AI agent platform article renders its metadata and editorial ima
   await expect(page.getByRole('img', { name: /Bảy thành phần mức 2/ })).toBeVisible();
   await expect(page.locator('[data-image-caption]')).toHaveCount(10);
   await expect(page.getByRole('navigation', { name: 'Mục lục' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(0);
-  const platformLead = page.locator('[data-prose] blockquote').filter({ hasText: 'Trả lời nhanh:' });
+  await expect(page.getByRole('heading', { name: /Câu trả lời ngắn|Trả lời nhanh/ })).toHaveCount(
+    0,
+  );
+  const platformLead = page
+    .locator('[data-prose] blockquote')
+    .filter({ hasText: 'Trả lời nhanh:' });
   await expect(platformLead).toBeVisible();
   await expect(page.locator('[data-prose] > *').first()).toHaveJSProperty('tagName', 'BLOCKQUOTE');
   await expect(
-    page.getByRole('navigation', { name: 'Mục lục' }).getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ }),
+    page
+      .getByRole('navigation', { name: 'Mục lục' })
+      .getByRole('link', { name: /Câu trả lời ngắn|Trả lời nhanh/ }),
   ).toHaveCount(0);
 
   const schemas = await page

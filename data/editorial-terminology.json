@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-22",
+  "updated": "2026-08-26",
   "terms": [
     {
       "id": "aeo",
@@ -1041,6 +1041,27 @@
       "firstUse": "latency",
       "beginnerClause": null,
       "notes": "Practitioners already say latency. độ trễ is optional explanation, not the working term."
+    },
+    {
+      "id": "least-privilege",
+      "bucket": "vietnamese-working",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "nguyên tắc quyền tối thiểu",
+      "english": [
+        "least privilege"
+      ],
+      "vietnamese": [
+        "nguyên tắc quyền tối thiểu",
+        "quyền tối thiểu"
+      ],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": null,
+      "firstUse": "nguyên tắc quyền tối thiểu (least privilege)",
+      "beginnerClause": null,
+      "notes": "Use Vietnamese for beginner security guidance; English may appear once on first use."
     },
     {
       "id": "llm",
@@ -2343,6 +2364,43 @@
       "firstUse": "tool",
       "beginnerClause": null,
       "notes": "Agent tool-calling. Ordinary Vietnamese công cụ is fine for non-agent tools; do not replace tool as the working term in agent articles."
+    },
+    {
+      "id": "tool-permission",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tool permission",
+      "english": [
+        "tool permission",
+        "tool permissions"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "quyền dùng tool",
+      "firstUse": "tool permission (quyền dùng tool)",
+      "beginnerClause": null,
+      "notes": "Use for the permission boundary around agent tool calls; after first use keep tool permission."
+    },
+    {
+      "id": "tool-poisoning",
+      "bucket": "keep-english-gloss-once",
+      "domains": [
+        "AI"
+      ],
+      "workingTerm": "tool poisoning",
+      "english": [
+        "tool poisoning"
+      ],
+      "vietnamese": [],
+      "falseFriends": [],
+      "expansion": null,
+      "gloss": "gài chỉ dẫn độc hại vào mô tả hoặc kết quả của tool",
+      "firstUse": "tool poisoning (gài chỉ dẫn độc hại vào mô tả hoặc kết quả của tool)",
+      "beginnerClause": null,
+      "notes": "MCP and agent-security term; keep English after the first-use gloss."
     },
     {
       "id": "tracing",
