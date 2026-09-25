@@ -1,7 +1,7 @@
 ---
 title: 'Skill learning loop and ELI10 refactor'
 description: 'Build a fail-closed outer learning loop, then A/B-test an ELI10 clarity refactor of the editorial writing and audit skills.'
-status: in-progress
+status: paused
 priority: P1
 effort: '24h + model/review runtime'
 branch: codex/skill-learning-loop
@@ -12,6 +12,8 @@ created: 2026-08-27
 ---
 
 # Skill learning loop and ELI10 refactor
+
+> **Paused 2026-09-25 by owner decision.** The skill refactor moved to the lightweight plan `plans/260925-loosen-blog-skills/` on branch `codex/loosen-blog-skills` (from `origin/main`). This plan's attestation, approval-ingress, and transactional-promotion infrastructure is not required for that work. Reusable pieces (corpus-v1 fixtures, deterministic eval, direct OAuth runner, private store) may be revisited in a separate, time-boxed learning-loop plan.
 
 ## Overview
 
