@@ -1,6 +1,6 @@
 # Layout catalog — chọn bố cục theo loại thông tin
 
-Trích từ các infographic explainer Nguyên gửi (debugging agents, workflow vs agent, 3 components, 6 steps, chatbot vs agentic, 4-step integration, v.v.).
+Trích từ các infographic explainer chủ site gửi (debugging agents, workflow vs agent, 3 components, 6 steps, chatbot vs agentic, 4-step integration, v.v.).
 
 **Cách dùng:** nhìn claim của tấm → chọn 1 pattern (được kết hợp tối đa 2 nếu ảnh đủ rộng). Mục tiêu: người đọc biết đọc từ đâu, và hiểu thuật ngữ mà không đoán metaphor.
 
@@ -26,7 +26,7 @@ Ngôn ngữ vẽ vẫn sketchnote. Catalog này chỉ nói **xếp thông tin**.
 | Rule phải pass hoặc fail (không silent) | `funnel-branch` | Xanh = hợp lệ, đỏ = vi phạm |
 | Tìm bước sai đầu tiên | `backward-trace` | Đánh số từ kết quả sai, đi ngược |
 | Cùng dữ liệu, nhiều cách nhìn (log → tree/timeline) | `same-data-many-views` | Tường gạch → vài sơ đồ nhỏ |
-| Một tấm phải mang cả bài (hiếm trên 16:9) | `modular-page` | Nhiều module; chỉ khi Nguyên xin infographic đầy trang |
+| Một tấm phải mang cả bài (hiếm trên 16:9) | `modular-page` | Nhiều module; chỉ khi chủ site xin infographic đầy trang |
 
 Nếu không khớp hàng nào: lấy pattern gần nhất sao cho **hướng đọc rõ**. Đừng mặc định ribbon + hộp giống nhau.
 

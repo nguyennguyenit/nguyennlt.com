@@ -244,28 +244,34 @@ test("rejects invalid aspect, non-finite focal points, and escaping safe areas",
   assert.match(errors, /within image bounds/);
 });
 
-test("requires the Opus 5 prompt pass for generated raster", () => {
-  const generated = validAsset({
-    format: "raster",
-    route: "imagegen",
-    assetPath: "public/images/blog/example/hero.webp",
-    groundTruth: { status: "not-applicable", evidence: [] },
-    accessibility: {
-      decorative: true,
-      alt: "",
-      caption: null,
-      longDescriptionRequired: false,
-    },
-    provenance: {
-      tool: "imagegen",
-      model: "gpt-image-1",
-      promptReviewedBy: null,
-    },
-  });
-  assert.match(
-    validateManifest(manifest([generated])).errors.join("\n"),
-    /Claude Opus 5/,
-  );
+test("requires a Claude Opus prompt pass for generated raster, any Opus version", () => {
+  const generatedWith = (promptReviewedBy) =>
+    validAsset({
+      format: "raster",
+      route: "imagegen",
+      assetPath: "public/images/blog/example/hero.webp",
+      groundTruth: { status: "not-applicable", evidence: [] },
+      accessibility: {
+        decorative: true,
+        alt: "",
+        caption: null,
+        longDescriptionRequired: false,
+      },
+      provenance: {
+        tool: "imagegen",
+        model: "gpt-image-1",
+        promptReviewedBy,
+      },
+    });
+  const errorsFor = (reviewer) =>
+    validateManifest(manifest([generatedWith(reviewer)])).errors.join("\n");
+
+  for (const rejected of [null, "Claude Sonnet 5", "GPT 5.6", "Claude Opusx"]) {
+    assert.match(errorsFor(rejected), /Claude Opus/);
+  }
+  for (const accepted of ["Claude Opus 5", "Claude Opus 5.5", "Claude Opus"]) {
+    assert.doesNotMatch(errorsFor(accepted), /promptReviewedBy/);
+  }
 });
 
 test("rejects explainer-sketchnote shipped as deterministic SVG boxes", () => {

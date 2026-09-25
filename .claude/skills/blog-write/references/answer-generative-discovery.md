@@ -139,9 +139,9 @@ citations, borrowed quotations, or irrelevant numbers.
 - Do not force answer blocks into content where they damage comprehension or
   voice.
 - Do not use word count, heading count, citation count, or extra images as an
-  AEO/GEO pass condition. Editorial image count (minimum one per 500–600 chữ,
-  representative after the sapo, extras for hard H2/H3 passages) is a
-  visual-skill rule, not an engine-ranking tactic.
+  AEO/GEO pass condition. Image density is a default in the writing skill
+  ([Images](editorial-method.md#images)), not an
+  engine-ranking tactic.
 - Do not report a citation as proof of ranking, authority, factual absorption,
   traffic, or conversion.
 

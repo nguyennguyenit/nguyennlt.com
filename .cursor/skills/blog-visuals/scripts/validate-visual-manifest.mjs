@@ -222,11 +222,15 @@ function validateProvenance(provenance, route, groundTruth, location, errors) {
       );
     }
   }
-  if (route === "imagegen" && provenance.promptReviewedBy !== "Claude Opus 5") {
+  if (
+    route === "imagegen" &&
+    !(typeof provenance.promptReviewedBy === "string" &&
+      /^Claude Opus(?: \d+(?:\.\d+)*)?$/.test(provenance.promptReviewedBy))
+  ) {
     add(
       errors,
       `${location}.promptReviewedBy`,
-      "must be Claude Opus 5 for imagegen",
+      "must name a Claude Opus model (for example \"Claude Opus 5.5\") for imagegen",
     );
   }
   if (route === "imagegen" && !nonEmptyString(provenance.model)) {
@@ -299,7 +303,7 @@ function validateAsset(decision, slug, location, errors) {
     add(
       errors,
       `${location}.route`,
-      "explainer-sketchnote must use the imagegen route after an Opus 5 prompt pass, not deterministic SVG/HTML boxes",
+      "explainer-sketchnote must use the imagegen route after a Claude Opus prompt pass, not deterministic SVG/HTML boxes",
     );
   }
   validateRepoPath(

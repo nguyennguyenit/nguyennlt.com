@@ -1,8 +1,8 @@
 # Explainer sketchnote — style spec
 
-Canonical **drawing language** cho ảnh giải thích trên `nguyennlt.com`. Trích từ các infographic explainer Nguyên chọn: whiteboard doodle, sketchnote kỹ thuật.
+Canonical **drawing language** cho ảnh giải thích trên `nguyennlt.com`. Trích từ các infographic explainer chủ site chọn: whiteboard doodle, sketchnote kỹ thuật.
 
-Family này đi **route `imagegen`**. Workflow: constraint packet → Claude CLI Opus 5 viết prompt cuối → host imagegen (Cursor `GenerateImage`, Codex image tool, hoặc tương đương) → inspect. Không vẽ SVG hộp bo góc + chữ làm explainer. SVG deterministic chỉ dành cho topology cần chọn/copy được, không phải bản thay sketchnote khi thiếu Opus 5.
+Family này đi **route `imagegen`**. Workflow: constraint packet → Claude CLI Opus (bản hiện hành) viết prompt cuối → host imagegen (Cursor `GenerateImage`, Codex image tool, hoặc tương đương) → inspect. Không vẽ SVG hộp bo góc + chữ làm explainer. SVG deterministic chỉ dành cho topology cần chọn/copy được, không phải bản thay sketchnote khi thiếu Opus.
 
 Lock phần look (nét, màu, icon) **theo một variant**. **Không lock** title treatment hay một cấu trúc trang. Mỗi tấm tự chọn cách đặt tiêu đề và xếp thông tin cho claim của nó.
 
@@ -13,12 +13,12 @@ Cùng family `explainer-sketchnote`. Chọn **một** `styleVariant` cho cả b�
 | id | Tên gọi | Look | Khi nào |
 |---|---|---|---|
 | `whiteboard-doodle` | Bảng trắng / giấy kẻ | Nền trắng hoặc graph paper, pastel ít, icon kỹ thuật, ít mascot | Mặc định explainer nhúng 16:9 |
-| `colorful-learning-poster` | Poster học nhanh | Marker đậm, tab highlighter, panel module, robot mascot | Khi Nguyên muốn poster học nhanh (series GoClaw / visual learning poster). Alias cũ: `colorful-hand-drawn-educational-infographic` |
+| `colorful-learning-poster` | Poster học nhanh | Marker đậm, tab highlighter, panel module, robot mascot | Khi chủ site muốn poster học nhanh (series GoClaw / visual learning poster). Alias cũ: `colorful-hand-drawn-educational-infographic` |
 | `conceptual-metaphor-sketch` | Ẩn dụ cảnh | Giấy kem/parchment, đồ vật mang claim (thùng đồ, máy, cây, băng chuyền) | Khi claim là ẩn dụ hoặc mô hình giá trị, không phải sơ đồ thuật ngữ |
 
 **Cách chọn**
 
-Không chọn thầm rồi gen. Đưa ra **đủ ba lựa chọn**, **phân tích bài này**, rồi **khuyến nghị một id**. Dừng cho Nguyên yes / đổi.
+Đưa ra **đủ ba lựa chọn**, **phân tích bài này**, rồi **khuyến nghị một id** và **đi tiếp**; chủ site xem ảnh thật ở cuối và đổi hướng nếu cần. Chỉ dừng hỏi khi chủ site đã yêu cầu confirm style từ trước, hoặc khi chủ site phản đối khuyến nghị.
 
 Phân tích theo job của bài, audience đã confirm, funnel, loại thông tin trên ảnh (thuật ngữ / so sánh / ẩn dụ), và chỗ đặt (explainer 16:9 hay poster đứng). Nói vì sao hai id kia thua, không chỉ khen id thắng.
 
@@ -36,10 +36,10 @@ Phân tích:
 - colorful-learning-poster: hợp/không vì …
 - conceptual-metaphor-sketch: hợp/không vì …
 
-Khuyến nghị: `id` — một câu. Yes / đổi sang id khác.
+Khuyến nghị: `id` — một câu. Mình đi với id này; nói nếu muốn đổi.
 ```
 
-Nếu Nguyên đã nói tên hoặc gửi tấm mẫu: vẫn liệt kê ba lựa chọn, nói tấm/tên đó lock id nào, một câu conflict nếu mẫu lệch job bài, rồi hỏi confirm / đổi. Không gen trước câu trả lời. Không bịa variant thứ tư. Alias `colorful-hand-drawn-educational-infographic` = `colorful-learning-poster`.
+Nếu chủ site đã nói tên hoặc gửi tấm mẫu: vẫn liệt kê ba lựa chọn, nói tấm/tên đó lock id nào, một câu conflict nếu mẫu lệch job bài, rồi đi tiếp với id đó — dừng hỏi confirm chỉ khi chủ site yêu cầu. Không bịa variant thứ tư. Alias `colorful-hand-drawn-educational-infographic` = `colorful-learning-poster`.
 
 `styleFamily` vẫn là `explainer-sketchnote`. Ghi variant vào `preference.styleVariant` trên mỗi `VisualBrief`.
 
@@ -62,7 +62,7 @@ Nếu Nguyên đã nói tên hoặc gửi tấm mẫu: vẫn liệt kê ba lựa
 
 ### `colorful-learning-poster`
 
-Dùng khi Nguyên muốn **poster học nhanh / visual learning poster** giống một trang ghi chú bằng marker: nhiều module nhưng vẫn có một đường đọc rõ. Đây là biến thể của `explainer-sketchnote`, không phải style family mới. Alias: `colorful-hand-drawn-educational-infographic`.
+Dùng khi chủ site muốn **poster học nhanh / visual learning poster** giống một trang ghi chú bằng marker: nhiều module nhưng vẫn có một đường đọc rõ. Đây là biến thể của `explainer-sketchnote`, không phải style family mới. Alias: `colorful-hand-drawn-educational-infographic`.
 
 - Chữ marker đậm, vui, hơi không đều; dùng màu nhấn cho từ khóa, không biến mọi dòng thành headline.
 - Section header là nét quệt highlighter, pill hoặc tab màu; panel bo góc có viền mực đen.
@@ -154,7 +154,7 @@ Sketchnote of five equal capability cards in a loose row or cluster, not a clone
 Numbered-step sketchnote. Exactly ten stations for an isolated one-day evaluation, ending at ownership gap. Small title or no title. Path may be a row, two columns, or a winding line — pick what stays readable. No version numbers on tags. Pastel boxes, hand-drawn arrows, 16:9.
 ```
 
-## QA trước khi hiện Nguyên
+## QA trước khi hiện chủ site
 
 - [ ] Đọc được nhãn chính khi thu nhỏ ~800px rộng (title không bắt buộc)
 - [ ] Pattern khớp loại thông tin (catalog); hướng đọc rõ; không copy header/khuôn của tấm khác

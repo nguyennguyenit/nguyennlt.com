@@ -40,23 +40,22 @@ against `src/content/pages/author-identity.yaml` before each run. Do not
 invent a different author persona.
 
 Working identity, manner, xưng hô, and **default audience** live in the
-identity file, not as portable skill defaults. Propose those recorded
-values, then stop for confirmation. If xưng hô is missing, **ask** (do
-not assume `mình`–`bạn`). If giọng or default audience is missing,
-**propose** then ask. Do not fill gaps from this contract.
+identity file, not as portable skill defaults. Pre-fill the Brief card in
+`editorial-method.md` with those recorded values; the user's `ok`, edits,
+or skip settle them. If xưng hô or another required identity field is
+missing, **stop and ask** (do not assume `mình`–`bạn`). Do not fill gaps
+from this contract.
 
-- **Default article purpose (proposal):** one funnel stage inferred from
-  the article content, then user-confirmed. TOFU = đầu phễu, mới biết
-  (“là gì”). MOFU = giữa phễu, đang cân nhắc (so sánh). BOFU = đáy phễu,
-  sắp quyết định (nên chọn gì). Personal blog: BOFU still helps the reader
-  decide; it is not a pitch unless the user confirms a commercial goal.
+- **Default article purpose:** one funnel stage inferred from the article
+  content and proposed in the Brief card. On this personal blog, BOFU
+  still helps the reader decide; it is not a pitch unless the user
+  confirms a commercial goal.
 - Do not invent a company, boss, or internal platform team for the author
   unless the identity file records that employment. Examples may sit in
   the reader’s world; the author stays outside it.
 
-These are the seeds for the audience, Voice card, and funnel **proposals**
-in `editorial-method.md`. They are not locks. Audience, voice, and funnel
-ship only after the user confirms or edits them. Homepage introduction
+These are the seeds for the Brief card in `editorial-method.md`, not
+locks: a later user edit replaces them. Homepage introduction
 lines in `src/lib/authors.ts` are identity, not a second article register.
 
 ## Repository and content
@@ -83,6 +82,7 @@ Read these owners before editing:
 - `src/lib/authors.ts`
 - `data/editorial-terminology.json`
 - `scripts/terminology.mjs`
+- `data/editorial-learnings.jsonl` — learning log (format in [learning-loop.md](learning-loop.md))
 - `src/pages/[category]/[slug].astro`
 - `docs/deployment-guide.md`
 - `.github/workflows/ci.yml`
