@@ -2,9 +2,48 @@
 
 Canonical **drawing language** cho ảnh giải thích trên `nguyennlt.com`. Trích từ các infographic explainer Nguyên chọn: whiteboard doodle, sketchnote kỹ thuật.
 
-Lock phần look (nét, màu, icon). **Không lock** title treatment hay một cấu trúc trang. Mỗi tấm tự chọn cách đặt tiêu đề và xếp thông tin cho claim của nó.
+Family này đi **route `imagegen`**. Workflow: constraint packet → Claude CLI Opus 5 viết prompt cuối → host imagegen (Cursor `GenerateImage`, Codex image tool, hoặc tương đương) → inspect. Không vẽ SVG hộp bo góc + chữ làm explainer. SVG deterministic chỉ dành cho topology cần chọn/copy được, không phải bản thay sketchnote khi thiếu Opus 5.
 
-## Look
+Lock phần look (nét, màu, icon) **theo một variant**. **Không lock** title treatment hay một cấu trúc trang. Mỗi tấm tự chọn cách đặt tiêu đề và xếp thông tin cho claim của nó.
+
+## Hand-drawn variants
+
+Cùng family `explainer-sketchnote`. Chọn **một** `styleVariant` cho cả bài. Đổi **layout** giữa các tấm; không trộn variant, và không hop paper-cut / clay / glass / isometric / cinematic để “đổi kiểu vẽ tay”.
+
+| id | Tên gọi | Look | Khi nào |
+|---|---|---|---|
+| `whiteboard-doodle` | Bảng trắng / giấy kẻ | Nền trắng hoặc graph paper, pastel ít, icon kỹ thuật, ít mascot | Mặc định explainer nhúng 16:9 |
+| `colorful-learning-poster` | Poster học nhanh | Marker đậm, tab highlighter, panel module, robot mascot | Khi Nguyên muốn poster học nhanh (series GoClaw / visual learning poster). Alias cũ: `colorful-hand-drawn-educational-infographic` |
+| `conceptual-metaphor-sketch` | Ẩn dụ cảnh | Giấy kem/parchment, đồ vật mang claim (thùng đồ, máy, cây, băng chuyền) | Khi claim là ẩn dụ hoặc mô hình giá trị, không phải sơ đồ thuật ngữ |
+
+**Cách chọn**
+
+Không chọn thầm rồi gen. Đưa ra **đủ ba lựa chọn**, **phân tích bài này**, rồi **khuyến nghị một id**. Dừng cho Nguyên yes / đổi.
+
+Phân tích theo job của bài, audience đã confirm, funnel, loại thông tin trên ảnh (thuật ngữ / so sánh / ẩn dụ), và chỗ đặt (explainer 16:9 hay poster đứng). Nói vì sao hai id kia thua, không chỉ khen id thắng.
+
+Handoff (tiếng Việt, gọn):
+
+```text
+## Style vẽ tay (một bài một kiểu)
+
+1. `whiteboard-doodle` — bảng trắng / giấy kẻ; explainer nhúng 16:9
+2. `colorful-learning-poster` — poster học nhanh; tab highlighter, mascot
+3. `conceptual-metaphor-sketch` — ẩn dụ cảnh; parchment, đồ vật mang claim
+
+Phân tích:
+- whiteboard-doodle: hợp/không vì …
+- colorful-learning-poster: hợp/không vì …
+- conceptual-metaphor-sketch: hợp/không vì …
+
+Khuyến nghị: `id` — một câu. Yes / đổi sang id khác.
+```
+
+Nếu Nguyên đã nói tên hoặc gửi tấm mẫu: vẫn liệt kê ba lựa chọn, nói tấm/tên đó lock id nào, một câu conflict nếu mẫu lệch job bài, rồi hỏi confirm / đổi. Không gen trước câu trả lời. Không bịa variant thứ tư. Alias `colorful-hand-drawn-educational-infographic` = `colorful-learning-poster`.
+
+`styleFamily` vẫn là `explainer-sketchnote`. Ghi variant vào `preference.styleVariant` trên mỗi `VisualBrief`.
+
+## Look — `whiteboard-doodle`
 
 - Nền trắng hoặc giấy kẻ xanh nhạt (graph paper). Không texture gỗ, không studio dark.
 - Nét mực đen, hơi lệch tay — marker / felt-tip, không vector CAD thẳng tuyệt đối.
@@ -21,9 +60,9 @@ Lock phần look (nét, màu, icon). **Không lock** title treatment hay một c
 - Icon metaphor phẳng: não = LLM, đám mây = memory/RAG, hộp dụng cụ = tools, phễu = lọc rule, kính lúp = inspect, bánh răng = process, chốt vuông/lỗ tròn = sai API.
 - Trang trí tối thiểu: sao nhỏ, sparkle, bánh răng góc — filler, không che chữ.
 
-### Biến thể: `colorful-hand-drawn-educational-infographic`
+### `colorful-learning-poster`
 
-Dùng tên này khi Nguyên muốn **poster học nhanh / visual learning poster** giống một trang ghi chú bằng marker: nhiều module nhưng vẫn có một đường đọc rõ. Đây là biến thể của `explainer-sketchnote`, không phải style family mới.
+Dùng khi Nguyên muốn **poster học nhanh / visual learning poster** giống một trang ghi chú bằng marker: nhiều module nhưng vẫn có một đường đọc rõ. Đây là biến thể của `explainer-sketchnote`, không phải style family mới. Alias: `colorful-hand-drawn-educational-infographic`.
 
 - Chữ marker đậm, vui, hơi không đều; dùng màu nhấn cho từ khóa, không biến mọi dòng thành headline.
 - Section header là nét quệt highlighter, pill hoặc tab màu; panel bo góc có viền mực đen.
@@ -33,6 +72,18 @@ Dùng tên này khi Nguyên muốn **poster học nhanh / visual learning poster
 - Giữ một câu chuyện xuyên suốt từ trên xuống: tiêu đề → mô hình/vấn đề → cơ chế hoặc ví dụ → kết luận. Không ghép các card rời chỉ để lấp trang.
 
 Cụm prompt nhận diện: `colorful hand-drawn educational infographic, visual learning poster, sketchnote style, bold marker lettering, highlighter section bars, black ink outlines, flat cute doodle mascot, modular panels, clear top-to-bottom reading order`.
+
+### `conceptual-metaphor-sketch`
+
+Dùng khi claim là **ẩn dụ hoặc mô hình giá trị** (capability / workflow / deliverable, bán app vs bán workflow), không phải sơ đồ thuật ngữ hay architecture-at-a-glance.
+
+- Nền giấy kem hoặc parchment nhạt, nét mực tay. Không gỗ sẫm, không studio dark, không photoreal.
+- Đồ vật mang claim: thùng đồ = capability, máy = workflow, khối ra băng chuyền = app, cây = kiến thức giữ lại. Mỗi object một vai trò; không trang trí thêm máy móc không có trong bài.
+- Ít tab highlighter và ít lưới module kiểu poster. Cảnh minh họa + nhãn ngắn + một phương trình hoặc hai hộp so sánh là đủ.
+- Palette ấm, kiểm soát: kem, mực, xanh `#2563EB`, vàng/cam cho deliverable, xanh lá cho asset giữ lại. Không neon, không clay 3D.
+- Nhân vật bean/stick đơn giản. Không mặt photoreal.
+
+Cụm prompt nhận diện: `hand-drawn conceptual metaphor sketch, cream or parchment paper, ink outlines, illustrated objects that carry the claim, short labels, warm limited palette, no highlighter-tab poster grid, no photoreal, no 3D clay`.
 
 ## Title và cấu trúc — linh hoạt
 
@@ -110,4 +161,4 @@ Numbered-step sketchnote. Exactly ten stations for an isolated one-day evaluatio
 - [ ] Không lọt family bị cấm
 - [ ] Không bịa metric / version / logo
 - [ ] Chủ thể nằm đúng tầng (ví dụ GoClaw = execution, không phải control plane)
-- [ ] Cùng **ngôn ngữ vẽ** với các tấm khác trong bài; title/layout được khác
+- [ ] Cùng **styleVariant** với các tấm khác trong bài; title/layout được khác

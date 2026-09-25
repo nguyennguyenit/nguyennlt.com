@@ -256,15 +256,30 @@ function pronounCount(text, pronoun) {
   return [...text.matchAll(pattern)].length;
 }
 
+function inviteeMatchesSpeaker(invitee, writer) {
+  const cleaned = String(invitee ?? "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return false;
+  if (/^(mình|bạn|chúng ta|ta)$/i.test(cleaned)) return true;
+  if (writer && cleaned.toLowerCase() === String(writer).toLowerCase()) return true;
+  return false;
+}
+
+function collectForeignBrandInvites(text, writer) {
+  const found = [];
+  for (const match of String(text ?? "").matchAll(/cùng\s+(.+?)\s+tìm hiểu/gi)) {
+    const invitee = (match[1] ?? "").replace(/\s+/g, " ").trim();
+    if (!inviteeMatchesSpeaker(invitee, writer)) found.push(invitee);
+  }
+  return found;
+}
+
 function hasSapoInvitationClose(lastSapo, writer) {
   if (!writer) return true;
+  if (!lastSapo) return false;
   if (!new RegExp(`\\b${escapeRegExp(writer)}\\b`, "i").test(lastSapo)) return false;
-  if (/^mình$/i.test(writer)) {
-    return /(?:hãy để mình giải thích|cùng mình tìm hiểu|bài viết dưới đây mình sẽ nói rõ|mình (?:sẽ )?(?:giải thích|nói rõ|tách|nhìn))/i.test(
-      lastSapo,
-    );
-  }
-  return true;
+  return /(?:sẽ\b|cùng\s+\S[\s\S]{0,80}?\s+tìm hiểu|(?:giải thích|nói rõ|tách|nhìn|viết về)\b)/i.test(
+    lastSapo,
+  );
 }
 
 function analyzeOpeningSummary(body, writer) {
@@ -286,16 +301,20 @@ function analyzeOpeningSummary(body, writer) {
   const sapoStart = present ? 1 : 0;
   const sapoParagraphs = preHeadingBlocks.slice(sapoStart).filter(isSapoParagraph);
   const lastSapo = sapoParagraphs.at(-1) ?? "";
+  const sapoText = sapoParagraphs.join("\n");
   const sapoInvitationClose = hasSapoInvitationClose(lastSapo, writer);
-  const sapoBrandCta = /cùng\s+nguyennlt(?:\.com)?\s+tìm hiểu/i.test(
-    sapoParagraphs.join("\n"),
-  );
-  const sapoOutlineDump = /trong bài này bạn sẽ/i.test(sapoParagraphs.join("\n"));
+  const sapoBrandCta = collectForeignBrandInvites(sapoText, writer).length > 0;
+  const sapoOutlineDump = /trong bài này bạn sẽ/i.test(sapoText);
   const sapoTocHandoff =
-    /phần dưới|rồi lần lượt|từ việc .+ tới .+ và /i.test(
-      sapoParagraphs.join("\n"),
-    );
+    /phần dưới|rồi lần lượt|từ việc .+ tới .+ và /i.test(sapoText);
   const sapoRepeatedBai = /bài này[\s\S]*bài viết dưới đây/i.test(lastSapo);
+  const sapoAudienceAnnounce =
+    /dành cho người không làm kỹ thuật|mình viết cho người|bạn không cần (?:biết|đọc) (?:cấu hình|code)|không cần đọc code|không cần biết cấu hình/i.test(
+      sapoText,
+    );
+  const sapoEpochCliche = /trong kỷ nguyên số|tốc độ và sự chính xác/i.test(
+    sapoText,
+  );
   const headingAsSummary = [
     ...body.matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm),
   ]
@@ -314,6 +333,8 @@ function analyzeOpeningSummary(body, writer) {
     sapoOutlineDump,
     sapoTocHandoff,
     sapoRepeatedBai,
+    sapoAudienceAnnounce,
+    sapoEpochCliche,
     headingAsSummary,
     preview: firstBlock.slice(0, 160),
   };
@@ -454,6 +475,13 @@ function analyzeSentencePunctuation(proseBody) {
   const exclamationExcerpts = [...withoutUrls.matchAll(/!/g)]
     .slice(0, 5)
     .map((match) => excerptAround(withoutUrls, match.index));
+  const commaThi = [...withoutUrls.matchAll(/,\s+thì(?![\p{L}\p{M}])/giu)];
+  const commaVa = [...withoutUrls.matchAll(/,\s+và(?![\p{L}\p{M}])/giu)];
+  const periodVa = [...withoutUrls.matchAll(/[.?!]\s+Và(?![\p{L}\p{M}])/gu)];
+  const conjunctionStackExcerpts = [...commaThi, ...commaVa, ...periodVa]
+    .sort((left, right) => (left.index ?? 0) - (right.index ?? 0))
+    .slice(0, 5)
+    .map((match) => excerptAround(withoutUrls, match.index));
 
   return {
     semicolonCount: (withoutUrls.match(/;/g) ?? []).length,
@@ -468,6 +496,11 @@ function analyzeSentencePunctuation(proseBody) {
     exclamationExcerpts,
     spacedSlashCount: (withoutUrls.match(/ \//g) ?? []).length,
     slashStackCount: (withoutUrls.match(/(?<![/\p{L}])\p{L}+(?:\/\p{L}+){3,}(?![/\p{L}])/gu) ?? []).length,
+    commaThiCount: commaThi.length,
+    commaVaCount: commaVa.length,
+    periodVaCount: periodVa.length,
+    conjunctionStackCount: commaThi.length + commaVa.length + periodVa.length,
+    conjunctionStackExcerpts,
   };
 }
 
@@ -584,7 +617,7 @@ function analyzeVoiceProxies(proseBody, voice) {
       companyTheaterExcerpts.push(`${label}: ${excerptAround(withoutUrls, match.index)}`);
     }
   }
-  const brandCtaMatches = [...withoutUrls.matchAll(/cùng\s+nguyennlt(?:\.com)?/gi)];
+  const brandCtaMatches = collectForeignBrandInvites(withoutUrls, writer);
   const unglossedInitialisms = [];
   for (const term of loadLexicon().terms ?? []) {
     if (term.bucket !== "keep-english") continue;
@@ -756,6 +789,11 @@ function analyze(file) {
       `Long slash-stack of topics detected (${sentencePunctuation.slashStackCount})`,
     );
   }
+  if (sentencePunctuation.conjunctionStackCount > 0) {
+    warnings.push(
+      `Stacked pause mark with thì/và detected (${sentencePunctuation.conjunctionStackCount}: , thì=${sentencePunctuation.commaThiCount}, , và=${sentencePunctuation.commaVaCount}, . Và=${sentencePunctuation.periodVaCount})`,
+    );
+  }
   if (terminology.falseFriendGlossCount > 0) {
     warnings.push(
       `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see data/editorial-terminology.json`,
@@ -789,12 +827,12 @@ function analyze(file) {
     !openingSummary.sapoInvitationClose
   ) {
     warnings.push(
-      `Sapo is missing a first-person invitation close (writer pronoun from identity file: ${identityVoice.writer ?? "not recorded"})`,
+      `Sapo close is missing the identity speaker and a forward move into the piece (writer: ${identityVoice.writer ?? "not recorded"})`,
     );
   }
   if (openingSummary.sapoBrandCta) {
     warnings.push(
-      "Sapo uses a brand CTA (Cùng [brand] tìm hiểu) instead of a first-person invitation",
+      "Sapo invite uses a brand that is not the recorded identity speaker",
     );
   }
   if (openingSummary.sapoOutlineDump) {
@@ -810,6 +848,16 @@ function analyze(file) {
       "Sapo repeats bài này then bài viết dưới đây in the same paragraph",
     );
   }
+  if (openingSummary.sapoAudienceAnnounce) {
+    warnings.push(
+      "Sapo announces the audience or the skip instead of using easy language",
+    );
+  }
+  if (openingSummary.sapoEpochCliche) {
+    warnings.push(
+      "Sapo uses epoch/cliché stakes (Trong kỷ nguyên số / tốc độ và sự chính xác)",
+    );
+  }
   if (identityVoice.writer && voiceProxies.writerCount === 0) {
     warnings.push(
       `No first-person ${identityVoice.writer} detected; identity file records ${identityVoice.writer}–${identityVoice.reader ?? "?"}`,
@@ -821,7 +869,9 @@ function analyze(file) {
     );
   }
   if (voiceProxies.brandCtaCount > 0) {
-    warnings.push(`Brand CTA (Cùng nguyennlt) detected (${voiceProxies.brandCtaCount})`);
+    warnings.push(
+      `Invite uses a brand that is not the recorded identity speaker (${voiceProxies.brandCtaCount})`,
+    );
   }
   if (voiceProxies.unglossedInitialismCount > 0) {
     warnings.push(
@@ -921,6 +971,10 @@ function delta(candidate, base) {
     "ellipsisCount",
     "spacedSlashCount",
     "slashStackCount",
+    "commaThiCount",
+    "commaVaCount",
+    "periodVaCount",
+    "conjunctionStackCount",
   ];
   const terminologyFields = ["falseFriendGlossCount", "repeatedGlossPairCount"];
   const voiceFields = [
@@ -1053,10 +1107,10 @@ function renderMarkdown(report) {
     `- Dash punctuation: em=${candidate.dashPunctuation.emDashCount}, en=${candidate.dashPunctuation.enDashCount}, spaced hyphen-as-dash=${candidate.dashPunctuation.spacedHyphenAsDashCount}`,
     `- Quote punctuation: spans=${candidate.quotePunctuation.quotedSpanCount}, short labels=${candidate.quotePunctuation.shortQuotedTermCount}, unpaired=${candidate.quotePunctuation.unpaired}, mixed styles=${candidate.quotePunctuation.mixedStyles}`,
     `- List punctuation: hyphen=${candidate.listPunctuation.hyphenMarkerCount}, asterisk=${candidate.listPunctuation.asteriskMarkerCount}, plus=${candidate.listPunctuation.plusMarkerCount}, typographic markers=${candidate.listPunctuation.typographicListMarkers}, em dash in items=${candidate.listPunctuation.listItemsWithEmDashCount}, bold-label em dash=${candidate.listPunctuation.boldLabelEmDashCount}, lowercase start=${candidate.listPunctuation.lowercaseListItemCount}, bullet chars=${candidate.listPunctuation.bulletCharCount}`,
-    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}`,
+    `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}, , thì=${candidate.sentencePunctuation.commaThiCount}, , và=${candidate.sentencePunctuation.commaVaCount}, . Và=${candidate.sentencePunctuation.periodVaCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
     `- Voice proxies: writer=${candidate.voiceProxies.writer ?? "unrecorded"} (${candidate.voiceProxies.writerCount ?? candidate.voiceProxies.minhCount}), reader=${candidate.voiceProxies.reader ?? "unrecorded"} (${candidate.voiceProxies.readerCount ?? candidate.voiceProxies.banCount}), company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
-    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand CTA" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand invite not identity speaker" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.sapoAudienceAnnounce ? "; sapo audience announce" : ""}${candidate.openingSummary.sapoEpochCliche ? "; sapo epoch cliché" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
     `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
     `- Last H2: ${candidate.closeAndFaq.lastH2 ?? "none"}${candidate.closeAndFaq.lastH2IsFaq ? "; last H2 is FAQ (missing close)" : ""}`,
@@ -1090,7 +1144,7 @@ function renderMarkdown(report) {
       `- List punctuation: hyphen ${formatChange(comparison.listPunctuation.hyphenMarkerCount)}; em dash in items ${formatChange(comparison.listPunctuation.listItemsWithEmDashCount)}; bold-label em dash ${formatChange(comparison.listPunctuation.boldLabelEmDashCount)}; lowercase start ${formatChange(comparison.listPunctuation.lowercaseListItemCount)}`,
     );
     lines.push(
-      `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}`,
+      `- Sentence punctuation: semicolon ${formatChange(comparison.sentencePunctuation.semicolonCount)}; question ${formatChange(comparison.sentencePunctuation.questionCount)}; exclamation ${formatChange(comparison.sentencePunctuation.exclamationCount)}; ellipsis ${formatChange(comparison.sentencePunctuation.ellipsisCount)}; , thì ${formatChange(comparison.sentencePunctuation.commaThiCount)}; , và ${formatChange(comparison.sentencePunctuation.commaVaCount)}; . Và ${formatChange(comparison.sentencePunctuation.periodVaCount)}`,
     );
     lines.push(
       `- Terminology: false-friend glosses ${formatChange(comparison.terminology.falseFriendGlossCount)}; repeated gloss pairs ${formatChange(comparison.terminology.repeatedGlossPairCount)}`,
@@ -1154,6 +1208,13 @@ function renderMarkdown(report) {
   if (candidate.sentencePunctuation.ellipsisCount > 0) {
     lines.push("", "## Ellipsis excerpts", "");
     for (const excerpt of candidate.sentencePunctuation.ellipsisExcerpts) {
+      lines.push(`- ${excerpt}`);
+    }
+  }
+
+  if (candidate.sentencePunctuation.conjunctionStackCount > 0) {
+    lines.push("", "## Stacked pause mark + thì/và", "");
+    for (const excerpt of candidate.sentencePunctuation.conjunctionStackExcerpts) {
       lines.push(`- ${excerpt}`);
     }
   }

@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "memory-trong-ai-agent-context-window",
+    "path": "src/content/blog/ai/2026-08-20-memory-trong-ai-agent-context-window.md"
+  },
+  "decisions": [
+    {
+      "id": "article-overview",
+      "section": "after sapo",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Hai cột so sánh. Cột trái là context window: một lần gọi model chỉ thấy đoạn hội thoại vừa được nhét vào, hết lượt là trắng. Cột phải là memory: một kho bên ngoài giữ thông tin đơn hàng áo xanh size M giao Hà Nội, kèm quy tắc lưu gì, lấy lại lúc nào, cho ai, giữ bao lâu.",
+        "caption": "Cửa sổ là chỗ model nhìn trong một lượt. Memory là kho bên ngoài cộng với bộ quy tắc lấy lại.",
+        "longDescriptionRequired": true,
+        "longDescription": "Cột trái: context window như bàn làm việc của một lần gọi; thông tin đơn hàng nằm trên bàn hôm Thứ Hai rồi bị dọn khi hết phiên. Cột phải: memory như tủ hồ sơ ngoài cửa sổ; lưu áo xanh size M Hà Nội và lấy lại đúng lúc Thứ Tư, kèm người, thời hạn, cách xóa."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": true,
+        "focalPoint": { "x": 0.5, "y": 0.48 },
+        "safeArea": { "x": 0.08, "y": 0.08, "width": 0.84, "height": 0.84 }
+      },
+      "limitations": [
+        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
+        "Conceptual sketchnote, not a product screenshot or benchmark chart."
+      ]
+    },
+    {
+      "id": "bigger-window-fails",
+      "section": "Vì sao cửa sổ lớn hơn vẫn không thành memory?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/bigger-window-still-fails.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba khối lỗi khi coi cửa sổ là chỗ nhớ. Khối một: hết phiên, cửa sổ trắng, thông tin đơn hàng biến mất. Khối hai: cửa sổ dài, phần giữa mờ đi, hóa đơn token và thời gian chờ tăng. Khối ba: không có quy tắc lưu, xóa, phân quyền, thời hạn nên dữ liệu khách nằm lẫn lộn.",
+        "caption": "Nới cửa sổ chỉ đỡ được phần giữa của bức tranh này. Hai đầu vẫn hỏng nguyên.",
+        "longDescriptionRequired": true,
+        "longDescription": "Ba failure mode độc lập: hết phiên thì mất trắng; cửa sổ dài thì chậm hơn và dễ sót phần giữa; cửa sổ không có quy tắc lưu, xóa, hay phân quyền."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Generator delivered 3:2 rather than 16:9."
+      ]
+    },
+    {
+      "id": "three-layers",
+      "section": "Agent thực sự nhớ bằng những lớp nào?",
+      "role": "orient",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/three-memory-layers.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba lớp memory xếp theo thời gian sống. Lớp một, state của lần chạy: đã tra đơn, đang chờ duyệt, chỉ sống trong một lần chạy. Lớp hai, lịch sử phiên: những gì khách nói hôm Thứ Hai, sống trong một phiên. Lớp ba, memory dài hạn: áo xanh size M giao Hà Nội, sống qua nhiều phiên, kèm phạm vi truy cập và thời hạn.",
+        "caption": "Cùng một hệ thống, ba thời gian sống khác nhau. Hỏng lớp nào thì triệu chứng khác nhau.",
+        "longDescriptionRequired": true,
+        "longDescription": "Ba lớp theo thời gian sống, từ ngắn đến dài: state lần chạy, lịch sử phiên, memory dài hạn. Không chia theo tên sản phẩm."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Generator delivered 3:2 rather than 16:9.",
+        "The raster adds extra short captions inside each column; the article caption still owns the three-lifetime claim."
+      ]
+    },
+    {
+      "id": "write-retrieve",
+      "section": "Thông tin nhớ được lấy lại vào context window thế nào?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/write-then-retrieve.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Vòng ghi và lấy quanh một lần gọi model. Bên trái, chiều ghi: từ hội thoại Thứ Hai chọn ra áo xanh, size M, Hà Nội rồi lưu vào kho ngoài cửa sổ, phần chào hỏi bỏ đi. Bên phải, chiều lấy: Thứ Tư khách hỏi đơn tới đâu, hệ thống lấy đúng ba mảnh đó cộng trạng thái vận chuyển và nhét vào cửa sổ của lượt này.",
+        "caption": "Một vòng, hai chiều. Ghi chọn thứ đáng giữ, lấy chọn thứ đáng nhìn ngay bây giờ.",
+        "longDescriptionRequired": true,
+        "longDescription": "Thứ Hai ghi nhớ chọn áo xanh size M Hà Nội vào kho ngoài cửa sổ. Thứ Tư truy xuất đúng các mảnh đó vào lần gọi hiện tại."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Generator delivered 3:2 rather than 16:9.",
+        "The write-side speech bubble restates the Monday order in first person; that is the confirmed running example, not a new scene."
+      ]
+    },
+    {
+      "id": "three-mixups",
+      "section": "Những nhầm lẫn thường gặp khi nghe AI nhớ bạn",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/three-memory-mixups.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba nhầm lẫn xếp cạnh nhau. Một: cửa sổ token dài hơn bị gọi là đã có memory. Hai: nhét hết lịch sử hoặc hết kho dữ liệu vào một lần gọi. Ba: RAG tài liệu nội bộ bị gọi là memory của khách.",
+        "caption": "Ba thứ nghe giống memory trên trang giới thiệu. Cả ba đều trả lời một câu khác với câu bạn đang hỏi.",
+        "longDescriptionRequired": true,
+        "longDescription": "Ba nhầm lẫn: cửa sổ dài hơn không phải memory; nhét hết lịch sử không phải thiết kế memory; RAG tài liệu không phải memory khách."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Generator delivered 3:2 rather than 16:9.",
+        "First mixups draft invented a Thursday delivery date and was discarded; this asset is the second generation."
+      ]
+    },
+    {
+      "id": "four-questions",
+      "section": "Điều cần mang đi khi một sản phẩm nói nó nhớ bạn",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "assetPath": "public/images/blog/memory-trong-ai-agent-context-window/four-questions-to-ask.webp",
+      "aspectRatio": "3:2",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "short-factual-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Bốn câu hỏi kiểm tra khi một sản phẩm nói nó nhớ bạn: lưu ở đâu khi đóng phiên, chọn lưu cái gì, lượt sau lấy mảnh nào, ai xem và xóa ra sao.",
+        "caption": "Bốn câu này hỏi về kho lưu và quy tắc, không hỏi cửa sổ rộng bao nhiêu token.",
+        "longDescriptionRequired": true,
+        "longDescription": "Bốn câu hỏi: lưu ở đâu sau khi đóng phiên; chọn lưu/bỏ cái gì; lượt sau lấy mảnh nào; ai xem, giữ bao lâu, xóa ra sao."
+      },
+      "provenance": {
+        "tool": "Cursor image generation",
+        "model": "Cursor GenerateImage",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": { "suitable": false },
+      "limitations": [
+        "Generator delivered 3:2 rather than 16:9.",
+        "First four-questions draft answered the questions and conflated Memory with Context window; this asset is the second generation."
+      ]
+    },
+    {
+      "id": "first-h2-desk-repeat",
+      "section": "Context window khác memory ở chỗ nào?",
+      "role": "compare",
+      "status": "no-visual",
+      "reason": "The article representative already maps desk vs cabinet and Monday vs Wednesday; a second compare in this H2 would only restyle the same claim."
+    },
+    {
+      "id": "lost-in-the-middle-h3",
+      "section": "Nó đắt và dễ bỏ sót chỗ giữa",
+      "role": "explain",
+      "status": "no-visual",
+      "reason": "The parent H2 three-blocks plate already shows the faded-middle failure; a second plate would duplicate that panel rather than add a new reader job."
+    }
+  ]
+}

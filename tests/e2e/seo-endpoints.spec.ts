@@ -41,10 +41,10 @@ test('sitemap stamps lastmod from content dates, not build time', async ({ reque
   const blocks = [...body.matchAll(/<url>[\s\S]*?<\/url>/g)].map((match) => match[0]);
 
   const goclaw = blocks.find((block) => block.includes('/ai/goclaw-la-gi'));
-  expect(goclaw).toMatch(/<lastmod>2026-08-17/);
+  expect(goclaw).toMatch(/<lastmod>2026-08-22/);
 
   const harness = blocks.find((block) => block.includes('/ai/harness-engineering-la-gi'));
-  expect(harness).toMatch(/<lastmod>2026-08-20/);
+  expect(harness).toMatch(/<lastmod>2026-08-22/);
 
   const contact = blocks.find((block) => /\/contact\/?</.test(block));
   expect(contact).toBeTruthy();
@@ -68,6 +68,12 @@ test('rss.xml is valid RSS 2.0', async ({ request }) => {
   );
   expect(body).toContain(
     'url="https://nguyennlt.com/images/blog/harness-engineering-la-gi/model-plus-harness.webp"',
+  );
+  expect(body).toContain(
+    'url="https://nguyennlt.com/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp"',
+  );
+  expect(body).toContain(
+    'url="https://nguyennlt.com/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp"',
   );
   expect(body).toContain('type="image/webp"');
 });

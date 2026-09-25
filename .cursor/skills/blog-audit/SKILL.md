@@ -20,7 +20,8 @@ auditing. Reopen every time-sensitive official source used to support a finding.
 When checking Vietnamese prose, apply the punctuation checks in that file:
 prefer native marks over English-style dashes; use ngoặc kép, gạch đầu dòng,
 chấm phẩy, hỏi, cảm, lửng, and gạch chéo only for their licensed jobs; never
-paste `•` as a list marker. Apply the terminology checks in the same file: look
+paste `•` as a list marker; do not stack dấu phẩy with `thì` or `và`, or dấu
+chấm with `Và`. Apply the terminology checks in the same file: look
 up decided terms in `data/editorial-terminology.json`; one working term per
 concept; do not mix forms or quote terms for first use. Do not keep a parallel
 word list in this skill.
@@ -85,11 +86,11 @@ Use the reports as evidence, not as an automatic verdict. Explain material
 deltas such as increased length, lost heading hierarchy, removed sources,
 missing alt text, unusually long paragraphs, a missing Trả lời nhanh
 callout or one that is not the first body element, a sapo that is not
-2 or 3 paragraphs, a sapo that restates the callout, is only stakes or
-scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
-mình`), dumps upcoming H2s, or skips what this article is about and its one
-topic focus, a sapo or section that is cụt ý (subject jump, hanging `nó`, cut
-cause, invite with no object, fake completion), a missing first-person sapo invitation close, a first image
+2 or 3 paragraphs, a sapo that restates the callout, announces the audience
+or the skip, is only stakes or scene, invents in-house company theater (`Sếp hỏi giữa buổi họp`, `công ty
+mình`), dumps upcoming H2s, puts example before picture, or skips the three sapo jobs,
+a sapo or section that is cụt ý (subject jump, hanging `nó`, cut
+cause, invite with no object, fake completion), a sapo close that lacks the identity speaker and a forward move into the piece (do not MAJOR solely for missing the exact phrase `Cùng mình tìm hiểu nhé`; fail a brand invite only when it is not the recorded speaker), a first image
 after the sapo that is not an article overview, a second image between
 sapo and the first H2, an image immediately after a
 heading with no intro prose, an image count below one per 500–600 chữ,
@@ -104,14 +105,14 @@ an H2, a jump in em dashes,
 dash-as-pause punctuation, unpaired quotes, short quoted labels, mixed list
 markers, em dashes inside list items, list items that start lowercase, stacked
 `?`/`!`, hype exclamations, ellipsis used as a pause, pasted `•` bullets,
-spaced slashes, repeated bilingual glosses, a false-friend gloss from the
+spaced slashes, stacked `, thì` / `, và` / `. Và`, repeated bilingual glosses, a false-friend gloss from the
 terminology lexicon, missing first-person writer pronoun from the identity
 file, in-house company theater,
-a brand CTA, or keep-English initialisms without a first-use gloss.
+a brand CTA that is not the recorded identity speaker, or keep-English initialisms without a first-use gloss.
 
-When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
+When a visual manifest exists, run the installed visual skill's deterministic manifest validator before interpreting aesthetics or rendered quality. Treat its sanitized summary as review metadata only; audit the full private manifest, source evidence, assets, and rendered page independently. A `blocked` visual decision intentionally fails readiness validation and requires `BLOCK` until its named inputs are supplied. If visuals exist without a completed manifest, or images were generated or placed without a `blog-visuals` call, return at least `REVISE`; use `BLOCK` when evidence, rights, fabrication, accessibility, or safety cannot be established.
 
-For explainer/terminology rasters, require `styleFamily: explainer-sketchnote` (or equivalent sketchnote look) and a layout that matches the information type. `REVISE` or `BLOCK` paper-cut, clay, liquid glass, isometric diorama, cinematic, cloned ribbon-banner pages, unreadable labels, or invented scores/pies.
+For explainer/terminology rasters, require `styleFamily: explainer-sketchnote` (or equivalent sketchnote look), one article-wide `styleVariant` from the hand-drawn catalog, a layout that matches the information type, and the `imagegen` route after an Opus 5 prompt pass. `REVISE` mixed variants in one article, or a silent pick with no listed choices / analysis / recommendation. `REVISE` or `BLOCK` paper-cut, clay, liquid glass, isometric diorama, cinematic, cloned ribbon-banner pages, unreadable labels, or invented scores/pies. `REVISE` or `BLOCK` a hand-authored SVG of rounded boxes and labels presented as the explainer, including a `deterministic-svg` fallback used because Opus 5 or imagegen was missing.
 
 For a live page, inspect rendered HTML and resolve the owning source file when
 available. Verify that the live page actually corresponds to the claimed

@@ -102,7 +102,7 @@ Cũng nên tách rõ **context** và **memory**. Context window là dữ liệu 
 - **Lịch sử hội thoại**: lý do khách đưa ra. Cần giới hạn theo session và theo user.
 - **Memory dài hạn**: kênh liên lạc khách ưa dùng. Cần consent, thời hạn lưu và khả năng xoá.
 
-Nối tất cả lịch sử vào prompt là cách làm dễ nhất và tệ nhất: chi phí tăng, nhiễu tăng, quyền riêng tư khó kiểm soát.
+Nối tất cả lịch sử vào prompt là cách làm dễ nhất và tệ nhất: chi phí tăng, nhiễu tăng, quyền riêng tư khó kiểm soát. Bài [Memory trong AI Agent](/ai/memory-trong-ai-agent-context-window) giải thích vì sao cửa sổ lớn hơn vẫn không thành memory, và tách ba lớp đó theo thời gian sống. Nếu chỗ lẫn là kho tài liệu RAG với hồ sơ từng khách, bài [RAG có đủ cho AI Agent không](/ai/rag-co-du-cho-ai-agent) tách vector search, Knowledge và long-term memory.
 
 Phần khó nhất của lớp này là **idempotency** (chạy lại không tạo thêm một hành động). Không có nó, mọi cơ chế retry đều trở thành nguồn rủi ro: agent thử lại một lệnh hoàn tiền tưởng như thất bại, trong khi giao dịch đầu đã thành công.
 
@@ -283,7 +283,7 @@ Có, nếu nó chạy nhiều bước. Orchestration ở đây là cơ chế the
 
 ### Có nên bắt đầu bằng multi-agent không?
 
-Thường là không. Cả OpenAI lẫn Microsoft đều khuyến nghị tối ưu single agent trước. Chỉ tách nhiều agent khi một agent không còn xử lý đáng tin cậy vì prompt quá phức tạp, tool quá tải, hoặc cần cô lập quyền giữa các domain thật sự khác nhau.
+Thường là không. Cả OpenAI lẫn Microsoft đều khuyến nghị tối ưu single agent trước. Chỉ tách nhiều agent khi một agent không còn xử lý đáng tin cậy vì prompt quá phức tạp, tool quá tải, hoặc cần cô lập quyền giữa các domain thật sự khác nhau. Bài [Multi-Agent Orchestration là gì](/ai/multi-agent-orchestration-la-gi) tách việc cắm nhiều agent với lớp chia việc, gom kết quả và bắt lỗi.
 
 ### Có tiêu chí số nào quyết định lúc nào được phép xây platform không?
 

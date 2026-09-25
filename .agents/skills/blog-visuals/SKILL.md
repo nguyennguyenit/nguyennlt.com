@@ -19,7 +19,7 @@ Read [references/editorial-visual-system.md](references/editorial-visual-system.
 
 ## Boundaries
 
-- Accept writing-owned `VisualBrief` objects, the user-confirmed audience and Voice card when supplied, and verified claim/source evidence.
+- Writing calls this skill **immediately** when image work starts. Take that handoff now; do not wait for the writer to generate images first, and do not rubber-stamp rasters or placements made without this skill.
 - Own visual necessity, route, format, style family, composition, production coordination, asset inspection, accessibility, provenance, and placement.
 - Do not research article facts, rewrite the article, certify your own output for publication, merge, publish, or deploy.
 - Delegate raster execution to the installed image-generation capability. Use deterministic diagram, SVG/HTML, chart, screenshot, or media-processing capabilities when their route is selected.
@@ -52,7 +52,7 @@ Require one `VisualBrief` per candidate visual:
   "evidence": ["https://official.example/definition"],
   "prohibited": ["invented dashboard", "unverified architecture"],
   "placement": "after the sapo, before the first H2",
-  "preference": { "format": "raster", "styleFamily": "explainer-sketchnote" }
+  "preference": { "format": "raster", "styleFamily": "explainer-sketchnote", "styleVariant": "colorful-learning-poster" }
 }
 ```
 
@@ -81,14 +81,15 @@ If the outline has too few H2/H3 slots to hold needed explainers, restructure th
 
 ### 2. Route by accuracy requirement
 
-- Use `deterministic-svg`, `deterministic-html`, or `diagram` for exact topology, sequence, labels, tables, checklists, and comparisons.
+- Use `imagegen` for explainer sketchnote (terminology, mental models, comparisons of ideas, taxonomies) **and** for conceptual illustration. Short labels are allowed; the raster is still not evidence.
+- Use `deterministic-svg`, `deterministic-html`, or `diagram` only when labels must stay selectable or topology must be exact: architecture, data-flow, tables, checklists encoded as text. That is not a sketchnote substitute.
 - Use `verified-chart` only from traceable data and `verified-screenshot` only from an owned/current source.
-- Use `imagegen` for conceptual illustration **and** for explainer sketchnote (short labels allowed; still not evidence).
 - Keep essential information in article text, captions, or equivalent descriptions—not only in pixels.
+- Do not ship a hand-authored SVG of rounded boxes and labels as `explainer-sketchnote`. That look is an imagegen workflow, not a fallback drawing.
 
 ### 3. Select a coherent visual language
 
-For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
+For `explain`, `compare`, and `summarize` of terms or systems: default family is `explainer-sketchnote`. Before generating, run the style handoff in [explainer-sketchnote.md](references/explainer-sketchnote.md): list all three hand-drawn variants, analyze this article against each, recommend one `styleVariant`, and stop for yes / đổi. If Nguyên already named a look or attached a reference, still list the three, say which id that locks, and confirm. Do not pick silently. Vary **layout** from the layout catalog by information type (two-column compare, three-blocks, two-band, numbered steps, taxonomy, funnel-branch, backward-trace, …). Do not mix variants across images. Do not clone one ribbon-banner page structure. Do not hop to paper-cut, clay, liquid glass, isometric diorama, or cinematic to create variety.
 
 Keep nguyennlt core constants across the article: live blue accent `#2563EB`, semantic contrast, and a tone that matches the article Voice card (site default: chân thành, thân thiện, dễ hiểu — not a whitepaper). Do not create category identities without new evidence.
 
@@ -96,15 +97,15 @@ Keep nguyennlt core constants across the article: live blue accent `#2563EB`, se
 
 For deterministic routes, encode verified relationships, labels, and values directly in the chosen tool.
 
-For `imagegen`, write a constraint packet containing purpose, subject/relationship, medium, composition, lighting/color/material, brand constants, text policy, factual boundaries, aspect/safe area, and exclusions. Pass that packet through Claude CLI with Opus 5 as the mandatory final prompt reviewer/normalizer. Require only the production-ready prompt in its response. Then invoke image generation with that prompt and inspect the generated asset.
+For `imagegen`, write a constraint packet containing purpose, subject/relationship, medium, composition, lighting/color/material, brand constants, text policy, factual boundaries, aspect/safe area, and exclusions. Pass that packet through Claude CLI with Opus 5 as the mandatory final prompt reviewer/normalizer. Require only the production-ready prompt in its response. Then invoke the host image-generation tool with that prompt (Cursor `GenerateImage`, Codex image tool, or the equivalent on this host) and inspect the generated asset.
 
-Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes through Opus 5. If Opus 5 is unavailable, block only the AI-raster branch; continue accurate deterministic work and report the limitation. Never substitute another model or a self-authored final raster prompt.
+Do not send SVG, HTML, diagram, verified chart, or verified screenshot routes through Opus 5. If Opus 5 is unavailable, **block** every `imagegen` / `explainer-sketchnote` decision: `status: blocked`, name `Claude CLI with Opus 5` in `missingInputs`, and stop preview readiness. Do not author the final raster prompt locally. Do not substitute another model for the prompt pass. Do not fall back to a hand-authored SVG of boxes, banners, and labels. Deterministic SVG/HTML stays available only for the exact-topology jobs in the route matrix, not as a fake sketchnote.
 
 ### 5. Inspect and integrate
 
 - Inspect factual fidelity, composition, small-screen legibility, light/dark contrast, brand fit, unwanted text/logos/UI, and crop safety.
 - Optimize production assets, strip unnecessary metadata, and use descriptive kebab-case paths under `public/images/blog/<slug>/`.
-- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card and finish the claim in that audience’s register (Complete thoughts): a non-tech caption states the idea in plain language; a practitioner caption may keep working terms. Do not leave a caption that still needs the image to be understood.
+- Write contextual alt text for informative visuals. Use empty alt only for genuinely decorative/redundant thumbnails. Add a caption when it connects the visual to the argument. Caption and alt follow the user-confirmed Voice card and finish the claim in that audience’s register (Complete thoughts): a non-tech caption states the idea in plain language; a practitioner caption may keep working terms. Do not leave a caption that still needs the image to be understood. Do not stack `, thì`, `, và`, or `. Và` in caption or alt.
 - Require equivalent long-form text for complex diagrams/charts.
 - Set article `ogImage` only when the asset is suitable for social and homepage crops. Record focal point and safe area; otherwise leave `ogImage` unset and retain the site fallback.
 

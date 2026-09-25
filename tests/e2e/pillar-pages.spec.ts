@@ -18,6 +18,24 @@ test('pillar /ai renders the first live AI post and excludes non-AI drafts', asy
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
   await expect(
     page.getByRole('link', {
+      name: 'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/multi-agent-orchestration-la-gi');
+  await expect(
+    page.getByRole('link', {
+      name: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/rag-co-du-cho-ai-agent');
+  await expect(
+    page.getByRole('link', {
+      name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/ai/memory-trong-ai-agent-context-window');
+  await expect(
+    page.getByRole('link', {
       name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
       exact: true,
     }),

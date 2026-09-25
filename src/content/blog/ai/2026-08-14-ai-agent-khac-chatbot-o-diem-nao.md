@@ -79,7 +79,7 @@ Với tác vụ chạy dài, Microsoft khuyến nghị lưu tiến độ, kết 
 
 Anthropic mô tả khối xây dựng cơ bản là một LLM được tăng cường bằng retrieval, tool và memory, trong đó model có thể tự sinh truy vấn tìm kiếm, chọn tool và quyết định giữ lại thông tin nào.
 
-Cần tránh một ngộ nhận phổ biến: memory không phải là học lại. IBM lưu ý agent có thể nhớ và điều chỉnh dựa trên tương tác trước đó, nhưng model nền bên dưới không vì thế mà được huấn luyện lại liên tục. Hệ thống nhớ hơn không có nghĩa model đã giỏi hơn.
+Cần tránh một ngộ nhận phổ biến: memory không phải là học lại. IBM lưu ý agent có thể nhớ và điều chỉnh dựa trên tương tác trước đó, nhưng model nền bên dưới không vì thế mà được huấn luyện lại liên tục. Hệ thống nhớ hơn không có nghĩa model đã giỏi hơn. Nếu bạn đang lẫn giữa cửa sổ ngữ cảnh và lớp lưu bên ngoài, bài [Memory trong AI Agent: vì sao context window không bao giờ là đủ](/ai/memory-trong-ai-agent-context-window) tách hai thứ đó theo đúng việc hỗ trợ đơn hàng. Nếu chỗ lẫn nằm giữa kho tài liệu dùng chung và hồ sơ từng khách, bài [RAG có đủ cho AI Agent không](/ai/rag-co-du-cho-ai-agent) tách vector search, Knowledge và long-term memory.
 
 ## Quyền hành động: vòng lặp, side effect và điểm dừng
 
@@ -151,7 +151,7 @@ Không theo nghĩa model tự giỏi lên. Agent có thể nhớ kết quả và
 
 ### Có cần nhiều agent ngay từ đầu không?
 
-Thường là không. Microsoft khuyến nghị chỉ chuyển sang nhiều agent khi một agent có tool không còn xử lý đáng tin cậy. Một agent với bộ tool gọn dễ debug, dễ giới hạn và dễ giải thích hơn nhiều so với một hệ thống nhiều agent trao đổi qua lại.
+Thường là không. Microsoft khuyến nghị chỉ chuyển sang nhiều agent khi một agent có tool không còn xử lý đáng tin cậy. Một agent với bộ tool gọn dễ debug, dễ giới hạn và dễ giải thích hơn nhiều so với một hệ thống nhiều agent trao đổi qua lại. Vì sao thêm agent chưa chắc thông minh hơn nằm ở bài [Multi-Agent Orchestration là gì](/ai/multi-agent-orchestration-la-gi).
 
 ## Kết luận: chọn theo việc hệ thống được phép làm
 

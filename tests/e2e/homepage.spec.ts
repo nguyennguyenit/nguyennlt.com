@@ -112,23 +112,20 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
   await expect(preview.locator('[data-featured-post-title]')).toHaveText([
-    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
-    'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
+    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
+    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
+    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
   ]);
-  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/ai/agent-loop-la-gi');
-  await expect(previewLinks.nth(1)).toHaveAttribute(
-    'href',
-    '/ai/harness-engineering-la-gi',
-  );
+  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/ai/multi-agent-orchestration-la-gi');
+  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/rag-co-du-cho-ai-agent');
   await expect(previewLinks.nth(2)).toHaveAttribute(
     'href',
-    '/ai/ai-agent-khac-chatbot-o-diem-nao',
+    '/ai/memory-trong-ai-agent-context-window',
   );
   await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
-  await expect(preview).not.toContainText('/ai/agent-loop-la-gi');
+  await expect(preview).not.toContainText('/ai/rag-co-du-cho-ai-agent');
   await expect(preview).not.toContainText(
-    'Agent Loop là vòng lặp giúp AI Agent quan sát',
+    'Context window chỉ là chỗ model nhìn',
   );
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
@@ -242,27 +239,37 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(8);
   await expect(cards.nth(0)).toContainText(
-    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
   );
   await expect(cards.nth(1)).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
   );
   await expect(cards.nth(2)).toContainText(
+    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+  );
+  await expect(cards.nth(3)).toContainText(
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+  );
+  await expect(cards.nth(4)).toContainText(
+    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+  );
+  await expect(cards.nth(5)).toContainText(
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
   );
-  await expect(cards.nth(3)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(4)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
-  const cardCover = cards.nth(0).locator('[data-post-cover="image"] img');
+  await expect(cards.nth(6)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
+  await expect(cards.nth(7)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
+  await expect(cards.nth(0).locator('[data-post-cover="fallback"]')).toHaveCount(1);
+  const cardCover = cards.nth(1).locator('[data-post-cover="image"] img');
   await expect(cardCover).toHaveAttribute(
     'src',
-    '/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
+    '/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp',
   );
   await expect(cardCover).toHaveAttribute('alt', '');
   await expect(cardCover).toHaveAttribute('loading', 'lazy');
   await expect(cardCover).toHaveCSS('object-fit', 'contain');
-  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(0);
+  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(1);
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   await expect(page.locator('[data-filter-group]')).toBeVisible();
 
@@ -328,8 +335,8 @@ test('article covers remain contained across responsive light and dark layouts',
       }, theme);
 
       const layout = await page.evaluate(() => {
-        const card = document.querySelector('[data-home-grid] [data-post-card]');
-        const cardCover = card?.querySelector('[data-post-cover="image"]');
+        const cardCover = document.querySelector('[data-home-grid] [data-post-cover="image"]');
+        const card = cardCover?.closest('[data-post-card]') ?? null;
         const contained = (child: Element | null | undefined, parent: Element | null) => {
           if (!child || !parent) return false;
           const childBox = child.getBoundingClientRect();

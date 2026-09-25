@@ -292,6 +292,16 @@ function validateAsset(decision, slug, location, errors) {
       `${decision.route} route does not support ${decision.format} format`,
     );
   }
+  if (
+    decision.styleFamily === "explainer-sketchnote" &&
+    decision.route !== "imagegen"
+  ) {
+    add(
+      errors,
+      `${location}.route`,
+      "explainer-sketchnote must use the imagegen route after an Opus 5 prompt pass, not deterministic SVG/HTML boxes",
+    );
+  }
   validateRepoPath(
     decision.assetPath,
     `public/images/blog/${slug}`,

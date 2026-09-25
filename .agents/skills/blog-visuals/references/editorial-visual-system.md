@@ -30,8 +30,9 @@ Choose `no-visual` whenever removal costs the reader nothing beyond decoration. 
 
 | Reader need | Preferred route | Guardrail |
 |---|---|---|
-| Exact architecture, data flow, sequence | `diagram` or `deterministic-svg` | Encode verified topology and labels deterministically |
-| Comparison, checklist, decision table | `deterministic-html`, `deterministic-svg`, or `imagegen` + explainer-sketchnote | Keep claim in caption; short labels must match ground truth |
+| Exact architecture, data flow, selectable labels | `diagram` or `deterministic-svg` | Encode verified topology and labels deterministically. Not a sketchnote fallback. |
+| Comparison of ideas, terminology, taxonomy | `imagegen` + `explainer-sketchnote` | Keep claim in caption; short labels must match ground truth. Never ship box-and-label SVG as the drawing. |
+| Checklist or decision table that must stay selectable text | `deterministic-html` or `deterministic-svg` | Use this only when the reader needs copy-paste or pixel-perfect type, not when the job is an explainer picture. |
 | Terminology / mental model / taxonomy | `imagegen` + `explainer-sketchnote` | Pick layout from [layout-catalog.md](layout-catalog.md); see [explainer-sketchnote.md](explainer-sketchnote.md) |
 | Quantitative evidence | `verified-chart` | Require source/data provenance; never invent values |
 | Product or workflow evidence | `verified-screenshot` | Require ownership/source, capture date, and current version |
@@ -61,11 +62,11 @@ Do not establish separate AI/SEO/Digital Marketing identities until real usage d
 
 Use for terminology, architecture-at-a-glance, scorecards, checklists, comparisons, and taxonomies. Full look spec: [explainer-sketchnote.md](explainer-sketchnote.md).
 
-Lock the **drawing language** (hand-drawn ink, white/grid paper, pastel fills, simple icons). Do not lock title treatment or one page template. Choose layout from [layout-catalog.md](layout-catalog.md) so the reader knows where to start.
+Lock **one** hand-drawn `styleVariant` per article, then vary **layout**. Do not lock title treatment or one page template. Choose layout from [layout-catalog.md](layout-catalog.md) so the reader knows where to start.
 
-When the requested look is a colorful marker-drawn learning poster with bold lettering, highlighter section bars, modular panels, and a cute doodle mascot, use the `colorful-hand-drawn-educational-infographic` variant documented in [explainer-sketchnote.md](explainer-sketchnote.md). Keep it inside this family; use portrait `2:3`/`4:5` only for a standalone or social poster, and keep blog representatives mobile-safe at `16:9`.
+Named hand-drawn variants live in [explainer-sketchnote.md](explainer-sketchnote.md): `whiteboard-doodle` (default 16:9 explainer), `colorful-learning-poster` (visual learning poster; alias `colorful-hand-drawn-educational-infographic`), `conceptual-metaphor-sketch` (scene metaphor, cream/parchment). Before generating, list all three, analyze this article against each (job, audience, funnel, information type), recommend one id, and stop for yes / đổi. If Nguyên names a look or attaches a reference, still list the three, say which id that locks, and confirm. Do not invent a fourth hand-drawn look, and do not hop to paper-cut / clay / glass for variety. Use portrait `2:3`/`4:5` only for a standalone or social poster; keep blog representatives mobile-safe at `16:9`.
 
-`styleFamily` value: `explainer-sketchnote` (replaces the old `whiteboard sketch` family for article explainers). Short handwritten labels are allowed when legible and factual. Labels must use the article’s working terms from `data/editorial-terminology.json` / `node scripts/terminology.mjs check`. Do not relabel a keep-English term into its false friend on the image. Do not cram a first-use gloss onto every label.
+`styleFamily` value: `explainer-sketchnote` (replaces the old `whiteboard sketch` family for article explainers). Put the chosen look in `preference.styleVariant`. Short handwritten labels are allowed when legible and factual. Labels must use the article’s working terms from `data/editorial-terminology.json` / `node scripts/terminology.mjs check`. Do not relabel a keep-English term into its false friend on the image. Do not cram a first-use gloss onto every label.
 
 ### Precise routes (not a competing illustration style)
 
@@ -159,12 +160,12 @@ Explicit exclusions and prohibited fabrications:
 Evidence status (must say this raster is not evidence):
 ```
 
-Ask Opus 5 to normalize conflicts, preserve constraints, remove vague decoration, and return only the production-ready prompt. The visual skill then inspects that prompt before generation and the asset afterward. If Opus 5 is unavailable, do not author the final raster prompt locally; choose an accurate deterministic route when suitable or stop that visual with a limitation.
+Ask Opus 5 to normalize conflicts, preserve constraints, remove vague decoration, and return only the production-ready prompt. The visual skill then inspects that prompt before generation and the asset afterward. If Opus 5 is unavailable, do not author the final raster prompt locally and do not draw a box-and-label SVG instead. Set the visual `blocked` until Claude CLI with Opus 5 can run, then invoke the host imagegen tool with that prompt.
 
 Useful recipe patterns:
 
-- **Explainer sketchnote + catalog layout:** lock drawing language from explainer-sketchnote.md; set LAYOUT PATTERN from layout-catalog.md; short labels; no 3D/glass/paper-cut.
-- **Minimal vector metaphor (deterministic):** one claim, one relationship, flat geometry, negative space, restrained palette, mobile-safe 16:9.
+- **Explainer sketchnote + catalog layout:** lock drawing language from explainer-sketchnote.md; set LAYOUT PATTERN from layout-catalog.md; short labels; no 3D/glass/paper-cut. Produce via Opus 5 prompt pass then host imagegen. Never encode this family as box-and-label SVG.
+- **Exact topology (deterministic SVG/HTML/diagram):** selectable labels, architecture, tables. Not a substitute sketchnote.
 - **Verified chart / screenshot:** only from owned, dated, sourced evidence.
 
 ## Manifest schema

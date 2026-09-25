@@ -10,7 +10,10 @@ test('/llms.txt is served without draft fixtures', async ({ request }) => {
   expect(body).toContain('https://nguyennlt.com/ai/');
   expect(body).toContain('https://nguyennlt.com/seo/');
   expect(body).toContain('https://nguyennlt.com/digital-marketing/');
+  expect(body).toContain('https://nguyennlt.com/ai/multi-agent-orchestration-la-gi/');
   expect(body).toContain('https://nguyennlt.com/ai/harness-engineering-la-gi/');
+  expect(body).toContain('https://nguyennlt.com/ai/memory-trong-ai-agent-context-window/');
+  expect(body).toContain('https://nguyennlt.com/ai/rag-co-du-cho-ai-agent/');
   expect(body).not.toContain('(https://nguyennlt.com/ai)');
   expect(body).not.toContain('/ai/sample-ai-trends-2026');
 });

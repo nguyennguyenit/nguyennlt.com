@@ -26,7 +26,7 @@ describe('loadSitemapLastmods', () => {
 
   it('uses modDatetime for a published post when present', () => {
     expect(map.get('/ai/goclaw-la-gi/')?.toISOString()).toBe(
-      new Date('2026-08-17T18:20:00.000Z').toISOString(),
+      new Date('2026-08-22T14:00:00.000Z').toISOString(),
     );
   });
 
@@ -45,7 +45,7 @@ describe('loadSitemapLastmods', () => {
 
   it('uses modDatetime for the published harness post', () => {
     expect(map.get('/ai/harness-engineering-la-gi/')?.toISOString()).toBe(
-      new Date('2026-08-20T16:00:00.000Z').toISOString(),
+      new Date('2026-08-22T14:00:00.000Z').toISOString(),
     );
   });
 
