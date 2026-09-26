@@ -131,7 +131,11 @@ test('published Harness Engineering article renders its metadata and editorial i
     'content',
     'https://nguyennlt.com/images/blog/harness-engineering-la-gi/model-plus-harness.webp',
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'max-image-preview:large',
+  );
 
   const overview = page.getByRole('img', { name: /Ba khối sketchnote/ });
   await expect(overview).toBeVisible();
@@ -178,16 +182,26 @@ test('published memory article renders its metadata and editorial images', async
     'content',
     'https://nguyennlt.com/images/blog/memory-trong-ai-agent-context-window/memory-vs-context-window-overview.webp',
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'max-image-preview:large',
+  );
 
   const overview = page.getByRole('img', { name: /Hai cột so sánh/ });
   await expect(overview).toBeVisible();
   await expect
     .poll(() => overview.evaluate((element: HTMLImageElement) => element.naturalWidth))
     .toBe(1536);
-  await expect(page.getByRole('img', { name: /Ba khối lỗi khi coi cửa sổ là chỗ nhớ/ })).toBeVisible();
-  await expect(page.getByRole('img', { name: /Ba lớp memory xếp theo thời gian sống/ })).toBeVisible();
-  await expect(page.getByRole('img', { name: /Vòng ghi và lấy quanh một lần gọi model/ })).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: /Ba khối lỗi khi coi cửa sổ là chỗ nhớ/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: /Ba lớp memory xếp theo thời gian sống/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: /Vòng ghi và lấy quanh một lần gọi model/ }),
+  ).toBeVisible();
   await expect(page.getByRole('img', { name: /Ba nhầm lẫn xếp cạnh nhau/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /Bốn câu hỏi kiểm tra/ })).toBeVisible();
   await expect(page.locator('[data-image-caption]')).toHaveCount(6);
@@ -204,7 +218,9 @@ test('published memory article renders its metadata and editorial images', async
   await expect(page.locator('[data-prose]')).toContainText('Cùng mình tìm hiểu ngay nhé');
 });
 
-test('published Agent Loop article renders its metadata and editorial visuals', async ({ page }) => {
+test('published Agent Loop article renders its metadata and editorial visuals', async ({
+  page,
+}) => {
   const response = await page.goto('/ai/agent-loop-la-gi');
   expect(response?.status()).toBe(200);
 
@@ -222,7 +238,11 @@ test('published Agent Loop article renders its metadata and editorial visuals', 
     'content',
     'https://nguyennlt.com/images/blog/agent-loop-la-gi/agent-loop-overview-sketchnote.webp',
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'max-image-preview:large',
+  );
 
   const overview = page.getByRole('img', { name: /Bản đồ vòng đời Agent Loop/ });
   await expect(overview).toBeVisible();
@@ -269,7 +289,11 @@ test('published AI Agent security article renders its metadata and editorial vis
     'content',
     'https://nguyennlt.com/images/blog/security-cho-ai-agent/four-security-boundaries.webp',
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'max-image-preview:large',
+  );
 
   const overview = page.getByRole('img', { name: /Sơ đồ hình nan hoa với thẻ AI Agent/ });
   await expect(overview).toBeVisible();
