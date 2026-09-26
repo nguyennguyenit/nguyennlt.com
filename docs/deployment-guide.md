@@ -15,8 +15,9 @@ GitHub (main branch)
 
 ## Current status
 
-- Production: `https://nguyennlt.com` and `https://www.nguyennlt.com` are attached to the Pages
-  project. DNS cutover from WordPress completed 2026-07-23; 22/22 production smoke checks passed.
+- Production: `https://nguyennlt.com` is canonical. `https://www.nguyennlt.com` stays attached to the
+  Pages project but a zone Redirect Rule sends it to the apex with 301 (added 2026-09-26). DNS
+  cutover from WordPress completed 2026-07-23; 22/22 production smoke checks passed.
 - Pages production alias: `https://nguyennlt.pages.dev` remains available for comparison.
 - Newsletter Worker: `https://api.nguyennlt.com/newsletter/subscribe` is live with exact-origin CORS
   for `https://nguyennlt.com`. Production smoke against the custom domain and the newsletter route
@@ -120,6 +121,12 @@ custom_domain = true
 - `CNAME www nguyennlt.pages.dev` (proxied)
 
 Do not add a manual `api` CNAME; the Worker Custom Domain owns that hostname.
+
+**Redirect Rule** — Rules → Redirect Rules, "Redirect www to apex (nguyennlt.com)": wildcard
+`https://www.nguyennlt.com/*` → `https://nguyennlt.com/${1}`, 301, preserve query string. Pages
+`_redirects` cannot redirect by hostname, so this lives in the zone. `http://www` reaches it after
+the HTTPS upgrade (two hops). Check: `curl -sI https://www.nguyennlt.com/` returns `301` with
+`location: https://nguyennlt.com/`.
 
 ### 5. Turnstile allowlist update
 
