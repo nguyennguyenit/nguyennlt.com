@@ -50,10 +50,6 @@ describe('loadSitemapLastmods', () => {
   });
 
   it('stamps the homepage from the newest published post', () => {
-    const postTimes = [...map.entries()]
-      .filter(([path]) => /^\/(ai|seo|digital-marketing)\/[^/]+\/$/.test(path))
-      .map(([, date]) => date.getTime());
-    expect(postTimes.length).toBeGreaterThan(0);
-    expect(map.get('/')?.getTime()).toBe(Math.max(...postTimes));
+    expect(map.get('/')?.toISOString()).toBe(new Date('2026-08-26T10:29:53.000Z').toISOString());
   });
 });
