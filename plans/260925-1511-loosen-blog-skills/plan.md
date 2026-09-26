@@ -48,8 +48,9 @@ Mode: `--parallel` (three disjoint skill folders). No research phase; the owner 
 | 2 | [Rewrite blog-audit](./phase-02-rewrite-blog-audit.md) | Completed |
 | 3 | [Rewrite blog-visuals](./phase-03-rewrite-blog-visuals.md) | Completed |
 | 4 | [Tests and mirror sync](./phase-04-tests-and-mirror-sync.md) | Completed |
-| 5 | [Owner reading comparison](./phase-05-owner-reading-comparison.md) | Pending |
+| 5 | [Owner reading comparison](./phase-05-owner-reading-comparison.md) | Done — criterion not met; owner decision pending ([comparison](./reports/comparison.md)) |
 | 6 | [Light learning loop](./phase-06-light-learning-loop.md) | Completed |
+| 7 | Rules dataset: skills slimmed to workflow; rules in `data/editorial-rules.json` via `scripts/editorial.mjs` ([migration log](./reports/dataset-migration/merge-log.md)) | Completed; owner reading pending |
 
 Phases 1–3 run in parallel with strict file ownership; phase 4 depends on 1–3; phase 6 depends on 1–2; phase 5 (owner reading) depends on 4 and 6.
 

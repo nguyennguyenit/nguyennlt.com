@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Owner reading comparison"
-status: pending
+status: needs-decision
 priority: P2
 effort: "2h + owner reading"
 dependencies: [4]
@@ -26,10 +26,14 @@ The owner confirms, by reading, that the new skills produce clearer articles wit
 
 ## Todo
 
-- [ ] Briefs chosen
-- [ ] Pairs drafted
-- [ ] Owner verdicts recorded
-- [ ] Regressions resolved or accepted
+- [x] Briefs chosen
+- [x] Pairs drafted
+- [x] Owner verdicts recorded
+- [ ] Regressions resolved or accepted — owner decision pending; see [comparison.md](reports/comparison.md#quyết-định-cần-chủ-site)
+
+## Outcome (2026-09-26)
+
+Success criterion **not met**: the owner preferred the old skills in 2/3 pairs, and the third pair was mixed but leaned old. Blind `blog-audit` results: new drafts REVISE ×3 (one MAJOR each), old drafts PASS ×2 and REVISE ×1. No hard-rule break. Details, including the recurring patterns in the new drafts: [reports/comparison.md](reports/comparison.md).
 
 ## Success Criteria
 
