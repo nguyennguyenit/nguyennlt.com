@@ -47,3 +47,6 @@ internal-link-suggestions.md
 plans/visuals/**/*.png
 plans/visuals/**/*.svg
 plans/visuals/**/*.html
+
+# packaged blog skills (pnpm skills:pack)
+/blog-skills.zip

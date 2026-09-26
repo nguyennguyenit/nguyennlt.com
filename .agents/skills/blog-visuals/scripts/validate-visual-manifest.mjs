@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readSiteConfig } from "../../blog-write/scripts/lib/site-pack.mjs";
 
 const ROLES = new Set([
   "orient",
@@ -71,6 +72,7 @@ function validateRepoPath(value, expectedRoot, location, errors) {
     );
     return;
   }
+  if (!expectedRoot) return;
   const normalizedRoot = expectedRoot.endsWith("/")
     ? expectedRoot
     : `${expectedRoot}/`;
@@ -222,11 +224,15 @@ function validateProvenance(provenance, route, groundTruth, location, errors) {
       );
     }
   }
-  if (route === "imagegen" && provenance.promptReviewedBy !== "Claude Opus 5") {
+  if (
+    route === "imagegen" &&
+    !(typeof provenance.promptReviewedBy === "string" &&
+      /^Claude Opus(?: \d+(?:\.\d+)*)?$/.test(provenance.promptReviewedBy))
+  ) {
     add(
       errors,
       `${location}.promptReviewedBy`,
-      "must be Claude Opus 5 for imagegen",
+      "must name a Claude Opus model (for example \"Claude Opus 5.5\") for imagegen",
     );
   }
   if (route === "imagegen" && !nonEmptyString(provenance.model)) {
@@ -267,7 +273,7 @@ function validateProvenance(provenance, route, groundTruth, location, errors) {
   }
 }
 
-function validateAsset(decision, slug, location, errors) {
+function validateAsset(decision, slug, location, errors, assetRoot) {
   for (const field of [
     "format",
     "route",
@@ -299,12 +305,12 @@ function validateAsset(decision, slug, location, errors) {
     add(
       errors,
       `${location}.route`,
-      "explainer-sketchnote must use the imagegen route after an Opus 5 prompt pass, not deterministic SVG/HTML boxes",
+      "explainer-sketchnote must use the imagegen route after a Claude Opus prompt pass, not deterministic SVG/HTML boxes",
     );
   }
   validateRepoPath(
     decision.assetPath,
-    `public/images/blog/${slug}`,
+    assetRoot ? assetRoot.replaceAll("{slug}", slug) : null,
     `${location}.assetPath`,
     errors,
   );
@@ -410,7 +416,11 @@ function validateAsset(decision, slug, location, errors) {
   }
 }
 
-export function validateManifest(manifest) {
+/**
+ * Site paths come from the site pack (`.editorial/site.json`): `contentRoot` for the article and
+ * `assetRoot` (with `{slug}`) for images. Without them a path only has to be safe and repo-relative.
+ */
+export function validateManifest(manifest, { contentRoot = null, assetRoot = null } = {}) {
   const errors = [];
   if (!isRecord(manifest))
     return {
@@ -427,7 +437,7 @@ export function validateManifest(manifest) {
   }
   validateRepoPath(
     manifest.article?.path,
-    "src/content/blog",
+    contentRoot,
     "article.path",
     errors,
   );
@@ -484,7 +494,7 @@ export function validateManifest(manifest) {
       add(errors, location, "blocking decision is unresolved");
       continue;
     }
-    validateAsset(decision, slug ?? "", location, errors);
+    validateAsset(decision, slug ?? "", location, errors, assetRoot);
   }
 
   const summary = errors.length === 0 ? sanitizeManifest(manifest) : null;
@@ -546,7 +556,11 @@ async function main() {
   }
   try {
     const manifest = JSON.parse(await readInput(inputPath));
-    const result = validateManifest(manifest);
+    const site = readSiteConfig();
+    const result = validateManifest(manifest, {
+      contentRoot: site.contentRoot ?? null,
+      assetRoot: site.assetRoot ?? null,
+    });
     if (!result.valid) {
       for (const error of result.errors) console.error(`ERROR ${error}`);
       process.exit(1);

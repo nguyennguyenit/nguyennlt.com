@@ -5,7 +5,7 @@ import {
   packetForTerms,
   searchTerms,
   validateLexicon,
-} from '../../scripts/lib/editorial-terminology.mjs';
+} from '../../.agents/skills/blog-write/scripts/lib/editorial-terminology.mjs';
 
 type TermRecord = {
   id: string;

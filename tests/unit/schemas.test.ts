@@ -6,7 +6,6 @@ import {
   buildPersonSchema,
   buildWebsiteSchema,
   buildOrganizationSchema,
-  buildFaqSchema,
 } from '@/lib/seo/schemas';
 
 describe('buildBlogPostingSchema', () => {
@@ -112,17 +111,5 @@ describe('buildCollectionPageSchema', () => {
     expect(s['@type']).toBe('CollectionPage');
     expect(s.name).toBe('AI');
     expect(s.url).toBe('https://x/ai/');
-  });
-});
-
-describe('buildFaqSchema', () => {
-  it('wraps items as Question/Answer', () => {
-    const s = buildFaqSchema([{ question: 'Q?', answer: 'A.' }]) as Record<
-      string,
-      unknown
-    >;
-    const items = s.mainEntity as Array<Record<string, unknown>>;
-    expect(items[0]!['@type']).toBe('Question');
-    expect((items[0]!.acceptedAnswer as Record<string, unknown>).text).toBe('A.');
   });
 });

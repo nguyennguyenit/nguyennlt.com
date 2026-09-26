@@ -1,0 +1,162 @@
+{
+ "audit": {
+  "dropped": [
+   "`> **Trả lời nhanh:**` placement, 2-4 sentence straight answer, bold label on the same line, and left-accent rendering spec - covered by blog-write rule `# Trả lời nhanh` (editorial-method.md).",
+   "Body opens with exactly two elements, callout then sapo - covered by blog-write rule `# Opening`.",
+   "Title and description must name the topic plainly, stay unique, and be a factual summary rather than a keyword list - covered by blog-write rule `# Structure`; the audit keeps only the MAJOR severity entry for a broken title promise.",
+   "The 120/160-character title and description caps as a value - site fact, stays in project-contract.md frontmatter rules; the audit keeps only the instruction never to present them as a Google rule.",
+   "Sapo default of 2-3 paragraphs and its three jobs (hình dung, giá của sự nhầm, hợp đồng đi tiếp) with the door types - covered by blog-write rule `# Sapo`; the audit keeps only the reader-effect grading.",
+   "Running-example proposal rules (when to propose one, declined means write without a through-line) - covered by blog-write rule `# Running example`.",
+   "One H1, no skipped heading levels, semantic headings instead of bold-only pseudo-headings - covered by blog-write rule `# Structure`; the audit keeps only the callout-first and last-H2 severity entries.",
+   "`## Câu hỏi thường gặp` default, H3 questions, bridge, and placement before the close - covered by blog-write rule `# Close and FAQ`.",
+   "Clarity test definitions (Retell 3-5 steps, Picture literal before analogy, No drift, No dangling thought) - covered by blog-write rule `# Clarity tests`; the audit fragment keeps only the evidence-record and break-location entries.",
+   "Punctuation writer basics, replacement table, licensed uses, and the analyzer fix command - covered by blog-write rule `# Lint and fix` (vietnamese-punctuation.md); the audit keeps only the leftover severity grading.",
+   "Specialist-term-first-use and one-working-term-per-concept rule - covered by blog-write rule `# Research and evidence` (answer-generative-discovery: define important entities and specialist terms on first use); the audit keeps only the lint severity grading for terminology findings.",
+   "Terminology lexicon lookup commands and the do-not-grow-word-lists-here instruction - repo tooling fact, stays in the skill workflow.",
+   "Lead with the answer, one idea per paragraph, remove duplicated claims, generic summaries, inflated adjectives, AI cliches, fake certainty, and padded conclusions, and do not mimic a competitor's sequence - covered by blog-write rule `# Originality`.",
+   "Canonical consistency across internal links, sitemap and redirects, slug stability with a permanent redirect on change, author, language, and indexability - covered by blog-write rule `# Publication checks`; the audit keeps only the consolidated rendered-page verification entry.",
+   "Visible publication date, update-date rules, and datePublished/dateModified matching including timezone and the no-future-date rule - covered by blog-write rule `# Publication checks`.",
+   "Contextual internal links, the reverse link for a new cluster article, no mandatory link count, and external-source authority - covered by blog-write rules `# Linking` and `# Topic cluster`.",
+   "Article images as HTML `<img>` with a real src and no lazy-loading on the first visible image - covered by blog-write rule `# Publication checks`.",
+   "Snippet-control semantics and the generative-AI eligibility conditions (indexed, snippet-eligible, site included in Search generative AI features) - covered by blog-write rule `# Publication checks`; the audit keeps only the finding when a control contradicts the accepted goal.",
+   "Match primary and secondary search intent without keyword stuffing - covered by blog-write rules `# Intent model` and `# Originality`.",
+   "Caption and alt text follow the recorded voice and complete their own thought - covered by blog-write rule `# Images` and the clarity test `# No dangling thought`.",
+   "`## Source basis checked 2026-09-26` bibliography - duplicates the source lists already carried by blog-write references (search-publication.md `# Sources`); it adds no rule.",
+   "Skill sync command block and canonical-copy note - repo contract, stays in SKILL.md.",
+   "Section 15 markdown ledger template (the literal heading list) - output shape for SKILL.md, recorded under workflowNotes as the required section order."
+  ],
+  "workflowNotes": [
+   "Establish the audit contract before judging: candidate article/draft/live URL and owning source file, brief card as recorded, primary intent, promised outcome, non-goals, research packet with the claim-to-source map, private VisualAssetManifest and assets when visuals exist, the prior/live version when reviewing a revision, repository content schema and validation commands, topic risk, and AEO/GEO applicability.",
+   "Report correctness and Trust findings ahead of clarity, structure, and polish findings.",
+   "Read references/audit-method.md in full before auditing, reopen every time-sensitive source used to support a finding, and audit before rewriting.",
+   "Keep the first pass read-only unless the user explicitly asks for fixes; do not make the artifact pass by silently fixing it during the first pass.",
+   "Produce deterministic evidence first: analyze-article.mjs on the candidate (optionally with --base and --json), terminology check on the candidate, and the visual manifest validator only when a manifest exists.",
+   "Audit in risk order: brief/audience/voice/funnel/reader outcome and factual correctness; then clarity and logic, editorial quality, terminology and punctuation leftovers, structure and scanability; then SEO, AEO, GEO, E-E-A-T/Trust; then links, media, accessibility, metadata, schema and crawler controls; then repository validation and rendered behavior; then before/after regression for a revision.",
+   "Ask only for a missing business decision that materially changes the verdict; reconstruct recoverable context from the repository or the live page first.",
+   "When the user asks for fixes, run the write -> lint/fix -> audit -> revise loop for at most two revise rounds; after that report the remaining findings to the owner instead of looping again.",
+   "Run the repository validation ladder when public or shared contracts changed: narrow content check, then type, lint, test, build, and focused browser checks.",
+   "For a live URL, inspect the rendered HTML, resolve the owning source file, and verify the live page against the claimed version before auditing the source file.",
+   "Required output ledger order: Verdict, Decision summary, Brief and applicability, Clarity (retell chain, concepts without a picture), Structural metrics and before/after delta, Findings ordered by severity, Claim audit ledger, AEO/GEO and discovery audit, Validation evidence, Human evidence required, Learning notes, Unresolved questions."
+  ]
+ },
+ "owner": {
+  "dropped": [],
+  "workflowNotes": []
+ },
+ "visuals": {
+  "dropped": [
+   "Skill frontmatter (name, description): skill metadata, not an editorial rule.",
+   "Reference tables of contents and 'read this file before planning' reading order: navigation and workflow sequencing — moved to workflowNotes.",
+   "Canonical copy path, Claude Code/Cursor mirror directories, and `bash scripts/sync-agent-skills.sh`: repository facts, they belong to project-contract.md.",
+   "The manifest, no-visual, blocked, and asset JSON examples and the VisualBrief JSON example: schema examples already enforced by scripts/validate-visual-manifest.mjs — its enforcement is described in workflowNotes, not restated as rules.",
+   "`docs/design-guidelines.md` and `src/styles/tokens.css` as brand authority, and `public/images/blog/<slug>/` path shape: site facts.",
+   "The vocabulary of allowed formats and routes as a bare list: schema, not a rule (the routing rules themselves were kept).",
+   "The three-block 'Contents' link list at the top of editorial-visual-system.md: navigation only.",
+   "The 'Precise routes' heading wording about old family names being replaced: historical naming note, covered by the style entries.",
+   "Generic advice that a strong model already follows without being told (e.g. 'inspect the generated asset', 'keep the style consistent') was tightened into concrete rules rather than dropped; no passage was discarded for being generic alone."
+  ],
+  "workflowNotes": [
+   "Reading order before planning: read editorial-visual-system.md completely before planning or producing article visuals; for terminology/system explainers also read explainer-sketchnote.md and pick a layout from layout-catalog.md.",
+   "Decision order: (1) name the owning section and reader need; (2) decide whether a visual materially improves orientation, explanation, comparison, demonstration, or recall; (3) write ground-truth relationships and evidence before visual treatment; (4) select the route by accuracy requirement; (5) recommend a style family that fits the article's established language, then proceed; (6) produce, inspect at actual display sizes, optimise, integrate, and validate.",
+   "Workflow order: the writing skill calls this skill immediately when image work starts; then decide which visuals are needed, route by accuracy requirement, recommend a coherent visual language, produce, inspect and integrate, and finally validate, show, and hand off.",
+   "Style handoff format: list all three hand-drawn variants, analyse this article against each, name the recommended id with a one-line reason and why the other two lose, then say you are proceeding with that id and invite a change.",
+   "Run `node .agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs <manifest.json>` on the finished manifest before the audit handoff; report its result.",
+   "Validator behaviour to respect (do not restate it as dataset rules): manifest.version must be 1; manifest.article.path must stay under src/content/blog and article.slug must be a kebab-case slug; decisions must be a non-empty array of objects with non-empty id, section, role, status; decision ids must be unique; role must be orient|explain|compare|demonstrate|summarize; status must be asset|no-visual|blocked, where no-visual needs a non-empty reason and blocked needs a reason plus non-empty missingInputs and always fails readiness validation (non-zero exit) until resolved.",
+   "Validator behaviour, assets: format must be raster|svg|html|diagram|chart|screenshot and must be supported by the route (imagegen→raster, deterministic-svg→svg, deterministic-html→html, diagram→diagram|svg|raster, verified-chart→chart, verified-screenshot→screenshot); styleFamily explainer-sketchnote must use the imagegen route; assetPath must be repository-relative under public/images/blog/<article-slug>/ with no absolute path or traversal segment; aspectRatio must be a positive width:height such as 16:9; textPolicy, format, route, styleFamily and assetPath must all be non-empty.",
+   "Validator behaviour, evidence and provenance: groundTruth.status must be verified or not-applicable and evidence must be an array of HTTP(S) URLs; imagegen assets may not claim verified; diagram, deterministic-svg, deterministic-html, verified-chart and verified-screenshot require verified ground truth with non-empty evidence; verified-chart requires provenance.sourceUrl; verified-screenshot additionally requires sourceUrl, an ISO capturedAt, sourceVersion and a license/ownership note; imagegen requires provenance.model and provenance.promptReviewedBy matching `Claude Opus` optionally followed by a version (for example \"Claude Opus 5.5\"); provenance.tool is always required, and a non-null sourceUrl requires provenance.publicSource to be boolean.",
+   "Validator behaviour, accessibility/inspection/homepage: accessibility.decorative must be boolean, accessibility.alt must be a string and may be empty only when decorative is true, accessibility.caption must be present (null is allowed when no caption is needed), longDescriptionRequired must be boolean and true with a non-empty longDescription for complex visuals, and it is forced true for the diagram and verified-chart routes; every asset needs inspection.factual, inspection.accessibility, inspection.responsive and inspection.brand all equal to \"pass\" before handoff; homepage.suitable must be boolean, and when true focalPoint (x, y) and safeArea (x, y, width, height) must be finite numbers between 0 and 1 with the safe area inside the image bounds; limitations must be an array of non-empty strings.",
+   "Only the validator's sanitized summary (sanitizeManifest) may leave the private manifest; it omits non-public source URLs and the article's local path."
+  ]
+ },
+ "write-language": {
+  "dropped": [
+   "Punctuation 'Lint and fix' command line (`node .agents/skills/blog-audit/scripts/analyze-article.mjs <file>`) and the fix-before-audit step: repo path plus workflow order, moved to workflowNotes.",
+   "Punctuation 'Source basis' line: kept as the guide entry punctuation-authority-basis rather than repeated in each rule.",
+   "'editorial-method.md and SKILL.md link here instead of restating the rules': maintenance note about the skill files, not a drafting rule.",
+   "Terminology lookup query examples (`search \"model\"`, `search \"kiến thức chuyên môn\"`, `packet model prompt \"domain knowledge\" \"search engine\"`) and `check src/content/blog/...`: example invocations of the same commands already required by term-lookup-lexicon.",
+   "Terminology `add --id rag --bucket keep-english --working-term RAG --domain AI` example: a concrete invocation of the add step kept in term-no-fourth-translation.",
+   "Terminology 'Use this file when drafting or instructing the draft model': applicability note, covered by language-scope and workflowNotes.",
+   "Terminology 'The draft model must not add a fourth unofficial translation' bullet in the Do-not list: duplicate of term-no-fourth-translation.",
+   "Terminology Do-not bullets already carried by another entry: translating keep-English into a calque (term-no-calque), glossing every English word for practitioners (term-audience-glossing), repeating a gloss or expansion (term-after-first-use, term-abbreviation-first-use), mixing English and Vietnamese labels (term-after-first-use), ngoặc kép for first-use terms (term-first-use-format, punctuation-quotes-not-emphasis), false friend in parentheses (term-keep-english-bucket), changing the working term between title/headings/body/captions (term-title-and-meta, term-after-first-use), copying term catalogs into the skill (term-lookup-lexicon).",
+   "Terminology 'Look up the current keep-English list with search/packet. Do not copy a catalog into this file' and the three bucket headings' lookups: duplicate of term-lookup-lexicon.",
+   "Terminology 'Parentheses are the licensed gloss mark. Do not use ngoặc kép, an em dash, or a spaced hyphen to introduce a term': folded into term-first-use-format and punctuation-no-em-dash."
+  ],
+  "workflowNotes": [
+   "Punctuation: after drafting, run `node .agents/skills/blog-audit/scripts/analyze-article.mjs <file>` and fix the mechanical warnings (dash punctuation, list markers, capitalization, stacked connector marks) before audit; the analyzer is the enforcement, the punctuation reference is the reason.",
+   "Terminology: before outlining, drafting, or auditing, look candidate terms up with `node scripts/terminology.mjs search|packet`, paste the command output into the writing packet, and after classifying an unmatched term add it to `data/editorial-terminology.json` and re-run `packet`.",
+   "Skill files link to the punctuation and terminology references instead of restating their rules; the terminology reference must not grow a term catalog."
+  ]
+ },
+ "write-method": {
+  "dropped": [
+   "SKILL.md frontmatter `description` field — metadata for skill routing, not an editorial rule.",
+   "SKILL.md intro line naming the human owner in the project contract — site fact that stays in project-contract.md; the approval/merge behaviour is already an entry (`owner-approves-and-merges`).",
+   "SKILL.md `bash scripts/sync-agent-skills.sh` canonical-copy block — repo mechanics, not editorial content.",
+   "SKILL.md `Read before starting` bullet list of six reference files — pointers; each target file (project-contract, punctuation, terminology, AEO, publication, learning-loop) owns its own content.",
+   "SKILL.md “Never compromise these. A break is a BLOCKER or MAJOR finding in blog-audit.” — severity assignment is encoded per entry; the audit severity model lives in `blog-audit/references/audit-method.md`.",
+   "SKILL.md Defaults sapo bullet — merged into `sapo-three-jobs` (the reference file carries the fuller three-job wording).",
+   "SKILL.md Defaults H2→H3 bridge bullet — merged into `h2-h3-bridge-default`.",
+   "SKILL.md Defaults FAQ bullet — merged into `faq-default-on-la-gi-tofu` and `faq-shape-and-position`.",
+   "SKILL.md Defaults representative-image bullet — merged into `representative-image-after-sapo` and `image-density-about-600-words`.",
+   "SKILL.md Defaults one-running-example bullet — merged into `running-example-when-to-propose`.",
+   "SKILL.md entire Workflow section (steps 1–11), the `Output checkpoints` list, and the narrower-request sentence — procedural sequencing, captured in `workflowNotes`.",
+   "editorial-method.md intro sentence pointing to answer-generative-discovery.md — cross-reference pointer, not a rule.",
+   "editorial-method.md Site identity definition sentence (“site identity, not skill content”) — folded into the identity entries; the list of fields is the `identity-fields-to-record` guide entry.",
+   "editorial-method.md Voice card “Values come from the identity file; the user may change any field.” — procedural, captured in `workflowNotes`.",
+   "editorial-method.md Sapo “write the sapo in the confirmed Voice card, spoken Vietnamese, by default 2–3 paragraphs” — merged into `voice-register-spoken-vietnamese` and `sapo-three-jobs`.",
+   "editorial-method.md Sapo “the representative image follows the sapo” — merged into `representative-image-after-sapo`.",
+   "editorial-method.md No-drift/H2-joints “two H2s that could swap order fail” — merged into `distinct-questions-no-swappable-h2s`.",
+   "editorial-method.md Close and FAQ “do not restate the callout” — merged into `sapo-no-restated-answer-or-audience-announcement`.",
+   "editorial-method.md Outline check items duplicating other rules (callout first with no heading, distinct question per H2, grouping sentence per H2 with H3s, FAQ before the close, plain title and meta) — merged into their owning entries; “show the joints map with the outline” is in `workflowNotes`.",
+   "editorial-method.md Outline check “each later one is the next question the previous answer raises” — merged into `distinct-questions-no-swappable-h2s` and `h2-joint-recorded-as-one-line`.",
+   "editorial-method.md Originality “never manufacture the author’s opinions or lived experience” and E-E-A-T “never imply the model supplied first-hand experience” — merged into `never-invent-experience-or-data`.",
+   "editorial-method.md E-E-A-T “how (AI)” paragraph describing the pipeline and the site’s AI-process page — the page path is a site fact for project-contract.md; the linking rule is the entry `link-ai-process-page-when-asked`.",
+   "editorial-method.md Images paragraph listing necessity, route, style, styleVariant, production, inspection, provenance, manifest, and validator — explicitly owned by the installed `blog-visuals` skill; belongs to that skill’s fragment.",
+   "editorial-method.md Images “Claude Opus writes the final AI-raster prompt, and that rule lives only in blog-visuals” — explicitly owned by `blog-visuals`, so not migrated here.",
+   "editorial-method.md Linking question “is it the most authoritative practical source” — merged with the link-job entry `link-job-and-authority`.",
+   "editorial-method.md Draft model “asked for in the Brief card” — merged into `draft-model-user-owned`.",
+   "editorial-method.md “keep research, outline, and the final audit with the primary agent” — role/sequencing statement, captured in `workflowNotes`."
+  ],
+  "workflowNotes": [
+   "Step 1 Brief card: load identity, read the learning log and apply `accepted` entries, propose ONE Vietnamese Brief card (template in the guide entry `brief-card-template`), record AEO/GEO applicability, then stop for `ok` or line edits; a YMYL line needs an explicit reply.",
+   "Step 2 Research and SERP (shown, not blocking): verify facts with date/query/locale, sample up to 10 organic pages, show the intent synthesis and compact matrix, then continue.",
+   "Step 3 Outline and joints map (shown, not blocking): one H1, H2/H3 hierarchy answering the primary intent early, plus proposed title/slug/meta/category/tags, target internal links, reverse-link targets, evidence needed, and initial `VisualBrief` objects; show the joints map and revise the hierarchy while a joint fails.",
+   "Step 4 Draft: build the self-contained writing packet (audience, Voice card, funnel stage and commercial-goal flag, running-example and first-hand decisions, approved metadata, target length, outline, joints map, verified research synthesis, claim→source map, terminology map, allowed internal links and owed reverse links, visual placements, frontmatter shape, opening order, E-E-A-T Who/How/Why map, factual and first-hand constraints); save to the project-contract path with `draft: true`; ask only for the complete Markdown article, opening with the callout, then the sapo, then the first H2 question; stop and report if the chosen model is unavailable.",
+   "Step 5 Lint and fix: run the article analyzer and the terminology checker, fix mechanical warnings (punctuation, list markers, glossary form, heading order, paragraph length) before audit.",
+   "Step 6 Links: inventory the current live posts and durable pages first, then validate every route; add contextual internal links, reverse links in the same cluster, and external links only to the proper source; no mandatory count.",
+   "Step 7 Visuals: read and follow the installed `blog-visuals` skill in the same run as soon as the draft is saved, before audit; pass the article, VisualBrief objects, audience, Voice card, evidence map, and word count; accept only a completed `VisualAssetManifest` that passed its validator.",
+   "Step 8 Audit: invoke `blog-audit` as the publication gate with the raw candidate, brief, packet, source map, and manifest; do not prime it with earlier results; the write → lint → audit → revise loop runs at most two revise rounds, then report remaining findings to the owner.",
+   "Step 9 Draft PR and owner approval: create a `post/<slug>` branch and Draft PR with keyword, intent, audience, Voice card, funnel stage, draft model, differentiator, research and sources, unresolved claims, E-E-A-T summary, AEO/GEO decisions, link summary, image provenance and alt text, commands run, preview URL, and expected production URL; set `draft: false` only for the publication candidate and inspect the rendered page (desktop and mobile, light and dark); stop for the owner’s approve/revise decision — approval does not authorize merging.",
+   "Step 10 Publication verification: after the owner merges, verify the live URL against the publication checks (HTTP 200 over HTTPS, indexability, one canonical, title signals, visible dates matching the schema, crawlable images, sitemap and RSS, internal links, deployment result) and report `LIVE AND VERIFIED`, `MERGED, DEPLOYMENT PENDING`, or `BLOCKED` with evidence.",
+   "Step 11 Learn: after audit, after the owner’s review, and after publication, append lessons (causes behind BLOCKER/MAJOR findings, repeated MINORs, owner corrections with reasons) to the learning log; never edit a skill during an article run.",
+   "Output checkpoints in order: 1 Brief card (stop for ok/edits), 2 SERP synthesis + 10-page matrix, 3 outline with joints map/metadata/links/visual briefs, 4 visuals called and production images shown, 5 review candidate with checks/preview/approval checklist, 6 publication status plus appended lessons.",
+   "A narrower request (research-only, outline-only, draft-only) stops at its checkpoint but still starts with step 1.",
+   "The primary agent owns the brief, research, source verification, outline, links, and the final audit; the user-chosen draft model writes the article from the primary agent’s packet.",
+   "Voice card values come from the identity file and the user may change any field; use the Brief card’s running-example answer without asking again."
+  ]
+ },
+ "write-search": {
+  "dropped": [
+   "Source bibliography (Google Search Central, OpenAI publishers FAQ, Perplexity crawler docs, Bing Webmaster blogs, KDD DOI, arXiv preprint): URLs do not fit the 600-char rule field, so the provenance stays in the reference file; the reusable guidance is kept as 'reopen-official-sources-before-claims'.",
+   "Google's generic recommendation list (crawl access, internal discoverability, page experience, important information in text, useful images and video, structured data matching visible content): a strong model already applies these SEO basics; the non-obvious halves are migrated separately (article-markup-matches-page, retrieval-fit-and-text-exposure).",
+   "Page-experience basics (HTTPS, readable on mobile, no intrusive interstitials, main content clearly distinct): generic SEO knowledge with nothing site- or engine-specific added; only the Core Web Vitals thresholds and the 'no single signal' caveat are kept.",
+   "GEO action 1 'Discovery' (keep the canonical page public, crawlable, internally linked, in the sitemap, available to intended crawlers): restated SEO basics already covered by the publication-check entries.",
+   "The 'foundational GEO experiments' paragraph: merged into 'geo-effects-are-conditional' and 'no-invented-evidence' rather than kept as a separate entry.",
+   "AEO/GEO date, canonical, snippet, and FAQ rules that the source states more than once (visible update date vs `modDatetime` vs sitemap `<lastmod>`; `nosnippet` here vs in the publication checks; FAQ rich results here vs in the deprecated list): merged to one entry each to avoid duplicates.",
+   "project-contract validation routing ('discover current scripts from package.json', 'run focused checks first', 'do not weaken tests or conceal failures'): generic engineering practice already in the base instructions, and the commands are repo-specific.",
+   "project-contract site facts (repo and author paths, package manager, blog root, categories and routes, filename pattern, image and OG directories, frontmatter shape and field caps, content-schema owners, deploy/CI paths, learning-log path, brand and byline strings, missing-evidence marker, disclosure page URL): explicitly out of scope per the fragment contract; they stay in project-contract.md.",
+   "Repository pipeline caveats (draft posts excluded from static routes, deploy workflow may ignore Markdown-only changes, documented domain or DNS may differ from production): repo state to verify at run time, not a portable editorial rule; the 'never invent a preview URL' half is kept in 'verify-production-after-merge'.",
+   "Learning-log mechanics tied to this repo (log path, the sync-agent-skills.sh commands, the new-post script): site facts and commands, kept in project-contract.md and SKILL.md.",
+   "AEO 'look up decided terms in data/editorial-terminology.json': the repo path belongs to project-contract.md; the rule half is kept in 'define-terms-on-first-use'."
+  ],
+  "workflowNotes": [
+   "Publication checks run on the preview candidate where the check applies, and again on the live URL.",
+   "Publication order: draft on a branch with `draft: true`; research, write, add links and images, validate; switch to `draft: false` for the publication candidate; open a GitHub Draft PR with a verified preview when available; the owner reviews and merges; the main-branch workflow deploys; then verify production.",
+   "Rich Results Test before publication, and URL Inspection after publication when Search Console access exists (also stated as the check field of 'article-markup-matches-page').",
+   "Carry the outline's joints map into the draft so the H2 question chain survives drafting.",
+   "Start Search Console monitoring only after verified access; when the surface is unavailable, say so instead of inferring.",
+   "Learning promotion flow: edit the skills under .agents/skills/, sync the mirrors, verify the sync, and fold accepted owner preferences in at the next skill change; the concrete commands live in project-contract.md.",
+   "Post-publication sequence: URL Inspection for index status and the Google-selected canonical, then the Sitemaps report for fetch errors."
+  ]
+ }
+}

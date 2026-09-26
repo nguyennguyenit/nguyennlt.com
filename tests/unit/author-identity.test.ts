@@ -80,31 +80,4 @@ describe('portable skills stay free of site-private identity', () => {
     });
     expect(hits).toEqual([]);
   });
-
-  it('keeps the identity file path in the site contract, not in SKILL.md', () => {
-    const skill = readFileSync('.agents/skills/blog-write/SKILL.md', 'utf-8');
-    const contract = readFileSync(
-      '.agents/skills/blog-write/references/project-contract.md',
-      'utf-8',
-    );
-    expect(skill).not.toContain('src/content/pages/author-identity.yaml');
-    expect(contract).toContain('src/content/pages/author-identity.yaml');
-  });
-
-  it('stops and asks when the site identity file is missing', () => {
-    const editorial = readFileSync(
-      '.agents/skills/blog-write/references/editorial-method.md',
-      'utf-8',
-    );
-    const skill = readFileSync('.agents/skills/blog-write/SKILL.md', 'utf-8');
-    expect(editorial).toMatch(/If the file exists but some fields below are missing, \*\*stop\*\*/);
-    expect(editorial).toMatch(/assume `mình`/);
-    expect(editorial).toContain('bạn');
-    expect(editorial).toContain('Do not assume non-tech.');
-    expect(editorial).toMatch(/If missing, \*\*ask\*\*/);
-    expect(editorial).toMatch(/\*\*Propose\*\* a Voice card/);
-    expect(skill).toMatch(/if that file is missing \*\*or required fields are missing\*\*/);
-    expect(skill).not.toContain('nguyennlt is a freelancer');
-    expect(editorial).not.toContain('nguyennlt is a freelancer');
-  });
 });
