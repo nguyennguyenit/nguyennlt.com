@@ -177,13 +177,13 @@ switch (args.command) {
     };
     let rule;
     try {
+      if (dataset.rules.some((existing) => existing.id === input.id?.trim())) fail(`Rule id already exists (core or site layer): ${input.id}`);
       if (args.core) {
         const core = loadCoreRules();
         rule = addRule(core, input);
         saveCoreRules(core);
       } else {
         if (!packDir) fail(`No ${SITE_DIR}/ site pack: run the setup stage first, or pass --core to grow the shared rules.`);
-        if (dataset.rules.some((existing) => existing.id === input.id?.trim())) fail(`Rule id already exists: ${input.id}`);
         const overlay = loadSiteOverlay(packDir) ?? { version: 1, updated: null, rules: [], disable: [] };
         rule = addRule(overlay, input);
         saveSiteOverlay(overlay, packDir);

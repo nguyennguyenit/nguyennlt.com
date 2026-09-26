@@ -302,7 +302,7 @@
         "visual-style",
         "images"
       ],
-      "rule": "Keep the brand constants across the article: accent #2563EB in light contexts and #4C8DFF in dark, restrained shapes with consistent line weight and radius, generous negative space, one obvious focal hierarchy, and semantic ink or muted colours so meaningful copy is never in a faint or decorative colour; add typography after generation (Be Vietnam Pro, system mono only for technical labels when the design contract calls for it).",
+      "rule": "Keep the brand constants across the article: accent #2563EB in light contexts and #4C8DFF in dark, ink #111111, paper #FAFAFA, muted #6B6B70, restrained shapes with consistent line weight and radius, generous negative space, one obvious focal hierarchy, and semantic ink or muted colours so meaningful copy is never in a faint or decorative colour; add typography after generation (Be Vietnam Pro, system mono only for technical labels when the design contract calls for it).",
       "source": "skill:blog-visuals/references/editorial-visual-system.md#nguyennlt-brand-constants"
     },
     {

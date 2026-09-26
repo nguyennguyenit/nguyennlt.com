@@ -47,8 +47,8 @@ node $BW/scripts/editorial.mjs packet setup --guide
 
 | File | Việc | Ghi chú |
 |---|---|---|
-| `site.md` | Hợp đồng site: đường dẫn, lệnh, chuyên mục, frontmatter, cách đăng bài, người duyệt | Văn bản tự do, agent đọc trước mọi bước |
-| `site.json` | Dữ kiện cho script | Tối thiểu `{ "contentRoot": "<thư mục chứa bài>" }` |
+| `site.md` | Hợp đồng site: đường dẫn, lệnh, chuyên mục, frontmatter, nhãn callout trả lời nhanh và tiêu đề FAQ của site, cách đăng bài, người duyệt | Văn bản tự do, agent đọc trước mọi bước |
+| `site.json` | Đường dẫn cho script | `{ "contentRoot": "<thư mục chứa bài>", "assetRoot": "<thư mục ảnh>/{slug}" }` |
 | `identity.yaml` | Danh tính và giọng văn | Phải có `voice.writer` và `voice.reader` (xưng hô); thêm hồ sơ, độc giả mặc định, quan hệ sản phẩm nếu có |
 | `rules.json` | Lớp luật của site | `{ "version": 1, "updated": "YYYY-MM-DD", "rules": [], "disable": [] }`; bắt đầu rỗng |
 | `learnings.jsonl` | Nhật ký bài học, chỉ ghi thêm | Có thể để trống |

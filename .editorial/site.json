@@ -1,3 +1,4 @@
 {
-  "contentRoot": "src/content/blog"
+  "contentRoot": "src/content/blog",
+  "assetRoot": "public/images/blog/{slug}"
 }

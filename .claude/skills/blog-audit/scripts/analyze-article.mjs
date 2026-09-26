@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { findSitePack, sitePath } from "../../blog-write/scripts/lib/site-pack.mjs";
-import { loadLexicon as loadLayeredLexicon } from "../../blog-write/scripts/lib/editorial-terminology.mjs";
+import { loadCoreLexicon, loadLexicon as loadLayeredLexicon } from "../../blog-write/scripts/lib/editorial-terminology.mjs";
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -513,12 +513,18 @@ function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+let lexiconCache = null;
+
+/** Core + site terms; an invalid site layer falls back to the core lexicon and says so, never to nothing. */
 function loadLexicon() {
+  if (lexiconCache) return lexiconCache;
   try {
-    return loadLayeredLexicon();
-  } catch {
-    return { terms: [] };
+    lexiconCache = loadLayeredLexicon();
+  } catch (error) {
+    process.stderr.write(`WARNING site terminology ignored: ${error.message}\n`);
+    lexiconCache = loadCoreLexicon();
   }
+  return lexiconCache;
 }
 
 function falseFriendMatchersFromLexicon(lexicon) {

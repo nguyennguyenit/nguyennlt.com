@@ -23,7 +23,7 @@ done
 cp "${root}/packaging/blog-skills/README.md" "${stage}/README.md"
 
 # The package must carry nothing of nguyennlt.com: identity, brand, product names, paths, or article provenance.
-leak_pattern='nguyennlt|Nguyễn Lê Thái|CẦN NGUYÊN|/Users/plateau|dewee|goclaw|#2563EB|#4C8DFF|Be Vietnam Pro|src/content/|authors\.ts|n8n-la-gi|mcp-la-gi'
+leak_pattern='nguyennlt|Nguyễn Lê Thái|CẦN NGUYÊN|/Users/plateau|dewee|goclaw|#2563EB|#4C8DFF|#111111|#FAFAFA|#6B6B70|Be Vietnam Pro|src/content/|authors\.ts|n8n-la-gi|mcp-la-gi'
 if grep -rniE "${leak_pattern}" "${stage}"; then
   echo "site-specific content leaked into the package (matches above)" >&2
   exit 1

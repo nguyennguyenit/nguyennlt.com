@@ -18,7 +18,7 @@
       "gloss": null,
       "firstUse": "Dewee",
       "beginnerClause": null,
-      "notes": "Commercial enterprise edition of GoClaw. Official site https://dewee.sh/. Product name: write Dewee in Vietnamese prose; dewee in the URL and when quoting the site wordmark. Never write Dewey. Do not treat as the public GoClaw repo. Role, disclosure, and contrast rules live in src/content/pages/author-identity.yaml, not in the portable skill."
+      "notes": "Commercial enterprise edition of GoClaw. Official site https://dewee.sh/. Product name: write Dewee in Vietnamese prose; dewee in the URL and when quoting the site wordmark. Never write Dewey. Do not treat as the public GoClaw repo. Role, disclosure, and contrast rules live in .editorial/identity.yaml, not in the portable skill."
     },
     {
       "id": "goclaw",
@@ -35,7 +35,7 @@
       "gloss": null,
       "firstUse": "GoClaw",
       "beginnerClause": null,
-      "notes": "Product name for the public GoClaw project. Never translate or quote for emphasis. The commercial enterprise edition is a separate product; do not use GoClaw for that product. Role and product-split rules live in src/content/pages/author-identity.yaml, not in the portable skill."
+      "notes": "Product name for the public GoClaw project. Never translate or quote for emphasis. The commercial enterprise edition is a separate product; do not use GoClaw for that product. Role and product-split rules live in .editorial/identity.yaml, not in the portable skill."
     },
     {
       "id": "openclaw",

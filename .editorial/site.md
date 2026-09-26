@@ -72,6 +72,12 @@ identity, not a second article register.
 - Owner-confirmed preferences become `taste` rules in the site layer with
   `node $BW/scripts/editorial.mjs add ...` (no `--core`).
 
+## House format
+
+- Lead-answer callout label: `> **Trả lời nhanh:**`
+- FAQ heading: `## Câu hỏi thường gặp`
+- Machine paths for scripts live in `.editorial/site.json` (`contentRoot`, `assetRoot`).
+
 ## Repository and content
 
 - Repository: current checkout. The author’s usual path is

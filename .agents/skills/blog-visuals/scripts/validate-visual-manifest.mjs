@@ -273,7 +273,7 @@ function validateProvenance(provenance, route, groundTruth, location, errors) {
   }
 }
 
-function validateAsset(decision, slug, location, errors) {
+function validateAsset(decision, slug, location, errors, assetRoot) {
   for (const field of [
     "format",
     "route",
@@ -310,7 +310,7 @@ function validateAsset(decision, slug, location, errors) {
   }
   validateRepoPath(
     decision.assetPath,
-    `public/images/blog/${slug}`,
+    assetRoot ? assetRoot.replaceAll("{slug}", slug) : null,
     `${location}.assetPath`,
     errors,
   );
@@ -416,8 +416,11 @@ function validateAsset(decision, slug, location, errors) {
   }
 }
 
-/** `contentRoot` comes from the site pack (`.editorial/site.json`); without it the path only has to be safe. */
-export function validateManifest(manifest, { contentRoot = null } = {}) {
+/**
+ * Site paths come from the site pack (`.editorial/site.json`): `contentRoot` for the article and
+ * `assetRoot` (with `{slug}`) for images. Without them a path only has to be safe and repo-relative.
+ */
+export function validateManifest(manifest, { contentRoot = null, assetRoot = null } = {}) {
   const errors = [];
   if (!isRecord(manifest))
     return {
@@ -491,7 +494,7 @@ export function validateManifest(manifest, { contentRoot = null } = {}) {
       add(errors, location, "blocking decision is unresolved");
       continue;
     }
-    validateAsset(decision, slug ?? "", location, errors);
+    validateAsset(decision, slug ?? "", location, errors, assetRoot);
   }
 
   const summary = errors.length === 0 ? sanitizeManifest(manifest) : null;
@@ -553,8 +556,10 @@ async function main() {
   }
   try {
     const manifest = JSON.parse(await readInput(inputPath));
+    const site = readSiteConfig();
     const result = validateManifest(manifest, {
-      contentRoot: readSiteConfig().contentRoot ?? null,
+      contentRoot: site.contentRoot ?? null,
+      assetRoot: site.assetRoot ?? null,
     });
     if (!result.valid) {
       for (const error of result.errors) console.error(`ERROR ${error}`);

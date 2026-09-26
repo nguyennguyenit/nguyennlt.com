@@ -853,7 +853,7 @@
         "schema",
         "close"
       ],
-      "rule": "Use `## Câu hỏi thường gặp` by default on a \"là gì\" / terminology / TOFU explainer when genuine leftover questions remain, with H3s as the questions, the H2 bridge, and the section before the close. Add no FAQ quota and no FAQ schema, do not require a FAQ on every genre, and check that the framework, checklist, FAQ, and close agree with the body — the FAQ answers leftover genuine questions rather than repeating keywords or restating `Trả lời nhanh`.",
+      "rule": "Use a FAQ section (heading from the site contract; `## Câu hỏi thường gặp` when it names none) by default on a \"là gì\" / terminology / TOFU explainer when genuine leftover questions remain, with H3s as the questions, the H2 bridge, and the section before the close. Add no FAQ quota and no FAQ schema, do not require a FAQ on every genre, and check that the framework, checklist, FAQ, and close agree with the body — the FAQ answers leftover genuine questions rather than repeating keywords or restating the lead-answer callout.",
       "check": "Confirm each FAQ question is a genuine leftover, that the section sits before the close, and that no quota or schema was added.",
       "source": "skill:blog-write/references/editorial-method.md#close-and-faq"
     },
@@ -2018,7 +2018,7 @@
         "headings",
         "seo"
       ],
-      "rule": "Use exactly one H1. After frontmatter the body opens with exactly two things — the callout, then the sapo — and nothing else: the first body element is `> **Trả lời nhanh:**` with 2–4 sentences giving a straight answer to the primary intent, or one defining sentence plus at most 4 one-line question → answer bullets when the SERP shows ≥3 must-answer sub-intents (see callout-qa-form) — no humor, no greeting, no heading, because a heading would enter the table of contents, and never a second callout later.",
+      "rule": "Use exactly one H1. After frontmatter the body opens with exactly two things — the callout, then the sapo — and nothing else: the first body element is the lead-answer callout (label from the site contract; `> **Trả lời nhanh:**` when it names none) with 2–4 sentences giving a straight answer to the primary intent, or one defining sentence plus at most 4 one-line question → answer bullets when the SERP shows ≥3 must-answer sub-intents — no humor, no greeting, no heading, because a heading would enter the table of contents, and never a second callout later.",
       "check": "Render the page: one H1, the callout first and not in the table of contents, the sapo second, and no repeated summary callout.",
       "source": "skill:blog-write/references/editorial-method.md#structure"
     },
@@ -2674,7 +2674,7 @@
       "tags": [
         "setup"
       ],
-      "rule": "The site pack lives in the site repository at .editorial/: site.md (contract: paths, commands, categories, publication model, approver), site.json (machine facts such as contentRoot), identity.yaml (writing identity and voice), rules.json (site layer: added, overridden, or disabled rules), learnings.jsonl (append-only learning log), and optionally terminology.json (site terms).",
+      "rule": "The site pack lives in the site repository at .editorial/: site.md (contract: paths, commands, categories, house format such as the lead-answer label and FAQ heading, publication model, approver), site.json (script paths: contentRoot, assetRoot with {slug}), identity.yaml (writing identity and voice), rules.json (site layer: added, overridden, or disabled rules), learnings.jsonl (append-only learning log), and optionally terminology.json (site terms).",
       "source": "editorial-review:2026-09-27 portable packaging"
     },
     {
@@ -2781,7 +2781,7 @@
         "trust",
         "freshness"
       ],
-      "rule": "Verify structured data is valid and matches the visible content: `headline`, `author` matching the visible byline (on this site a `Person` with a profile `url`; Google also accepts `Organization` when an organization is the author), the visible publication date matching `datePublished` and `dateModified` including timezone (never a future date or the date of an event the article describes), and an `image` pointing to a relevant, crawlable representative article image rather than a logo or text card.",
+      "rule": "Verify structured data is valid and matches the visible content: `headline`, `author` matching the visible byline (`Person` with a profile `url` for a person; `Organization` when an organization is the author), the visible publication date matching `datePublished` and `dateModified` including timezone (never a future date or the date of an event the article describes), and an `image` pointing to a relevant, crawlable representative article image rather than a logo or text card.",
       "check": "Compare the rendered JSON-LD with the page and run the Rich Results Test.",
       "source": "skill:blog-audit/references/audit-method.md#8-seo-baseline"
     },
@@ -2821,7 +2821,7 @@
       "tags": [
         "visual-style"
       ],
-      "rule": "Style variant whiteboard-doodle (family explainer-sketchnote) = default embedded 16:9 explainer: white or faint light-blue graph paper; slightly wobbly black marker ink; legible handwritten sans labels, no long paragraphs; pastels used functionally and sparingly (light blue flows, pale green success/input, yellow highlight/title, peach external resource, red limits); accent = the site accent colour, ink #111111, paper #FAFAFA, muted #6B6B70; simple stick/bean figures and boxy robots. No wood texture, dark studio, CAD-straight vectors, photoreal faces, stock photos, or filler that covers text.",
+      "rule": "Style variant whiteboard-doodle (family explainer-sketchnote) = default embedded 16:9 explainer: white or faint light-blue graph paper; slightly wobbly black marker ink; legible handwritten sans labels, no long paragraphs; pastels used functionally and sparingly (light blue flows, pale green success/input, yellow highlight/title, peach external resource, red limits); accent, ink, paper, and muted colours from the site's brand rule; simple stick/bean figures and boxy robots. No wood texture, dark studio, CAD-straight vectors, photoreal faces, stock photos, or filler that covers text.",
       "source": "skill:blog-visuals/references/explainer-sketchnote.md#look--whiteboard-doodle"
     },
     {
