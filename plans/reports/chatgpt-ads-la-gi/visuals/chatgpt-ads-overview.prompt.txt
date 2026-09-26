@@ -1,0 +1,23 @@
+Hand-drawn whiteboard-doodle explainer sketchnote in 16:9 landscape (1536x864). The background is clean off-white paper (#FAFAFA) with a very faint light-blue graph-paper grid. Draw everything in slightly wobbly black marker ink (#111111) with a friendly hand-drawn look. It should not use perfectly straight vector lines. Use pastels sparingly and only where they carry meaning. Use a single blue accent (#2563EB) for all arrows. Leave plenty of negative space and keep all content inside an 8% safe margin on every side. Make the labels large and bold enough to stay legible when the image is shown 390px wide on mobile.
+
+LEFT 60% (the focal area): a simple hand-drawn smartphone outline doodle, tall and centered in the left zone. It must look like a loose marker sketch, never a real app interface. Inside the phone, from top to bottom:
+1. A rounded speech bubble aligned right with the handwritten text "Máy lọc nước nào hợp nhà có trẻ nhỏ?"
+2. Below it, an answer block drawn as four or five scribbled horizontal lines in muted grey (#6B6B70), with no readable text. A blue arrow leads from this block to a handwritten label outside the phone on the left: "Câu trả lời".
+3. A clear empty gap, then a horizontal dashed divider line across the phone.
+4. Below the divider sits the ad card, which is the visual focal point. It is a rounded rectangle with a soft yellow highlighter glow along its edge. Inside the card: a small blank tag or pill shape in the top corner with no text in it; a small circle doodle as the advertiser logo next to a short scribble line for the name; a simple doodle of a generic countertop water purifier as the card image; two scribble lines for the title and description, with the title line bolder; and a small outlined button shape with a tiny arrow.
+
+Thin blue callout arrows run from each part of the ad card to handwritten labels stacked vertically outside the phone on its right side, in this order:
+- from the blank tag: "Nhãn tài trợ"
+- from the circle logo and name line: "Tên + logo"
+- from the bold scribble line: "Tiêu đề"
+- from the second scribble line: "Mô tả"
+- from the purifier doodle: "Ảnh"
+- from the button shape: "Landing page"
+
+RIGHT 40%: a small, airy panel lightly framed with a hand-drawn rounded border. At the top is a magnifying glass over a chat bubble, filled pale light blue and labelled "Hợp ngữ cảnh". Under it is a large hand-drawn plus sign. Below that is a stack of plain coins with no symbols or numbers, filled soft peach and labelled "Giá thầu". A bold blue arrow points down to a small trophy with a ribbon, filled pale green and labelled "Quảng cáo được hiện".
+
+Visual hierarchy: the eye goes first to the yellow-edged ad card sitting clearly BELOW the grey answer lines and separated from them. It then moves to the callout labels, and finally to the selection panel on the right.
+
+Text rules: use ONLY these exact labels in clear handwritten sans lettering with correct Vietnamese diacritics, in dark ink and never in a faint colour: "Máy lọc nước nào hợp nhà có trẻ nhỏ?", "Câu trả lời", "Nhãn tài trợ", "Tên + logo", "Tiêu đề", "Mô tả", "Ảnh", "Landing page", "Hợp ngữ cảnh", "Giá thầu", "Quảng cáo được hiện". Add no other words, letters, numbers, prices, paragraphs, or title banner.
+
+Exclusions: no OpenAI or ChatGPT logo, no real brand names or logos, no word "Sponsored" or any real UI text, no realistic app interface, no screenshot look, no status bar, no dashboards, metrics, percentages, star ratings, or version strings. No detailed or photoreal faces, no people, no watermark or signature. No medical or health symbols: no red cross, no germs, no shields, no "sạch khuẩn". No wood texture, dark studio backdrop, 3D rendering, glassmorphism, paper-cut, clay, stock photo, or CAD-precise vector style. It must read clearly as an illustration, not as evidence or a screenshot.
