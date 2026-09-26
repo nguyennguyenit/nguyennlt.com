@@ -20,7 +20,7 @@ test('/contact shows mailto link, no form', async ({ page }) => {
 for (const { slug, heading } of [
   { slug: 'privacy', heading: 'Chính sách riêng tư' },
   { slug: 'terms', heading: 'Điều khoản sử dụng' },
-  { slug: 'disclosure', heading: 'Công bố tiếp thị liên kết' },
+  { slug: 'disclosure', heading: 'Công bố minh bạch' },
 ]) {
   test(`/${slug} renders with Last Updated`, async ({ page }) => {
     await page.goto(`/${slug}`);
