@@ -140,20 +140,3 @@ export function buildCollectionPageSchema(i: CollectionPageInput): object {
     url: i.url,
   };
 }
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export function buildFaqSchema(items: FaqItem[]): object {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((i) => ({
-      '@type': 'Question',
-      name: i.question,
-      acceptedAnswer: { '@type': 'Answer', text: i.answer },
-    })),
-  };
-}
