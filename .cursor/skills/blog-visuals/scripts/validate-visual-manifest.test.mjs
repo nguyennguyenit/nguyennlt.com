@@ -58,7 +58,7 @@ function manifest(decisions = [validAsset()]) {
     version: 1,
     article: {
       slug: "example",
-      path: "src/content/blog/ai/2026-08-12-example.md",
+      path: "content/posts/2026-08-12-example.md",
     },
     decisions,
   };

@@ -20,7 +20,7 @@ bash scripts/sync-agent-skills.sh
 bash scripts/sync-agent-skills.sh --check
 ```
 
-`--check` phải pass cho cả ba skill ở cả ba thư mục. Không sửa mirror một mình. Không dùng `.codex/skills/` trong repo; `~/.codex/skills/` chỉ là bản user-level. Chi tiết site (brand, path, author) nằm trong `blog-write/references/project-contract.md`.
+`--check` phải pass cho cả ba skill ở cả ba thư mục. Không sửa mirror một mình. Không dùng `.codex/skills/` trong repo; `~/.codex/skills/` chỉ là bản user-level. Chi tiết site (brand, path, author, luật taste) nằm trong gói site `.editorial/` (bắt đầu từ `.editorial/site.md`).
 
 ## Cursor Cloud specific instructions
 

@@ -3,6 +3,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readSiteConfig } from "../../blog-write/scripts/lib/site-pack.mjs";
 
 const ROLES = new Set([
   "orient",
@@ -71,6 +72,7 @@ function validateRepoPath(value, expectedRoot, location, errors) {
     );
     return;
   }
+  if (!expectedRoot) return;
   const normalizedRoot = expectedRoot.endsWith("/")
     ? expectedRoot
     : `${expectedRoot}/`;
@@ -414,7 +416,8 @@ function validateAsset(decision, slug, location, errors) {
   }
 }
 
-export function validateManifest(manifest) {
+/** `contentRoot` comes from the site pack (`.editorial/site.json`); without it the path only has to be safe. */
+export function validateManifest(manifest, { contentRoot = null } = {}) {
   const errors = [];
   if (!isRecord(manifest))
     return {
@@ -431,7 +434,7 @@ export function validateManifest(manifest) {
   }
   validateRepoPath(
     manifest.article?.path,
-    "src/content/blog",
+    contentRoot,
     "article.path",
     errors,
   );
@@ -550,7 +553,9 @@ async function main() {
   }
   try {
     const manifest = JSON.parse(await readInput(inputPath));
-    const result = validateManifest(manifest);
+    const result = validateManifest(manifest, {
+      contentRoot: readSiteConfig().contentRoot ?? null,
+    });
     if (!result.valid) {
       for (const error of result.errors) console.error(`ERROR ${error}`);
       process.exit(1);

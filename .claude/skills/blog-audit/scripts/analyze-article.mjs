@@ -2,7 +2,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { findSitePack, sitePath } from "../../blog-write/scripts/lib/site-pack.mjs";
+import { loadLexicon as loadLayeredLexicon } from "../../blog-write/scripts/lib/editorial-terminology.mjs";
 
 function fail(message) {
   process.stderr.write(`${message}\n`);
@@ -242,8 +243,9 @@ function analyzeCloseAndFaq(headings, frontmatter, filePath) {
 }
 
 function loadIdentityVoice() {
-  const file = path.resolve(process.cwd(), "src/content/pages/author-identity.yaml");
-  if (!fs.existsSync(file)) return { writer: null, reader: null };
+  const packDir = findSitePack();
+  const file = packDir ? sitePath(packDir, "identity") : null;
+  if (!file || !fs.existsSync(file)) return { writer: null, reader: null };
   const text = fs.readFileSync(file, "utf8");
   const writer = text.match(/^\s*writer:\s*['"]?([^\s'"]+)/m)?.[1] ?? null;
   const reader = text.match(/^\s*reader:\s*['"]?([^\s'"]+)/m)?.[1] ?? null;
@@ -512,24 +514,11 @@ function escapeRegExp(value) {
 }
 
 function loadLexicon() {
-  const starts = [process.cwd(), path.dirname(fileURLToPath(import.meta.url))];
-  for (const start of starts) {
-    let dir = path.resolve(start);
-    while (true) {
-      const file = path.join(dir, "data/editorial-terminology.json");
-      if (fs.existsSync(file)) {
-        try {
-          return JSON.parse(fs.readFileSync(file, "utf8"));
-        } catch {
-          return { terms: [] };
-        }
-      }
-      const parent = path.dirname(dir);
-      if (parent === dir) break;
-      dir = parent;
-    }
+  try {
+    return loadLayeredLexicon();
+  } catch {
+    return { terms: [] };
   }
-  return { terms: [] };
 }
 
 function falseFriendMatchersFromLexicon(lexicon) {
@@ -682,6 +671,11 @@ function analyze(file) {
     .map((match) => ({ text: match[1].trim(), target: match[2] }));
   const externalLinks = links.filter((link) => /^https?:\/\//i.test(link.target));
   const internalLinks = links.filter((link) => /^(\/|#|\.\.?\/)/.test(link.target));
+  const linkTargetCounts = new Map();
+  for (const link of links) linkTargetCounts.set(link.target, (linkTargetCounts.get(link.target) ?? 0) + 1);
+  const repeatedLinkTargets = [...linkTargetCounts.entries()]
+    .filter(([, count]) => count >= 3)
+    .map(([target, count]) => ({ target, count }));
 
   const paragraphs = proseBody
     .split(/\r?\n\s*\r?\n/)
@@ -717,6 +711,11 @@ function analyze(file) {
   }
   if (duplicateHeadings.length > 0) warnings.push("Duplicate heading text detected");
   if (images.some((image) => image.alt.length === 0)) warnings.push("Image with empty alt text detected");
+  if (repeatedLinkTargets.length > 0) {
+    warnings.push(
+      `Same destination linked 3 or more times (${repeatedLinkTargets.map(({ target, count }) => `${target} ×${count}`).join("; ")})`,
+    );
+  }
   if (longParagraphs.length > 0) warnings.push("Paragraph with at least 120 words detected");
   if (dashPunctuation.emDashCount > 0) {
     warnings.push(`Em dash (—) detected ${dashPunctuation.emDashCount} time(s) in Vietnamese prose`);
@@ -796,7 +795,7 @@ function analyze(file) {
   }
   if (terminology.falseFriendGlossCount > 0) {
     warnings.push(
-      `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see data/editorial-terminology.json`,
+      `False-friend English gloss detected (${terminology.falseFriendGlossCount}); see the terminology lexicon (blog-write terminology.mjs search)`,
     );
   }
   if (terminology.repeatedGlossPairCount > 0) {
@@ -926,6 +925,7 @@ function analyze(file) {
     imagesMissingAlt: images.filter((image) => image.alt.length === 0).length,
     internalLinks: internalLinks.length,
     externalLinks: externalLinks.length,
+    repeatedLinkTargets,
     tableRows,
     listItems,
     dashPunctuation,

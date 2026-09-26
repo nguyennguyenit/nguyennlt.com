@@ -80,14 +80,4 @@ describe('portable skills stay free of site-private identity', () => {
     });
     expect(hits).toEqual([]);
   });
-
-  it('keeps the identity file path in the site contract, not in SKILL.md', () => {
-    const skill = readFileSync('.agents/skills/blog-write/SKILL.md', 'utf-8');
-    const contract = readFileSync(
-      '.agents/skills/blog-write/references/project-contract.md',
-      'utf-8',
-    );
-    expect(skill).not.toContain('src/content/pages/author-identity.yaml');
-    expect(contract).toContain('src/content/pages/author-identity.yaml');
-  });
 });

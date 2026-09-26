@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "updated": "2026-09-27",
+  "rules": [
+    {
+      "id": "callout-no-unexplained-concepts",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "callout",
+        "clarity"
+      ],
+      "rule": "Trả lời nhanh answers in words the reader already has; do not introduce a structure or count the reader has not met yet (for example 'trong một kết nối có 3 vai') and do not let it run long.",
+      "bad": [
+        "trong một kết nối có 3 vai"
+      ],
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi, security-opening"
+    },
+    {
+      "id": "callout-qa-form",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "callout",
+        "opening"
+      ],
+      "when": {
+        "format": [
+          "la-gi"
+        ]
+      },
+      "rule": "When the SERP shows three or more must-answer sub-intents (for a tool: what it is, is it free, is it open source, do I need code), write Trả lời nhanh as one defining sentence plus at most four one-line question → answer bullets inside the callout, instead of cramming them into 2–4 sentences or pushing them into the sapo.",
+      "why": "Readers short on time get every quick answer in the first screen; the sapo stays free to orient.",
+      "good": [
+        "> **Trả lời nhanh:** n8n là nền tảng tự động hóa workflow…\n> - **Có miễn phí không?** Bản tự host miễn phí; Cloud chỉ có dùng thử 14 ngày."
+      ],
+      "bad": [
+        "Đặt danh sách 'Nếu bạn chỉ có một phút…' trong sapo, sau callout."
+      ],
+      "source": "owner:2026-09-26 n8n-la-gi test"
+    },
+    {
+      "id": "close-heading-ket-luan",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "close",
+        "headings"
+      ],
+      "rule": "Name the last H2 'Kết luận' or 'Tạm kết' (a short suffix after a colon is fine).",
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "close-reader-decides",
+      "stages": [
+        "draft"
+      ],
+      "tier": "taste",
+      "severity": null,
+      "tags": [
+        "close",
+        "funnel"
+      ],
+      "when": {
+        "funnel": [
+          "MOFU",
+          "BOFU"
+        ]
+      },
+      "rule": "On a comparison or decision piece, end with the one or two questions the reader should answer to pick, instead of picking for them.",
+      "source": "owner:2026-09-26 phase-5 n8n-hay-zapier (liked)"
+    },
+    {
+      "id": "cta-only-related",
+      "stages": [
+        "links",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "internal-links",
+        "close"
+      ],
+      "rule": "Point the reader to another post only when it answers the question this article leaves; never close with a link to an unrelated post.",
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi, n8n-hay-zapier"
+    },
+    {
+      "id": "digits-for-numbers",
+      "stages": [
+        "draft"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "voice"
+      ],
+      "rule": "Write counts as digits in running prose ('3 vai', '4 câu hỏi'), not spelled out.",
+      "source": "owner:2026-09-26 phase-5 comparison"
+    },
+    {
+      "id": "example-needs-lead-in",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "running-example",
+        "examples"
+      ],
+      "rule": "Introduce an illustration with a sentence that ties it to the point just made (for example 'Theo ví dụ trên, giả sử…'); never drop a 'Minh họa…' scene abruptly, and use one only when it clarifies something the text cannot.",
+      "bad": [
+        "Minh họa một buổi sáng của một shop quần áo online (đặt ngay, không câu dẫn)"
+      ],
+      "good": [
+        "Theo ví dụ trên, giả sử…"
+      ],
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi, n8n-hay-zapier"
+    },
+    {
+      "id": "external-link-natural",
+      "stages": [
+        "links",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "external-links"
+      ],
+      "rule": "Attach an external source link to the words that make the claim, inside the sentence; do not add a separate 'Theo X' sentence just to host the link.",
+      "source": "owner:2026-09-26 phase-5 comparison"
+    },
+    {
+      "id": "internal-link-in-sentence",
+      "stages": [
+        "links",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "internal-links"
+      ],
+      "rule": "Weave an internal link into the sentence that raises the reader's next question; do not park it in parentheses, and the anchor need not be the target's title.",
+      "bad": [
+        "(xem bài [MCP là gì: giao thức kết nối AI Agent với tool](/ai/mcp-la-gi))"
+      ],
+      "good": [
+        "Nếu bạn chưa rõ [AI Agent khác chatbot ở chỗ nào](/ai/ai-agent-khac-chatbot-o-diem-nao), hãy đọc bài đó trước."
+      ],
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "keep-common-english",
+      "stages": [
+        "draft"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "terminology",
+        "voice"
+      ],
+      "rule": "Keep English words Vietnamese readers already use as-is (local, internet, webhook, workflow); do not force a Vietnamese rendering. Check new terms with `node $BW/scripts/terminology.mjs search`.",
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "la-gi-covers-decide",
+      "stages": [
+        "outline",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "structure",
+        "funnel"
+      ],
+      "when": {
+        "format": [
+          "la-gi"
+        ]
+      },
+      "rule": "A 'là gì' explainer also answers where the reader meets it, what goes wrong, and when they do not need it yet; the owner reads those sections as the most useful.",
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi (liked)"
+    },
+    {
+      "id": "name-the-referent",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "clarity"
+      ],
+      "rule": "Name exactly which role, part, or option you mean; do not leave the reader to guess 'vai nào', 'bên nào', 'cái đó'.",
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "no-access-date-prose",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "freshness",
+        "voice"
+      ],
+      "rule": "Do not write access-date notes or 'lưu ý minh bạch' paragraphs in the prose. When a price, version, or count needs a date, put the date once where the number lives: a table caption, the section heading, or the sentence stating the number.",
+      "bad": [
+        "_Lưu ý minh bạch: số liệu … được mình đối chiếu … vào ngày 26/09/2026._",
+        "(đọc ngày 25/09/2026)"
+      ],
+      "good": [
+        "## n8n có miễn phí không? Bảng giá tính đến 26/09/2026"
+      ],
+      "source": "owner:2026-09-26 phase-5 comparison, n8n-la-gi test"
+    },
+    {
+      "id": "no-stock-transitions",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "voice",
+        "joints"
+      ],
+      "rule": "Do not bridge sections with stock recap lines that only announce progress; let the next section's first sentence carry the transition.",
+      "bad": [
+        "Mục tiêu của chuẩn đã rõ. Ba vai đã rõ."
+      ],
+      "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "no-thin-coverage",
+      "stages": [
+        "outline",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MAJOR",
+      "tags": [
+        "structure",
+        "originality"
+      ],
+      "rule": "Do not shrink a sub-intent the SERP clearly expects (for example the AI section of an n8n article) into a single FAQ line; give it its own section when the top pages do.",
+      "source": "owner:2026-09-26 phase-5 n8n-hay-zapier"
+    },
+    {
+      "id": "sapo-no-example-drift",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "sapo",
+        "examples",
+        "opening"
+      ],
+      "rule": "Keep the sapo on why the reader needs this now and what the article settles. Do not open with a long scene, a personal musing, or a worked example; start any running example in the first mechanism section, with a lead-in sentence.",
+      "why": "Owner found an opening that dwells on an example drifts before the reader knows the answer's shape.",
+      "bad": [
+        "Lần đầu mình nghe tên n8n, câu hỏi đầu tiên không phải… (rồi kéo dài sang ví dụ)"
+      ],
+      "source": "owner:2026-09-26 n8n-la-gi test"
+    },
+    {
+      "id": "visuals-brand-constants",
+      "stages": [
+        "visuals"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
+      "tags": [
+        "visual-style",
+        "images"
+      ],
+      "rule": "Keep the brand constants across the article: accent #2563EB in light contexts and #4C8DFF in dark, restrained shapes with consistent line weight and radius, generous negative space, one obvious focal hierarchy, and semantic ink or muted colours so meaningful copy is never in a faint or decorative colour; add typography after generation (Be Vietnam Pro, system mono only for technical labels when the design contract calls for it).",
+      "source": "skill:blog-visuals/references/editorial-visual-system.md#nguyennlt-brand-constants"
+    },
+    {
+      "id": "visuals-tone-matches-voice-card",
+      "stages": [
+        "visuals"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
+      "tags": [
+        "voice",
+        "visual-style",
+        "identity"
+      ],
+      "rule": "Match the article Voice card — the site default tone is chân thành, thân thiện, dễ hiểu, hài hước — and avoid generic corporate gloss, sci-fi hologram clichés, and unexplained engineering labels on a non-tech overview; do not create separate AI, SEO, or Digital Marketing visual identities until real usage demonstrates a need.",
+      "source": "skill:blog-visuals/references/editorial-visual-system.md#nguyennlt-brand-constants"
+    }
+  ]
+}

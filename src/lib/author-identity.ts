@@ -60,7 +60,7 @@ export const authorIdentitySchema = z.object({
 
 export type AuthorIdentity = z.infer<typeof authorIdentitySchema>;
 
-export const AUTHOR_IDENTITY_PATH = 'src/content/pages/author-identity.yaml';
+export const AUTHOR_IDENTITY_PATH = '.editorial/identity.yaml';
 
 export function loadAuthorIdentity(
   filePath = path.resolve(process.cwd(), AUTHOR_IDENTITY_PATH),

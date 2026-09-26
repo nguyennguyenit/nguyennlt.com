@@ -1,4 +1,4 @@
 interface:
   display_name: "Blog write"
   short_description: "Research, write, and prepare a blog article"
-  default_prompt: "Use $blog-write to research, draft, and prepare a blog article. Read references/project-contract.md for this site."
+  default_prompt: "Use $blog-write to research, draft, and prepare a blog article. Read .editorial/site.md for this site; if it is missing, run site setup first."
