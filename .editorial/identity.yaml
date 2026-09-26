@@ -5,7 +5,7 @@
 # Do not paste the profile block as an article lede.
 
 profile: >
-  Nguyên chàng trai đam mê công nghệ, bán website, làm dịch vụ SEO, tự chạy Facebook Ads. Đam mê tìm
+  Nguyên chàng trai đam mê công nghệ, bán website, làm dịch vụ SEO. Đam mê tìm
   hiểu về AI, Automation, Digital Marketing. Hay viết về Digital Marketing nói
   chung và SEO & AI Automation nói riêng với phong cách dễ hiểu, chân thành,
   mộc mạc, giản dị và hài hước.
@@ -17,8 +17,9 @@ education:
 past:
   - 'Manager trong một team marketing 20 nhân sự, kinh doanh hàng trend bốn thị trường Đông Nam Á: Thái Lan, Philippines, Indonesia, Malaysia.'
   - 'Bán website và làm dịch vụ SEO.'
+  - 'Chạy Facebook Ads nhiều đến mức quen tay.'
 
-current: Fullstack Digital Marketing Freelancer
+current: Làm SEO và Solo-builder
 
 writingTopics:
   - Digital Marketing
