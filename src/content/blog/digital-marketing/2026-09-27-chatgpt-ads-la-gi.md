@@ -136,6 +136,8 @@ Về giá thầu, OpenAI gợi ý mức CPC tối đa ban đầu khoảng 3 đ�
 
 Thêm một điều nên quyết kỹ ngay từ đầu: [quốc gia, loại tiền và múi giờ không đổi được sau khi tạo tài khoản](https://help.openai.com/en/articles/20001213-ads-manager-beta-account-setup). Nếu bạn muốn đọc ngân sách bằng đồng cho dễ quản lý, hãy chọn VND ngay lúc tạo.
 
+Nếu định chạy thử sớm, bạn để ý ưu đãi cho tài khoản mới: [trang ads.openai.com](https://ads.openai.com/) đang ghi rằng ai đăng ký trước 30/09/2026 thì khi chi 2.000.000 đồng sẽ được tặng thêm 2.000.000 đồng tín dụng quảng cáo. Trang chỉ có một dòng mô tả ngắn, mình chưa thấy điều khoản chi tiết, nên bạn đọc kỹ điều kiện trong Ads Manager trước khi tính khoản này vào ngân sách.
+
 ## Bắt đầu chạy ChatGPT Ads gồm những bước nào?
 
 Gồm 2 giai đoạn: dựng tài khoản, sau đó tạo chiến dịch. Khi chiến dịch đã chạy thì tới phần đo lường, để biết tiền quảng cáo mang về được gì.
