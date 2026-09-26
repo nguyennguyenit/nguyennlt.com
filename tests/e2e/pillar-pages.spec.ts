@@ -1,16 +1,26 @@
 import { test, expect } from '@playwright/test';
 
-for (const { slug, label } of [
-  { slug: 'seo', label: 'SEO' },
-  { slug: 'digital-marketing', label: 'Digital Marketing' },
-]) {
-  test(`pillar /${slug} renders hero + an empty live-post state`, async ({ page }) => {
-    await page.goto(`/${slug}`);
-    await expect(page.locator('h1')).toContainText(label);
-    await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toBeVisible();
-    await expect(page.locator('[data-post-card]')).toHaveCount(0);
-  });
-}
+test('pillar /seo renders hero + an empty live-post state', async ({ page }) => {
+  await page.goto('/seo');
+  await expect(page.locator('h1')).toContainText('SEO');
+  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toBeVisible();
+  await expect(page.locator('[data-post-card]')).toHaveCount(0);
+});
+
+test('pillar /digital-marketing renders its live post and excludes the draft fixture', async ({
+  page,
+}) => {
+  await page.goto('/digital-marketing');
+  await expect(page.locator('h1')).toContainText('Digital Marketing');
+  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', {
+      name: 'ChatGPT Ads là gì? Cách quảng cáo trên ChatGPT hoạt động và cách bắt đầu ở Việt Nam',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/digital-marketing/chatgpt-ads-la-gi');
+  await expect(page.getByText('Funnel marketing 101')).toHaveCount(0);
+});
 
 test('pillar /ai renders the first live AI post and excludes non-AI drafts', async ({ page }) => {
   await page.goto('/ai');
