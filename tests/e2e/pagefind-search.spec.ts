@@ -50,6 +50,62 @@ test.describe('Pagefind search', () => {
     expect(hrefs).not.toContain('/projects/');
   });
 
+  test('indexes article bodies only and highlights hits', async ({ page }) => {
+    await page.goto('/');
+    await getHeaderTrigger(page).click();
+    await page.locator('#search-input').fill('n8n');
+    const results = page.locator('#search-results');
+    await expect(results).toHaveAttribute('data-search-state', 'ready');
+    const hrefs = await results
+      .locator('a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+    expect(hrefs).toContain('/ai/n8n-la-gi/');
+    expect(hrefs.filter((href) => !/^\/[^/]+\/[^/]+\/$/.test(href))).toEqual([]);
+    await expect(results).not.toContainText('<mark>');
+    await expect(results).not.toContainText('ký tự để tìm');
+    await expect(results.locator('mark').first()).toBeVisible();
+  });
+
+  test('closes on the first Escape and opens the top hit on Enter', async ({ page }) => {
+    await page.goto('/');
+    const trigger = getHeaderTrigger(page);
+    const input = page.locator('#search-input');
+    await trigger.click();
+    await input.fill('n8n');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#search-dialog')).toHaveJSProperty('open', false);
+
+    await trigger.click();
+    await input.fill('n8n');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    const firstHref = await page.locator('#search-results a').first().getAttribute('href');
+    await input.press('Enter');
+    await expect(page).toHaveURL(firstHref!);
+  });
+
+  test('ranks whole Vietnamese phrases first, with or without tone marks', async ({ page }) => {
+    await page.goto('/');
+    await getHeaderTrigger(page).click();
+    const input = page.locator('#search-input');
+    const results = page.locator('#search-results');
+    const cases = [
+      // `đ` is not a tone mark; Pagefind alone returns nothing for "dieu".
+      ['dieu phoi', '/ai/multi-agent-orchestration-la-gi/', /^điều phối$/i],
+      // Folding alone ranks pages that only contain "thực"/"kiện" above this one.
+      ['kiến thức', '/ai/rag-co-du-cho-ai-agent/', /^kiến thức$/i],
+      ['kien thuc', '/ai/rag-co-du-cho-ai-agent/', /^kiến thức$/i],
+      ['cửa sổ ngữ cảnh', '/ai/memory-trong-ai-agent-context-window/', /^cửa sổ ngữ cảnh$/i],
+    ] as const;
+    for (const [query, href, hit] of cases) {
+      await input.fill(query);
+      await expect(results).toHaveAttribute('data-search-state', 'ready');
+      const top = results.locator('a').first();
+      await expect(top, query).toHaveAttribute('href', href);
+      await expect(top.locator('mark').first(), query).toHaveText(hit);
+    }
+  });
+
   test('renders hostile fields as text and rejects cross-origin URLs', async ({ page }) => {
     await page.route('**/pagefind/pagefind.js', (route) =>
       route.fulfill({
