@@ -31,7 +31,8 @@ export function buildMetaTags(input: SeoInput): MetaTag[] {
     modifiedTime,
   } = input;
 
-  const tags: MetaTag[] = [];
+  // Allow large image previews (Discover, Search); indexing rules stay page-specific.
+  const tags: MetaTag[] = [{ name: 'robots', content: 'max-image-preview:large' }];
 
   if (description) tags.push({ name: 'description', content: description });
 

@@ -12,6 +12,7 @@ import { buildToc } from '../lib/toc';
 import { categoryLabel, categoryUrl, postUrl } from '../lib/category';
 import { getAuthor } from '../lib/authors';
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../lib/seo/schemas';
+import { articleSchemaImage } from '../lib/seo/article-image';
 import { canonicalUrl } from '../lib/seo/canonical';
 
 interface Props {
@@ -27,11 +28,15 @@ const toc = buildToc(headings);
 const pubIso = pubDatetime.toISOString();
 const modIso = modDatetime?.toISOString();
 
-const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', {
+// Readers are in Vietnam; pin the zone so CI (UTC) and local builds show the same day.
+const dateFormat: Intl.DateTimeFormatOptions = {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-});
+  timeZone: 'Asia/Ho_Chi_Minh',
+};
+const pubDisplay = pubDatetime.toLocaleDateString('vi-VN', dateFormat);
+const modDisplay = modDatetime?.toLocaleDateString('vi-VN', dateFormat);
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const [catDir, ...rest] = entry.id.split('/');
@@ -59,7 +64,7 @@ const blogPostingSchema = buildBlogPostingSchema({
   title,
   description,
   url: canonical,
-  image: ogImageAbs,
+  image: articleSchemaImage(ogImage, entry.body, site),
   datePublished: pubIso,
   dateModified: modIso,
   authorName: authorData.fullName,
@@ -102,9 +107,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           <time datetime={pubIso}>{pubDisplay}</time>
           {
             modIso && (
-              <time datetime={modIso} class="italic">
-                (updated)
-              </time>
+              <>
+                <span>·</span>
+                <span>
+                  Cập nhật <time datetime={modIso}>{modDisplay}</time>
+                </span>
+              </>
             )
           }
         </div>
