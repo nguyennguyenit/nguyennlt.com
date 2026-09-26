@@ -41,4 +41,9 @@ describe('buildMetaTags', () => {
       '2026-04-22',
     );
   });
+
+  it('allows large image previews on every page', () => {
+    const tags = buildMetaTags(base);
+    expect(tags.find((t) => t.name === 'robots')?.content).toBe('max-image-preview:large');
+  });
 });
