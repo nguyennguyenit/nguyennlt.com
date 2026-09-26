@@ -1,0 +1,17 @@
+A whiteboard-doodle sketchnote illustration in 16:9 landscape (1536x864). It compares two columns side by side and shows the same small automation workflow twice. Style: hand-drawn explainer sketchnote on faint light-blue graph paper with a #FAFAFA paper base. Lines are slightly wobbly, drawn in black marker ink (#111111). Labels are legible, handwritten and sans-serif. Pastel colours are used sparingly and only where they mean something. The accent colour is #2563EB. Muted details use #6B6B70, but all meaningful text is in dark ink, never in a faint colour. Figures are simple stick or bean figures with no detailed faces. Leave plenty of empty space and make the focal hierarchy obvious. Keep all content inside an 8% safe margin, and keep shapes and text large and bold enough to read at 390px mobile width.
+
+Layout: two equal columns separated by a thin, hand-drawn vertical divider line in the centre.
+
+LEFT COLUMN: at the top is the handwritten header "Không ghi chú" in dark ink, underlined with a wobbly marker stroke. Below it are four small, plain, light-grey rounded boxes, labelled only "Node 1", "Node 2", "Node 3" and "Node 4". They are joined by tangled, looping, crossing arrows that are hard to follow. At the bottom left stands a confused stick figure scratching its head, with a big hand-drawn question mark above it. The mood is cluttered and unclear.
+
+RIGHT COLUMN: at the top is the handwritten header "Có ghi chú" in dark ink, underlined with a #2563EB marker stroke. Below it are the same four rounded boxes in a clean, straight left-to-right chain, joined by neat light-blue flow arrows. The boxes are labelled "Nhận form", "Ghi vào sheet", "Gắn nhãn" and "Báo Telegram". Each box has a tiny generic doodle icon:
+- "Nhận form": a simple form sheet, in a pale green fill
+- "Ghi vào sheet": a small spreadsheet grid
+- "Gắn nhãn": a small tag shape
+- "Báo Telegram": a generic paper-plane chat bubble, in a peach fill
+
+A dashed, hand-drawn rounded outline in #2563EB goes around only the last two boxes ("Gắn nhãn" and "Báo Telegram"). On its top edge is a small tab labelled "Canvas Group". In the upper corner of the right column is a yellow square sticky note, slightly tilted, with a folded corner and the handwritten label "Sticky Note". At the bottom right stands a relaxed, smiling stick figure with a small green check mark above it. The mood is calm and organized.
+
+Use exactly these text labels and no others, with the Vietnamese diacritics spelled exactly as shown: "Không ghi chú", "Có ghi chú", "Node 1", "Node 2", "Node 3", "Node 4", "Nhận form", "Ghi vào sheet", "Gắn nhãn", "Báo Telegram", "Sticky Note", "Canvas Group".
+
+Do not include: a title banner, extra words, paragraphs, numbers, percentages, stars or version strings. Do not use real brand logos of any kind (no Telegram, Google, Facebook or n8n logos). Do not show UI screenshots, fake app interfaces, dashboards or metrics. Avoid detailed or photoreal faces, stock photos, 3D rendering, glass effects, paper-cut or clay styles, wood texture, dark backgrounds, CAD-straight vector lines and watermarks. It must look like a hand-drawn explainer doodle, not a screenshot.
