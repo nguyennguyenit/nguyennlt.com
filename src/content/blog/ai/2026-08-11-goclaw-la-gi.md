@@ -251,6 +251,8 @@ Không, theo cách CNCF định nghĩa IDP. GoClaw là một execution runtime c
 
 Chúng giải quyết những vấn đề khác nhau và không nằm cùng một lớp. Về mặt hình thái, GoClaw là một service tự host với runtime, multi-tenancy và tracing tích hợp — bạn triển khai và vận hành nó. Một thư viện orchestration thì được import vào ứng dụng của bạn và để bạn tự lo hạ tầng. Câu hỏi đúng không phải "cái nào tốt hơn" mà là "tôi muốn sở hữu lớp runtime hay muốn nó có sẵn". Việc so sánh chi tiết nên dựa trên use case cụ thể của bạn, không dựa trên bảng tính năng.
 
+Nếu bạn chưa rõ n8n là công cụ gì, bài [n8n là gì](/ai/n8n-la-gi) giải thích cách n8n chạy, cách tính tiền và giấy phép của nó.
+
 ### Khác nhau giữa bản Lite và Standard là gì?
 
 Theo README, bản Lite dùng SQLite và bị giới hạn — trong đó có giới hạn số agent và số team, đồng thời không có đầy đủ các kênh, knowledge graph, RBAC và mô hình multi-tenant như bản Standard. Bản Standard dùng PostgreSQL và là bản có đủ năng lực multi-tenancy. Thực tế: Lite phù hợp để thử và cho use case cá nhân; nếu bạn quan tâm tới góc platform trong bài này, bạn đang nói về Standard.
