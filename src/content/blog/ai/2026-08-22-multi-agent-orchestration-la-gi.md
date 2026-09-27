@@ -34,7 +34,7 @@ _Cùng ba agent đó, khác nhau ở một điểm chịu kết quả cuối. B�
 
 Điểm dễ nhầm nhất là tưởng cứ cắm nhiều agent vào cùng một hệ thống là xong. Cắm nhiều agent giống thuê ba nhân viên giỏi rồi cho ngồi ba phòng kín, không ai biết hai người kia đang làm gì. Orchestration mới là phần tạo ra hệ thống: nó nối ba phòng đó lại, quy định thông tin chạy theo đường nào và ai được nói câu cuối với khách.
 
-Có một điểm nhỏ nhưng đáng nói rõ. Orchestration, tức lớp điều khiển bước, tool, retry và điểm dừng, tồn tại ngay cả khi hệ chỉ có một agent chạy nhiều bước. Mình đã viết riêng chuyện đó trong bài [vì sao AI Agent cần platform thay vì prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt).
+Có một điểm nhỏ nhưng đáng nói rõ. Orchestration, tức lớp điều khiển bước, tool, retry và điểm dừng, tồn tại ngay cả khi hệ chỉ có một agent chạy nhiều bước. Bài [vì sao AI Agent cần platform thay vì prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt) có nhắc các giới hạn bước, thời gian và số lần thử lại mà một agent đơn lẻ vẫn cần.
 
 Multi-Agent Orchestration là phần việc cộng thêm khi có từ hai agent trở lên cùng chia nhau một kết quả cho khách: ngoài chuyện điều khiển từng agent, còn phải điều phối giữa các agent với nhau. Còn nếu bạn chưa chắc AI Agent khác gì một chatbot chỉ biết trả lời theo kịch bản, bạn có thể đọc trước bài [AI Agent khác chatbot ở điểm nào](/ai/ai-agent-khac-chatbot-o-diem-nao). Phần còn lại của bài này sẽ nhẹ hơn nhiều.
 
@@ -120,7 +120,7 @@ Một tài liệu khác của Microsoft về [các mẫu thiết kế AI agent](
 
 ### Một Agent có cần orchestration không?
 
-Có, nếu agent đó chạy nhiều bước. Một agent xử lý đơn hàng vẫn cần lớp điều khiển xem bước nào chạy trước, tool nào được gọi, sai thì thử lại mấy lần và dừng ở đâu. Mình đã viết kỹ trong bài [vì sao AI Agent cần platform thay vì prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Multi-Agent Orchestration là tầng cộng thêm khi xuất hiện agent thứ hai trở đi: lúc đó phải lo thêm chuyện chia việc giữa các agent và ai chịu kết quả cuối.
+Có, nếu agent đó chạy nhiều bước. Một agent xử lý đơn hàng vẫn cần lớp điều khiển xem bước nào chạy trước, tool nào được gọi, sai thì thử lại mấy lần và dừng ở đâu. Các giới hạn đó được điểm lại trong bài [vì sao AI Agent cần platform thay vì prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Multi-Agent Orchestration là tầng cộng thêm khi xuất hiện agent thứ hai trở đi: lúc đó phải lo thêm chuyện chia việc giữa các agent và ai chịu kết quả cuối.
 
 ### Chạy nhiều chatbot cạnh nhau đã là Multi-Agent Orchestration chưa?
 

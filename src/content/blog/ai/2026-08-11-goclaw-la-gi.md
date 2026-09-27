@@ -72,7 +72,7 @@ Vài chi tiết đáng chú ý về mặt vận hành, cũng theo tài liệu n�
 
 Đây là những quyết định thiết kế có ý nghĩa thật với người vận hành: chúng ràng buộc mô hình concurrency và ảnh hưởng trực tiếp tới hành vi dưới tải.
 
-Nếu bạn chưa quen với lớp bọc quanh model, [Harness Engineering là gì](/ai/harness-engineering-la-gi) tách harness khỏi việc chọn model. Cách phân tầng prompt / harness / runtime và vì sao agent nghiêm túc cần hạ tầng chứ không chỉ prompt tốt nằm trong bài [vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Ở đây, ta chỉ cần một kết luận từ đó: prompt là _nội dung_, runtime là _nơi nội dung được thực thi có kiểm soát_. GoClaw thuộc về vế thứ hai.
+Nếu bạn chưa quen với lớp bọc quanh model, [Harness Engineering là gì](/ai/harness-engineering-la-gi) tách harness khỏi việc chọn model. Vì sao agent làm việc thật cần hạ tầng chứ không chỉ prompt tốt nằm trong bài [vì sao AI Agent cần một platform, không chỉ một prompt](/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt). Ở đây, ta chỉ cần một kết luận từ đó: prompt là _nội dung_, runtime là _nơi nội dung được thực thi có kiểm soát_. GoClaw thuộc về vế thứ hai.
 
 ## Platform scorecard: GoClaw đã giải quyết sẵn những gì?
 

@@ -1,0 +1,19 @@
+A whiteboard-doodle explainer sketchnote in 16:9 landscape (1536x864). The background is off-white paper (#FAFAFA) with a faint light-blue graph-paper grid. Draw everything in slightly wobbly black marker ink (#111111) with a hand-drawn feel, not CAD-straight vectors. Leave plenty of empty space. There is no title, header banner or caption. All content stays inside an 8% safe margin on every edge.
+
+Layout: a clean 3-column by 2-row grid of six equal rounded-rectangle panels. Each panel has a thin, slightly wobbly black outline, and the gaps between panels are even. Every panel shows a small, simple cartoon of the same friendly boxy robot, which is the refund agent of a small online shoe shop. Draw the robot the same way every time: a square head with two dot eyes and a small antenna, a rectangular body, and stick arms and legs. Put a tiny shoe-box doodle on its chest to mark the shop. Each panel has exactly one short handwritten label centred below its drawing. Labels use bold, legible handwritten sans lettering in solid black ink (#111111), large enough to read when the whole image is shrunk to 390px wide. Each panel has one small red accent mark (a red zigzag, crack or small "x") on the failure point. Use pastels sparingly and only where they mean something: light blue (#2563EB tints) for motion and flow lines, soft yellow highlight behind a key object, and peach for external items.
+
+Panel 1 (top left): the robot scratches its head, puzzled. Beside it is a circular restart arrow in light blue and two identical blank receipts side by side. A small red mark joins the two duplicate receipts. Label: "Quên đã hoàn"
+
+Panel 2 (top centre): the robot proudly holds up a huge, oversized key ring full of many keys, almost bigger than itself, with a soft yellow highlight behind the keys. A small red mark sits on the key ring. Label: "Quyền quá rộng"
+
+Panel 3 (top right): the robot runs around a closed circular loop path drawn in light blue, with dizzy swirls above its head. A small red mark sits on the loop. Label: "Lặp mãi"
+
+Panel 4 (bottom left): a simple stick-figure customer with a blank face and pleading, raised hands. The robot hands them a very tall, wobbly stack of blank, peach-toned, banknote-shaped papers with no numbers, symbols or currency marks. A small red mark sits on the tall stack. Label: "Tự hoàn khoản lớn"
+
+Panel 5 (bottom centre): a stick-figure shop owner with a blank face, standing next to a tiny shoe-box doodle. The owner stares at a single final sheet of paper with a large question mark above it. Faint dashed outlines where earlier missing steps would be are drawn in pale grey. A small red mark sits on the question mark. Label: "Không tra được"
+
+Panel 6 (bottom right): the robot holds a wrench and tightens one gear while a second gear next to it cracks. The crack is drawn with a small red accent line. Label: "Sửa chỗ này hỏng chỗ kia"
+
+Use only these six labels, spelled exactly as given with correct Vietnamese diacritics: "Quên đã hoàn", "Quyền quá rộng", "Lặp mãi", "Tự hoàn khoản lớn", "Không tra được", "Sửa chỗ này hỏng chỗ kia". Render no other text anywhere: no numbers, no currency symbols, no money amounts, no percentages, no stars, no version strings and no watermark.
+
+Style exclusions: no logos or brand marks of any kind, no UI screenshots, fake app interfaces, dashboards or charts. No detailed or photoreal human faces; human figures are simple stick or bean figures with blank faces. No wood texture, dark studio, 3D rendering, glass, paper-cut, clay, stock-photo look or photorealism. The image must clearly read as a hand-drawn illustration, never as a screenshot. Meaningful text is never in a faint colour. The mood is friendly, clear and balanced, with the six equal panels as the obvious focus.
