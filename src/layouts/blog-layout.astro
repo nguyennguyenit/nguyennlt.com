@@ -98,7 +98,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ]}
   >
     <div class="min-w-0">
-      <header class="mb-10 border-b border-[var(--color-border)] pb-8">
+      <header
+        data-pagefind-meta={tags.length > 0 ? `tags:${tags.join(' ')}` : undefined}
+        class="mb-10 border-b border-[var(--color-border)] pb-8"
+      >
         <div
           data-pagefind-ignore
           class="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--color-muted)]"
@@ -127,7 +130,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </h1>
         {
           tags.length > 0 && (
-            <ul class="mt-4 flex flex-wrap gap-2">
+            <ul data-pagefind-ignore class="mt-4 flex flex-wrap gap-2">
               {tags.map((t) => (
                 <li>
                   <Tag>#{t}</Tag>
@@ -144,9 +147,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </Prose>
       </div>
 
-      <div data-pagefind-ignore>
-        <AuthorCard author={author} />
-      </div>
+      <AuthorCard author={author} />
     </div>
 
     {

@@ -34,31 +34,59 @@
   </div>
 </dialog>
 
-<script is:inline>
-  (() => {
-    if (window.__pagefindInit) return;
-    window.__pagefindInit = true;
+<script>
+  import {
+    createRanker,
+    decodeExcerptText,
+    preselect,
+    queryVariants,
+    type SearchData,
+  } from '../../lib/search/phrase-rank';
 
-    const dialog = document.getElementById('search-dialog');
-    const input = document.getElementById('search-input');
-    const results = document.getElementById('search-results');
-    if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement) || !results)
-      return;
+  interface PagefindResult {
+    id?: string;
+    score?: number;
+    words?: number[];
+    data: () => Promise<SearchData>;
+  }
+  interface Pagefind {
+    options: (_options: Record<string, unknown>) => Promise<void>;
+    search: (_query: string) => Promise<{ results?: PagefindResult[] } | null>;
+  }
 
-    let pagefindPromise = null;
-    let debounceHandle;
+  // Built after the site into dist/pagefind; a variable keeps Vite from bundling it.
+  const PAGEFIND_URL = '/pagefind/pagefind.js';
+  const CANDIDATES = 20;
+  const RESULTS = 8;
+  const IDLE_MESSAGE = 'Gõ ít nhất 2 ký tự để tìm.';
+
+  const dialog = document.getElementById('search-dialog');
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+
+  if (
+    dialog instanceof HTMLDialogElement &&
+    input instanceof HTMLInputElement &&
+    results instanceof HTMLElement
+  ) {
+    const rank = createRanker();
+    let pagefindPromise: Promise<Pagefind> | null = null;
+    let debounceHandle: number | undefined;
     let queryGeneration = 0;
-    let opener = null;
+    let opener: HTMLElement | null = null;
+    // Enter pressed before results arrived: open the top hit once they render.
+    let pendingEnter = false;
 
-    const setMessage = (message, state) => {
+    const setMessage = (message: string, state: string) => {
       const text = document.createElement('p');
       text.className = 'text-[var(--color-muted)]';
       text.textContent = message;
       results.replaceChildren(text);
       results.dataset.searchState = state;
+      pendingEnter = false;
     };
 
-    const safeResultUrl = (value) => {
+    const safeResultUrl = (value: unknown) => {
       if (typeof value !== 'string' || !value.trim()) return null;
       try {
         const url = new URL(value, window.location.origin);
@@ -71,13 +99,11 @@
       }
     };
 
-    // Pagefind excerpts are text with `<`/`>` escaped plus literal <mark> tags around hits.
-    // Only those two tokens are structural; everything else stays text.
-    const decodeExcerptText = (value) => value.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-    const appendExcerpt = (target, excerpt) => {
+    // Excerpts are escaped text plus literal <mark> tags around hits. Only those tags are
+    // structural; everything else is appended as text.
+    const appendExcerpt = (target: HTMLElement, excerpt: unknown) => {
       if (typeof excerpt !== 'string') return;
-      const parts = excerpt.split(/<mark>([\s\S]*?)<\/mark>/);
-      parts.forEach((part, index) => {
+      excerpt.split(/<mark>([\s\S]*?)<\/mark>/).forEach((part, index) => {
         if (!part) return;
         const text = decodeExcerptText(part);
         if (index % 2 === 0) {
@@ -92,9 +118,10 @@
       });
     };
 
-    const resultLinks = () => Array.from(results.querySelectorAll('a[data-search-result]'));
+    const resultLinks = () =>
+      Array.from(results.querySelectorAll<HTMLAnchorElement>('a[data-search-result]'));
 
-    const renderResults = (items) => {
+    const renderResults = (items: SearchData[]) => {
       const fragment = document.createDocumentFragment();
       for (const item of items) {
         const href = safeResultUrl(item.url);
@@ -114,7 +141,7 @@
         }
         const title = document.createElement('span');
         title.className = 'block font-sans font-semibold text-[var(--color-ink)]';
-        title.textContent = item.meta?.title ?? href;
+        title.textContent = typeof item.meta?.title === 'string' ? item.meta.title : href;
         const excerpt = document.createElement('span');
         excerpt.className = 'mt-1 block text-xs leading-relaxed text-[var(--color-muted)]';
         appendExcerpt(excerpt, item.excerpt);
@@ -127,12 +154,15 @@
       }
       results.replaceChildren(fragment);
       results.dataset.searchState = 'ready';
+      if (pendingEnter) {
+        pendingEnter = false;
+        resultLinks()[0]?.click();
+      }
     };
 
-    const loadPagefind = async () => {
-      if (pagefindPromise) return pagefindPromise;
-      pagefindPromise = (async () => {
-        const lib = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+    const loadPagefind = () => {
+      pagefindPromise ??= (async () => {
+        const lib: Pagefind = await import(/* @vite-ignore */ PAGEFIND_URL);
         await lib.options({ excerptLength: 30 });
         return lib;
       })().catch((error) => {
@@ -142,104 +172,19 @@
       return pagefindPromise;
     };
 
-    // Pagefind folds tone marks (NFD) but `đ` is its own letter, so an unaccented "dieu" never
-    // reaches "điều". In Vietnamese `đ` only starts a syllable, so each word typed with a leading
-    // `d` is searched both ways (all combinations up to 3 such words, else all-d / all-đ).
-    const MAX_D_WORDS = 3;
-    const queryVariants = (query) => {
-      const words = query.split(/\s+/);
-      const slots = words.flatMap((word, index) => (/^d/i.test(word) ? [index] : []));
-      if (!slots.length) return [query];
-      const combine = slots.length <= MAX_D_WORDS;
-      const count = combine ? 2 ** slots.length : 2;
-      return Array.from({ length: count }, (_, mask) => {
-        const next = [...words];
-        slots.forEach((slot, bit) => {
-          if (!(combine ? (mask >> bit) & 1 : mask)) return;
-          const word = next[slot];
-          next[slot] = (word[0] === 'D' ? 'Đ' : 'đ') + word.slice(1);
-        });
-        return next.join(' ');
-      });
-    };
-
-    // Pagefind ranks by loose syllables: folding makes "thức" hit "thực", prefix matching makes
-    // "ngu" hit "người", and its quoted-phrase search returns nothing for Vietnamese. So the top
-    // candidates are re-ranked here by whole-phrase matches in title and body. A query typed
-    // with tone marks must match them exactly; an unaccented query matches any tones (and đ).
-    const CANDIDATES = 20;
-    const RESULTS = 8;
-    const sameLength = (from, to) => (to.length === from.length ? to : from);
-    const foldChar = (ch) =>
-      ch === 'đ' || ch === 'Đ'
-        ? 'd'
-        : sameLength(ch, ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase());
-    // Both keep UTF-16 length, so match offsets index straight back into the original text.
-    const foldText = (text) => Array.from(text, foldChar).join('');
-    const lowerText = (text) => Array.from(text, (ch) => sameLength(ch, ch.toLowerCase())).join('');
-
-    const phraseMatcher = (query) => {
-      const words = query.normalize('NFC').split(/\s+/).filter(Boolean);
-      if (!words.length) return null;
-      const accented = words.some((word) => foldText(word) !== lowerText(word));
-      const key = accented ? lowerText : foldText;
-      const escape = (word) => key(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const pattern = `(?<![\\p{L}\\p{N}])${words.map(escape).join('\\s+')}(?![\\p{L}\\p{N}])`;
-      return (text) => [...key(text).matchAll(new RegExp(pattern, 'gu'))];
-    };
-
-    const escapeExcerpt = (text) => text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const phraseExcerpt = (content, matches, from) => {
-      const anchor = matches.find((match) => match.index >= from) ?? matches[0];
-      const anchorEnd = anchor.index + anchor[0].length;
-      let start = Math.max(0, anchor.index - 80);
-      let end = Math.min(content.length, anchorEnd + 160);
-      // Snap to word boundaries without cutting into the anchor match.
-      const startSpace = content.indexOf(' ', start);
-      if (start > 0 && startSpace !== -1 && startSpace < anchor.index) start = startSpace + 1;
-      const endSpace = content.lastIndexOf(' ', end);
-      if (end < content.length && endSpace > anchorEnd) end = endSpace;
-      let excerpt = start > 0 ? '… ' : '';
-      let cursor = start;
-      for (const match of matches) {
-        const matchEnd = match.index + match[0].length;
-        if (match.index < start || matchEnd > end) continue;
-        excerpt += `${escapeExcerpt(content.slice(cursor, match.index))}<mark>${escapeExcerpt(content.slice(match.index, matchEnd))}</mark>`;
-        cursor = matchEnd;
-      }
-      return `${excerpt}${escapeExcerpt(content.slice(cursor, end))}${end < content.length ? ' …' : ''}`;
-    };
-
-    const rerank = (query, entries) => {
-      const match = phraseMatcher(query);
-      if (!match) return entries.map(({ data }) => data);
-      return entries
-        .map(({ data, score }, order) => {
-          const title =
-            typeof data.meta?.title === 'string' ? data.meta.title.normalize('NFC') : '';
-          const content = typeof data.content === 'string' ? data.content.normalize('NFC') : '';
-          const bodyMatches = content ? match(content) : [];
-          const inTitle = title ? match(title).length > 0 : false;
-          const tier = inTitle ? 2 : bodyMatches.length ? 1 : 0;
-          const titleEnd = title && content.startsWith(title) ? title.length : 0;
-          const excerpt = bodyMatches.length
-            ? phraseExcerpt(content, bodyMatches, titleEnd)
-            : data.excerpt;
-          return { data: { ...data, excerpt }, tier, hits: bodyMatches.length, score, order };
-        })
-        .sort(
-          (a, b) => b.tier - a.tier || b.hits - a.hits || b.score - a.score || a.order - b.order,
-        )
-        .map(({ data }) => data);
-    };
-
-    const runSearch = async (query, generation) => {
+    const runSearch = async (query: string, generation: number) => {
+      let lib: Pagefind;
       try {
-        const lib = await loadPagefind();
-        const searches = await Promise.all(
-          queryVariants(query).map((variant) => lib.search(variant)),
-        );
-        const best = new Map();
+        lib = await loadPagefind();
+      } catch {
+        if (generation === queryGeneration) setMessage('Không tải được chỉ mục tìm kiếm.', 'error');
+        return;
+      }
+      try {
+        const searches = await Promise.all(queryVariants(query).map((text) => lib.search(text)));
+        if (generation !== queryGeneration) return;
+        // Merge `d`/`đ` variants by page, keeping each page's best score.
+        const best = new Map<unknown, PagefindResult>();
         for (const search of searches) {
           for (const result of search?.results ?? []) {
             const key = result.id ?? result;
@@ -247,24 +192,24 @@
             if (!current || (result.score ?? 0) > (current.score ?? 0)) best.set(key, result);
           }
         }
-        const candidates = [...best.values()];
-        if (searches.length > 1) candidates.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+        const merged = [...best.values()];
+        if (searches.length > 1) merged.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+        const wordCount = query.split(/\s+/).filter(Boolean).length;
         const entries = await Promise.all(
-          candidates.slice(0, CANDIDATES).map(async (result) => ({
-            data: await result.data(),
+          preselect(merged, wordCount, CANDIDATES).map(async (result, order) => ({
+            id: result.id ?? `#${order}`,
             score: result.score ?? 0,
+            data: await result.data(),
           })),
         );
         if (generation !== queryGeneration) return;
-        renderResults(rerank(query, entries).slice(0, RESULTS));
+        renderResults(rank(query, entries).slice(0, RESULTS));
       } catch {
-        if (generation === queryGeneration) {
-          setMessage('Không tải được chỉ mục tìm kiếm.', 'error');
-        }
+        if (generation === queryGeneration) setMessage('Tìm kiếm gặp lỗi, thử lại sau.', 'error');
       }
     };
 
-    const openSearch = (nextOpener) => {
+    const openSearch = (nextOpener: Element | null) => {
       if (!dialog.open) {
         if (nextOpener instanceof HTMLElement) opener = nextOpener;
         dialog.showModal();
@@ -276,8 +221,9 @@
       const query = input.value.trim();
       window.clearTimeout(debounceHandle);
       queryGeneration += 1;
+      pendingEnter = false;
       if (query.length < 2) {
-        setMessage('Gõ ít nhất 2 ký tự để tìm.', 'idle');
+        setMessage(IDLE_MESSAGE, 'idle');
         return;
       }
       const generation = queryGeneration;
@@ -289,14 +235,15 @@
     // the `method="dialog"` form (closing it). Own both keys instead.
     input.addEventListener('keydown', (event) => {
       if (event.isComposing) return;
+      const ready = results.dataset.searchState === 'ready';
       if (event.key === 'Escape') {
         event.preventDefault();
         dialog.close();
       } else if (event.key === 'Enter') {
         event.preventDefault();
-        const [first] = resultLinks();
-        if (first && results.dataset.searchState === 'ready') first.click();
-      } else if (event.key === 'ArrowDown') {
+        if (ready) resultLinks()[0]?.click();
+        else if (results.dataset.searchState === 'loading') pendingEnter = true;
+      } else if (event.key === 'ArrowDown' && ready) {
         const [first] = resultLinks();
         if (!first) return;
         event.preventDefault();
@@ -307,11 +254,11 @@
     results.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       const links = resultLinks();
-      const index = links.indexOf(document.activeElement);
+      const index = links.findIndex((link) => link === document.activeElement);
       if (index === -1) return;
       event.preventDefault();
       const next = event.key === 'ArrowDown' ? links[index + 1] : links[index - 1];
-      (next ?? (event.key === 'ArrowUp' ? input : links[index])).focus();
+      (next ?? (event.key === 'ArrowUp' ? input : links[index]!)).focus();
     });
 
     document.addEventListener('click', (event) => {
@@ -334,10 +281,10 @@
       window.clearTimeout(debounceHandle);
       queryGeneration += 1;
       input.value = '';
-      setMessage('Gõ ít nhất 2 ký tự để tìm.', 'idle');
+      setMessage(IDLE_MESSAGE, 'idle');
       const returnTarget = opener;
       opener = null;
       if (returnTarget?.isConnected) returnTarget.focus();
     });
-  })();
+  }
 </script>
