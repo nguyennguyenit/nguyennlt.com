@@ -1,6 +1,6 @@
 # Rewrite: Vì sao AI Agent cần một platform, không chỉ một prompt?
 
-Status: in progress
+Status: awaiting approver (Draft PR #50)
 
 ## Outcome
 
