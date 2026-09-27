@@ -88,6 +88,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <ReadingProgress />
 
   <article
+    data-pagefind-body
+    data-pagefind-meta={`category:${categoryLabel(category)}`}
     class:list={[
       'mx-auto px-4 py-10 sm:px-6 sm:py-16',
       toc.length > 0
@@ -96,8 +98,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ]}
   >
     <div class="min-w-0">
-      <header class="mb-10 border-b border-[var(--color-border)] pb-8">
+      <header
+        data-pagefind-meta={tags.length > 0 ? `tags:${tags.join(' ')}` : undefined}
+        class="mb-10 border-b border-[var(--color-border)] pb-8"
+      >
         <div
+          data-pagefind-ignore
           class="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--color-muted)]"
         >
           <a href={categoryUrl(category)} class="hover:text-[var(--color-ink)]">
@@ -124,7 +130,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </h1>
         {
           tags.length > 0 && (
-            <ul class="mt-4 flex flex-wrap gap-2">
+            <ul data-pagefind-ignore class="mt-4 flex flex-wrap gap-2">
               {tags.map((t) => (
                 <li>
                   <Tag>#{t}</Tag>
@@ -146,7 +152,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
     {
       toc.length > 0 && (
-        <aside class="mt-10 lg:mt-0">
+        <aside data-pagefind-ignore class="mt-10 lg:mt-0">
           <div class="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
             <TableOfContents nodes={toc} />
           </div>
