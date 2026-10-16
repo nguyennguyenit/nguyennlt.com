@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs><pattern id="g" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#e6edf8" stroke-width="1.6"/></pattern>
+<marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L10 6L1 11" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1672" height="941" fill="#fff"/><rect width="1672" height="941" fill="url(#g)"/>
+<text x="354" y="135" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" fill="#1d4ed8" text-anchor="middle" >Lượt tool đầu tiên</text>
+<text x="1257" y="135" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" fill="#1d4ed8" text-anchor="middle" >Kết quả</text>
+<rect x="636" y="75" width="288" height="665" rx="22" fill="#fff" stroke="#111827" stroke-width="3" />
+<path d="M636 190 V97 Q636 75 658 75 H902 Q924 75 924 97 V190 Z" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="780.0" y="125" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Cổng</text>
+<text x="780.0" y="170" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" >session_tasks</text>
+<rect x="134" y="223" width="440" height="124" rx="18" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="354" y="279" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="30" font-weight="700" fill="#111827" text-anchor="middle" >use_skill</text>
+<text x="354" y="321" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="500" fill="#111827" text-anchor="middle" >+ đọc SKILL.md</text>
+<line x1="576" y1="285" x2="634" y2="285" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="990" y="223" width="548" height="124" rx="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="4" />
+<text x="1018" y="299" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" fill="#111827" text-anchor="start" >QUA</text>
+<text x="1142" y="297" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="500" fill="#111827" text-anchor="start" >skill đã cấp</text>
+<line x1="926" y1="285" x2="988" y2="285" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="134" y="398" width="440" height="124" rx="18" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="354" y="470" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="28" font-weight="700" fill="#111827" text-anchor="middle" >tqccl_get_playbook</text>
+<line x1="576" y1="460" x2="634" y2="460" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="990" y="398" width="548" height="124" rx="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="4" />
+<text x="1018" y="474" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" fill="#111827" text-anchor="start" >QUA</text>
+<text x="1142" y="472" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="500" fill="#111827" text-anchor="start" >admin duyệt safe context</text>
+<line x1="926" y1="460" x2="988" y2="460" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="134" y="573" width="440" height="124" rx="18" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="354" y="646" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Tool MCP khác</text>
+<line x1="576" y1="635" x2="634" y2="635" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="990" y="573" width="548" height="124" rx="18" fill="#fef08a" stroke="#a16207" stroke-width="4" />
+<text x="1018" y="649" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" fill="#111827" text-anchor="start" >CHỜ</text>
+<text x="1142" y="647" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="500" fill="#111827" text-anchor="start" >cần ledger trước</text>
+<line x1="926" y1="635" x2="948" y2="635" stroke="#111827" stroke-width="4" stroke-linecap="round"/><line x1="954" y1="611" x2="954" y2="659" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+<rect x="210" y="790" width="1252" height="68" rx="34" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="836" y="835" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Host không tin readOnlyHint do server tự khai</text>
+</svg>

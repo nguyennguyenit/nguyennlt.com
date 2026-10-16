@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs><pattern id="g" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#e6edf8" stroke-width="1.6"/></pattern>
+<marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L10 6L1 11" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1672" height="941" fill="#fff"/><rect width="1672" height="941" fill="url(#g)"/>
+<rect x="134" y="75" width="700" height="84" rx="20" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="484.0" y="128.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Câu hỏi có trong dữ liệu của bạn?</text>
+<line x1="836" y1="117.0" x2="998" y2="117.0" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="917.0" y="103.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#b91c1c" text-anchor="middle" >Không</text>
+<rect x="1000" y="75" width="538" height="84" rx="20" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="1269.0" y="107.7" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Nói không có, chuyển</text>
+<text x="1269.0" y="148.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >research có hạn mức</text>
+<line x1="484.0" y1="161" x2="484.0" y2="205" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="506.0" y="189" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#15803d" text-anchor="start" >Có</text>
+<rect x="134" y="207" width="700" height="84" rx="20" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="484.0" y="260.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Có người cập nhật dữ liệu?</text>
+<line x1="836" y1="249.0" x2="998" y2="249.0" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="917.0" y="235.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#b91c1c" text-anchor="middle" >Không</text>
+<rect x="1000" y="207" width="538" height="84" rx="20" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="1269.0" y="259.9" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Chưa dựng MCP</text>
+<line x1="484.0" y1="293" x2="484.0" y2="337" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="506.0" y="321" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#15803d" text-anchor="start" >Có</text>
+<rect x="134" y="339" width="700" height="84" rx="20" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="484.0" y="392.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Việc lặp lại nhiều lần?</text>
+<line x1="836" y1="381.0" x2="998" y2="381.0" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="917.0" y="367.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#b91c1c" text-anchor="middle" >Không</text>
+<rect x="1000" y="339" width="538" height="84" rx="20" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="1269.0" y="391.9" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Prompt một lần là đủ</text>
+<line x1="484.0" y1="425" x2="484.0" y2="469" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="506.0" y="453" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#15803d" text-anchor="start" >Có</text>
+<rect x="134" y="471" width="700" height="84" rx="20" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="484.0" y="524.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Câu trả lời đi qua model trung gian?</text>
+<line x1="836" y1="513.0" x2="998" y2="513.0" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="917.0" y="499.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#b91c1c" text-anchor="middle" >Có</text>
+<rect x="1000" y="471" width="538" height="84" rx="20" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="1269.0" y="523.9" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Cân nhắc kênh riêng</text>
+<line x1="484.0" y1="557" x2="484.0" y2="601" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="506.0" y="585" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#15803d" text-anchor="start" >Không</text>
+<rect x="134" y="603" width="700" height="84" rx="20" fill="#dbeafe" stroke="#111827" stroke-width="3" />
+<text x="484.0" y="656.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" fill="#111827" text-anchor="middle" >Có cách đo chưa?</text>
+<line x1="836" y1="645.0" x2="998" y2="645.0" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="917.0" y="631.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#b91c1c" text-anchor="middle" >Chưa</text>
+<rect x="1000" y="603" width="538" height="84" rx="20" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="1269.0" y="655.9" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Dựng bộ eval trước</text>
+<line x1="484.0" y1="689" x2="484.0" y2="733" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="506.0" y="717" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#15803d" text-anchor="start" >Rồi</text>
+<rect x="134" y="735" width="700" height="84" rx="20" fill="#bbf7d0" stroke="#16a34a" stroke-width="5" />
+<text x="484.0" y="790.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" fill="#111827" text-anchor="middle" >Skill + MCP</text>
+</svg>
