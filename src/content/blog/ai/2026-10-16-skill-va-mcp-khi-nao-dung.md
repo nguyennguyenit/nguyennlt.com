@@ -181,6 +181,21 @@ Khi đã dựng skill và MCP, để biết lần sửa hôm nay giúp agent tr�
 - **Mỗi lỗi thật thành một test thất bại trước khi sửa:** Theo TDD, mình viết case tái hiện trạng thái FAIL (RED) trước rồi mới sửa MCP hoặc nâng `revision` của rule.
 - **Đọc trace thay vì chỉ tin vào một lần PASS:** Mở trace từng bước mới giúp mình phát hiện agent đi đường vòng qua `browser` hay cổng `session_tasks` làm mất `use_skill`.
 
+Bảng dưới là kết quả từng vòng, kèm thay đổi ở phía MCP và phía skill trước vòng đó. R0 tới R3 dùng bộ 24 câu (09/10/2026), R5 tới R5c dùng bộ hồi quy 33 câu (15/10/2026), nên không cộng dồn hai nhóm; R4 là bộ 7 câu riêng về tên không có nên mình không đưa vào bảng.
+
+| Vòng | Thay đổi ở MCP | Thay đổi ở skill | PASS | Gần đạt | FAIL |
+|---|---|---|---|---|---|
+| R0 | 8 tool cũ | chưa có | 5 | 2 | 17 |
+| R1 | 7 tool mới | chưa có | 19 | 4 | 1 |
+| R2 | giữ nguyên | thêm 3 skill | 18 | 2 | 4 |
+| R3 | normalize tự tra tên | sửa theo lỗi R2 | 22 | 2 | 0 |
+| R5 | các bản sửa sau R4 | các bản sửa sau R4 | 27 | 4 | 2 (bịa tên) |
+| R5b | trả tên hiển thị (`refNames`) | coexist chỉ lấy thuộc tính từ tool | 30 | 1 | 2 (sai dữ kiện) |
+| R5c | `tqccl_get_team` trả build của chính đội | lookup chỉ lấy build từ đúng đội | 30 | 3 | 0 |
+
+![Biểu đồ cột xếp chồng PASS, gần đạt và FAIL qua các vòng R0, R1, R2, R3 trên bộ 24 câu và R5, R5b, R5c trên bộ 33 câu, kèm thay đổi ở MCP và skill của từng vòng](/images/blog/skill-va-mcp-khi-nao-dung/skill-mcp-rounds-comparison.webp)
+*Cú nhảy lớn nhất đến từ việc sửa MCP (R0 sang R1); thêm skill riêng lẻ ở R2 chưa làm kết quả tốt lên.*
+
 Ở vòng đo cuối R5c trên 33 câu hỏi chuẩn, agent `tra` đạt 30 câu PASS, 3 câu gần đạt và 0 câu FAIL, đủ điều kiện merge. Dù vậy, skill vẫn không được nạp ở 8 trace của vòng này, nên những luật thật sự quan trọng phải đi qua playbook trả từ MCP chứ không chỉ nằm trong văn skill.
 
 ## Kết luận: chọn Skill hay MCP theo tiêu chí nào

@@ -357,6 +357,55 @@
       "limitations": [
         "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
       ]
+    },
+    {
+      "id": "skill-mcp-rounds-comparison",
+      "section": "H2 Đo thế nào để biết skill + MCP đang chạy đúng?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/skill-mcp-rounds-comparison.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/imagegen/prompt.txt",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "generated-text-inspected",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Biểu đồ cột xếp chồng PASS, gần đạt và FAIL qua các vòng R0, R1, R2, R3 trên bộ 24 câu và R5, R5b, R5c trên bộ 33 câu, kèm thay đổi ở MCP và skill của từng vòng",
+        "caption": "Cú nhảy lớn nhất đến từ việc sửa MCP (R0 sang R1); thêm skill riêng lẻ ở R2 chưa làm kết quả tốt lên.",
+        "longDescriptionRequired": true,
+        "longDescription": "Hai nhóm cột. Bộ 24 câu ngày 09/10: R0, MCP 8 tool cũ, chưa có skill, 5 PASS, 2 gần đạt, 17 FAIL; R1, MCP 7 tool mới, chưa có skill, 19 PASS, 4 gần đạt, 1 FAIL; R2, MCP giữ nguyên, thêm 3 skill, 18 PASS, 2 gần đạt, 4 FAIL; R3, MCP normalize tự tra tên, skill sửa theo lỗi R2, 22 PASS, 2 gần đạt, 0 FAIL. Bộ 33 câu ngày 15/10: R5, MCP và skill sau R4, 27 PASS, 4 gần đạt, 2 FAIL bịa tên; R5b, MCP trả tên hiển thị refNames, skill chỉ lấy thuộc tính từ tool, 30 PASS, 1 gần đạt, 2 FAIL sai dữ kiện; R5c, MCP get_team trả build của đội, skill lấy build từ đúng đội, 30 PASS, 3 gần đạt, 0 FAIL. Chú thích: sửa MCP cộng 14 PASS từ R0 sang R1; thêm skill chưa cải thiện ở R2. Hai bộ câu khác nhau, không cộng dồn."
+      },
+      "provenance": {
+        "tool": "Codex CLI image_generation (codex exec -m gpt-6-astra)",
+        "model": "gpt-image (Codex image_generation)",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": "2026-10-16",
+        "sourceVersion": "Constraint packet plans/261016-skill-va-mcp/imagegen/packet.md",
+        "promptReviewedBy": "Claude Opus 5.5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Ảnh sinh bằng model; số liệu trong ảnh đối chiếu tay với report R0–R5 của dự án (repo private) và bảng chữ ngay trên ảnh.",
+        "Hậu kỳ bằng ImageMagick: bỏ kênh alpha lên nền trắng, thay cụm \"4 FAIL\" ở R3 bằng \"0 FAIL\" cắt từ cột R5c của cùng ảnh, vẽ lại hộp ghi chú cuối bằng Inter Bold vì model viết sai \"không cộng dồn\".",
+        "Chiều cao thanh do model vẽ, chỉ xấp xỉ tỉ lệ; số chính xác nằm ở nhãn và bảng."
+      ],
+      "preference": null
     }
   ]
 }
