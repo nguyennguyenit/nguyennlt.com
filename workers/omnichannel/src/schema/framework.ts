@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { BLOCK_KINDS, LINK_TYPES, PHASE_IDS } from "./enums";
 
 const Text = z.string().min(1);
 export const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-export const PhaseId = z.enum(["P0", "P1", "P2", "P3", "P4", "P5"]);
-export const BlockKind = z.enum(["paid", "owned", "earned", "organic", "data"]);
-export const LinkType = z.enum(["audience", "flow", "content-reuse", "data-insight", "social-proof", "loop"]);
+export const PhaseId = z.enum(PHASE_IDS);
+export const BlockKind = z.enum(BLOCK_KINDS);
+export const LinkType = z.enum(LINK_TYPES);
 
 export const Meta = z
   .object({

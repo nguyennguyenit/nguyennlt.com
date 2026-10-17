@@ -1,4 +1,4 @@
-import { BlockKind, LinkType } from "../schema/framework";
+import { BLOCK_KINDS, LINK_TYPES } from "../schema/enums";
 import { BLOCK_KIND_LABEL, LINK_TYPE_LABEL } from "../schema/labels";
 import type { PublicChannel, PublicData, PublicPhase } from "../schema/public";
 import { audit } from "./audit";
@@ -39,12 +39,12 @@ export function createCore(data: PublicData, opts: { baseUrl: string }): Core {
           ...m.platformRef(p),
           channels: data.channels.filter((c) => c.platform === p.id).map(m.channelSummary),
         })),
-        blockKinds: BlockKind.options.map((kind) => ({
+        blockKinds: BLOCK_KINDS.map((kind) => ({
           kind,
           label: BLOCK_KIND_LABEL[kind],
           count: data.blocks.filter((b) => b.kind === kind).length,
         })),
-        linkTypes: LinkType.options.map((type) => ({
+        linkTypes: LINK_TYPES.map((type) => ({
           type,
           label: LINK_TYPE_LABEL[type],
           count: data.links.filter((l) => l.type === type).length,
