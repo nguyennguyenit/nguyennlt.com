@@ -1,0 +1,21 @@
+- id: p0-website
+  name: Bài blog giáo dục
+  phase: P0
+  channel: website
+  kind: owned
+  tactic: Viết bài trả lời câu hỏi phổ biến.
+  rewritten: false
+- id: p1-tiktok-video
+  name: Video so sánh
+  phase: P1
+  channel: tiktok
+  kind: organic
+  tactic: Quay video so sánh hai lựa chọn.
+  rewritten: false
+- id: p1-website
+  name: Trang so sánh
+  phase: P1
+  channel: website
+  kind: owned
+  tactic: Trang tổng hợp so sánh chi tiết.
+  rewritten: false

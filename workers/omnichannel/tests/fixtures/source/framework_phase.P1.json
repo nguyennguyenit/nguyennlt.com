@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"phase\": \"P1\", \"name\": \"Nhận biết\", \"customerQuestion\": \"Tôi đã nghe về thương hiệu?\", \"producesForNextPhase\": [\"Tệp người xem\"], \"saleSeasonRhythm\": \"Chạy đều\", \"credit\": \"Noti Education\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#pha=1\", \"incomingFromOtherPhases\": 1, \"blocksByChannel\": [{\"channel\": \"TikTok\", \"blocks\": [{\"id\": \"P1_TT\", \"name\": \"Video ngắn\", \"channel\": \"TikTok\", \"phase\": \"P1 Nhận biết\", \"kind\": \"Organic - tự nhiên\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#khoi=P1_TT\", \"tactic\": \"Đăng video đều đặn.\"}]}, {\"channel\": \"Website, email\", \"blocks\": [{\"id\": \"P1_WEB\", \"name\": \"Trang đích\", \"channel\": \"Website, email\", \"phase\": \"P1 Nhận biết\", \"kind\": \"Paid - trả phí (quảng cáo)\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#khoi=P1_WEB\", \"tactic\": \"Trang đích cho chiến dịch.\"}]}], \"outgoingLinks\": [{\"no\": 2, \"from\": {\"id\": \"P1_TT\", \"name\": \"Video ngắn\", \"channel\": \"TikTok\", \"phase\": \"P1 Nhận biết\"}, \"to\": {\"id\": \"P1_WEB\", \"name\": \"Trang đích\", \"channel\": \"Website, email\", \"phase\": \"P1 Nhận biết\"}, \"type\": \"Luồng khách\", \"label\": \"Video dẫn về trang đích\", \"why\": \"Người xem⁣ muốn biết thêm.\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#lien-ket=P1_TT~P1_WEB\"}]}"
+      },
+      {
+        "type": "text",
+        "text": "Kết thúc câu trả lời bằng dòng credit: Nguồn: Noti Education."
+      }
+    ]
+  }
+}
