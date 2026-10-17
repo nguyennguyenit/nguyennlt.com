@@ -1,5 +1,6 @@
+import { exports } from "cloudflare:workers";
 import { describe, expect, test } from "vitest";
-import { authorizeUrl, Jar, openConsent, pkce, postDecision, register } from "./oauth-flow";
+import { authorizeUrl, BASE, Jar, openConsent, pkce, postDecision, register } from "./oauth-flow";
 import { useAccessNetwork } from "./msw";
 
 useAccessNetwork();
@@ -44,5 +45,14 @@ describe("consent page", () => {
     await postDecision(jar, handle, "deny");
     const again = await postDecision(jar, handle, "deny");
     expect(again.status).toBeGreaterThanOrEqual(400);
+  });
+
+  test("a POST that is not a form is a 400, not a server error", async () => {
+    const r = await exports.default.fetch(`${BASE}/authorize`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ decision: "approve" }),
+    });
+    expect(r.status).toBe(400);
   });
 });

@@ -104,7 +104,7 @@ export interface AuditResult {
   mode: "coverage" | "chain";
   scopeChannels: string[];
   excludedChannels: { channel: string; status: "absent" | "not_applicable" | "unknown" }[];
-  unknownInputs: { query: string; reason: "not_found" | "ambiguous"; candidates?: BlockRef[] }[];
+  unknownInputs: { query: string; reason: "not_found" | "ambiguous" | "out_of_scope"; candidates?: BlockRef[] }[];
   phases: { phase: PhaseId; covered: BlockRef[]; missing: BlockRef[]; unverified: BlockRef[]; notApplicable: BlockRef[] }[];
   links: { active: LinkRef[]; broken: LinkRef[]; unverified: LinkRef[]; opportunities: LinkRef[] };
   summary: string;

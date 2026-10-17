@@ -2,36 +2,41 @@ import { channelsOf, resolveBlockByName, resolveChannel, type Model } from "./mo
 import type { AuditInput, AuditResult, BlockRef, Status } from "./types";
 
 /**
- * Coverage mode (no resolvable block statuses) never concludes a broken chain;
+ * Coverage mode (no in-scope block statuses) never concludes a broken chain;
  * chain mode marks links broken only when both ends are in scope and one is absent.
+ * A channel's own status overrides the status of its platform, whatever the input order.
  */
 export function audit(m: Model, input: AuditInput): AuditResult {
   const unknownInputs: AuditResult["unknownInputs"] = [];
-  const channelStatus = new Map<string, Status>();
+  const byChannel = new Map<string, Status>();
+  const byPlatform = new Map<string, Status>();
   for (const { channel, status } of input.channels) {
     const match = resolveChannel(m, channel);
     if (!match) {
       unknownInputs.push({ query: channel, reason: "not_found" });
       continue;
     }
-    for (const c of channelsOf(m, match)) if (!channelStatus.has(c.id)) channelStatus.set(c.id, status);
+    const target = match.kind === "channel" ? byChannel : byPlatform;
+    for (const c of channelsOf(m, match)) if (!target.has(c.id)) target.set(c.id, status);
   }
+  const channelStatus = (id: string) => byChannel.get(id) ?? byPlatform.get(id);
+
+  const scope = new Set(m.data.channels.filter((c) => channelStatus(c.id) === "present").map((c) => c.id));
+  const excludedChannels = m.data.channels.flatMap((c) => {
+    const status = channelStatus(c.id);
+    return status && status !== "present" ? [{ channel: c.id, status }] : [];
+  });
+  const inScope = (blockId: string) => scope.has(m.blocks.get(blockId)!.channel);
 
   const blockStatus = new Map<string, Status>();
   for (const { block, status } of input.blocks ?? []) {
     const b = resolveBlockByName(m, block);
     if (!b) unknownInputs.push({ query: block, reason: "not_found" });
     else if ("error" in b) unknownInputs.push({ query: block, reason: "ambiguous", candidates: b.candidates });
+    else if (!inScope(b.id)) unknownInputs.push({ query: block, reason: "out_of_scope" });
     else blockStatus.set(b.id, status);
   }
   const mode = blockStatus.size > 0 ? "chain" : "coverage";
-
-  const scope = new Set(m.data.channels.filter((c) => channelStatus.get(c.id) === "present").map((c) => c.id));
-  const excludedChannels = m.data.channels.flatMap((c) => {
-    const status = channelStatus.get(c.id);
-    return status && status !== "present" ? [{ channel: c.id, status }] : [];
-  });
-  const inScope = (blockId: string) => scope.has(m.blocks.get(blockId)!.channel);
   const statusOf = (blockId: string): Status => blockStatus.get(blockId) ?? "unknown";
 
   const phases = m.data.phases.map((p) => {

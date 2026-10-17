@@ -8,12 +8,13 @@ const text = (body: string, status: number) =>
   new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 
 /**
- * Invalid, expired or replayed requests (unknown client, bad redirect, used handle or state)
- * get a local 400 page; never a redirect to an unvalidated URI.
+ * Invalid, expired or replayed requests (unknown client, bad redirect, used handle or state,
+ * malformed form) get a local 400 page, never a redirect to an unvalidated URI. Only the
+ * provider's own validation messages are shown; other errors stay generic.
  */
 function authorizationFailure(e: unknown): Response {
-  if (e instanceof AuthorizationError || e instanceof Error) return text(`Yêu cầu cấp quyền không hợp lệ: ${e.message}`, 400);
-  throw e;
+  const detail = e instanceof AuthorizationError ? `: ${e.message}` : ".";
+  return text(`Yêu cầu cấp quyền không hợp lệ${detail}`, 400);
 }
 
 interface UpstreamData {
@@ -50,10 +51,10 @@ export async function showConsent(request: Request, env: WorkerEnv): Promise<Res
 
 /** `POST /authorize`: the consent form decision. */
 export async function decideConsent(request: Request, env: WorkerEnv): Promise<Response> {
-  const form = await request.formData();
-  const handle = String(form.get("handle") ?? "");
-  const decision = form.get("decision");
   try {
+    const form = await request.formData();
+    const handle = String(form.get("handle") ?? "");
+    const decision = form.get("decision");
     if (decision === "deny") {
       const { headers } = await env.OAUTH_PROVIDER.denyConsent(request, handle);
       return new Response(null, { status: 302, headers });

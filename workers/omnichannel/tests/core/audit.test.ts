@@ -80,4 +80,23 @@ describe("audit", () => {
     expect(r.unknownInputs[0]!.candidates).toHaveLength(4);
     expect(r.mode).toBe("coverage");
   });
+
+  test("a channel status overrides its platform's status regardless of order", () => {
+    for (const channels of [
+      [present("Meta"), { channel: "threads", status: "absent" as Status }],
+      [{ channel: "threads", status: "absent" as Status }, present("Meta")],
+    ]) {
+      const r = core.audit({ channels });
+      expect(r.scopeChannels).not.toContain("threads");
+      expect(r.scopeChannels).toContain("meta-ads");
+      expect(r.excludedChannels).toEqual([{ channel: "threads", status: "absent" }]);
+    }
+  });
+
+  test("a block outside the selected channels is reported, not silently dropped", () => {
+    const r = core.audit({ channels: [present("tiktok")], blocks: [{ block: B, status: "absent" }] });
+    expect(r.unknownInputs).toEqual([{ query: B, reason: "out_of_scope" }]);
+    expect(r.mode).toBe("coverage");
+    expect(r.links.broken).toEqual([]);
+  });
 });

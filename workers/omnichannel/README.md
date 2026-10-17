@@ -34,7 +34,7 @@ The source brand must never appear in `data/`, `generated/`, `dist/` or any resp
 | `pnpm test:e2e` | Playwright against the built SPA with real data |
 | `pnpm typecheck` | Node/web project and Worker project |
 | `pnpm build:web && pnpm scan:dist` | Build the SPA and prove `dist/` holds no framework data |
-| `pnpm dev` | Local Worker on `http://localhost:8788` (needs `.dev.vars` from `.dev.vars.example`, `DEV=1`) |
+| `pnpm dev` | Local Worker on `http://localhost:8788` (needs `.dev.vars` from `.dev.vars.example`, `DEV=1`). Serves OAuth/MCP discovery, consent and routing. The diagram shows "HTTP 403" locally because `/api/framework` requires a real Access token; use `pnpm test:e2e` for the diagram |
 
 Run a single test file with `pnpm exec vitest run <file>` (Worker: add `--config vitest.worker.config.ts`).
 

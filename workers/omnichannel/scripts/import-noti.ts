@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import yaml from "js-yaml";
@@ -7,9 +7,19 @@ import { overviewCounts, PHASE_IDS, transform, type RawSource } from "../src/imp
 import { countsOf } from "../src/schema/count";
 
 const CACHE = ".import-cache";
+const FILES = ["meta", "phases", "platforms", "channels", "blocks", "links", "notes"] as const;
 const { values } = parseArgs({
   options: { offline: { type: "boolean", default: false }, out: { type: "string", default: "data" } },
 });
+
+// Re-importing would replace rewritten content with source text: refuse before any source call.
+const rewritten = FILES.map((f) => join(values.out, `${f}.yaml`)).filter(
+  (path) => existsSync(path) && readFileSync(path, "utf8").includes("rewritten: true"),
+);
+if (rewritten.length > 0) {
+  console.error(`REFUSED: rewritten content in ${rewritten.join(", ")}; import into another --out directory`);
+  process.exit(1);
+}
 
 const calls: [file: string, tool: string, args: Record<string, unknown>][] = [
   ["framework_overview", "framework_overview", {}],
@@ -38,7 +48,7 @@ const data = transform(raw);
 const counts = countsOf(data);
 
 mkdirSync(values.out, { recursive: true });
-for (const key of ["meta", "phases", "platforms", "channels", "blocks", "links", "notes"] as const) {
+for (const key of FILES) {
   writeFileSync(join(values.out, `${key}.yaml`), yaml.dump(data[key], { lineWidth: -1, noRefs: true }));
 }
 writeFileSync(join(values.out, "baseline.json"), JSON.stringify(counts, null, 2) + "\n");
