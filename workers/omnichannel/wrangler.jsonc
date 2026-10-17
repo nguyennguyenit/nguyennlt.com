@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "omnichannel",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-10-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "omnichannel.nguyennlt.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/mcp", "/mcp/*", "/authorize", "/callback", "/token", "/register", "/.well-known/*", "/api/*", "/admin/*"]
+  },
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACED_IN_PHASE_7" }],
+  "vars": {
+    "PUBLIC_BASE_URL": "https://omnichannel.nguyennlt.com",
+    "ACCESS_TEAM_DOMAIN": "REPLACED_IN_PHASE_7",
+    "POLICY_AUD": "REPLACED_IN_PHASE_7"
+  },
+  "observability": { "enabled": true }
+}
