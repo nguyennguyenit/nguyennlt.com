@@ -13,11 +13,11 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/mcp", "/mcp/*", "/authorize", "/callback", "/token", "/register", "/.well-known/*", "/api/*", "/admin/*"]
   },
-  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACED_IN_PHASE_7" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "82b1af59680d4e95bfe5110fd8f7339e" }],
   "vars": {
     "PUBLIC_BASE_URL": "https://omnichannel.nguyennlt.com",
-    "ACCESS_TEAM_DOMAIN": "REPLACED_IN_PHASE_7",
-    "POLICY_AUD": "REPLACED_IN_PHASE_7"
+    "ACCESS_TEAM_DOMAIN": "https://square-thunder-fe78.cloudflareaccess.com",
+    "POLICY_AUD": "d0c2501c927bfe05a4376fff2ce902bce3ccc57e4ad7abafbfe7e51bc17f3154"
   },
   "observability": { "enabled": true }
 }
