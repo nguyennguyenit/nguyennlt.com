@@ -1,0 +1,29 @@
+{
+  "name": "omnichannel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.32.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx scripts/validate.ts",
+    "build:data": "tsx scripts/build-data.ts",
+    "count:rewritten": "tsx scripts/count-rewritten.ts",
+    "import:noti": "tsx scripts/import-noti.ts"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "4.0.9",
+    "@types/node": "22.20.5",
+    "js-yaml": "4.3.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
