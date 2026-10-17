@@ -1,0 +1,16 @@
+- id: p0-website--p1-tiktok-video
+  order: 1
+  from: p0-website
+  to: p1-tiktok-video
+  type: content-reuse
+  label: Dùng lại ý bài blog
+  why: Ý tưởng đã kiểm chứng trên blog được chuyển thành video.
+  rewritten: false
+- id: p1-tiktok-video--p1-website
+  order: 2
+  from: p1-tiktok-video
+  to: p1-website
+  type: flow
+  label: Dẫn về trang so sánh
+  why: Người xem muốn đọc chi tiết hơn.
+  rewritten: false
