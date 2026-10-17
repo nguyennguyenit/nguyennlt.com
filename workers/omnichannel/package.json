@@ -17,7 +17,8 @@
     "build:web": "pnpm build:data && vite build",
     "test:e2e": "playwright test",
     "test:worker": "pnpm build:data && vitest run --config vitest.worker.config.ts",
-    "dev": "pnpm build:web && wrangler dev --port 8788 --local-upstream localhost:8788 --upstream-protocol http"
+    "dev": "pnpm build:web && wrangler dev --port 8788 --local-upstream localhost:8788 --upstream-protocol http",
+    "scan:dist": "tsx scripts/scan-dist.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.4.4",
