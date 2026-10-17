@@ -1,0 +1,102 @@
+- id: tim-kiem-tu-nhien-seo-aeo-geo
+  title: 'Tìm kiếm tự nhiên: SEO, AEO, GEO'
+  items:
+    - text: 'Chung một nền: trang được index, tốc độ tốt, nội dung trả lời câu hỏi thật. Ba kênh khác nhau ở nơi câu trả lời hiện ra.'
+      rewritten: false
+    - text: 'SEO: xếp hạng liên kết trên Google, Bing, Cốc Cốc; đo bằng Search Console, Bing Webmaster Tools.'
+      rewritten: false
+    - text: 'AEO: được chọn làm đoạn trích, People Also Ask, nguồn của AI Overviews; câu trả lời ngắn nằm ngay dưới câu hỏi.'
+      rewritten: false
+    - text: 'GEO: được ChatGPT, Gemini, Perplexity, Copilot trích dẫn; không chặn OAI-SearchBot, Bingbot; có số đo thật, chuyên gia có danh tính, review công khai.'
+      rewritten: false
+    - text: 'Ngoài website: thảo luận thật trên diễn đàn, nhóm Facebook và video YouTube có phụ đề, chapter là những nguồn AI hay trích; thương hiệu tham gia bằng dữ kiện, không dựng tài khoản giả hay mua tương tác.'
+      rewritten: false
+    - text: Không cam kết thứ hạng hay trích dẫn; theo dõi bằng bộ câu hỏi cố định kiểm tra hằng tuần.
+      rewritten: false
+- id: quang-cao-tra-phi
+  title: Quảng cáo trả phí
+  items:
+    - text: 'Meta, TikTok: video KOC chạy Partnership Ads, Spark Ads để nhận biết; tệp tương tác dùng cho các pha sau.'
+      rewritten: false
+    - text: 'Threads là một vị trí quảng cáo trong Meta Ads Manager, không phải nền tảng quảng cáo riêng: nằm sẵn trong Advantage+ placements, xem kết quả riêng bằng breakdown theo vị trí.'
+      rewritten: false
+    - text: 'TikTok có hai loại quảng cáo: TikTok Ads thường (Reach, Traffic, Website Conversions) chạy được về website; TikTok Shop Ads (Product GMV Max, LIVE GMV Max) chỉ đưa khách về gian hàng TikTok Shop.'
+      rewritten: false
+    - text: 'Google Ads: YouTube tạo nhu cầu, Search đón nhu cầu, Performance Max + Shopping dùng Merchant Center feed.'
+      rewritten: false
+    - text: 'YouTube Ads (trong Google Ads) khác kênh YouTube thương hiệu: kênh là nơi đăng video, quảng cáo chạy chính video trên kênh; người xem tự nhiên và người xem quảng cáo là hai tệp khác nhau.'
+      rewritten: false
+    - text: 'OOH, Frame tòa nhà, DOOH là kênh trả phí offline: mua theo điểm, theo tuần hoặc theo lượt phát; DOOH mua programmatic qua DSP được theo khung giờ, vị trí.'
+      rewritten: false
+    - text: 'Zalo: OA tư vấn rồi dẫn vào Zalo Mini App để mua ngay trong Zalo; Zalo cá nhân tư vấn 1-1, chốt đơn qua tin nhắn hoặc gửi link website; ZNS sau mua; Zalo Ads nhắm người quan tâm OA và danh sách khách có đồng ý.'
+      rewritten: false
+    - text: 'OpenAI Ads: quảng cáo nằm dưới câu trả lời, gắn nhãn Sponsored, không thay đổi câu trả lời; chỉ hiện với gói Free, Go; không retarget theo website.'
+      rewritten: false
+    - text: 'Sàn: Shopee Ads, Lazada, Meta CPAS; mã giảm giá riêng từng kênh, từng KOC để đối soát.'
+      rewritten: false
+    - text: 'Quảng cáo sàn (Shopee Ads, TikTok Shop Ads) theo quy định nền tảng chỉ dẫn khách trong sàn: không đưa khách về website, không thu email, số điện thoại. Website, email chỉ nhận khách từ kênh ngoài sàn.'
+      rewritten: false
+- id: kenh-so-huu-va-day-cheo
+  title: Kênh sở hữu và đẩy chéo
+  items:
+    - text: 'Fanpage Facebook: bài đăng, Reels, Messenger, livestream, nhóm cộng đồng - mỗi phần một việc riêng, đều gắn được link website, Shopee, TikTok Shop, Zalo OA, Zalo Mini App, Zalo cá nhân.'
+      rewritten: false
+    - text: 'Instagram: Reels, bài collab với KOC, Story, highlight, Direct, link in bio; đẩy khách về cùng các điểm đến như Fanpage.'
+      rewritten: false
+    - text: 'Threads: tài khoản gắn với Instagram, đăng chéo bài từ Instagram; bài viết gắn chủ đề, trả lời, trích dẫn là nơi hỏi đáp và so sánh công khai; tin nhắn Threads cho tư vấn riêng; link trong bài, link bio (tối đa 5 link) dẫn website, Shopee, TikTok Shop, Zalo OA với UTM riêng của Threads.'
+      rewritten: false
+    - text: 'Kênh TikTok tự nhiên: video gắn giỏ hàng dẫn vào gian hàng TikTok Shop; link trong bio (tài khoản doanh nghiệp) dẫn website hoặc Zalo.'
+      rewritten: false
+    - text: 'Kênh YouTube thương hiệu: Shorts để được thấy, video dài có chapter để trả lời câu hỏi, video so sánh để chốt. Link trong mô tả Shorts không bấm được nên dẫn khách bằng video dài, bình luận ghim, link hồ sơ kênh; YouTube Shopping gắn sản phẩm Shopee cho kênh đủ điều kiện.'
+      rewritten: false
+    - text: 'Các kênh sở hữu, kênh giao tiếp đẩy chéo qua lại được: đăng chéo video, mời theo dõi, gửi link giữa Fanpage, Instagram, Threads, TikTok, YouTube, Zalo, website, email. Mỗi link gắn UTM riêng để biết kênh nào đẩy khách.'
+      rewritten: false
+    - text: Riêng quảng cáo sàn và gian hàng sàn (Shopee, TikTok Shop) không đẩy khách ra ngoài sàn theo quy định nền tảng.
+      rewritten: false
+- id: offline-ngoai-troi-toa-nha-su-kien
+  title: 'Offline: ngoài trời, tòa nhà, sự kiện'
+  items:
+    - text: 'Quảng cáo ngoài trời: billboard, pano, màn LED cho độ phủ theo vùng; xe buýt, taxi, xe công nghệ, sân bay, nhà chờ theo hành trình di chuyển; DOOH mua theo khung giờ, vị trí.'
+      rewritten: false
+    - text: 'Frame tòa nhà: frame ảnh tĩnh, màn LCD trong thang máy, sảnh chung cư, văn phòng; chọn theo tòa, khu vực, lặp lại với cùng cư dân mỗi ngày.'
+      rewritten: false
+    - text: 'Sự kiện: pop-up, phát mẫu thử, hội chợ, triển lãm để thử sản phẩm tận tay; workshop, hội thảo để giải thích sâu; meetup khách thân thiết sau mua.'
+      rewritten: false
+    - text: 'Nối offline vào kênh số: mỗi điểm đặt, mỗi tòa, mỗi sự kiện một QR + UTM hoặc mã giảm giá riêng dẫn Zalo OA, Mini App, website; lượt tìm tên thương hiệu tăng được Search Ads, SEO đón; check-in, UGC thành review.'
+      rewritten: false
+    - text: 'Đo offline: không có pixel nên đo theo vùng (vùng thử, vùng đối chứng, GeoLift), lượt quét QR, mã riêng và lượt tìm tên thương hiệu theo tỉnh (Google Trends, báo cáo vị trí Google Ads). 34 tỉnh là ít vùng cho GeoLift; OOH thường chỉ ở TP.HCM, Hà Nội nên chia vùng thử theo phường, cụm phường cần dữ liệu đơn đủ chi tiết. Không bám theo được từng người đi ngang pano; quảng cáo số chỉ nhắm được theo khu vực.'
+      rewritten: false
+    - text: 'Thủ tục: nội dung bảng quảng cáo, băng rôn phải thông báo với cơ quan có thẩm quyền về quảng cáo cấp tỉnh (thường là Sở Văn hóa, Thể thao và Du lịch) 15 ngày trước khi treo (Luật Quảng cáo sửa đổi 2025). Bảng quảng cáo từ 20 m2 (một mặt) có kết cấu khung kim loại cần giấy phép xây dựng công trình quảng cáo; sản phẩm phải xác nhận nội dung quảng cáo trước (thực phẩm bảo vệ sức khỏe, thuốc, trang thiết bị y tế...) thì xin xác nhận cho cả nội dung ngoài trời.'
+      rewritten: false
+    - text: 'Phát mẫu thử, tặng quà là khuyến mại: thông báo Sở Công Thương (một số chương trình giá trị nhỏ có thể được miễn theo quy định hiện hành, kiểm tra trước); không phát mẫu rượu, thuốc lá, sữa thay thế sữa mẹ, thuốc cho người tiêu dùng.'
+      rewritten: false
+- id: do-xuyen-kenh
+  title: Đo xuyên kênh
+  items:
+    - text: Một event_id cho Meta CAPI, TikTok Events API, OpenAI Conversions API để mỗi nền tảng tự khử trùng lặp; Google Ads dùng Enhanced Conversions + Consent Mode.
+      rewritten: false
+    - text: 'GA4 tách nguồn: google / organic (SEO, AEO), chatgpt.com và các AI khác (GEO), UTM riêng cho từng kênh quảng cáo, oppref (OpenAI Ads).'
+      rewritten: false
+    - text: 'Đơn trên sàn: UTM ngoại sàn của Shopee, Lazada; Sub_id affiliate; mã giảm giá riêng từng KOC.'
+      rewritten: false
+    - text: Mỗi nền tảng một cửa sổ ghi nhận riêng, không cộng dồn; đối soát với đơn thực tế.
+      rewritten: false
+    - text: 'Zalo: đơn Mini App đồng bộ về CRM; đơn chốt qua Zalo cá nhân nhập tay kèm nguồn và tên nhân viên; link gửi khách gắn UTM từng nhân viên.'
+      rewritten: false
+    - text: 'GEO: Search Console (impressions AI), Bing AI Performance (dữ liệu Copilot), bộ prompt so sánh cố định kiểm tra hằng tuần.'
+      rewritten: false
+    - text: Lift test (Meta, TikTok qua account rep, GeoLift) làm đầu vào cho MMM Meridian hoặc Robyn.
+      rewritten: false
+    - text: 'MMM cần chuỗi doanh số THẬT: cả doanh số Shopee, Lazada, TikTok Shop lẫn đơn chốt qua chat, COD, Mini App - những đơn này không nằm trong số liệu pixel.'
+      rewritten: false
+- id: phap-ly-quang-cao-2026
+  title: Pháp lý quảng cáo 2026
+  items:
+    - text: 'Luật 75/2025/QH15, Điều 15a (từ 01/01/2026): KOL, KOC phải dùng thật, kiểm tra tài liệu, công khai là quảng cáo.'
+      rewritten: false
+    - text: 'Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP: cần đồng ý trước khi bắn pixel và tải danh sách khách.'
+      rewritten: false
+    - text: 'Luật Thương mại điện tử 122/2025/QH15 (từ 01/7/2026): livestream, affiliate không nói sai công dụng.'
+      rewritten: false
+    - text: 'Ngành có điều kiện (mỹ phẩm, thực phẩm, y tế): thêm quy định chuyên ngành về nội dung bắt buộc và claim được phép, ví dụ mỹ phẩm theo Nghị định 342/2025/NĐ-CP và Thông tư 06/2011/TT-BYT.'
+      rewritten: false

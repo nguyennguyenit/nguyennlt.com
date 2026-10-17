@@ -1,0 +1,95 @@
+- id: kol-koc-pr
+  name: KOL, KOC, PR
+  covers: Người thật nói về thương hiệu
+  platform: kol-koc-pr
+  rewritten: false
+- id: su-kien
+  name: Sự kiện
+  covers: Pop-up, sampling, hội chợ, workshop, hội thảo, meetup
+  platform: offline
+  rewritten: false
+- id: quang-cao-ngoai-troi
+  name: Quảng cáo ngoài trời
+  covers: Billboard, pano, LED, xe buýt, taxi, sân bay, DOOH
+  platform: offline
+  rewritten: false
+- id: frame-toa-nha
+  name: Frame tòa nhà
+  covers: Frame, LCD thang máy, sảnh chung cư, văn phòng
+  platform: offline
+  rewritten: false
+- id: tiktok
+  name: TikTok
+  covers: Kênh tự nhiên, TikTok Ads (về web), TikTok Shop Ads (về Shop)
+  platform: tiktok
+  rewritten: false
+- id: meta-ads
+  name: Meta Ads
+  covers: Quảng cáo Facebook, Instagram, Threads
+  platform: meta
+  rewritten: false
+- id: facebook-fanpage
+  name: Facebook Fanpage
+  covers: Bài đăng, Reels, Messenger, livestream, nhóm
+  platform: meta
+  rewritten: false
+- id: instagram
+  name: Instagram
+  covers: Reels, collab, Story, Direct, link in bio
+  platform: meta
+  rewritten: false
+- id: threads
+  name: Threads
+  covers: Bài viết, chủ đề, trả lời, tin nhắn, link bio
+  platform: meta
+  rewritten: false
+- id: zalo
+  name: Zalo
+  covers: OA, Mini App, Zalo cá nhân, ZNS, Ads
+  platform: zalo
+  rewritten: false
+- id: youtube
+  name: YouTube
+  covers: 'Kênh thương hiệu: Shorts, video dài, bài đăng, Shopping'
+  platform: google
+  rewritten: false
+- id: google-ads
+  name: Google Ads
+  covers: YouTube Ads, Search, PMax
+  platform: google
+  rewritten: false
+- id: seo
+  name: SEO
+  covers: Google, Bing, Cốc Cốc
+  platform: tim-kiem-va-ai
+  rewritten: false
+- id: aeo
+  name: AEO
+  covers: Đoạn trích, PAA, AI Overviews
+  platform: tim-kiem-va-ai
+  rewritten: false
+- id: geo
+  name: GEO
+  covers: ChatGPT, Gemini, Perplexity, Copilot, Grok
+  platform: tim-kiem-va-ai
+  rewritten: false
+- id: openai-ads
+  name: OpenAI Ads
+  covers: Quảng cáo trong ChatGPT
+  platform: tim-kiem-va-ai
+  rewritten: false
+- id: website-email
+  name: Website, email
+  covers: Kênh sở hữu
+  platform: website-email
+  rewritten: false
+- id: san-tmdt
+  name: Sàn TMĐT
+  covers: Shopee, Lazada, TikTok Shop
+  platform: san-tmdt
+  rewritten: false
+- id: du-lieu-do-luong
+  name: Dữ liệu, đo lường
+  covers: Nền cho mọi pha
+  platform: du-lieu-do-luong
+  rewritten: false

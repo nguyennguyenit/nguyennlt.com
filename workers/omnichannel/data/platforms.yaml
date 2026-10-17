@@ -1,0 +1,20 @@
+- id: kol-koc-pr
+  name: KOL, KOC, PR
+- id: offline
+  name: Offline
+- id: tiktok
+  name: TikTok
+- id: meta
+  name: Meta
+- id: zalo
+  name: Zalo
+- id: google
+  name: Google
+- id: tim-kiem-va-ai
+  name: Tìm kiếm và AI
+- id: website-email
+  name: Website, email
+- id: san-tmdt
+  name: Sàn TMĐT
+- id: du-lieu-do-luong
+  name: Dữ liệu, đo lường

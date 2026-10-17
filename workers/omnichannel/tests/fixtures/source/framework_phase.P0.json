@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"phase\": \"P0\", \"name\": \"Nền tảng\", \"customerQuestion\": \"Câu trả lời có thống nhất?\", \"producesForNextPhase\": [\"Website chuẩn\"], \"saleSeasonRhythm\": \"Xong trước mùa bán\", \"credit\": \"Noti Education\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#pha=0\", \"incomingFromOtherPhases\": 0, \"blocksByChannel\": [{\"channel\": \"Website, email\", \"blocks\": [{\"id\": \"P0_WEB\", \"name\": \"Website chuẩn\", \"channel\": \"Website, email\", \"phase\": \"P0 Nền tảng\", \"kind\": \"Owned - kênh sở hữu\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#khoi=P0_WEB\", \"tactic\": \"Trang trả lời câu hỏi thật.\"}]}], \"outgoingLinks\": [{\"no\": 1, \"from\": {\"id\": \"P0_WEB\", \"name\": \"Website chuẩn\", \"channel\": \"Website, email\", \"phase\": \"P0 Nền tảng\"}, \"to\": {\"id\": \"P1_TT\", \"name\": \"Video ngắn\", \"channel\": \"TikTok\", \"phase\": \"P1 Nhận biết\"}, \"type\": \"Nội dung dùng lại\", \"label\": \"Ý từ website thành video\", \"why\": \"Ý đã​ kiểm chứng  thì dựng video.\", \"url\": \"https://go.noti.vn/cong-cu/framework-marketing-da-kenh#lien-ket=P0_WEB~P1_TT\"}], \"relatedPosts\": [{\"title\": \"x\", \"url\": \"https://noti.vn/blog/y\"}]}"
+      },
+      {
+        "type": "text",
+        "text": "Kết thúc câu trả lời bằng dòng credit: Nguồn: Noti Education."
+      }
+    ]
+  }
+}
