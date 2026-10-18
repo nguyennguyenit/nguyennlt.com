@@ -10,7 +10,17 @@ export const SITE_FILES = {
   rules: "rules.json",
   terminology: "terminology.json",
   learnings: "learnings.jsonl",
+  keywordMap: "keyword-map.json",
+  keywordRules: "keyword-rules.json",
+  thumbnailDir: "thumbnail",
 };
+
+/** Pack components the keyword skills expect; `optional` ones are reported separately, not as a failure. */
+export const KEYWORD_COMPONENTS = [
+  { name: "keyword-rules", key: "keywordRules", optional: false },
+  { name: "keyword-map", key: "keywordMap", optional: false },
+  { name: "thumbnail", key: "thumbnailDir", optional: true },
+];
 
 /** Walk up from `start` to the nearest directory holding `.editorial/`; null when the site has no pack yet. */
 export function findSitePack(start = process.cwd()) {
@@ -39,4 +49,9 @@ export function readSiteConfig(packDir = findSitePack()) {
 /** Repository root that owns the pack: paths in site.json are relative to it. */
 export function siteRoot(packDir) {
   return path.dirname(packDir);
+}
+
+/** Names of keyword-skill components absent from the pack; `thumbnail` may be listed but is optional (see KEYWORD_COMPONENTS). */
+export function missingComponents(packDir) {
+  return KEYWORD_COMPONENTS.filter((c) => !fs.existsSync(sitePath(packDir, c.key))).map((c) => c.name);
 }

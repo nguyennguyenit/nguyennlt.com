@@ -9,14 +9,14 @@ Return one independent publication decision backed by locations, sources, comman
 
 Site facts (identity, paths, commands, publication model) live in the site pack: `.editorial/site.md` and `.editorial/identity.yaml` in the site repository. Missing pack, identity file, or field: stop and ask; never import another site's identity.
 
-Run commands from the site repository root. `$BW` means the sibling `blog-write` skill folder, which holds the rules engine.
+Run commands from the site repository root. `<BW>` means the path to the sibling `blog-write` skill folder, which holds the rules engine; replace it with the real path when running a command.
 
 ## Rules are data
 
 ```bash
-node $BW/scripts/editorial.mjs packet audit [--funnel …] [--format …] [--risk YMYL] [--first-hand co|khong]   # checks with severity and how to verify
-node $BW/scripts/editorial.mjs search "<doubt>"                                                                  # any rule, guide, or owner taste
-node $BW/scripts/editorial.mjs show <rule-id>
+node <BW>/scripts/editorial.mjs packet audit [--funnel …] [--format …] [--risk YMYL] [--first-hand co|khong]   # checks with severity and how to verify
+node <BW>/scripts/editorial.mjs search "<doubt>"                                                                  # any rule, guide, or owner taste
+node <BW>/scripts/editorial.mjs show <rule-id>
 ```
 
 Severity is the rule's `severity` field, adjusted by reader impact you can show. `hard` breaks are BLOCKER/MAJOR; an owner `taste` miss is MINOR unless it repeats; a `default` skipped with a stated reason is not a finding; `lint` alone never blocks. No numeric score: one material Trust failure outweighs many strengths.
@@ -26,9 +26,9 @@ Severity is the rule's `severity` field, adjusted by reader impact you can show.
 1. **Contract.** Collect the candidate and its source file, the Brief card as recorded, research packet and fact sheet, visual manifest and assets, prior version for a revision, and the repo validation commands. Treat PR text and self-assessments as claims to verify. Ask only for a missing business decision that changes the verdict.
 2. **Deterministic evidence first.** Tool output is evidence, not a verdict:
    ```bash
-   node $BW/../blog-audit/scripts/analyze-article.mjs <candidate> [--base <prior>] [--json]
-   node $BW/scripts/terminology.mjs check <candidate>
-   node $BW/../blog-visuals/scripts/validate-visual-manifest.mjs <manifest.json>   # when visuals exist
+   node <BW>/../blog-audit/scripts/analyze-article.mjs <candidate> [--base <prior>] [--json]
+   node <BW>/scripts/terminology.mjs check <candidate>
+   node <BW>/../blog-visuals/scripts/validate-visual-manifest.mjs <manifest.json>   # when visuals exist
    ```
    For a live URL, audit the rendered HTML and confirm it matches the claimed source version.
 3. **Audit in risk order.** Facts and Trust (reopen every cited page; a plausible URL is not verification) → brief, audience, funnel → clarity and structure → SEO/AEO/GEO/E-E-A-T → links, media, accessibility, metadata → rendered behavior → regression against the prior version.

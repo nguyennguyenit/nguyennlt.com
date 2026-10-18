@@ -450,6 +450,20 @@
       "source": "skill:blog-write/references/editorial-method.md#brief-card"
     },
     {
+      "id": "brief-keyword-from-map",
+      "stages": [
+        "brief"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
+      "tags": [
+        "brief",
+        "keywords"
+      ],
+      "rule": "When the site has keyword-map.json, take the target keyword from keyword-map.mjs next (or the id the owner names) and write keyword: <id> in the article frontmatter; article status (none, draft, live) is derived from that field across branches, so never write status into the map. The owner steers with plan <id> planned|skipped|clear.",
+      "source": "plan:261017-1746-seokit-node-kit phase-07"
+    },
+    {
       "id": "canonical-and-slug",
       "stages": [
         "publish",
@@ -733,7 +747,7 @@
         "draft-model"
       ],
       "rule": "Let the draft model write from the packet in a working directory outside the repository, so it cannot copy the shape of older posts; give it only the brief, research, fact sheet, allowed internal links (URL + title), and the rules packet.",
-      "why": "In the 2026-09-26 test, the in-repo draft imitated older openings; the isolated Opus draft did not.",
+      "why": "In the 2026-09-26 test, the in-repo draft imitated older openings; the isolated draft did not.",
       "source": "editorial-review:2026-09-26 draft comparison"
     },
     {
@@ -2634,6 +2648,20 @@
       "source": "editorial-review:2026-09-27 portable packaging"
     },
     {
+      "id": "setup-missing-components-only",
+      "stages": [
+        "setup"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
+      "tags": [
+        "setup",
+        "keywords"
+      ],
+      "rule": "Run setup per missing component, not all or nothing: keyword-rules.json from the owner's own keyword list (the owner reviews the buckets), keyword-map.json is created by the first keyword-cleaner --map run, thumbnail/ follows the thumbnail-generator skill. Check with editorial.mjs validate (lines Thiếu / Tuỳ chọn chưa thiết lập) and ask only about what is missing.",
+      "source": "plan:261017-1746-seokit-node-kit phase-07"
+    },
+    {
       "id": "setup-site-card-provenance",
       "stages": [
         "setup"
@@ -2674,7 +2702,7 @@
       "tags": [
         "setup"
       ],
-      "rule": "The site pack lives in the site repository at .editorial/: site.md (contract: paths, commands, categories, house format such as the lead-answer label and FAQ heading, publication model, approver), site.json (script paths: contentRoot, assetRoot with {slug}), identity.yaml (writing identity and voice), rules.json (site layer: added, overridden, or disabled rules), learnings.jsonl (append-only learning log), and optionally terminology.json (site terms).",
+      "rule": "The site pack lives in the site repository at .editorial/: site.md (contract: paths, commands, categories, house format, publication model, approver), site.json (contentRoot, required; assetRoot with {slug}; optional keywordField, defaultBranch), identity.yaml (voice), rules.json (site layer), learnings.jsonl (learning log), and optionally terminology.json, keyword-rules.json (keyword buckets), keyword-map.json (target keywords, made by keyword-cleaner --map), thumbnail/.",
       "source": "editorial-review:2026-09-27 portable packaging"
     },
     {
@@ -2837,8 +2865,8 @@
         "publish",
         "prompt"
       ],
-      "rule": "Never translate strings inside code fences, commands, file paths, API fields, error messages, or official UI labels; explain beside them in Vietnamese when the reader must act on them, and never invent a Vietnamese name for a product, protocol, model family, or library. The draft model must not add a fourth unofficial translation for any matched term: classify unmatched terms with the decision questions, add them with `node $BW/scripts/terminology.mjs add --id <id> --bucket <bucket> --working-term <term>`, then re-run `node $BW/scripts/terminology.mjs packet` before drafting on.",
-      "check": "node $BW/scripts/terminology.mjs check <article.md> covers lexicon hits only, so translated code, UI, and product strings are checked by hand",
+      "rule": "Never translate strings inside code fences, commands, file paths, API fields, error messages, or official UI labels; explain beside them in Vietnamese when the reader must act on them, and never invent a Vietnamese name for a product, protocol, model family, or library. The draft model must not add a fourth unofficial translation for any matched term: classify unmatched terms with the decision questions, add them with `node <BW>/scripts/terminology.mjs add --id <id> --bucket <bucket> --working-term <term>`, then re-run `node <BW>/scripts/terminology.mjs packet` before drafting on.",
+      "check": "node <BW>/scripts/terminology.mjs check <article.md> covers lexicon hits only, so translated code, UI, and product strings are checked by hand",
       "source": "skill:blog-write/references/vietnamese-terminology.md#code-ui-and-official-names"
     },
     {
@@ -2854,7 +2882,7 @@
         "audience"
       ],
       "rule": "For an unmatched concept answer in order: (1) do Vietnamese practitioners already use a stable Vietnamese word for this exact meaning, (2) would that word also mean something else in this domain, (3) do practitioners already say the English word here, (4) will the intended reader recognize the English word without help. Q1–Q3 choose the working term, Q4 and the confirmed audience decide the gloss: a false friend keeps English and explains with a clause, Q1 yes with Q2 no gives a Vietnamese working term, otherwise keep English and gloss once.",
-      "check": "node $BW/scripts/terminology.mjs search <term> returns no hit for an unmatched concept, so it needs a decision",
+      "check": "node <BW>/scripts/terminology.mjs search <term> returns no hit for an unmatched concept, so it needs a decision",
       "source": "skill:blog-write/references/vietnamese-terminology.md#decision-questions"
     },
     {
@@ -2871,7 +2899,7 @@
         "title-meta"
       ],
       "rule": "Keep the short form as the working term for an abbreviation and expand its English meaning once in dấu ngoặc đơn on first mention, never in the title. Licensed first-use shapes: a parenthetical gloss, the abbreviation expansion, a short clause when a parenthesis would teach a false friend, one italic mention, or backticks for an identifier. English common nouns are lowercase, acronyms uppercase (`LLM`, `API`), product names official, and the title carries the working term readers actually search.",
-      "check": "node $BW/scripts/terminology.mjs check <article.md> lists missing English expansions",
+      "check": "node <BW>/scripts/terminology.mjs check <article.md> lists missing English expansions",
       "good": [
         "SaaS (Software as a Service)",
         "Internal Developer Platform (IDP)"
@@ -2889,8 +2917,8 @@
         "terminology",
         "prompt"
       ],
-      "rule": "Never grow term lists inside a skill. Look up decided terms with `node $BW/scripts/terminology.mjs search <term>` (or `packet`, or `check <article.md>`); the decided terms live in `the terminology lexicon`. Pass only the lookup result (hits plus unmatched) into the writing packet, and never hand-write a parallel glossary.",
-      "check": "node $BW/scripts/terminology.mjs check <article.md> reports lexicon hits, false-friend glosses, and missing English expansions",
+      "rule": "Never grow term lists inside a skill. Look up decided terms with `node <BW>/scripts/terminology.mjs search <term>` (or `packet`, or `check <article.md>`); the decided terms live in `the terminology lexicon`. Pass only the lookup result (hits plus unmatched) into the writing packet, and never hand-write a parallel glossary.",
+      "check": "node <BW>/scripts/terminology.mjs check <article.md> reports lexicon hits, false-friend glosses, and missing English expansions",
       "source": "skill:blog-write/references/vietnamese-terminology.md#writing-packet-map"
     },
     {
@@ -2907,7 +2935,7 @@
         "seo"
       ],
       "rule": "Assign every specialist concept to one of three buckets, using the lexicon's recorded bucket when it has the term: (1) English as the working term when a Vietnamese equivalent would be generic, misleading, or unused here — never a false friend in parentheses; explain the job in a short clause; (2) English plus a one-time Vietnamese gloss in dấu ngoặc đơn on first mention when the audience may not know it, then only English; (3) Vietnamese when a clear, common equivalent exists. Never invent a Vietnamese calque of an expansion or translate a keep-English term into an unused or misleading one.",
-      "check": "node $BW/scripts/terminology.mjs search <term> returns the bucket recorded for the concept",
+      "check": "node <BW>/scripts/terminology.mjs search <term> returns the bucket recorded for the concept",
       "source": "skill:blog-write/references/vietnamese-terminology.md#three-buckets"
     },
     {
@@ -3187,7 +3215,7 @@
           "imagegen"
         ]
       },
-      "rule": "Supply the constraint packet before the Opus pass with: purpose and owning section; reader takeaway; subject and verified relationship or action; medium and style family; composition, perspective, focal point; lighting, palette, material, texture; site brand constants; text policy (short factual labels are allowed for explainer-sketchnote, no paragraphs, no invented numbers); ground-truth constraints; aspect ratio, safe area, intended crops; explicit exclusions and prohibited fabrications; evidence status stating this raster is not evidence.",
+      "rule": "Supply the constraint packet before the prompt review pass with: purpose and owning section; reader takeaway; subject and verified relationship or action; medium and style family; composition, perspective, focal point; lighting, palette, material, texture; site brand constants; text policy (short factual labels are allowed for explainer-sketchnote, no paragraphs, no invented numbers); ground-truth constraints; aspect ratio, safe area, intended crops; explicit exclusions and prohibited fabrications; evidence status stating this raster is not evidence.",
       "source": "skill:blog-visuals/references/editorial-visual-system.md#ai-raster-prompt-packet"
     },
     {
@@ -3450,6 +3478,21 @@
       "source": "skill:blog-visuals/SKILL.md#5-inspect-and-integrate"
     },
     {
+      "id": "visuals-thumbnail-cover-role",
+      "stages": [
+        "visuals"
+      ],
+      "tier": "default",
+      "severity": "MAJOR",
+      "tags": [
+        "images",
+        "og-image"
+      ],
+      "rule": "The thumbnail is the article's cover image, rendered by the thumbnail-generator skill from the site's one fixed brand template in .editorial/thumbnail/ with only the title and a real photo as per-article input. Images inside the article body belong to blog-visuals and its visual manifest. Whether the cover becomes ogImage follows the site contract in .editorial/site.md and the ogImage rules, not the thumbnail skill.",
+      "check": "Confirm the cover came from the site's thumbnail template, in-body images are listed in the visual manifest, and ogImage follows the site contract.",
+      "source": "skill:thumbnail-generator/SKILL.md"
+    },
+    {
       "id": "visuals-one-variant-per-article",
       "stages": [
         "visuals"
@@ -3481,7 +3524,7 @@
       "source": "skill:blog-visuals/SKILL.md#5-inspect-and-integrate"
     },
     {
-      "id": "visuals-opus-prompt-pass",
+      "id": "visuals-prompt-review-pass",
       "stages": [
         "visuals"
       ],
@@ -3499,7 +3542,7 @@
           "imagegen"
         ]
       },
-      "rule": "Pass the constraint packet through Claude CLI with the current Claude Opus model (`--model opus`) as the final prompt reviewer and normaliser, require only the production-ready prompt back, inspect that prompt before generation and the generated asset afterwards, then invoke the host image-generation tool with that prompt. Never author the final raster prompt locally, never substitute another model, never send SVG, HTML, diagram, chart, or screenshot routes through Opus, and if Opus is unavailable block the imagegen branch with status blocked naming `Claude CLI with Opus` in missingInputs.",
+      "rule": "Pass the constraint packet through a prompt review pass: the running model, or the model the site owner chooses (for example `claude -p --model <alias>`), returns only the production-ready prompt. Inspect that prompt before generation and the asset afterwards, then call the host image tool. Never send the raw packet to the image tool unreviewed, record the reviewer honestly in `promptReviewedBy`, skip this pass for SVG, HTML, diagram, chart, and screenshot routes, and block imagegen with `prompt reviewer` in missingInputs if none is available.",
       "source": "skill:blog-visuals/SKILL.md#4-produce-by-route"
     },
     {

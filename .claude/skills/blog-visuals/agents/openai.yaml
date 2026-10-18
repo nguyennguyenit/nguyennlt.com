@@ -1,4 +1,0 @@
-interface:
-  display_name: "Blog visuals"
-  short_description: "Plan and produce editorial article visuals"
-  default_prompt: "Use $blog-visuals to plan, route, create, inspect, and integrate purposeful visuals for this article."

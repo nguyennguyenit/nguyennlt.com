@@ -1,23 +1,7 @@
 # Claude Code notes
 
-## Skills — đồng bộ bắt buộc
+## Skills — cài từ gói SEOKit
 
-Sửa **một** skill vẫn phải đồng bộ **cả ba** skill sang Codex, Claude Code, và Cursor.
+Bảy skill (`blog-write`, `blog-audit`, `blog-visuals`, `keyword-cleaner`, `keyword-analyzer`, `search-intent-analyzer`, `thumbnail-generator`) được cài từ gói SEOKit vào `.agents/skills/`; `.claude/skills/<skill>` là symlink tới `../../.agents/skills/<skill>`. Không sửa skill trực tiếp trong repo này.
 
-| Skill | Việc |
-|---|---|
-| `blog-write` | Viết bài |
-| `blog-audit` | Audit bài |
-| `blog-visuals` | Ảnh editorial |
-
-Canonical (Codex): `.agents/skills/`  
-Mirrors: `.claude/skills/` (Claude Code), `.cursor/skills/` (Cursor)
-
-Sau mọi create/edit/delete skill:
-
-```bash
-bash scripts/sync-agent-skills.sh
-bash scripts/sync-agent-skills.sh --check
-```
-
-`--check` phải pass cho cả ba skill ở cả ba thư mục. Không sửa mirror một mình. Không dùng `.codex/skills/` trong repo; `~/.codex/skills/` chỉ là bản user-level. Chi tiết site (brand, path, author, luật taste) nằm trong gói site `.editorial/` (bắt đầu từ `.editorial/site.md`).
+Cập nhật: giải nén gói mới rồi chạy `node <thư-mục-gói>/install.mjs .` ở gốc repo. File đã sửa tay được backup vào `.seokit-backup/` (gitignore). Chi tiết site (brand, path, author, luật taste, từ khoá) nằm trong gói site `.editorial/` (bắt đầu từ `.editorial/site.md`). Bản ở `~/.claude/skills` cùng tên có thể che bản trong repo.

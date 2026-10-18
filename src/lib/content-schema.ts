@@ -16,6 +16,11 @@ export const blogSchema = z.object({
   featured: z.boolean().default(false).describe('Editorial flag; unused by homepage'),
   author: z.string().default('nguyennlt').describe('Author name'),
   lang: z.enum(['vi', 'en']).default('vi').describe('Content language'),
+  keyword: z
+    .string()
+    .regex(/^kw-[0-9a-f]{12}$/)
+    .optional()
+    .describe('SEOKit keyword-map id (.editorial/keyword-map.json)'),
 });
 
 export type BlogFrontmatter = z.infer<typeof blogSchema>;

@@ -33,20 +33,16 @@ coverage/
 
 # deferred automation artifacts
 internal-link-suggestions.md
-# Editor agent output; project skills and rules stay tracked
+# Editor agent output; project skills (links into .agents/skills) and rules stay tracked
 .claude/*
 !.claude/skills/
 !.claude/skills/**
 .cursor/*
-!.cursor/skills/
-!.cursor/skills/**
-!.cursor/rules/
-!.cursor/rules/**
+
+# SEOKit installer backups (install.mjs); review then delete, never commit
+/.seokit-backup/
 
 # editorial visual scratch renders; final assets live in public/images/blog/
 plans/visuals/**/*.png
 plans/visuals/**/*.svg
 plans/visuals/**/*.html
-
-# packaged blog skills (pnpm skills:pack)
-/blog-skills.zip
