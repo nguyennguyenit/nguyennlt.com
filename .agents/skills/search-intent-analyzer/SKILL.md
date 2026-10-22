@@ -1,56 +1,31 @@
 ---
 name: search-intent-analyzer
-description: Phân tích Search Intent cho từ khoá SEO theo framework lai 6 Primary Intent × 3 Customer Journey Stage (TOFU/MOFU/BOFU). Input - 1 keyword HOẶC file CSV/Excel. Output - Excel chi tiết (intent, journey, content type, SERP features, pain points, content gap, H1 đề xuất) + Markdown insight & content brief. Tối ưu tiếng Việt, nhận dạng pattern "mua/giá/đặt/gần đây/review/cách/là gì". MANDATORY TRIGGERS - search intent, phân tích intent, intent từ khoá, mục đích tìm kiếm, ý định tìm kiếm, user intent, keyword intent, intent classification, intent mapping, phân loại intent, xác định intent, customer journey keyword, TOFU MOFU BOFU, buyer intent, transactional keyword, informational keyword. Kích hoạt khi user nhập 1 keyword hoặc upload file keyword muốn phân tích intent/journey/content type - kể cả không nhắc từ "intent". Sau phân tích, gợi ý chạy keyword-analyzer để gom pillar-cluster.
+description: Classify the search intent of one keyword or a CSV/Excel list, 6 primary intents (Local, Transactional, Comparison, Commercial, Navigational, Informational) × TOFU/MOFU/BOFU, with sub-intent, content type, SERP features, pain points, content gap, and a suggested H1. Rule-based Vietnamese/English patterns, no network; writes Excel plus a Markdown brief, and with `--map` adds intent to the site's keyword map. Use for search intent, keyword intent, customer journey, or content-type questions (phân tích intent, ý định tìm kiếm, mục đích tìm kiếm, TOFU MOFU BOFU), even when the user never says "intent".
 ---
 
-# Search Intent Analyzer
+# Search intent analyzer
 
-Phân loại **Search Intent** cho keyword SEO: 6 Primary Intent (Local, Transactional, Comparison, Commercial, Navigational, Informational) × 3 giai đoạn Customer Journey (TOFU/MOFU/BOFU), kèm sub-intent, content type, SERP features, pain points, content gap và H1 đề xuất. Phân loại theo quy tắc cố định (không gọi mạng), tối ưu tiếng Việt.
+Goal: a fast first read of what each keyword's searcher wants, for planning and mapping. Classification is fixed patterns with no network, so the result is a hypothesis: when an article is written, the live SERP read in `blog-write` (Brief card and research) decides the intent, and a conflict is reported, not silently resolved either way.
 
-## Khi nào dùng
+Run commands from the site repository root (or the folder holding the user's file when there is no site). `<SI>` means this skill's folder and `<BW>` the sibling `blog-write` folder; replace them with real paths when running a command.
 
-- User đưa 1 keyword hoặc file CSV/Excel và muốn biết intent/journey/content type.
-- Đang làm content planning, content brief hoặc keyword mapping.
-- Có file > 10 keyword: sau khi phân tích, gợi ý chạy `keyword-analyzer` để gom pillar-cluster.
+## Workflow
 
-Nếu user chưa đưa keyword hay file, hỏi lại một câu.
+1. **Input.** One keyword, or a `.csv`/`.xlsx` file (column `keyword`, `từ khoá`, `query`…, else the first column; `volume` optional). A legacy `.xls` must be re-saved as `.xlsx`. Nothing given → ask once.
+2. **Run** (Node >= 22, no packages):
+   ```bash
+   node <SI>/scripts/analyze-intent.mjs --input "<keyword or file>" --output-dir <dir> [--slug <slug>] [--date YYYY-MM-DD] [--map] [--quiet]
+   ```
+   `--date` sets the file-name date and the year used in H1s (default today). `--map` writes intent into `.editorial/keyword-map.json` for keywords already in the map and lists the ones it is missing; no map → error, run `keyword-cleaner --map` first.
+3. **Report** briefly: keyword count, dominant intents, both output paths. List every `Low` confidence keyword (no pattern matched; guessed from length) and every ambiguous one (for example "java") with its two readings, for manual review. Output with only headers, or a non-zero exit, is a failure; report it, never "done".
+4. **Hand off.** A file of more than 10 keywords → suggest `keyword-analyzer` for Pillar-Cluster grouping. With a keyword map: `node <BW>/scripts/keyword-map.mjs next` picks the next article; pipeline order: `node <BW>/scripts/editorial.mjs show setup-keyword-map-pipeline`.
 
-## Chạy
+## Output
 
-Cần Node >= 22, không cần cài gói nào. Đường dẫn tính từ thư mục skill:
+`search_intent_<slug>_<YYYYMMDD>.xlsx` (sheets `Intent_Analysis`, `Summary`, `Recommendations`) and a `.md` with summary, intent distribution, journey map, detail for up to 50 keywords, and an action plan.
 
-```bash
-node scripts/analyze-intent.mjs --input "niềng răng invisalign" --output-dir ./out
-node scripts/analyze-intent.mjs --input keywords.csv --output-dir ./out --slug nieng-rang
-```
+Priority when several intents match: Local → Transactional → Comparison → Commercial → Navigational → Informational ("giá niềng răng quận 1" → Local-pricing; "review iphone 15 có nên mua" → Transactional/Purchase). Journey stage defaults from the primary intent. Patterns, confidence levels, and journey exceptions: `references/intent_patterns.md`; content type, SERP, and H1 mapping: `references/content_mapping.md`.
 
-| Tham số | Ý nghĩa |
-|---------|---------|
-| `--input` | Một keyword, hoặc file `.csv`/`.xlsx`/`.xls` (cột `keyword`, `từ khoá`, `query`… nếu không có thì lấy cột đầu; cột `volume` tuỳ chọn) |
-| `--output-dir` | Thư mục ghi output (tự tạo) |
-| `--slug` | Slug trong tên file (mặc định lấy từ keyword đầu) |
-| `--date YYYY-MM-DD` | Ngày ghi vào tên file, nội dung và năm trong H1 (mặc định hôm nay) |
-| `--map` | Ghi intent vào bản đồ từ khoá `.editorial/keyword-map.json` (tìm từ thư mục hiện tại). Chỉ cập nhật keyword đã có, in danh sách keyword chưa có; chưa có bản đồ thì báo lỗi, chạy `keyword-cleaner --map` trước |
-| `--quiet` | Chỉ in tên file, không in đường dẫn đầy đủ |
+## Editing this skill
 
-Output: `search_intent_<slug>_<YYYYMMDD>.xlsx` (3 sheet: `Intent_Analysis`, `Summary`, `Recommendations`) và `.md` (tóm tắt, phân bố intent, journey map, chi tiết tối đa 50 keyword, action plan).
-
-## Thứ tự chạy với `--map`
-
-Ba skill từ khoá nối nhau qua `.editorial/keyword-map.json` (chạy từ thư mục repo của site): `keyword-cleaner --map` (tạo entry, chạy trước) → `keyword-analyzer --map` (cụm, `eligible`) → `search-intent-analyzer --map` (intent) → `node <BW>/scripts/keyword-map.mjs next` chọn từ khoá kế tiếp cho blog-write, bài ghi `keyword: <id>` vào frontmatter. Trạng thái bài (none/draft/live) suy ra từ frontmatter các bài ở mọi nhánh, không ghi vào map; `keyword-map.mjs plan --id <id> planned|skipped|clear` là lệnh ghi duy nhất của chủ site. Chạy lại cleaner không làm mất liên kết bài: `id` giữ nguyên. Cleaner dùng `site.json` (`contentRoot`) để biết bài nào đã gắn id, nên cần có sẵn.
-
-## Cách phân loại
-
-Thứ tự ưu tiên: Local → Transactional → Comparison → Commercial → Navigational → Informational (xem `references/intent_patterns.md`). Local thắng khi có yếu tố địa lý ("giá niềng răng quận 1" → Local-pricing); Transactional xét trước Commercial ("review iphone 15 có nên mua" → Transactional/Purchase). Bảng pattern và các bảng content type/SERP/H1/pain point nằm trong `scripts/patterns.mjs`; mapping giải thích ở `references/content_mapping.md`.
-
-Keyword không khớp pattern nào được gán Confidence `Low` (ngắn → Commercial, dài → Informational); báo cho user biết những keyword này và gợi ý rà soát tay.
-
-## Báo cáo
-
-Sau khi chạy, trả lời gọn: số keyword, intent chính, đường dẫn hai file output, và bước tiếp theo (`keyword-analyzer` nếu input là file lớn). Nếu output chỉ có header hoặc lỗi, báo lỗi thay vì báo xong.
-
-## Ghi chú
-
-- Brand + thông số ("samsung galaxy s24") → Commercial/Pros-Cons, Confidence Medium; brand đứng riêng → Navigational.
-- Keyword đa nghĩa ("java") không phát hiện được bằng pattern: nêu hai cách hiểu trong báo cáo.
-- Journey Stage là mặc định theo Primary Intent; ngoại lệ ghi ở `references/intent_patterns.md`.
+Keep this file short and directional. Signal words go in `scripts/patterns.mjs` (the single source of patterns), explanations in `references/`, never here.

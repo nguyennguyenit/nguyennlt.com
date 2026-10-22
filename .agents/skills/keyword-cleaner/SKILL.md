@@ -1,76 +1,51 @@
 ---
 name: keyword-cleaner
-description: Làm sạch và chuẩn hoá danh sách từ khoá SEO trước khi phân tích. Input CSV/Excel (có thể kèm volume). Output Excel 5 sheet - Cleaned, Removed (kèm lý do), Variants, Needs_review, Report. Gồm - chuẩn hoá Unicode NFC + lowercase + trim, khử trùng lặp exact + fuzzy 2-ngưỡng, lọc rác (quá ngắn/dài, numeric, URL, email, stopwords), loại keyword lạc chủ đề, gộp biến thể có dấu/không dấu. Tối ưu cho tiếng Việt. MANDATORY TRIGGERS - keyword cleaner, keyword normalizer, làm sạch từ khoá, chuẩn hoá từ khoá, clean keyword list, lọc từ khoá rác, off-topic keyword, dedup từ khoá, keyword preprocessing, tiền xử lý keyword. Kích hoạt khi user upload file keyword và nói clean, làm sạch, lọc bỏ, dedup. Sau khi clean gợi ý chạy keyword-analyzer.
+description: Clean and normalize an SEO keyword list (CSV/Excel, optional volume) before clustering, tuned for Vietnamese. Normalizes Unicode, removes junk, off-topic and outdated-year keywords, merges exact, fuzzy, and accent variants, and writes an auditable 5-sheet Excel; with `--map` it creates the site's keyword map. Use when the user uploads a keyword export and asks to clean, normalize, dedup, filter junk, or preprocess it (keyword cleaner, làm sạch từ khoá, chuẩn hoá từ khoá, lọc từ khoá rác, dedup từ khoá). Not for clustering clean lists (keyword-analyzer).
 ---
 
-# Keyword Cleaner
+# Keyword cleaner
 
-Làm sạch và chuẩn hoá danh sách từ khoá SEO trước khi phân tích hay phân nhóm. Script Node (>= 22, không cần cài thêm gì) chạy toàn bộ phần xử lý; không tự code lại.
+Goal: a keyword list the next step can trust, where every removal and merge can be traced back. The script does all processing (Node >= 22, no packages); never reimplement it. When unsure whether a keyword is junk, keep it.
 
-Output là 1 file `.xlsx` 5 sheet để audit được từng quyết định:
+Run commands from the site repository root (or the folder holding the user's file when there is no site). `<KC>` means this skill's folder and `<BW>` the sibling `blog-write` folder; replace them with real paths when running a command.
 
-- **Cleaned**: `keyword` (đã chuẩn hoá), `original`, `volume`; sắp theo volume giảm dần rồi alpha.
-- **Removed**: `keyword` (gốc), `normalized`, `reason` (`too_short`, `too_long`, `numeric_only`, `url`, `email`, `stopwords_only`, `junk_chars`, `off_topic`, `outdated_year`, `duplicate`).
-- **Variants**: `canonical`, `variant`, `original`, `volume`, `status` (`kept_canonical`, `merged`, `variant_kept`).
-- **Needs_review**: cặp gần-trùng chưa đủ chắc để gộp, similarity từ ngưỡng review (mặc định 92) tới dưới ngưỡng gộp: 92-96 với `vi` (gộp từ 97), 92-94 với `en`/`mixed` (gộp từ 95). Đặt `--fuzzy-review-threshold` bằng ngưỡng gộp thì tắt review. Keyword vẫn nằm trong Cleaned.
-- **Report**: thống kê trước/sau, số trùng, số rác theo lý do, nhóm variants lớn nhất.
+## Workflow
 
-## Khi nào dùng
+1. **Input.** One `.csv`/`.tsv`/`.xlsx` file. Encoding (utf-8, cp1258, latin1), delimiter, and the keyword/volume columns are detected; pass `--keyword-col`/`--volume-col` only when detection picks the wrong column. A legacy `.xls` must be re-saved as `.xlsx`. No file yet → ask once.
+2. **Run.**
+   ```bash
+   node <KC>/scripts/clean.mjs --input "<file>" --output "<out.xlsx>" [--language vi|en|mixed] [--map [--replace]]
+   ```
+   Add `--map` whenever the site has `.editorial/` (the cleaner is the only command that creates keyword-map entries; `--replace` marks entries missing from this run as `removed`). Every flag and default: `node <KC>/scripts/clean.mjs --help`.
+3. **Report** from the stdout JSON: total input, after clean, exact and fuzzy duplicates, junk by reason, `needs_review` count, output path, and `map` counts when `--map` ran. A non-zero exit (message on stderr) is a failure; report it, never "done".
+4. **Review prompts.** Needs_review rows exist → tell the user the skill was not sure enough to merge them and invite them to open the sheet. Multi-topic dataset → off-topic filtering may cut good keywords; offer `--no-off-topic` or `--topic-seeds "a,b"`. Tuning (thresholds, auto-tune on large lists, stopwords, numeric keywords): `references/cleaning_rules.md`; Vietnamese specifics: `references/vietnamese.md`.
 
-Khi user đưa danh sách từ khoá (`.csv`/`.xlsx`, export từ công cụ SEO) và muốn làm sạch, chuẩn hoá, lọc rác, dedup hoặc tiền xử lý. Không dùng khi danh sách đã sạch và user muốn phân nhóm: đó là việc của `keyword-analyzer`. Xong thì gợi ý chạy `keyword-analyzer` trên sheet Cleaned (một dòng).
+## Output
 
-## Cách chạy
+One `.xlsx`:
 
-```bash
-node scripts/clean.mjs --input "<file.csv|xlsx>" --output "<out.xlsx>" [--volume-col volume] [--language vi]
-```
+| Sheet | Contents |
+|---|---|
+| Cleaned | `keyword` (normalized), `original`, `volume`; volume desc, then alphabetical |
+| Removed | `keyword`, `normalized`, `reason` (`empty`, `too_short`, `too_long`, `numeric_only`, `url`, `email`, `stopwords_only`, `junk_chars`, `off_topic`, `outdated_year`, `duplicate`) |
+| Variants | `canonical`, `variant`, `original`, `volume`, `status` (`kept_canonical`, `merged`, `variant_kept`) |
+| Needs_review | near-duplicate pairs between the review threshold (92) and the merge threshold (97 `vi`, 95 `en`/`mixed`); both stay in Cleaned |
+| Report | before/after counts, duplicates, junk by reason, largest variant groups |
 
-- Tự dò encoding (utf-8, cp1258, latin1), delimiter (`,` `;` tab `|`, hoặc file một cột) và cột keyword/volume. Cột volume được dò kể cả khi không truyền `--volume-col`.
-- stdout là JSON tóm tắt (`total_input`, `after_clean`, `junk_removed`, `junk_breakdown`, `exact_duplicates`, `fuzzy_duplicates`, `fuzzy_flagged_for_review`, `needs_review`, `output_path`); đọc rồi báo lại cho user: tổng input, sau clean, bao nhiêu trùng/rác/cần review, đường dẫn file.
-- Ngưỡng fuzzy mặc định: **97** cho `vi`, **95** cho `en`/`mixed` (tiếng Việt cần chặt hơn vì `hô`/`hóp`/`chó` giống nhau sau khi bỏ dấu).
+Fewer than 10 keywords skips fuzzy dedup. The `vi` merge threshold is stricter because `hô`/`hóp`/`chó` look alike once accents are stripped.
 
-Cờ tuỳ chọn:
+## Keyword map
 
-- `--keyword-col`, `--volume-col`: tên cột (không khớp thì tự dò)
-- `--language vi|en|mixed`, `--min-length N` (2), `--max-length N` (80)
-- `--keep-stopwords`, `--keep-numeric`
-- `--no-fuzzy`, `--no-variants`, `--no-off-topic`, `--no-outdated-year`, `--no-auto-tune`
-- `--fuzzy-threshold N`, `--fuzzy-review-threshold N` (92), `--review-cap N` (-1 tự động, 0 tắt)
-- `--topic-seeds "a,b"`, `--topic-threshold-pct N` (30)
-- `--outdated-year-cutoff N` (2): loại keyword gắn năm nhỏ hơn năm hiện tại trừ N
-- `--date YYYY-MM-DD`: ngày dùng để tính "năm quá cũ" (mặc định hôm nay)
-
-## Ghi vào bản đồ từ khoá (`--map`)
+`--map` looks for `.editorial/` from the current folder up to the git root and never creates it. Pipeline order and map invariants (stable ids, aliases, the merge guard) are rules:
 
 ```bash
-node scripts/clean.mjs --input kw.csv --output cleaned.xlsx --map [--replace]
+node <BW>/scripts/editorial.mjs show setup-keyword-map-pipeline setup-keyword-map-ids-stable
 ```
 
-Cleaner là nơi duy nhất tạo entry trong `.editorial/keyword-map.json`. `--map` tìm `.editorial` từ thư mục hiện tại lên tới gốc git (không tự tạo; thiếu thì báo lỗi), rồi nhập các dòng Cleaned cùng các bản trùng đã bị gộp vào mỗi dòng (cột Variants, status `merged`) làm alias. Chạy lại với volume khác thì từ sống sót có thể đổi: `id` giữ nguyên, keyword cũ chuyển vào `aliases`. `--replace` đánh dấu `removed` cho entry không còn trong lần chạy này. Đường dẫn bản đồ in ra stderr và nằm trong JSON (`map.path`).
+## Example
 
-## Thứ tự chạy với `--map`
+Input `Nha khoa Ví Dụ`, `nha khoa vi du`, `nha-khoa-vi-du`, `https://nhakhoavidu.com`, `123` → Cleaned: `nha khoa ví dụ` and `nha khoa vi du` (Variants: `variant_kept` of the accented form). Removed: the URL (`url`), `123` (`numeric_only`), `nha-khoa-vi-du` (`duplicate`, listed in Variants as `merged`).
 
-Ba skill từ khoá nối nhau qua `.editorial/keyword-map.json` (chạy từ thư mục repo của site): `keyword-cleaner --map` (tạo entry, chạy trước) → `keyword-analyzer --map` (cụm, `eligible`) → `search-intent-analyzer --map` (intent) → `node <BW>/scripts/keyword-map.mjs next` chọn từ khoá kế tiếp cho blog-write, bài ghi `keyword: <id>` vào frontmatter. Trạng thái bài (none/draft/live) suy ra từ frontmatter các bài ở mọi nhánh, không ghi vào map; `keyword-map.mjs plan --id <id> planned|skipped|clear` là lệnh ghi duy nhất của chủ site. Chạy lại cleaner không làm mất liên kết bài: `id` giữ nguyên. Cleaner dùng `site.json` (`contentRoot`) để biết bài nào đã gắn id, nên cần có sẵn. Cleaner dừng, không sửa gì, nếu một lần gộp khớp từ 2 entry cùng đã có bài hoặc `plan` (gộp tay trước).
+## Editing this skill
 
-## Nguyên tắc
-
-- **Thiếu còn hơn cắt nhầm**: không chắc là rác thì giữ lại. Mọi keyword bị loại phải có trong Removed với lý do; `original` luôn được giữ.
-- Có sheet Needs_review thì nhắc user: skill không đủ chắc để tự gộp, mời mở sheet xem.
-- Input dưới 10 keyword không chạy fuzzy dedup (đã tự động); dataset đa chủ đề thì off-topic dễ cắt nhầm, đề nghị `--no-off-topic` hoặc `--topic-seeds` cho từng batch.
-- Dataset lớn: auto-tune theo số keyword còn giữ sau exact dedup: dưới 500 không cap; 500-1999 cap 100; 2000-4999 cap 50 và nâng ngưỡng review lên 94 (nếu đang thấp hơn); từ 5000 tắt review. Muốn tự kiểm soát: `--no-auto-tune` cùng `--fuzzy-review-threshold` và `--review-cap`.
-
-Chi tiết quy tắc: `references/cleaning_rules.md`, `references/vietnamese.md`. Đọc khi cần giải thích vì sao một keyword bị loại/gộp hoặc tinh chỉnh quy tắc theo ngành.
-
-## Ví dụ
-
-Input:
-
-```
-Nha khoa Ví Dụ
-nha khoa vi du
-nha-khoa-vi-du
-https://nhakhoavidu.com
-123
-```
-
-Cleaned: `nha khoa ví dụ` (original `Nha khoa Ví Dụ`) và `nha khoa vi du`; trong Variants, `nha khoa vi du` được ghi là `variant_kept` của `nha khoa ví dụ` (bản có dấu thắng canonical). Removed: `https://nhakhoavidu.com` (url), `123` (numeric_only), `nha-khoa-vi-du` (duplicate của `nha khoa vi du`, hiện ở Variants với status `merged`). Từ 10 keyword trở lên, fuzzy dedup mới gộp thêm các cặp gần-trùng.
+Keep this file short and directional. Rule explanations and tuning advice go in `references/`; stopwords in `scripts/stopwords.mjs`; shared keyword-map rules in the blog-write dataset (`add --core`).

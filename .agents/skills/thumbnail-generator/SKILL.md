@@ -1,51 +1,38 @@
 ---
 name: thumbnail-generator
-description: "Tạo ảnh bìa (thumbnail/cover) cho bài blog từ một khuôn thương hiệu cố định: setup một lần, mỗi bài chỉ cần tiêu đề + ảnh, xuất PNG/WebP bằng Chrome/Edge headless hoặc file HTML có nút tải khi không có trình duyệt. Dùng khi: tạo thumbnail, ảnh bìa, featured image, cover image, ảnh đại diện bài. Không dùng cho ảnh minh hoạ trong thân bài (thuộc blog-visuals)."
+description: "Render a blog article's cover image (thumbnail, featured/OG image) from the site's one fixed brand template: set up once, then each article needs only a title and a real photo; outputs PNG/WebP through headless Chrome/Edge, or an offline HTML file with a download button when no browser is available. Use for thumbnail, cover image, featured image, ảnh bìa, ảnh đại diện bài. Not for images inside the article body (blog-visuals)."
 ---
 
-# thumbnail-generator
+# Thumbnail generator
 
-Thumbnail là **ảnh bìa** của bài. Ảnh minh hoạ trong bài thuộc `blog-visuals`. Đường dẫn `ogImage` theo hợp đồng của site (`.editorial/site.md`), không tự đặt.
+Goal: every article cover on the site looks like one brand, and an article needs nothing beyond its title and a real photo. The cover is not an in-body visual: it never goes in the `blog-visuals` manifest, and its `ogImage` path follows the site contract (`.editorial/site.md`).
 
-Yêu cầu: Node >= 22. Render bằng Chrome/Edge/Chromium; không cần mạng, không cần cài gói.
+Run commands from the site repository root (where `.editorial/` lives). `<TG>` means this skill's folder; replace it with the real path when running a command. Requires Node >= 22 and Chrome, Edge, or Chromium; no network, no packages.
 
-## Setup (một lần cho mỗi site)
+## Setup (once per site, stop)
 
-Chạy ở thư mục gốc site (nơi có `.editorial/`):
+1. Ask the owner for ratio (16:9, 1.91:1, 4:3…), width, brand colors, and logo. Height is `round(width / ratio)`.
+2. Optional custom background: generate it with the host image tool. The prompt states the exact ratio and size, **no text and no logo**, the left half free for the title and the right half for the photo, brand colors, flat modern layout. `init` rejects a background with the wrong ratio.
+3. Build the template:
+   ```bash
+   node <TG>/scripts/thumbnail.mjs init --ratio 16:9 --width 1200 --primary "#0B3D6E" --accent "#FFC531" --text "#FFFFFF" [--logo logo.png] [--background bg.png]
+   ```
+   Without `--background` it generates `background.svg` (gradient, wave edge, dots, plus marks). Everything lands in `.editorial/thumbnail/` (`template.json`, background, logo) with `sample.png`.
+4. Show `sample.png` to the owner **as an image in chat** (a path is not review) and stop for approval. To change the design, re-run `init`; never edit `template.json` by hand.
 
-```bash
-node skills/thumbnail-generator/scripts/thumbnail.mjs init --ratio 16:9 --width 1200 \
-  --primary "#0B3D6E" --accent "#FFC531" --text "#FFFFFF" [--logo logo.png] [--background nen.png]
-```
-
-- Hỏi chủ site: tỷ lệ (16:9, 1.91:1, 4:3…), màu thương hiệu, logo. Chiều cao = `round(width / ratio)`.
-- Không có `--background`: tự sinh `background.svg` (nền gradient, mép sóng, chấm bi, dấu "+").
-- Khuôn lưu ở `.editorial/thumbnail/` (`template.json`, nền, logo) và ảnh `sample.png`. **Cho chủ site duyệt `sample.png`** trước khi dùng hàng loạt; muốn đổi thì chạy lại `init`.
-
-### Nền do Codex `image_gen` vẽ (tuỳ chọn)
-
-Nếu chủ site muốn nền riêng, tạo ảnh bằng `image_gen` rồi truyền `--background`. Prompt phải nêu: đúng tỷ lệ và kích thước khuôn; **không chữ, không logo**; chừa nửa trái cho tiêu đề và nửa phải cho ảnh; dùng màu thương hiệu; bố cục phẳng, hiện đại. Ảnh sai tỷ lệ bị `init` từ chối.
-
-## Render mỗi bài
+## Per article
 
 ```bash
-node skills/thumbnail-generator/scripts/thumbnail.mjs render --title "Tiêu đề: phần nhấn màu" \
-  --photo anh.jpg [--out path/cover.png] [--format png|webp] [--slug slug]
+node <TG>/scripts/thumbnail.mjs render --title "Title: highlighted part" --photo photo.jpg [--slug <slug>] [--out <path>] [--format png|webp] [--html] [--json]
 ```
 
-- Chỉ nhận tiêu đề và ảnh; bố cục, font (Be Vietnam Pro, nhúng sẵn), màu, logo lấy từ khuôn.
-- Phần tiêu đề sau dấu ":" đầu tiên được tô màu nhấn. Tiêu đề dài tự xuống dòng và giảm cỡ chữ.
-- Không có `--out`: ghi vào `assetRoot` của `.editorial/site.json` (thay `{slug}`) + `cover.<format>`.
-- Ảnh người dùng đưa vào phải là ảnh thật của bài (PNG/JPEG/WebP); không dùng ảnh stock không rõ nguồn.
+- Input is only the title and a real article photo (PNG/JPEG/WebP); never stock images of unknown origin. Layout, font (Be Vietnam Pro, embedded), colors, and logo come from the template.
+- The part of the title after the first `:` takes the accent color; long titles wrap and shrink.
+- Without `--out`, the file goes to `assetRoot` from `.editorial/site.json` (with `{slug}` filled in) as `cover.<format>`.
+- Show the rendered cover to the owner as an image in chat.
 
-## Không có trình duyệt
+No browser found → `render` writes `<out>.html` (for example `cover.png.html`); open it and click **Tải ảnh** to save the image (same renderer, offline). Force this path with `--html`; pick a browser with `SEOKIT_BROWSER=/absolute/path/to/chrome`. Tested on macOS Chrome; Windows/Edge untested.
 
-`render` ghi `<out>.html` (ví dụ `cover.png.html`). Mở file bằng trình duyệt, bấm **Tải ảnh** để lưu ảnh. Cùng một renderer, hoạt động offline. Ép dùng đường này bằng `--html`.
+## Editing this skill
 
-Chỉ định trình duyệt riêng: `SEOKIT_BROWSER=/đường/dẫn/tuyệt/đối/tới/chrome`. Đã kiểm trên macOS Chrome; Windows/Edge chưa kiểm.
-
-## Quy tắc
-
-- Thumbnail ≠ ảnh trong bài; không chèn vào `visual-manifest` của blog-visuals như ảnh minh hoạ.
-- Không sửa `template.json` bằng tay; đổi thiết kế thì chạy lại `init`.
-- Font Be Vietnam Pro theo giấy phép OFL (`assets/fonts/OFL.txt`).
+Keep this file short and directional. The cover's role and checks are a rule in the blog-write dataset (`node <BW>/scripts/editorial.mjs show visuals-thumbnail-cover-role`, `<BW>` = sibling `blog-write` folder); design changes go through `init`. Be Vietnam Pro is under the OFL (`assets/fonts/OFL.txt`).

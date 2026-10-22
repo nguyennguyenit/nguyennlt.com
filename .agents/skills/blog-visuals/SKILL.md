@@ -7,7 +7,7 @@ description: Plan, route, create, inspect, and integrate purposeful visuals for 
 
 Visual director between writing and audit: choose the reader's job before a style, an accurate tool before a prompt, and hand back a manifest the audit can reproduce. Do not research article facts, rewrite the article, certify your own output, merge, or publish. Never manufacture evidence, UI, charts, screenshots, people, logos, metrics, or product behavior.
 
-Run commands from the site repository root. `<BW>` means the path to the sibling `blog-write` skill folder, which holds the rules engine (replace it with the real path when running a command); brand constants and the article image folder come from the site pack (`.editorial/`).
+Run commands from the site repository root. `<BW>` means the sibling `blog-write` skill folder, which holds the rules engine, and `<BV>` this skill's folder; replace them with real paths when running a command. Brand constants and the article image folder come from the site pack (`.editorial/`).
 
 ## Rules and style specs are data
 
@@ -26,7 +26,7 @@ node <BW>/scripts/editorial.mjs search "<information type> layout" --stage visua
 5. **Produce.** Deterministic routes encode verified values directly. For `imagegen`, write a constraint packet, have a prompt reviewer (the running model, or the model the site owner chooses; for example `claude -p --model <alias>`) return the final production prompt, then call the host image tool. Do not write the final raster prompt unreviewed, and record the reviewing model truthfully in `promptReviewedBy`.
 6. **Inspect and integrate.** Check fidelity, small-screen legibility, light/dark contrast, crop, unwanted text or logos. Ship optimized files under the article's image folder (see the site contract) as `<img>`/Markdown with alt and caption in the Voice card.
 7. **Validate, show, hand off.** Keep the full manifest outside `public/`, run
-   `node <BW>/../blog-visuals/scripts/validate-visual-manifest.mjs <manifest.json>` (it reads the content root from `.editorial/site.json`),
+   `node <BV>/scripts/validate-visual-manifest.mjs <manifest.json>` (it reads the content root from `.editorial/site.json`),
    show every accepted image to the owner **as an image in chat** (a path list is not review), then pass article, manifest, and assets to `blog-audit`. A `blocked` decision stays blocked until its inputs arrive.
 
 The validator owns the manifest schema; read its errors rather than restating them.

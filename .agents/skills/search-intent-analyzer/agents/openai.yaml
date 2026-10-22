@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search intent analyzer"
+  short_description: "Classify keyword intent and journey stage"
+  default_prompt: "Use $search-intent-analyzer to classify the search intent of this keyword or keyword file."

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-26",
+  "updated": "2026-10-20",
   "rules": [
     {
       "id": "answer-owns-section",
@@ -9,8 +9,8 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "aeo",
         "structure",
@@ -18,8 +18,8 @@
         "outline",
         "originality"
       ],
-      "rule": "Map each material reader question to exactly one owning section, give the direct answer or decision rule near that section's start, then the evidence, nuance, examples, and exceptions, and do not manufacture questions to repeat keywords or pad the page; make a useful answer understandable in isolation where practical, without turning the article into disconnected snippet bait.",
-      "check": "List the material reader questions and the single section that owns each; a question with no owner or two owners is a finding.",
+      "rule": "Every material reader question gets a clear answer or decision rule somewhere the reader will find it, followed by the evidence, nuance, and exceptions it needs; do not manufacture questions to repeat keywords or pad the page. Leading a section with its answer is the usual form, but building up to it, or answering across sections, is fine when the reader is better served. A useful answer should survive being read on its own where practical.",
+      "check": "List the material reader questions and where each is answered; a question the article never answers, or answers only in pieces the reader must assemble, is the finding (MAJOR when it is the main intent).",
       "source": "skill:blog-write/references/answer-generative-discovery.md#aeo-actions-when-applicable"
     },
     {
@@ -555,14 +555,14 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "clarity",
         "structure",
         "audit"
       ],
-      "rule": "Make every passage state what, how, and why it matters at the confirmed audience depth — an ambiguous `nó`, a cut cause such as `chưa đủ` without saying enough at what, or an invitation with no object fails; this applies to the callout, sapo, H2/H3 prose, bridges, tables, lists, FAQ, close, captions, and alt text.",
+      "rule": "Leave no thought dangling: an ambiguous `nó`, a cut cause such as `chưa đủ` without saying enough at what, or an invitation with no object makes the reader guess. Applies to every text surface (callout, sapo, prose, tables, lists, FAQ, close, captions, alt text). One slip is MINOR; it becomes MAJOR only when the reader would misread a key point or decision.",
       "bad": [
         "nó",
         "chưa đủ"
@@ -570,20 +570,36 @@
       "source": "skill:blog-write/references/editorial-method.md#no-dangling-thought"
     },
     {
-      "id": "clarity-retell-and-picture",
+      "id": "clarity-picture-hard-concepts",
       "stages": [
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "clarity",
-        "audit",
         "examples",
         "voice"
       ],
-      "rule": "Retell test: the reader must retell the main causal chain in 3–5 steps — write those steps as evidence and, when they cannot be written from the article alone, name the paragraph where the chain breaks. Picture test: every hard concept gets one concrete scene or comparison, with the literal meaning before any analogy, no analogy replacing the truth, no childish voice or cartoon substitute for the mechanism, and every concept without a picture named.",
+      "rule": "Give a hard concept something the reader can picture (a concrete scene, comparison, or example) when the literal explanation alone would not land. State the literal meaning before any analogy, never let an analogy replace the truth, and avoid a childish voice or cartoon substitute for the mechanism.",
+      "check": "Name any hard concept the target reader could not picture from the text; one is MINOR, several on the main thread fold into the retell finding.",
+      "source": "skill:blog-write/references/editorial-method.md#retell"
+    },
+    {
+      "id": "clarity-retell-main-thread",
+      "stages": [
+        "draft",
+        "audit"
+      ],
+      "tier": "default",
+      "severity": "MAJOR",
+      "tags": [
+        "clarity",
+        "audit"
+      ],
+      "rule": "Retell test: after reading, the target reader can retell the article's main thread (the causal chain, decision path, or steps) in a few sentences. The auditor writes that retelling as evidence; when it cannot be written from the article alone, name the paragraph where the thread breaks. Any structure that passes this test is acceptable.",
+      "check": "Write the retelling from the article alone; a broken main thread is MAJOR, a weak side thread is MINOR.",
       "source": "skill:blog-write/references/editorial-method.md#retell"
     },
     {
@@ -712,14 +728,15 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "clarity",
         "terminology",
         "audit"
       ],
-      "rule": "Pick one working term per concept, define important entities and specialist terms on first use, and keep definitions stable throughout the article: after first use repeat only the working term, do not re-gloss every occurrence, do not mix forms (`model` then `mô hình` then `model`), do not switch bucket mid-article unless a later section defines a different concept, and check that every conclusion follows from the stated evidence.",
+      "rule": "Keep each concept's meaning stable: define important entities and specialist terms on first use, use one working term per concept, and do not mix forms (`model`, then `mô hình`, then `model`) or re-gloss every occurrence. Mixed forms are lint the terminology tool catches; the real failure is a concept that silently changes meaning, or a conclusion that does not follow from the stated evidence.",
+      "check": "Run terminology.mjs check for mixed forms (MINOR); a concept whose meaning shifts mid-article, or a conclusion the evidence does not support, is MAJOR.",
       "source": "skill:blog-audit/references/audit-method.md#5-clarity-and-logic"
     },
     {
@@ -746,7 +763,7 @@
       "tags": [
         "draft-model"
       ],
-      "rule": "Let the draft model write from the packet in a working directory outside the repository, so it cannot copy the shape of older posts; give it only the brief, research, fact sheet, allowed internal links (URL + title), and the rules packet.",
+      "rule": "Let the draft model write from the packet in a working directory outside the repository, so it cannot copy the shape of older posts; give it only the brief, research, fact sheet, allowed internal links (URL + title), and the rules packet. With a Claude model, run there: `claude -p --model <alias> --tools \"\" --no-session-persistence < packet.md > draft.md`; in Cursor, draft with the chosen model inside Cursor.",
       "why": "In the 2026-09-26 test, the in-repo draft imitated older openings; the isolated draft did not.",
       "source": "editorial-review:2026-09-26 draft comparison"
     },
@@ -857,8 +874,8 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "faq",
         "funnel",
@@ -867,8 +884,16 @@
         "schema",
         "close"
       ],
-      "rule": "Use a FAQ section (heading from the site contract; `## Câu hỏi thường gặp` when it names none) by default on a \"là gì\" / terminology / TOFU explainer when genuine leftover questions remain, with H3s as the questions, the H2 bridge, and the section before the close. Add no FAQ quota and no FAQ schema, do not require a FAQ on every genre, and check that the framework, checklist, FAQ, and close agree with the body — the FAQ answers leftover genuine questions rather than repeating keywords or restating the lead-answer callout.",
-      "check": "Confirm each FAQ question is a genuine leftover, that the section sits before the close, and that no quota or schema was added.",
+      "rule": "A FAQ section (heading from the site contract; `## Câu hỏi thường gặp` when it names none) is the usual way to answer genuine leftover questions on a \"là gì\" / TOFU explainer; skip it when the body already answers them. No FAQ quota and no FAQ schema. When a FAQ exists, it answers leftover questions rather than repeating keywords or restating the lead answer, and it agrees with the body.",
+      "check": "Each FAQ question is a genuine leftover the body does not answer; a FAQ that contradicts the body is MAJOR, a padded or missing one is MINOR.",
+      "when": {
+        "format": [
+          "la-gi"
+        ],
+        "funnel": [
+          "TOFU"
+        ]
+      },
       "source": "skill:blog-write/references/editorial-method.md#close-and-faq"
     },
     {
@@ -1050,16 +1075,16 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "structure",
         "joints",
         "headings",
         "clarity"
       ],
-      "rule": "Make the first H2 the first real section question, make each H2 answer a distinct reader question, and make each later one the next question the previous answer raises; record each H2 joint as one line (previous answer → this question), two H2s that could swap order without changing the argument fail whatever the outline said, and a glossary H2 dropped between two questions is the same failure.",
-      "check": "Check each neighbouring H2 pair and cite the question the second one answers; H2s that read fine when swapped fail.",
+      "rule": "Order H2s so the reader always knows why the next section comes: each H2 answers a distinct reader question, the first H2 is a real section question rather than a glossary detour, and when one section raises the question the next answers, a one-line joint makes that visible. Parallel sections (criteria, options, checklist items) may sit in any sensible order.",
+      "check": "Name any H2 the reader would not know why they are reading, or two H2s that answer the same question; a structure that loses the main thread is judged under the retell test.",
       "source": "skill:blog-write/references/editorial-method.md#no-drift"
     },
     {
@@ -1254,16 +1279,16 @@
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "MAJOR",
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "close",
         "funnel",
         "faq",
         "structure"
       ],
-      "rule": "The last H2 closes the funnel job (TOFU what to take away, MOFU which criterion, BOFU what to decide) and closes the article's job inside that H2; a FAQ section, when used, comes before that close, a FAQ H2 left in that slot is MAJOR because the close is missing, and a next action buried in a prior H2 counts the same.",
-      "check": "Read the last H2 and confirm it delivers the confirmed funnel job without leftover material.",
+      "rule": "The reader leaves knowing what the article set out to give them for the confirmed funnel (TOFU what to take away, MOFU which criterion, BOFU what to decide or do next). A closing H2 is the usual place for it; a FAQ, when used, usually comes before the close.",
+      "check": "State what the reader takes away or decides; if the article never delivers it, or buries it so the reader would miss it, the finding is MAJOR; placement alone is MINOR.",
       "source": "skill:blog-write/SKILL.md#hard-rules"
     },
     {
@@ -1738,7 +1763,7 @@
         "lint",
         "audit"
       ],
-      "rule": "Grade terminology, punctuation, and list-marker findings as lint: an isolated leftover is MINOR, a repeated pattern that makes the prose sound translated or generated is MAJOR, a missing first-use Vietnamese gloss or English expansion for a beginner audience is usually MINOR, a repeated false-friend translation or mixed labels that would confuse the concept is MAJOR, keeping a keep-English term untranslated is not a finding, and punctuation alone is never a BLOCK.",
+      "rule": "Grade terminology, punctuation, and list-marker findings as lint: an isolated leftover is MINOR; a repeated pattern that makes the prose sound translated or generated is MAJOR only when the auditor quotes the passages and says how they hurt the reader (stiff, foreign, or confusing), never by count alone; a missing first-use gloss for a beginner is usually MINOR; a repeated false-friend translation or mixed labels that confuse the concept is MAJOR; keeping a keep-English term is not a finding; punctuation alone is never a BLOCK.",
       "check": "Look for translated keep-English terms, false friends in parentheses, mixed forms in one article, a repeated gloss after first use, quotes around a first-use term, or both forms stuffed into the title.",
       "source": "skill:blog-audit/references/audit-method.md#6-editorial-quality-and-originality"
     },
@@ -2016,24 +2041,49 @@
       "source": "skill:blog-write/references/answer-generative-discovery.md#prohibited-shortcuts"
     },
     {
-      "id": "opening-callout-and-h1",
+      "id": "opening-answers-primary-intent",
       "stages": [
         "outline",
         "draft",
         "audit"
       ],
-      "tier": "hard",
-      "severity": "BLOCKER",
+      "tier": "default",
+      "severity": "MAJOR",
+      "tags": [
+        "opening",
+        "aeo",
+        "headings",
+        "seo"
+      ],
+      "rule": "Use exactly one H1, and answer the primary intent directly, in text, at the top of the article, before the reader has to scroll past setup, background, or a greeting. The form is free (callout, first paragraph, short list); what matters is that a reader who stops after the opening has the core answer.",
+      "check": "Read only the opening screen: the core answer to the primary intent is there in text, and the page has one H1. A missing or delayed core answer is MAJOR; a second H1 is MINOR unless it breaks the rendered title.",
+      "source": "skill:blog-write/references/editorial-method.md#structure"
+    },
+    {
+      "id": "opening-callout-and-sapo",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
       "tags": [
         "opening",
         "callout",
         "sapo",
-        "structure",
-        "headings",
-        "seo"
+        "structure"
       ],
-      "rule": "Use exactly one H1. After frontmatter the body opens with exactly two things — the callout, then the sapo — and nothing else: the first body element is the lead-answer callout (label from the site contract; `> **Trả lời nhanh:**` when it names none) with 2–4 sentences giving a straight answer to the primary intent, or one defining sentence plus at most 4 one-line question → answer bullets when the SERP shows ≥3 must-answer sub-intents — no humor, no greeting, no heading, because a heading would enter the table of contents, and never a second callout later.",
-      "check": "Render the page: one H1, the callout first and not in the table of contents, the sapo second, and no repeated summary callout.",
+      "rule": "Default opening: the lead-answer callout first (label from the site contract; `> **Trả lời nhanh:**` when it names none) with 2–4 sentences answering the primary intent, or one defining sentence plus up to 4 one-line question → answer bullets when the SERP shows several must-answer sub-intents; then the sapo. No heading inside the opening (it would enter the table of contents) and no second summary callout later.",
+      "check": "Render the page: the opening answers the intent; a different opening that still answers it at the top is not a finding.",
+      "when": {
+        "format": [
+          "la-gi",
+          "so-sanh",
+          "how-to",
+          "review"
+        ]
+      },
       "source": "skill:blog-write/references/editorial-method.md#structure"
     },
     {
@@ -2115,7 +2165,7 @@
         "draft"
       ],
       "tier": "lint",
-      "severity": "MAJOR",
+      "severity": "MINOR",
       "tags": [
         "punctuation",
         "voice"
@@ -2618,6 +2668,49 @@
       "source": "editorial-review:2026-09-27 portable packaging"
     },
     {
+      "id": "setup-keyword-map-ids-stable",
+      "stages": [
+        "setup"
+      ],
+      "tier": "guide",
+      "severity": null,
+      "tags": [
+        "setup",
+        "keywords"
+      ],
+      "rule": "Keyword-map ids are stable: re-running the cleaner keeps them, and when a group's surviving keyword changes the old one moves into aliases. The cleaner reads contentRoot from site.json to see which ids articles use, so site.json must exist. If one merged group would join two or more entries that already have an article or a plan, the cleaner exits with an error and leaves the map unchanged (its Excel output is still written); merge those entries by hand first.",
+      "source": "plan:261017-1746-seokit-node-kit phase-07"
+    },
+    {
+      "id": "setup-keyword-map-pipeline",
+      "stages": [
+        "setup",
+        "brief"
+      ],
+      "tier": "guide",
+      "severity": null,
+      "tags": [
+        "setup",
+        "keywords"
+      ],
+      "rule": "The keyword skills chain through .editorial/keyword-map.json and run from the site repository: keyword-cleaner --map creates entries and runs first; keyword-analyzer --map adds headTerm and, per keyword, childPillar, level, role, and eligible; search-intent-analyzer --map adds intent to existing entries only and lists the keywords it could not find; then keyword-map.mjs next picks the next keyword for blog-write, and the article writes keyword: <id> in its frontmatter.",
+      "source": "plan:261017-1746-seokit-node-kit phase-07"
+    },
+    {
+      "id": "setup-missing-components-only",
+      "stages": [
+        "setup"
+      ],
+      "tier": "default",
+      "severity": "MINOR",
+      "tags": [
+        "setup",
+        "keywords"
+      ],
+      "rule": "Run setup per missing component, not all or nothing: keyword-rules.json from the owner's own keyword list (the owner reviews the buckets), keyword-map.json is created by the first keyword-cleaner --map run, thumbnail/ follows the thumbnail-generator skill. Check with editorial.mjs validate (lines Thiếu / Tuỳ chọn chưa thiết lập) and ask only about what is missing.",
+      "source": "plan:261017-1746-seokit-node-kit phase-07"
+    },
+    {
       "id": "setup-read-repo-first",
       "stages": [
         "setup"
@@ -2646,20 +2739,6 @@
       ],
       "rule": "Setup can run again and asks only for what changed or is missing; before each Brief card, check that the contract's paths and commands still hold and ask only about the line that drifted.",
       "source": "editorial-review:2026-09-27 portable packaging"
-    },
-    {
-      "id": "setup-missing-components-only",
-      "stages": [
-        "setup"
-      ],
-      "tier": "default",
-      "severity": "MINOR",
-      "tags": [
-        "setup",
-        "keywords"
-      ],
-      "rule": "Run setup per missing component, not all or nothing: keyword-rules.json from the owner's own keyword list (the owner reviews the buckets), keyword-map.json is created by the first keyword-cleaner --map run, thumbnail/ follows the thumbnail-generator skill. Check with editorial.mjs validate (lines Thiếu / Tuỳ chọn chưa thiết lập) and ask only about what is missing.",
-      "source": "plan:261017-1746-seokit-node-kit phase-07"
     },
     {
       "id": "setup-site-card-provenance",
@@ -2978,7 +3057,7 @@
         "audit"
       ],
       "tier": "hard",
-      "severity": "BLOCKER",
+      "severity": "MAJOR",
       "tags": [
         "title-meta",
         "seo",
@@ -3478,21 +3557,6 @@
       "source": "skill:blog-visuals/SKILL.md#5-inspect-and-integrate"
     },
     {
-      "id": "visuals-thumbnail-cover-role",
-      "stages": [
-        "visuals"
-      ],
-      "tier": "default",
-      "severity": "MAJOR",
-      "tags": [
-        "images",
-        "og-image"
-      ],
-      "rule": "The thumbnail is the article's cover image, rendered by the thumbnail-generator skill from the site's one fixed brand template in .editorial/thumbnail/ with only the title and a real photo as per-article input. Images inside the article body belong to blog-visuals and its visual manifest. Whether the cover becomes ogImage follows the site contract in .editorial/site.md and the ogImage rules, not the thumbnail skill.",
-      "check": "Confirm the cover came from the site's thumbnail template, in-body images are listed in the visual manifest, and ogImage follows the site contract.",
-      "source": "skill:thumbnail-generator/SKILL.md"
-    },
-    {
       "id": "visuals-one-variant-per-article",
       "stages": [
         "visuals"
@@ -3524,28 +3588,6 @@
       "source": "skill:blog-visuals/SKILL.md#5-inspect-and-integrate"
     },
     {
-      "id": "visuals-prompt-review-pass",
-      "stages": [
-        "visuals"
-      ],
-      "tier": "hard",
-      "severity": "BLOCKER",
-      "tags": [
-        "prompt",
-        "visual-route",
-        "provenance",
-        "manifest",
-        "images"
-      ],
-      "when": {
-        "route": [
-          "imagegen"
-        ]
-      },
-      "rule": "Pass the constraint packet through a prompt review pass: the running model, or the model the site owner chooses (for example `claude -p --model <alias>`), returns only the production-ready prompt. Inspect that prompt before generation and the asset afterwards, then call the host image tool. Never send the raw packet to the image tool unreviewed, record the reviewer honestly in `promptReviewedBy`, skip this pass for SVG, HTML, diagram, chart, and screenshot routes, and block imagegen with `prompt reviewer` in missingInputs if none is available.",
-      "source": "skill:blog-visuals/SKILL.md#4-produce-by-route"
-    },
-    {
       "id": "visuals-prompt-four-blocks",
       "stages": [
         "visuals"
@@ -3572,6 +3614,28 @@
       ],
       "rule": "End the raster prompt with a NEGATIVE block: no 3D, no isometric diorama, no layered paper-cut, no clay, no liquid glass or glassmorphism or bento glass UI, no cinematic lighting, no photoreal people, no fake dashboards, no vendor logos, no holograms, no neon cyberpunk, no pie charts, no progress rings as scores, no watermarks, no tiny unreadable paragraphs, and no cloned ribbon-banner header when the diagram does not need one.",
       "source": "skill:blog-visuals/references/explainer-sketchnote.md#prompt-template"
+    },
+    {
+      "id": "visuals-prompt-review-pass",
+      "stages": [
+        "visuals"
+      ],
+      "tier": "hard",
+      "severity": "BLOCKER",
+      "tags": [
+        "prompt",
+        "visual-route",
+        "provenance",
+        "manifest",
+        "images"
+      ],
+      "when": {
+        "route": [
+          "imagegen"
+        ]
+      },
+      "rule": "Pass the constraint packet through a prompt review pass: the running model, or the model the site owner chooses (for example `claude -p --model <alias>`), returns only the production-ready prompt. Inspect that prompt before generation and the asset afterwards, then call the host image tool. Never send the raw packet to the image tool unreviewed, record the reviewer honestly in `promptReviewedBy`, skip this pass for SVG, HTML, diagram, chart, and screenshot routes, and block imagegen with `prompt reviewer` in missingInputs if none is available.",
+      "source": "skill:blog-visuals/SKILL.md#4-produce-by-route"
     },
     {
       "id": "visuals-prompt-style-lock-block",
@@ -3776,6 +3840,21 @@
       ],
       "rule": "Use the article's working terms (the terminology lexicon, checked with the terminology CLI) for the short labels on the image; never relabel a keep-English term into its false friend on the image, and do not cram a first-use gloss onto every label.",
       "source": "skill:blog-visuals/references/editorial-visual-system.md#style-families"
+    },
+    {
+      "id": "visuals-thumbnail-cover-role",
+      "stages": [
+        "visuals"
+      ],
+      "tier": "default",
+      "severity": "MAJOR",
+      "tags": [
+        "images",
+        "og-image"
+      ],
+      "rule": "The thumbnail is the article's cover image, rendered by the thumbnail-generator skill from the site's one fixed brand template in .editorial/thumbnail/ with only the title and a real photo as per-article input. Images inside the article body belong to blog-visuals and its visual manifest. Whether the cover becomes ogImage follows the site contract in .editorial/site.md and the ogImage rules, not the thumbnail skill.",
+      "check": "Confirm the cover came from the site's thumbnail template, in-body images are listed in the visual manifest, and ogImage follows the site contract.",
+      "source": "skill:thumbnail-generator/SKILL.md"
     },
     {
       "id": "visuals-title-treatment-per-sheet",

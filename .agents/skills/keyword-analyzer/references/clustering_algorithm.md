@@ -209,3 +209,61 @@ Bottleneck là containment tree build (O(n²) trong worst case, nhưng bucketing
 Với dataset > 20k keyword, cân nhắc:
 - Tăng số bucket (chia chi tiết hơn)
 - Pre-filter bằng `keyword-cleaner` để bỏ junk + dedup → giảm n trước khi analyze
+
+## Định dạng Excel output
+
+### Sheet "Keyword Clustering"
+
+| STT | Keyword | Volume | Keyword Type | Keyword Classification |
+|---|---|---|---|---|
+
+- **STT** chỉ có ở dòng Primary Keyword.
+- **Keyword** thụt lề theo cấp để nhìn ra cây.
+- **Volume** = `#N/A` khi thiếu (không dùng 0 hay ô trống).
+- **Keyword Type** chỉ có ở dòng Primary (Parent Pillar / Child Pillar / Cluster I-VII).
+- **Keyword Classification** = Primary Keyword / Secondary Keyword / LSI Keyword.
+
+Tô màu theo cấp (bảng Color palette ở trên), in đậm dòng Primary, cố định dòng tiêu đề.
+
+### Sheet "Summary"
+
+Tổng keyword input và số dòng sheet chính, Parent Pillar, phân bố theo cấp cluster, phân bố theo Child Pillar (số keyword và số Cluster I roots).
+
+## Ví dụ đầu cuối
+
+Output dưới đây là kết quả thật của `analyze.mjs --head-term "niềng răng" --rules-file rules.json`, với `rules.json` có một bucket site `{"name": "loai", "label": "Các loại", "pattern": "mắc cài|trong suốt|các loại"}` và bucket lõi đang bật.
+
+Input:
+
+```
+keyword,volume
+niềng răng,22000
+niềng răng mắc cài kim loại,1700
+niềng răng mắc cài kim loại tự buộc,100
+giá niềng răng mắc cài kim loại tự buộc,30
+các loại niềng răng,900
+niềng răng mắc cài sứ,2600
+niềng răng trong suốt,7500
+chỉnh nha,
+```
+
+Output (sheet "Keyword Clustering"; cột Keyword thụt 4 dấu cách mỗi cấp, ở đây ghi bằng `→`):
+
+| STT | Keyword | Volume | Keyword Type | Keyword Classification |
+|---|---|---|---|---|
+| 1 | niềng răng | 22000 | Parent Pillar | Primary Keyword |
+| 2 | → Tổng quan | #N/A | Child Pillar | Primary Keyword |
+| | →→ chỉnh nha | #N/A | | LSI Keyword |
+| 3 | → Các loại | #N/A | Child Pillar | Primary Keyword |
+| | →→ niềng răng trong suốt | 7500 | | Secondary Keyword |
+| | →→ niềng răng mắc cài sứ | 2600 | | Secondary Keyword |
+| 4 | →→ niềng răng mắc cài kim loại | 1700 | Cluster I | Primary Keyword |
+| 5 | →→→ niềng răng mắc cài kim loại tự buộc | 100 | Cluster II | Primary Keyword |
+| | →→→→ giá niềng răng mắc cài kim loại tự buộc | 30 | | Secondary Keyword |
+| | →→ các loại niềng răng | 900 | | Secondary Keyword |
+
+Đáng chú ý:
+
+- `giá niềng răng mắc cài kim loại tự buộc` khớp bucket site `loai` trước bucket lõi `gia`, vì bucket site được xét trước.
+- `niềng răng trong suốt`, `niềng răng mắc cài sứ`, `các loại niềng răng` là gốc không có con, nên bị leaf collapse thành Secondary của Child Pillar thay vì có dòng Cluster I riêng.
+- `chỉnh nha` không khớp bucket nào, rơi vào `khac` ("Tổng quan"); không có volume nên là LSI.
