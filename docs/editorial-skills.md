@@ -1,6 +1,6 @@
 # Editorial skills: cấu trúc, lịch sử, cách tra cứu
 
-Cập nhật: 2026-10-18. Skill cài từ gói SEOKit (`node <gói>/install.mjs .`), không sửa trực tiếp trong repo này.
+Cập nhật: 2026-10-23. Skill cài từ gói SEOKit (`node <gói>/install.mjs .`), không sửa trực tiếp trong repo này. Bản đang cài: SEOKitSkills `f5c3558` (sau `v1.0.0`, mục "Chưa phát hành" trong CHANGELOG của gói).
 
 ## Cấu trúc hiện tại
 
@@ -13,10 +13,10 @@ Skill chỉ giữ quy trình và lệnh gọi. Luật nằm trong dataset, nạp
 | Thuật ngữ lõi | `.agents/skills/blog-write/data/terminology.json` |
 | CLI | `.agents/skills/blog-write/scripts/{editorial,terminology,keyword-map}.mjs` (thư viện `scripts/lib/`); test của skill nằm ở repo SEOKit, repo này chỉ giữ `tests/unit/site-pack.test.ts` |
 | Script kiểm tra | `.agents/skills/blog-audit/scripts/analyze-article.mjs`, `.agents/skills/blog-visuals/scripts/validate-visual-manifest.mjs` |
-| Gói site nguyennlt | `.editorial/`: `site.md` (hợp đồng site), `site.json`, `identity.yaml`, `rules.json` (taste + thương hiệu), `terminology.json`, `learnings.jsonl`; thêm khi thiết lập từ khoá: `keyword-rules.json`, `keyword-map.json`; ảnh bìa: `thumbnail/` |
+| Gói site nguyennlt | `.editorial/`: `site.md` (hợp đồng site), `site.json`, `identity.yaml`, `rules.json` (taste + thương hiệu; `house-opening-callout-sapo`, `house-faq-before-close`, `house-h2-chain` giữ khuôn bài cũ sau khi lõi nới thành `default`), `terminology.json`, `learnings.jsonl`; thêm khi thiết lập từ khoá: `keyword-rules.json`, `keyword-map.json`; ảnh bìa: `thumbnail/` |
 | Cập nhật skill | Giải nén gói SEOKit mới, chạy `node <gói>/install.mjs .`; bản cũ đã sửa tay được backup vào `.seokit-backup/` |
 
-`<BW>` = `.agents/skills/blog-write`.
+Placeholder trong `SKILL.md` là thư mục skill tương ứng trong `.agents/skills/`: `<BW>` blog-write, `<BA>` blog-audit, `<BV>` blog-visuals, `<KC>` keyword-cleaner, `<KA>` keyword-analyzer, `<SI>` search-intent-analyzer, `<TG>` thumbnail-generator.
 
 ```bash
 node <BW>/scripts/editorial.mjs packet <setup|brief|research|outline|draft|links|visuals|audit|publish|learn> [--format la-gi] [--funnel TOFU] [--first-hand khong]
@@ -48,4 +48,4 @@ Thêm luật vào dataset của site (`.editorial/`), không sửa SKILL.md hay 
 ## Việc còn mở
 
 - Chưa kiểm chứng bằng đọc bài: viết lại `n8n là gì` bằng skill mới, đọc mù cùng hai bản trong `plans/reports/n8n-la-gi-test/` (Phase 7 trong `plans/260925-1511-loosen-blog-skills/plan.md`).
-- Bản skill cũ ở cấp user (`~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills`, `~/.agents/skills`) do script sync cũ ghi (2026-09-26) có thể che bản trong repo; `install.mjs` in danh sách và lệnh xoá gợi ý, chủ site tự quyết định xoá.
+- Bản skill cũ ở cấp user (`~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills`, `~/.agents/skills`) đã xoá (2026-10-19); chỉ còn bản trong repo.
