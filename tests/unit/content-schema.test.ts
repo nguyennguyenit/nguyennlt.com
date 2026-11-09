@@ -35,6 +35,15 @@ describe('blogSchema', () => {
     expect(() => blogSchema.parse({ ...valid, title: 'x'.repeat(121) })).toThrow();
   });
 
+  it('accepts optional seoTitle up to 60 chars', () => {
+    const parsed = blogSchema.parse({ ...valid, seoTitle: 'AI Agent khác chatbot ở điểm nào?' });
+    expect(parsed.seoTitle).toBe('AI Agent khác chatbot ở điểm nào?');
+  });
+
+  it('rejects seoTitle longer than 60 chars', () => {
+    expect(() => blogSchema.parse({ ...valid, seoTitle: 'x'.repeat(61) })).toThrow();
+  });
+
   it('accepts lang=en', () => {
     const parsed = blogSchema.parse({ ...valid, lang: 'en' });
     expect(parsed.lang).toBe('en');
