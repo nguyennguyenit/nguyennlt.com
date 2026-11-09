@@ -107,6 +107,32 @@ Read these owners before editing:
 - `.github/workflows/deploy-pages.yml`
 - `docs/journals/260711-ai-agent-authoring-decision.md` when present
 
+## Private knowledge repo (research input)
+
+Nguyên keeps a private knowledge repo, `nguyennguyenit/nguyennlt-knowledge`,
+cloned next to this site: `../nguyennlt-knowledge` relative to this
+repository root. It is research input only; the site build never reads it.
+
+- **Research stage, required for `ai` and `digital-marketing` topics:** open
+  `../nguyennlt-knowledge/INDEX.md`, find the topic(s) for the article's
+  subject (match `aliases`), read those topic files, and follow their
+  `Nguồn` links to the notes only when a point needs detail. Read transcripts
+  only to verify a doubtful point. Record in the research notes which topics
+  were consulted.
+- **Checkout missing:** say so in the research report ("knowledge repo not
+  available") and continue with public sources. Never claim it was consulted.
+- **What may travel downstream:** only your own synthesis plus public primary
+  sources (official docs the topics link to) and Nguyên's first-hand
+  evidence. Knowledge-repo paths, course names, schools, lecturers, course
+  templates/tools/files/frames, and distinctive course examples never enter
+  the brief, packet, fact sheet, draft, visuals, or published page. Primary-source
+  verification stays mandatory: a course claim without a public source or
+  first-hand evidence is not publishable.
+- **Before audit:** run `py -3 ../nguyennlt-knowledge/tools/check_overlap.py <draft>`
+  (`python` outside Windows) and rewrite every flagged verbatim run.
+- These limits are the `hard` rule `knowledge-repo-course-material-private` in
+  `.editorial/rules.json`.
+
 ## Frontmatter
 
 Confirm against `src/lib/content-schema.ts`. The known fields are:

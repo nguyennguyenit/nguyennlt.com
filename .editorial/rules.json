@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-27",
+  "updated": "2026-11-09",
   "rules": [
     {
       "id": "callout-no-unexplained-concepts",
@@ -181,6 +181,33 @@
       ],
       "rule": "Keep English words Vietnamese readers already use as-is (local, internet, webhook, workflow); do not force a Vietnamese rendering. Check new terms with `node $BW/scripts/terminology.mjs search`.",
       "source": "owner:2026-09-26 phase-5 mcp-la-gi"
+    },
+    {
+      "id": "knowledge-repo-course-material-private",
+      "stages": [
+        "research",
+        "outline",
+        "draft",
+        "visuals",
+        "audit",
+        "publish"
+      ],
+      "tier": "hard",
+      "severity": "BLOCKER",
+      "tags": [
+        "provenance",
+        "originality",
+        "trust",
+        "sources"
+      ],
+      "rule": "Paid-course material from the private knowledge repo (../nguyennlt-knowledge: marketing/sources/*, and topics distilled from it) is background understanding only. Never quote or closely paraphrase course transcripts or notes; never reuse a course's templates, tools, files, screenshots/frames, workflows, prompt sets, or distinctive worked examples; never name the course, its school, or its lecturers; never expose knowledge-repo paths. Every claim that reaches the reader is rewritten in Nguyên's own words and backed by a public primary source or Nguyên's first-hand evidence.",
+      "why": "The sources are paid courses: republishing them is a copyright and trust risk, and course-only claims are not verifiable by readers.",
+      "check": "Research/brief packet and draft: no 'nguyennlt-knowledge' path, course name, school, or lecturer name; no course template/tool/frame. Before audit run 'py -3 ../nguyennlt-knowledge/tools/check_overlap.py <draft.md>' (python on non-Windows) and rewrite every flagged run; each claim sourced from the knowledge repo has a public source or first-hand marker in the fact sheet.",
+      "bad": [
+        "Theo khoá Super Ads, ...",
+        "Tải template workflow n8n này (từ khoá học) ..."
+      ],
+      "source": "owner:2026-11-09 nguyennlt-knowledge setup"
     },
     {
       "id": "la-gi-covers-decide",
