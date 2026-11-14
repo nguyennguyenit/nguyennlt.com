@@ -1,5 +1,6 @@
-import { categoryUrl, postUrl, type Category } from '../category';
-import { canonicalUrl } from '../seo/canonical';
+import { categoryUrl, postUrl, type Category } from '../category.ts';
+import { canonicalUrl } from '../seo/canonical.ts';
+import { markdownUrl } from './markdown-copy.ts';
 
 export interface LlmsPostInput {
   title: string;
@@ -53,14 +54,23 @@ export function buildLlmsTxt(posts: LlmsPostInput[], opts: LlmsOptions): string 
     '',
     ...sorted.map(
       (p) =>
-        `- [${p.title}](${canonicalUrl(postUrl(p.category, p.slug), origin)}) — ${p.description}`,
+        `- [${p.title}](${canonicalUrl(postUrl(p.category, p.slug), origin)}) — ${p.description} ([Markdown](${markdownUrl(p.category, p.slug, origin)}))`,
     ),
+    '',
+  ].join('\n');
+
+  const mcpSection = [
+    '## MCP',
+    '',
+    `- Endpoint: ${new URL(origin).origin}/mcp (read-only, no auth)`,
+    '- Tools: search, list, get',
+    `- Setup: ${canonicalUrl('/ket-noi-mcp', origin)}`,
     '',
   ].join('\n');
 
   const footer = `Generated: ${nowIso}`;
 
-  return [header, categorySection, postsSection, footer].join('\n');
+  return [header, categorySection, postsSection, mcpSection, footer].join('\n');
 }
 
 export function buildLlmsFullTxt(posts: LlmsPostInput[], opts: LlmsOptions): string {

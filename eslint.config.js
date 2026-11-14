@@ -11,6 +11,7 @@ export default [
       'test-results/**',
       'coverage/**',
       'workers/omnichannel/**',
+      'workers/blog-mcp/**',
     ],
   },
   ...eslintPluginAstro.configs.recommended,

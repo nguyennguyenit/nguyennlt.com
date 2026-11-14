@@ -7,7 +7,8 @@ on:
       - 'workers/**'
       - 'plans/**'
       - 'docs/**'
-      - '**.md'
+      # Root-level docs only; posts are .md under src/content/ and must deploy.
+      - '*.md'
 
 concurrency:
   group: deploy-pages

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import { defaultShareImage } from '../lib/seo/share-image';
+
+const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
+const endpoint = `${site}/mcp`;
+
+const seo = {
+  title: 'Kết nối MCP — nguyennlt.com',
+  description:
+    'Máy chủ MCP công khai, chỉ đọc: để Claude, Cursor hay ChatGPT tìm, liệt kê và đọc bài viết của nguyennlt.com.',
+  url: `${site}/ket-noi-mcp`,
+  image: defaultShareImage(site),
+};
+
+const claudeCode = `claude mcp add --transport http nguyennlt ${endpoint}`;
+const cursorConfig = JSON.stringify({ mcpServers: { nguyennlt: { url: endpoint } } }, null, 2);
+
+const tools = [
+  {
+    name: 'search',
+    summary: 'Tìm bài viết theo từ khoá. Hiểu tiếng Việt có dấu lẫn không dấu, trả về đoạn trích.',
+    prompt: 'Dùng nguyennlt để tìm các bài nói về memory trong AI agent.',
+  },
+  {
+    name: 'list',
+    summary: 'Liệt kê bài mới nhất, lọc theo chuyên mục (ai, seo, digital-marketing) hoặc tag.',
+    prompt: 'Liệt kê 5 bài mới nhất ở chuyên mục AI trên nguyennlt.',
+  },
+  {
+    name: 'get',
+    summary: 'Đọc toàn văn một bài theo URL hoặc slug, kèm ngày đăng và liên kết gốc.',
+    prompt: 'Đọc bài goclaw-la-gi trên nguyennlt rồi tóm tắt ba ý chính, nhớ trích dẫn link bài.',
+  },
+];
+
+const card =
+  'rounded-[var(--radius-lg)] border border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 sm:p-6';
+const label = 'mb-3 font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-muted)]';
+const code =
+  'overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 font-mono text-sm leading-6 text-[var(--color-ink)]';
+const link = 'text-[var(--color-accent)] underline underline-offset-2';
+---
+
+<BaseLayout seo={seo}>
+  <section class="mx-auto max-w-[var(--container-hero)] px-4 py-12 sm:px-6 sm:py-16">
+    <h1 class="text-[clamp(2.5rem,6vw,4rem)] leading-tight tracking-[-0.03em]">Kết nối MCP</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">
+      Blog này có một máy chủ MCP công khai. Trợ lý AI của bạn có thể tìm, liệt kê và đọc bài viết
+      trực tiếp, rồi trích dẫn đúng link gốc thay vì đoán từ trí nhớ. Chỉ đọc, không cần đăng nhập,
+      không ghi gì vào hệ thống.
+    </p>
+
+    <div class="mt-10 space-y-8">
+      <div class={card}>
+        <h2 class={label}>Endpoint</h2>
+        <pre class={code}><code>{endpoint}</code></pre>
+        <p class="mt-3 text-sm text-[var(--color-muted)]">
+          Giao thức Streamable HTTP. Mọi kết quả đều kèm <code class="font-mono">url</code> chuẩn của
+          bài để trợ lý dẫn nguồn.
+        </p>
+      </div>
+
+      <div class={card}>
+        <h2 class={label}>Claude Code</h2>
+        <pre class={code}><code>{claudeCode}</code></pre>
+      </div>
+
+      <div class={card}>
+        <h2 class={label}>Cursor</h2>
+        <p class="mb-3 text-sm text-[var(--color-muted)]">
+          Thêm vào <code class="font-mono">~/.cursor/mcp.json</code> (hoặc
+          <code class="font-mono">.cursor/mcp.json</code> trong dự án):
+        </p>
+        <pre class={code}><code>{cursorConfig}</code></pre>
+      </div>
+
+      <div class={card}>
+        <h2 class={label}>Claude.ai, ChatGPT và các client khác</h2>
+        <p class="text-sm leading-7 text-[var(--color-muted)]">
+          Máy chủ không yêu cầu xác thực, nên dùng được với connector tuỳ chỉnh ở những client cho
+          phép thêm URL MCP từ xa. Dán endpoint <code class="font-mono">{endpoint}</code>, để trống
+          phần xác thực. Tuỳ gói và phiên bản, một số client có thể giới hạn tính năng này.
+        </p>
+      </div>
+
+      <div class={card}>
+        <h2 class={label}>Ba công cụ</h2>
+        <ul class="space-y-6">
+          {
+            tools.map((tool) => (
+              <li>
+                <h3 class="font-mono text-base text-[var(--color-ink)]">{tool.name}</h3>
+                <p class="mt-1 text-sm leading-7 text-[var(--color-muted)]">{tool.summary}</p>
+                <p class="mt-2 text-sm leading-7">
+                  <span class="text-[var(--color-muted)]">Thử hỏi: </span>
+                  {`“${tool.prompt}”`}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div
+        class="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-card)] p-5 text-sm leading-7 text-[var(--color-muted)]"
+      >
+        Không cần MCP? Mỗi bài có bản Markdown thuần tại <code class="font-mono"
+          >/&lt;chuyên-mục&gt;/&lt;slug&gt;.md</code
+        >, và toàn bộ danh sách bài nằm ở
+        <a href="/llms.txt" class={link}>/llms.txt</a>
+        (bản đầy đủ: <a href="/llms-full.txt" class={link}>/llms-full.txt</a>).
+      </div>
+    </div>
+  </section>
+</BaseLayout>
