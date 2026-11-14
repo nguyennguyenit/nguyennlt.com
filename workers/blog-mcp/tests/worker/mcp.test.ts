@@ -147,6 +147,13 @@ describe("blog MCP", () => {
     expect(JSON.stringify(await oversize.json())).not.toContain("batch");
   });
 
+  test("a body of >4 MB whitespace then {} is left to the SDK and gets 413, not the batch 400", async () => {
+    const headers = { host: "nguyennlt.com", "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18" };
+    const r = await exports.default.fetch(ENDPOINT, { method: "POST", headers, body: `${" ".repeat(4 * 1024 * 1024 + 1024)}{}` });
+    expect(r.status).toBe(413);
+    expect(JSON.stringify(await r.json())).not.toContain("batch");
+  });
+
   test("list: newest first, filters, pagination, no body", async () => {
     const all = (await call("list", {})).structuredContent!;
     expect(all.total).toBe(fixture.posts.length);

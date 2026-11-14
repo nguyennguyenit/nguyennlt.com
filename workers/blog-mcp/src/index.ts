@@ -1,3 +1,4 @@
+import { DEFAULT_MAX_REQUEST_BODY_SIZE } from "@modelcontextprotocol/server";
 import { mcp } from "./mcp";
 
 const json = (body: object, status: number) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -7,12 +8,13 @@ const SKIPPABLE = new Set([0xef, 0xbb, 0xbf, 0x20, 0x09, 0x0a, 0x0d]);
 
 /**
  * True when a POST body is a JSON-RPC batch, i.e. its first significant byte is `[`.
- * Reads a clone only up to that byte (never buffers the body), so the original stays intact
- * and the MCP handler's own size limit still applies.
+ * Bounded scan: reads a clone chunk by chunk, stops at that byte or after the SDK's body-size limit
+ * (the handler then rejects an oversize body itself), and cancels the clone. The original stays intact.
  */
 async function isBatch(request: Request): Promise<boolean> {
   if (request.method !== "POST" || !request.body) return false;
   const reader = request.clone().body!.getReader();
+  let scanned = 0;
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -20,6 +22,8 @@ async function isBatch(request: Request): Promise<boolean> {
       for (const byte of value) {
         if (!SKIPPABLE.has(byte)) return byte === 0x5b;
       }
+      scanned += value.byteLength;
+      if (scanned > DEFAULT_MAX_REQUEST_BODY_SIZE) return false;
     }
   } finally {
     await reader.cancel().catch(() => {});
