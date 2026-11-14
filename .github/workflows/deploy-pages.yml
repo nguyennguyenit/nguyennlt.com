@@ -7,6 +7,9 @@ on:
       - 'workers/**'
       - 'plans/**'
       - 'docs/**'
+      - '.agents/**'
+      - '.claude/**'
+      - '.cursor/**'
       # Root-level docs only; posts are .md under src/content/ and must deploy.
       - '*.md'
 
