@@ -1,0 +1,82 @@
+{
+  "site": {
+    "name": "nguyennlt",
+    "url": "https://nguyennlt.com"
+  },
+  "generatedAt": "2026-11-15T00:00:00.000Z",
+  "posts": [
+    {
+      "slug": "agent-loop-la-gi",
+      "category": "AI",
+      "categorySlug": "ai",
+      "categoryLabel": "AI",
+      "title": "Agent loop là gì? Vòng lặp giúp AI agent tự làm việc",
+      "description": "Agent loop là vòng lặp quan sát, suy luận, hành động giúp AI agent hoàn thành nhiệm vụ nhiều bước.",
+      "tags": [
+        "AI Agent",
+        "LLM"
+      ],
+      "lang": "vi",
+      "author": "Nguyễn Nguyễn",
+      "pubDatetime": "2026-10-20T08:00:00.000Z",
+      "modDatetime": "2026-10-25T08:00:00.000Z",
+      "url": "https://nguyennlt.com/ai/agent-loop-la-gi/",
+      "markdownUrl": "https://nguyennlt.com/ai/agent-loop-la-gi.md",
+      "body": "## Agent loop là gì\n\nAgent loop là vòng lặp mà AI agent quan sát môi trường, suy luận, gọi công cụ rồi quan sát lại kết quả cho tới khi xong việc.\n\n## Vì sao cần vòng lặp\n\nMột lần gọi mô hình hiếm khi đủ cho tác vụ phức tạp. Vòng lặp cho phép agent sửa sai và chia nhỏ công việc.\n\n## Khi nào dừng\n\nĐặt điều kiện dừng rõ ràng và giới hạn số bước để tránh tốn chi phí."
+    },
+    {
+      "slug": "toi-uu-title-seo",
+      "category": "SEO",
+      "categorySlug": "seo",
+      "categoryLabel": "SEO",
+      "title": "Cách tối ưu title SEO cho bài viết tiếng Việt",
+      "description": "Hướng dẫn viết title SEO có từ khoá chính, đủ độ dài và hấp dẫn khi hiển thị trên Google.",
+      "tags": [
+        "SEO On-page",
+        "Từ khoá"
+      ],
+      "lang": "vi",
+      "author": "Nguyễn Nguyễn",
+      "pubDatetime": "2026-09-12T08:00:00.000Z",
+      "url": "https://nguyennlt.com/seo/toi-uu-title-seo/",
+      "markdownUrl": "https://nguyennlt.com/seo/toi-uu-title-seo.md",
+      "body": "## Title SEO là gì\n\nTitle SEO là tiêu đề hiển thị trên kết quả tìm kiếm. Đặt từ khoá chính ở đầu và giữ dưới 60 ký tự.\n\n## Viết cho người đọc\n\nTiêu đề cần nói rõ lợi ích. Tránh nhồi nhét từ khoá.\n\nĐiện thoại hay máy tính đều hiển thị title theo chiều rộng pixel."
+    },
+    {
+      "slug": "chien-luoc-email-marketing",
+      "category": "DigitalMarketing",
+      "categorySlug": "digital-marketing",
+      "categoryLabel": "Digital Marketing",
+      "title": "Chiến lược email marketing cho cửa hàng nhỏ",
+      "description": "Xây dựng danh sách email, chuỗi chào mừng và đo lường tỷ lệ mở để bán hàng đều đặn.",
+      "tags": [
+        "Email Marketing",
+        "Bán hàng"
+      ],
+      "lang": "vi",
+      "author": "Nguyễn Nguyễn",
+      "pubDatetime": "2026-08-30T08:00:00.000Z",
+      "url": "https://nguyennlt.com/digital-marketing/chien-luoc-email-marketing/",
+      "markdownUrl": "https://nguyennlt.com/digital-marketing/chien-luoc-email-marketing.md",
+      "body": "## Bắt đầu từ danh sách\n\nThu thập email bằng quà tặng nhỏ. Chuỗi chào mừng gồm ba email trong bảy ngày.\n\n## Đo lường\n\nTheo dõi tỷ lệ mở, tỷ lệ nhấp và doanh thu trên mỗi email."
+    },
+    {
+      "slug": "ai-trong-seo",
+      "category": "AI",
+      "categorySlug": "ai",
+      "categoryLabel": "AI",
+      "title": "Dùng AI trong SEO: những việc nên và không nên giao",
+      "description": "AI giúp nghiên cứu từ khoá và dàn ý nhưng không thay được kiểm chứng thông tin.",
+      "tags": [
+        "SEO",
+        "AI Agent"
+      ],
+      "lang": "vi",
+      "author": "Nguyễn Nguyễn",
+      "pubDatetime": "2026-07-05T08:00:00.000Z",
+      "url": "https://nguyennlt.com/ai/ai-trong-seo/",
+      "markdownUrl": "https://nguyennlt.com/ai/ai-trong-seo.md",
+      "body": "## Việc nên giao cho AI\n\nGom nhóm từ khoá, đề xuất dàn ý, viết meta description nháp.\n\n## Việc cần người kiểm\n\nSố liệu, trích dẫn và giọng điệu thương hiệu luôn cần được người duyệt."
+    }
+  ]
+}

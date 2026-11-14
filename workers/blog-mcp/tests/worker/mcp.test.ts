@@ -1,0 +1,156 @@
+import { exports } from "cloudflare:workers";
+import { describe, expect, test } from "vitest";
+import fixture from "../fixtures/posts.json";
+
+const ENDPOINT = "https://nguyennlt.com/mcp";
+
+interface RpcMessage {
+  result?: {
+    protocolVersion?: string;
+    instructions?: string;
+    tools?: { name: string; inputSchema?: { properties?: Record<string, unknown> }; annotations?: { readOnlyHint?: boolean } }[];
+    isError?: boolean;
+    content?: { type: string; text: string }[];
+    structuredContent?: Record<string, any>;
+  };
+  error?: unknown;
+}
+
+let nextId = 1;
+async function rpc(method: string, params: Record<string, unknown> = {}): Promise<RpcMessage> {
+  const r = await exports.default.fetch(ENDPOINT, {
+    method: "POST",
+    headers: {
+      host: "nguyennlt.com",
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      "mcp-protocol-version": "2025-06-18",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
+  });
+  expect(r.status).toBe(200);
+  const text = await r.text();
+  const data = (r.headers.get("content-type") ?? "").includes("text/event-stream")
+    ? text.split("\n").filter((l) => l.startsWith("data:")).at(-1)!.slice(5)
+    : text;
+  return JSON.parse(data);
+}
+
+async function call(name: string, args: Record<string, unknown>) {
+  const { result } = await rpc("tools/call", { name, arguments: args });
+  return result!;
+}
+
+describe("blog MCP", () => {
+  test("initialize returns server instructions", async () => {
+    const { result } = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1.0.0" } });
+    expect(result!.protocolVersion).toBeTruthy();
+    expect(result!.instructions).toContain("search");
+    expect(result!.instructions).toContain("url");
+  });
+
+  test("tools/list exposes search, list, get as read-only with schemas", async () => {
+    const { result } = await rpc("tools/list");
+    const tools = result!.tools!;
+    expect(tools.map((t) => t.name).sort()).toEqual(["get", "list", "search"]);
+    for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true);
+    const by = Object.fromEntries(tools.map((t) => [t.name, Object.keys(t.inputSchema?.properties ?? {}).sort()]));
+    expect(by).toEqual({ search: ["limit", "q"], list: ["category", "limit", "offset", "tag"], get: ["slug", "url"] });
+  });
+
+  test("search is diacritic-insensitive and returns text equal to structuredContent", async () => {
+    const result = await call("search", { q: "dien thoai" });
+    const sc = result.structuredContent!;
+    expect(JSON.parse(result.content![0]!.text)).toEqual(sc);
+    expect(sc.query).toBe("dien thoai");
+    expect(sc.results.map((r: { slug: string }) => r.slug)).toEqual(["toi-uu-title-seo"]);
+    const accentless = await call("search", { q: "agent loop la gi" });
+    const hit = accentless.structuredContent!.results[0];
+    expect(hit.title).toBe("Agent loop là gì? Vòng lặp giúp AI agent tự làm việc");
+    expect(hit.url).toBe("https://nguyennlt.com/ai/agent-loop-la-gi/");
+    expect(hit.markdownUrl).toBe("https://nguyennlt.com/ai/agent-loop-la-gi.md");
+    expect(hit.excerpt).not.toContain("<mark>");
+    expect(hit).not.toHaveProperty("body");
+  });
+
+  test("search ranks a title phrase above a body phrase and falls back to single words", async () => {
+    const title = await call("search", { q: "title seo" });
+    expect(title.structuredContent!.results[0].slug).toBe("toi-uu-title-seo");
+    const loose = await call("search", { q: "email chuoi" });
+    expect(loose.structuredContent!.results.map((r: { slug: string }) => r.slug)).toContain("chien-luoc-email-marketing");
+    const none = await call("search", { q: "kubernetes" });
+    expect(none.structuredContent!.results).toEqual([]);
+  });
+
+  test("search caps and validates limit", async () => {
+    const one = await call("search", { q: "seo", limit: 1 });
+    expect(one.structuredContent!.results).toHaveLength(1);
+    const over = await rpc("tools/call", { name: "search", arguments: { q: "seo", limit: 21 } });
+    expect(JSON.stringify(over)).toMatch(/limit|too_big|21|error/i);
+    expect(over.result?.structuredContent?.results).toBeUndefined();
+  });
+
+  test("list: newest first, filters, pagination, no body", async () => {
+    const all = (await call("list", {})).structuredContent!;
+    expect(all.total).toBe(fixture.posts.length);
+    expect(all.posts.map((p: { slug: string }) => p.slug)).toEqual(fixture.posts.map((p) => p.slug));
+    expect(all.posts[0]).not.toHaveProperty("body");
+
+    const ai = (await call("list", { category: "ai" })).structuredContent!;
+    expect(ai.total).toBe(2);
+    expect(ai.posts.every((p: { categorySlug: string }) => p.categorySlug === "ai")).toBe(true);
+
+    const tag = (await call("list", { tag: "ai agent" })).structuredContent!;
+    expect(tag.posts.map((p: { slug: string }) => p.slug)).toEqual(["agent-loop-la-gi", "ai-trong-seo"]);
+    const folded = (await call("list", { tag: "tu khoa" })).structuredContent!;
+    expect(folded.posts.map((p: { slug: string }) => p.slug)).toEqual(["toi-uu-title-seo"]);
+
+    const page = (await call("list", { limit: 2, offset: 1 })).structuredContent!;
+    expect(page.total).toBe(fixture.posts.length);
+    expect(page.posts.map((p: { slug: string }) => p.slug)).toEqual([fixture.posts[1]!.slug, fixture.posts[2]!.slug]);
+    expect((await call("list", { offset: 99 })).structuredContent!.posts).toEqual([]);
+  });
+
+  test("list rejects limit above 50", async () => {
+    const r = await rpc("tools/call", { name: "list", arguments: { limit: 51 } });
+    expect(r.result?.structuredContent?.posts).toBeUndefined();
+  });
+
+  test("get by slug, category/slug and every url form returns the full post", async () => {
+    const expected = fixture.posts[0]!;
+    for (const args of [
+      { slug: "agent-loop-la-gi" },
+      { slug: "ai/agent-loop-la-gi" },
+      { url: "https://nguyennlt.com/ai/agent-loop-la-gi/" },
+      { url: "https://nguyennlt.com/ai/agent-loop-la-gi" },
+      { url: "https://nguyennlt.com/ai/agent-loop-la-gi.md" },
+    ]) {
+      const result = await call("get", args);
+      expect(result.isError).toBeUndefined();
+      expect(result.structuredContent!.url).toBe(expected.url);
+      expect(result.structuredContent!.body).toBe(expected.body);
+      expect(JSON.parse(result.content![0]!.text)).toEqual(result.structuredContent);
+    }
+  });
+
+  test("get unknown or malformed input is a tool error that explains how to find slugs", async () => {
+    for (const args of [{ slug: "khong-co" }, { slug: "seo/agent-loop-la-gi" }, { url: "https://example.com/ai/agent-loop-la-gi/" }, {}]) {
+      const result = await call("get", args);
+      expect(result.isError).toBe(true);
+      expect(result.content![0]!.text).toContain("`search`");
+      expect(result.content![0]!.text).toContain("`list`");
+    }
+  });
+
+  test("root points to the connect page; other paths are JSON 404", async () => {
+    const root = await exports.default.fetch("https://nguyennlt-blog-mcp.nguyennlt-ncc.workers.dev/");
+    expect(root.status).toBe(200);
+    expect(await root.json()).toMatchObject({ mcp: "https://nguyennlt.com/mcp", docs: "https://nguyennlt.com/ket-noi-mcp" });
+    for (const path of ["/nope", "/mcp/extra", "/mcpx"]) {
+      const r = await exports.default.fetch(`https://nguyennlt.com${path}`);
+      expect(r.status).toBe(404);
+      expect(r.headers.get("content-type")).toContain("application/json");
+      expect(await r.json()).toMatchObject({ error: "not_found" });
+    }
+  });
+});
