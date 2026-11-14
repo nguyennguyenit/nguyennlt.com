@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { collectPosts, type CollectedPost } from '@/lib/ai-search/collect-posts';
 import { buildMcpIndex, toMcpPost } from '@/lib/ai-search/mcp-index';
 
@@ -46,5 +47,28 @@ describe('buildMcpIndex', () => {
     const index = buildMcpIndex(posts);
     expect(index.posts).toHaveLength(posts.length);
     expect(index.posts.map((p) => p.slug)).not.toContain('sample-ai-trends-2026');
+  });
+});
+
+describe('worker fixture drift guard', () => {
+  const fixture = JSON.parse(
+    readFileSync(path.resolve(process.cwd(), 'workers/blog-mcp/tests/fixtures/posts.json'), 'utf-8'),
+  ) as { posts: Record<string, unknown>[] };
+  const sortedKeys = (o: object) => Object.keys(o).sort();
+
+  it('builds an index with the same top-level keys as the worker fixture', () => {
+    const index = buildMcpIndex([base]);
+    expect(sortedKeys(index)).toEqual(sortedKeys(fixture));
+  });
+
+  it('builds posts with the same keys as the worker fixture posts', () => {
+    // modDatetime is optional: the fixture may carry it on some posts only.
+    const withMod = toMcpPost({ ...base, modDatetime: new Date('2026-05-01T00:00:00.000Z') });
+    const fixtureKeys = new Set(fixture.posts.flatMap(sortedKeys));
+    expect(sortedKeys(withMod)).toEqual([...fixtureKeys].sort());
+    for (const post of fixture.posts) {
+      const required = sortedKeys(post).filter((k) => k !== 'modDatetime');
+      expect(required).toEqual(sortedKeys(toMcpPost(base)).filter((k) => k !== 'modDatetime'));
+    }
   });
 });

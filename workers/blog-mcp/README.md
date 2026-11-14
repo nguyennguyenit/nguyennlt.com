@@ -60,10 +60,10 @@ Do not widen the route to `nguyennlt.com/mcp*`: it would also capture site pages
 
 ```bash
 # Claude Code
-claude mcp add --transport http nguyennlt-blog https://nguyennlt.com/mcp
+claude mcp add --transport http nguyennlt https://nguyennlt.com/mcp
 
 # Codex CLI (~/.codex/config.toml)
-#   [mcp_servers.nguyennlt-blog]
+#   [mcp_servers.nguyennlt]
 #   url = "https://nguyennlt.com/mcp"
 
 # Inspect

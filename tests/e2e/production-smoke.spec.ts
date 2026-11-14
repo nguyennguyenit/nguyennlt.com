@@ -53,6 +53,16 @@ for (const path of ['/about', '/about/', '/projects', '/projects/']) {
   });
 }
 
+test('post Markdown copy is served as noindex text/markdown with a canonical Link', async ({ request }) => {
+  const res = await request.get('/ai/goclaw-la-gi.md');
+  expect(res.status()).toBe(200);
+  const headers = res.headers();
+  expect(headers['content-type']).toContain('text/markdown');
+  expect(headers['x-robots-tag']).toContain('noindex');
+  expect(headers['link']).toContain('<https://nguyennlt.com/ai/goclaw-la-gi/>');
+  expect(headers['link']).toContain('rel="canonical"');
+});
+
 test('robots.txt is origin-controlled, not Cloudflare-managed', async ({ request }) => {
   const res = await request.get('/robots.txt');
   expect(res.status()).toBe(200);

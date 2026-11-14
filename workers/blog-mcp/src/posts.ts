@@ -14,6 +14,11 @@ export const SEARCH_MAX_LIMIT = 20;
 export const LIST_DEFAULT_LIMIT = 20;
 export const LIST_MAX_LIMIT = 50;
 
+/** Input caps: the fallback scans every post once per word, so bound query size on this public endpoint. */
+export const MAX_QUERY_LENGTH = 200;
+export const MAX_FIELD_LENGTH = 300;
+const MAX_FALLBACK_WORDS = 8;
+
 const clamp = (value: number | undefined, fallback: number, max: number) => Math.min(Math.max(value ?? fallback, 1), max);
 
 export function meta({ body: _body, ...rest }: McpPost): PostMeta {
@@ -61,7 +66,7 @@ export function search(query: string, limit?: number): SearchResult[] {
   const max = clamp(limit, SEARCH_DEFAULT_LIMIT, SEARCH_MAX_LIMIT);
   const hits = phraseHits(query);
   const seen = new Set(hits.map(({ post }) => post.url));
-  const words = [...new Set(query.split(/\s+/).filter((word) => foldText(word).length > 1))];
+  const words = [...new Set(query.split(/\s+/).filter((word) => foldText(word).length > 1))].slice(0, MAX_FALLBACK_WORDS);
   if (hits.length < max && words.length > 1) {
     const partial = new Map<string, { post: McpPost; excerpt: string; matched: number; order: number }>();
     for (const word of words) {

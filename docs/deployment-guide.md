@@ -117,7 +117,7 @@ Manual equivalent:
 
 ```bash
 pnpm mcp:index
-cd workers/blog-mcp && npx wrangler deploy
+cd workers/blog-mcp && pnpm install && pnpm exec wrangler deploy
 ```
 
 `CLOUDFLARE_API_TOKEN` (the same repo secret used for Pages) needs, in addition to Pages edit:
@@ -139,7 +139,7 @@ curl -si https://nguyennlt.com/mcp -X POST \
 
 Fallback: if the apex route does not take precedence over Pages (the request reaches Pages and
 returns 404/HTML), serve the Worker on its own host instead: add a Custom Domain
-`mcp.nguyennlt.com` in `workers/blog-mcp/wrangler.toml`, then update the endpoint URL in
+`mcp.nguyennlt.com` in `workers/blog-mcp/wrangler.jsonc`, then update the endpoint URL in
 `src/pages/ket-noi-mcp.astro`, `src/lib/ai-search/generate-llms-txt.ts` and the docs.
 
 Site side: every post also exists as `/<category>/<slug>.md`. `public/_headers` gives those files

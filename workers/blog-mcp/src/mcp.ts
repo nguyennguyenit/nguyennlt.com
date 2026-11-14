@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
 import { version } from "../package.json";
-import { CATEGORY_SLUGS, get, LIST_MAX_LIMIT, list, SEARCH_MAX_LIMIT, search } from "./posts";
+import { CATEGORY_SLUGS, get, LIST_MAX_LIMIT, list, MAX_FIELD_LENGTH, MAX_QUERY_LENGTH, SEARCH_MAX_LIMIT, search } from "./posts";
 
 const INSTRUCTIONS =
   "Blog nguyennlt.com về AI, SEO và Digital Marketing (tiếng Việt). " +
@@ -24,7 +24,7 @@ function createServer(): McpServer {
     {
       description: `Tìm bài blog theo từ khoá (không phân biệt dấu tiếng Việt). Trả về tối đa ${SEARCH_MAX_LIMIT} bài kèm trích đoạn; dùng \`get\` để đọc toàn văn.`,
       inputSchema: z.object({
-        q: z.string().trim().min(1).describe("Từ khoá hoặc cụm từ cần tìm"),
+        q: z.string().trim().min(1).max(MAX_QUERY_LENGTH).describe("Từ khoá hoặc cụm từ cần tìm"),
         limit: z.number().int().min(1).max(SEARCH_MAX_LIMIT).optional().describe("Số kết quả, mặc định 5"),
       }),
       annotations: READ_ONLY,
@@ -37,7 +37,7 @@ function createServer(): McpServer {
       description: "Liệt kê bài blog mới nhất trước, lọc theo chuyên mục hoặc thẻ, có phân trang. Không trả nội dung bài.",
       inputSchema: z.object({
         category: z.enum(CATEGORY_SLUGS).optional().describe("Chuyên mục: ai, seo hoặc digital-marketing"),
-        tag: z.string().min(1).optional().describe("Thẻ (không phân biệt dấu, hoa/thường)"),
+        tag: z.string().min(1).max(MAX_FIELD_LENGTH).optional().describe("Thẻ (không phân biệt dấu, hoa/thường)"),
         limit: z.number().int().min(1).max(LIST_MAX_LIMIT).optional().describe("Số bài mỗi trang, mặc định 20"),
         offset: z.number().int().min(0).optional().describe("Bỏ qua bấy nhiêu bài đầu"),
       }),
@@ -50,8 +50,8 @@ function createServer(): McpServer {
     {
       description: "Đọc toàn văn một bài (Markdown trong `body`) theo `url` hoặc `slug` (\"<slug>\" hoặc \"<chuyên-mục>/<slug>\"). Cần ít nhất một trong hai.",
       inputSchema: z.object({
-        url: z.string().optional().describe("URL bài, ví dụ https://nguyennlt.com/ai/<slug>"),
-        slug: z.string().optional().describe("Slug bài, có thể kèm chuyên mục: ai/<slug>"),
+        url: z.string().max(MAX_FIELD_LENGTH).optional().describe("URL bài, ví dụ https://nguyennlt.com/ai/<slug>"),
+        slug: z.string().max(MAX_FIELD_LENGTH).optional().describe("Slug bài, có thể kèm chuyên mục: ai/<slug>"),
       }),
       annotations: READ_ONLY,
     },

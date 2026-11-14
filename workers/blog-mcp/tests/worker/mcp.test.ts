@@ -85,9 +85,34 @@ describe("blog MCP", () => {
   test("search caps and validates limit", async () => {
     const one = await call("search", { q: "seo", limit: 1 });
     expect(one.structuredContent!.results).toHaveLength(1);
-    const over = await rpc("tools/call", { name: "search", arguments: { q: "seo", limit: 21 } });
-    expect(JSON.stringify(over)).toMatch(/limit|too_big|21|error/i);
-    expect(over.result?.structuredContent?.results).toBeUndefined();
+    const over = await call("search", { q: "seo", limit: 21 });
+    expect(over.isError).toBe(true);
+    expect(over.content![0]!.text).toMatch(/limit/i);
+    expect(over.structuredContent?.results).toBeUndefined();
+  });
+
+  test("search rejects a query over 200 characters and answers a 200-character multi-word query normally", async () => {
+    const tooLong = await call("search", { q: "a".repeat(201) });
+    expect(tooLong.isError).toBe(true);
+    expect(tooLong.content![0]!.text).toMatch(/q/);
+    expect(tooLong.content![0]!.text).toMatch(/200/);
+    expect(tooLong.structuredContent?.results).toBeUndefined();
+
+    const q = Array.from({ length: 40 }, (_, i) => `seo${i}`).join(" ").slice(0, 200);
+    expect(q).toHaveLength(200);
+    const ok = await call("search", { q });
+    expect(ok.isError).toBeUndefined();
+    expect(ok.structuredContent!.query).toBe(q.trim());
+    expect(Array.isArray(ok.structuredContent!.results)).toBe(true);
+  });
+
+  test("list and get reject over-long tag, url and slug", async () => {
+    const long = "a".repeat(301);
+    for (const [name, args] of [["list", { tag: long }], ["get", { slug: long }], ["get", { url: long }]] as const) {
+      const r = await call(name, args);
+      expect(r.isError).toBe(true);
+      expect(r.content![0]!.text).toMatch(/300/);
+    }
   });
 
   test("list: newest first, filters, pagination, no body", async () => {
@@ -112,8 +137,10 @@ describe("blog MCP", () => {
   });
 
   test("list rejects limit above 50", async () => {
-    const r = await rpc("tools/call", { name: "list", arguments: { limit: 51 } });
-    expect(r.result?.structuredContent?.posts).toBeUndefined();
+    const r = await call("list", { limit: 51 });
+    expect(r.isError).toBe(true);
+    expect(r.content![0]!.text).toMatch(/limit/i);
+    expect(r.structuredContent?.posts).toBeUndefined();
   });
 
   test("get by slug, category/slug and every url form returns the full post", async () => {

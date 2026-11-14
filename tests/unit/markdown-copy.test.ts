@@ -26,6 +26,19 @@ describe('markdown copy', () => {
     expect(out).toContain('## Mục 1\n\nNội dung.');
   });
 
+  it('shows dates in Vietnam time (+07:00), not UTC', () => {
+    const out = buildPostMarkdown(
+      {
+        ...post,
+        pubDatetime: new Date('2026-08-11T05:07:39+07:00'),
+        modDatetime: new Date('2026-08-12T00:30:00+07:00'),
+      },
+      'https://x.com',
+    );
+    expect(out).toContain('Published: 2026-08-11');
+    expect(out).toContain('Modified: 2026-08-12');
+  });
+
   it('adds Modified when set', () => {
     const out = buildPostMarkdown(
       { ...post, modDatetime: new Date('2026-05-02T00:00:00Z') },

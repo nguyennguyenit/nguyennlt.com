@@ -26,7 +26,14 @@ export function markdownUrl(category: Category, slug: string, site: URL | string
 export const postCanonicalUrl = (category: Category, slug: string, site: URL | string): string =>
   canonicalUrl(postUrl(category, slug), site);
 
-const day = (d: Date): string => d.toISOString().slice(0, 10);
+// Vietnam calendar day (YYYY-MM-DD), same as the dates the HTML pages show.
+const vietnamDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+const day = (d: Date): string => vietnamDay.format(d);
 
 /** Body of `/<category>/<slug>.md`: title, description, canonical + dates, then raw Markdown. */
 export function buildPostMarkdown(post: MarkdownCopyInput, site: URL | string): string {

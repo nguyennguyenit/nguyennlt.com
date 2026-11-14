@@ -1,4 +1,4 @@
-/** Shape of generated/posts.json, written by the root `pnpm mcp:index`. Keep in sync with scripts/build-mcp-index.ts. */
+/** Shape of generated/posts.json, written by the root `pnpm mcp:index`. Keep in sync with src/lib/ai-search/mcp-index.ts (a root unit test guards the keys). */
 export interface McpPost {
   slug: string;
   category: "AI" | "SEO" | "DigitalMarketing";
