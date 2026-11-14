@@ -25,7 +25,7 @@ export function pagefindIntegration(): AstroIntegration {
           );
         }
 
-        const addResult = await index.addDirectory({ path: outDir });
+        const addResult = await index.addDirectory({ path: outDir, glob: '**/*.html' });
         if (addResult.errors && addResult.errors.length) {
           throw new Error(
             `pagefind addDirectory failed: ${JSON.stringify(addResult.errors)}`,

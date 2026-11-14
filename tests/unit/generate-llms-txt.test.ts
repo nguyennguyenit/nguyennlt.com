@@ -42,6 +42,20 @@ describe('buildLlmsTxt', () => {
     expect(out).toContain('- [Bài SEO](https://x.com/seo/bai-seo/) — Mô tả SEO');
   });
 
+  it('links the Markdown copy of each post', () => {
+    expect(out).toContain('([Markdown](https://x.com/ai/bai-ai.md))');
+    expect(out).toContain('([Markdown](https://x.com/seo/bai-seo.md))');
+  });
+
+  it('has an MCP section between Posts and the footer', () => {
+    expect(out).toContain('## MCP');
+    expect(out).toContain('- Endpoint: https://x.com/mcp');
+    expect(out).toContain('- Tools: search, list, get');
+    expect(out).toContain('- Setup: https://x.com/ket-noi-mcp/');
+    expect(out.indexOf('## Posts')).toBeLessThan(out.indexOf('## MCP'));
+    expect(out.indexOf('## MCP')).toBeLessThan(out.indexOf('Generated:'));
+  });
+
   it('sorts posts newest first', () => {
     const idxSeo = out.indexOf('Bài SEO');
     const idxAi = out.indexOf('Bài AI');

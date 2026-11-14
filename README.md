@@ -24,9 +24,19 @@ pnpm test         # vitest run
 pnpm test:watch   # vitest watch
 pnpm test:e2e     # playwright test (auto build+preview)
 pnpm lint         # eslint .ts,.astro
+pnpm mcp:index    # write workers/blog-mcp/generated/posts.json (MCP Worker input)
 pnpm skills:sync  # copy .agents/skills → .claude/.cursor
 pnpm skills:check # fail if those mirrors drifted
 ```
+
+## Agent-readable layer
+
+One collector (`src/lib/ai-search/collect-posts.ts`) reads every non-draft post and feeds all of these:
+
+- **Markdown copies**: each post is also served as `/<category>/<slug>.md` (title, description, canonical URL, dates, raw body). Post HTML links it with `<link rel="alternate" type="text/markdown">`. `public/_headers` serves `.md` as `text/markdown`, `X-Robots-Tag: noindex` and `Link: <canonical>; rel="canonical"`; they are kept out of the sitemap and Pagefind.
+- **`/llms.txt`, `/llms-full.txt`**: post list (with Markdown links), an `## MCP` section, and the full archive.
+- **MCP server**: public, read-only, no auth, at `https://nguyennlt.com/mcp` (tools `search`, `list`, `get`). Code lives in `workers/blog-mcp`; setup for readers is at `/ket-noi-mcp`.
+- **`pnpm mcp:index`**: runs the collector and writes `workers/blog-mcp/generated/posts.json`, the only interface between the site and the Worker. It runs under plain Node type stripping, so modules in the collector's import chain use explicit `.ts` import extensions.
 
 ## Requirements
 

@@ -47,4 +47,24 @@ describe('llms-integration schema drift guard', () => {
     expect(slugs).not.toContain('sample-technical-seo');
     expect(slugs).not.toContain('sample-funnel-basics');
   });
+
+  it('every frontmatter field is read by collectPosts (not only required ones)', () => {
+    const shape = Object.keys(blogSchema.shape);
+    const consumed = ['ogImage', 'featured'];
+    for (const field of shape) {
+      if (consumed.includes(field)) continue;
+      expect(HANDLED_FRONTMATTER_FIELDS, `schema field "${field}" is not handled`).toContain(field);
+    }
+  });
+
+  it('collectPosts returns tags, lang, author and a trimmed body', async () => {
+    const posts = await collectPosts(path.resolve(process.cwd(), 'src/content/blog'));
+    const post = posts.find(({ slug }) => slug === 'goclaw-la-gi');
+    expect(post).toBeDefined();
+    expect(Array.isArray(post!.tags)).toBe(true);
+    expect(['vi', 'en']).toContain(post!.lang);
+    expect(post!.author.length).toBeGreaterThan(0);
+    expect(post!.body).toBe(post!.body.trim());
+    expect(post!.body.length).toBeGreaterThan(0);
+  });
 });

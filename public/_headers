@@ -1,0 +1,7 @@
+# Markdown copies of posts: /<category>/<slug>.md
+# Placeholders in header values are supported by Cloudflare Pages, so the
+# canonical HTML URL (with trailing slash) is derived from the request path.
+/:category/:slug.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Link: <https://nguyennlt.com/:category/:slug/>; rel="canonical"

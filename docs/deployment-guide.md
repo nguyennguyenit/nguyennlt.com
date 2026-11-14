@@ -6,11 +6,13 @@
 GitHub (main branch)
    └─► GH Actions
          ├─► Cloudflare Pages (static site, nguyennlt.com)
-         └─► Cloudflare Worker (newsletter API, api.nguyennlt.com)
+         ├─► Cloudflare Worker (newsletter API, api.nguyennlt.com)
+         └─► Cloudflare Worker (blog MCP, nguyennlt.com/mcp)
 ```
 
 - Static site: Astro `output:'static'` → HTML/CSS/JS in `dist/` → Pages CDN
 - Newsletter: edge Worker at `api.nguyennlt.com/newsletter/subscribe`
+- Blog MCP: read-only Worker `nguyennlt-blog-mcp` on route `nguyennlt.com/mcp` (see "Blog MCP Worker")
 - Secrets: Worker-only (`wrangler secret put`). Pages receives only `PUBLIC_*` vars.
 
 ## Current status
@@ -102,6 +104,48 @@ curl -i -X OPTIONS https://api.nguyennlt.com/newsletter/subscribe \
 
 `workers/newsletter/wrangler.toml` owns the `api.nguyennlt.com` Custom Domain. Cloudflare creates
 its DNS record and certificate during `wrangler deploy`.
+
+### 3.1 Blog MCP Worker
+
+Public, read-only MCP server (`search`, `list`, `get`) in `workers/blog-mcp`. No secrets, no
+bindings. It serves from a post index generated from the site content, so it ships together with
+content changes.
+
+Deploy: `.github/workflows/deploy-blog-mcp.yml` runs on push to `main`. It runs `pnpm mcp:index`
+(writes `workers/blog-mcp/generated/posts.json` from `src/content/blog`) and then `wrangler deploy`.
+Manual equivalent:
+
+```bash
+pnpm mcp:index
+cd workers/blog-mcp && npx wrangler deploy
+```
+
+`CLOUDFLARE_API_TOKEN` (the same repo secret used for Pages) needs, in addition to Pages edit:
+
+- Account → Workers Scripts → Edit
+- Zone (`nguyennlt.com`) → Workers Routes → Edit
+
+Route patterns (zone `nguyennlt.com`): `nguyennlt.com/mcp` and `nguyennlt.com/mcp/*`. Do not use
+`nguyennlt.com/mcp*`: it would also capture site pages whose path starts with `mcp`.
+
+Worker routes take precedence over Pages for the same hostname. Verify after the first deploy:
+
+```bash
+curl -si https://nguyennlt.com/mcp -X POST \
+  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+# Expect: 200 with search, list, get. https://nguyennlt.com/ket-noi-mcp must still be the Pages page.
+```
+
+Fallback: if the apex route does not take precedence over Pages (the request reaches Pages and
+returns 404/HTML), serve the Worker on its own host instead: add a Custom Domain
+`mcp.nguyennlt.com` in `workers/blog-mcp/wrangler.toml`, then update the endpoint URL in
+`src/pages/ket-noi-mcp.astro`, `src/lib/ai-search/generate-llms-txt.ts` and the docs.
+
+Site side: every post also exists as `/<category>/<slug>.md`. `public/_headers` gives those files
+`Content-Type: text/markdown`, `X-Robots-Tag: noindex` and a `Link: <canonical>; rel="canonical"`
+built from Pages `_headers` placeholders (`/:category/:slug.md`). `deploy-pages.yml` ignores only
+root-level `*.md` (README etc.), so editing a post under `src/content/` deploys the site.
 
 ### 4. Custom domain + DNS
 
