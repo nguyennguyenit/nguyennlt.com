@@ -115,6 +115,21 @@ describe("blog MCP", () => {
     }
   });
 
+  test("JSON-RPC batches are rejected with 400/-32600; a single call still works", async () => {
+    const headers = { host: "nguyennlt.com", "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18" };
+    const msg = (id: number) => ({ jsonrpc: "2.0", id, method: "tools/call", params: { name: "search", arguments: { q: "seo" } } });
+    for (const url of [ENDPOINT, `${ENDPOINT}/`]) {
+      const r = await exports.default.fetch(url, { method: "POST", headers, body: JSON.stringify([msg(1), msg(2)]) });
+      expect(r.status).toBe(400);
+      const body = (await r.json()) as { error: { code: number; message: string } };
+      expect(body.error.code).toBe(-32600);
+      expect(body.error.message).toMatch(/batch/i);
+    }
+    expect((await call("search", { q: "seo" })).isError).toBeUndefined();
+    const slash = await exports.default.fetch(`${ENDPOINT}/`, { method: "POST", headers, body: JSON.stringify(msg(9)) });
+    expect(slash.status).toBe(200);
+  });
+
   test("list: newest first, filters, pagination, no body", async () => {
     const all = (await call("list", {})).structuredContent!;
     expect(all.total).toBe(fixture.posts.length);

@@ -11,6 +11,8 @@ on:
       - 'src/lib/slug.ts'
       - 'src/lib/seo/canonical.ts'
       - 'scripts/build-mcp-index.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/deploy-blog-mcp.yml'
   push:
     branches: [main]
@@ -23,6 +25,8 @@ on:
       - 'src/lib/slug.ts'
       - 'src/lib/seo/canonical.ts'
       - 'scripts/build-mcp-index.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/deploy-blog-mcp.yml'
   workflow_dispatch:
 

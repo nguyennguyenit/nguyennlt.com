@@ -50,7 +50,7 @@ pnpm test                    # vitest in workerd (@cloudflare/vitest-plugin), fi
 
 ## Deploy
 
-`.github/workflows/deploy-blog-mcp.yml` runs `pnpm mcp:index`, typecheck and tests on pull requests, and on push to `main` also runs `wrangler deploy` (applies the routes `nguyennlt.com/mcp` and `nguyennlt.com/mcp/*`, zone `nguyennlt.com`) followed by a smoke test against production. It uses the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets (the token needs Workers Scripts edit plus Workers Routes edit on the zone). A post-only change redeploys the Worker because the index is bundled.
+`.github/workflows/deploy-blog-mcp.yml` runs `pnpm mcp:index`, typecheck, tests and a `wrangler deploy --dry-run` bundle on pull requests, and on push to `main` also runs `wrangler deploy` (applies the routes `nguyennlt.com/mcp` and `nguyennlt.com/mcp/*`, zone `nguyennlt.com`) followed by a smoke test against production. It uses the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets (the token needs Workers Scripts edit plus Workers Routes edit on the zone). A post-only change redeploys the Worker because the index is bundled.
 
 Manual deploy: `pnpm mcp:index` at the root, then `pnpm exec wrangler deploy` here. Dry run: `pnpm exec wrangler deploy --dry-run --outdir /tmp/blog-mcp-dry`.
 
