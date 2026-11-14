@@ -2,13 +2,27 @@ import { mcp } from "./mcp";
 
 const json = (body: object, status: number) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
-/** True when a POST body is a JSON-RPC batch (a JSON array). Reads a clone so the original body stays intact. */
+/** UTF-8 BOM bytes and JSON whitespace: skipped before the first significant byte. */
+const SKIPPABLE = new Set([0xef, 0xbb, 0xbf, 0x20, 0x09, 0x0a, 0x0d]);
+
+/**
+ * True when a POST body is a JSON-RPC batch, i.e. its first significant byte is `[`.
+ * Reads a clone only up to that byte (never buffers the body), so the original stays intact
+ * and the MCP handler's own size limit still applies.
+ */
 async function isBatch(request: Request): Promise<boolean> {
-  if (request.method !== "POST") return false;
+  if (request.method !== "POST" || !request.body) return false;
+  const reader = request.clone().body!.getReader();
   try {
-    return Array.isArray(JSON.parse(await request.clone().text()));
-  } catch {
-    return false; // not JSON: let the MCP handler report the parse error
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return false;
+      for (const byte of value) {
+        if (!SKIPPABLE.has(byte)) return byte === 0x5b;
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
   }
 }
 

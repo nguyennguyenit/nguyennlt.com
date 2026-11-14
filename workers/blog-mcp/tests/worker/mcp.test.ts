@@ -130,6 +130,23 @@ describe("blog MCP", () => {
     expect(slash.status).toBe(200);
   });
 
+  test("batch detection skips leading whitespace and a BOM; oversize single bodies are left to the SDK limit", async () => {
+    const headers = { host: "nguyennlt.com", "content-type": "application/json", accept: "application/json, text/event-stream", "mcp-protocol-version": "2025-06-18" };
+    const msg = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search", arguments: { q: "seo" } } });
+    for (const prefix of ["  \n\t", "\uFEFF", "\uFEFF \r\n"]) {
+      const r = await exports.default.fetch(ENDPOINT, { method: "POST", headers, body: `${prefix}[${msg}]` });
+      expect(r.status).toBe(400);
+      expect(((await r.json()) as { error: { code: number } }).error.code).toBe(-32600);
+    }
+    const single = await exports.default.fetch(ENDPOINT, { method: "POST", headers, body: `\n ${msg}` });
+    expect(single.status).toBe(200);
+
+    const big = JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "search", arguments: { q: "x" }, pad: "a".repeat(4 * 1024 * 1024 + 1024) } });
+    const oversize = await exports.default.fetch(ENDPOINT, { method: "POST", headers, body: big });
+    expect(oversize.status).toBe(413);
+    expect(JSON.stringify(await oversize.json())).not.toContain("batch");
+  });
+
   test("list: newest first, filters, pagination, no body", async () => {
     const all = (await call("list", {})).structuredContent!;
     expect(all.total).toBe(fixture.posts.length);
