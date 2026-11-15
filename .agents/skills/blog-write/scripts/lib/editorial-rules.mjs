@@ -163,10 +163,6 @@ export function fold(value) {
     .toLowerCase();
 }
 
-function tokens(query) {
-  return fold(query).split(/[^a-z0-9]+/).filter((token) => token.length > 1);
-}
-
 function applies(rule, filters) {
   if (filters.stage && !rule.stages.includes(filters.stage)) return false;
   if (filters.tier && rule.tier !== filters.tier) return false;
@@ -174,37 +170,172 @@ function applies(rule, filters) {
   return true;
 }
 
-export function searchRules(dataset, query, filters = {}) {
-  const words = tokens(query);
-  if (words.length === 0) return [];
-  const phrase = fold(query).trim();
+export const SEARCH_EVAL_FILE = path.join(path.dirname(CORE_RULES_FILE), "search-eval.jsonl");
 
-  return dataset.rules
-    .filter((rule) => applies(rule, filters))
-    .map((rule) => {
-      const id = fold(rule.id);
-      const tags = rule.tags.map(fold);
-      const text = fold(rule.rule);
-      const notes = fold([rule.why, rule.check].filter(Boolean).join(" "));
-      const extra = fold([...(rule.good ?? []), ...(rule.bad ?? []), rule.source].join(" "));
-      let score = 0;
-      let matched = 0;
-      for (const word of words) {
-        let hit = 0;
-        if (tags.includes(word)) hit += 6;
-        if (id.split("-").includes(word)) hit += 6;
-        else if (id.includes(word)) hit += 3;
-        if (text.includes(word)) hit += 3;
-        if (notes.includes(word)) hit += 2;
-        if (extra.includes(word)) hit += 1;
-        if (hit > 0) matched += 1;
-        score += hit;
+export function loadSearchEval(file = SEARCH_EVAL_FILE) {
+  return fs
+    .readFileSync(file, "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line));
+}
+
+/**
+ * Run the search eval: a positive case (`expect`) passes when any expected id is in the top 3; a
+ * negative case passes when no `reject` id is in the top 3, or, with `expectEmpty`, when nothing is returned.
+ */
+export function evalSearch(dataset, cases, { top = 3 } = {}) {
+  const known = new Set(dataset.rules.map((rule) => rule.id));
+  const results = cases.map((item) => {
+    const query = item.q ?? item.file_text ?? "";
+    const all = searchRules(dataset, query);
+    const hits = all.slice(0, top).map((rule) => rule.id);
+    const positive = Array.isArray(item.expect);
+    const unknown = [...(item.expect ?? []), ...(item.reject ?? [])].filter((id) => !known.has(id));
+    const pass = positive
+      ? item.expect.some((id) => hits.includes(id))
+      : item.expectEmpty
+        ? all.length === 0
+        : !item.reject.some((id) => hits.includes(id));
+    return { id: item.id, positive, pass, hits, unknown, expect: item.expect, reject: item.reject };
+  });
+  return { positives: results.filter((r) => r.positive), negatives: results.filter((r) => !r.positive), results };
+}
+
+/**
+ * BM25 over one document per rule (id words, tags, rule, why, check, good, bad; `source` is provenance
+ * and stays out). Field weights are folded into the term frequency (BM25F style): id and tags say what
+ * the rule is about, the rule text states it, the rest elaborates. Terms are diacritic-folded syllables
+ * plus adjacent-syllable bigrams, so a Vietnamese compound ("tieu de", "anchor text") scores above a
+ * single shared syllable. Filters narrow the result after scoring; ties break by tier order, then id.
+ */
+const BM25_K1 = 1.2;
+const BM25_B = 0.75;
+const FIELD_WEIGHTS = { id: 3, tags: 3, rule: 2, why: 1, check: 1, good: 1, bad: 1 };
+
+/** Folded function words that carry no topic; a query made only of these returns nothing. */
+const STOPWORDS = new Set(
+  ("la gi va cua the nao cho co khong mot cac nhung duoc de khi thi ma hay nay do trong voi ve tu den se da dang nhu neu cung " +
+    "rat bi tren duoi no bao nhieu nen the a an of to and or is in on for it " +
+    "minh ban toi chung nguoi cai viec them sau truoc hon roi bang theo nhu hom ra vao len lai moi tat ca")
+    .split(" "),
+);
+
+/** Runs of adjacent syllables; punctuation ends a run so a bigram never spans a clause. The em dash is a
+ * topic of its own (a rule bans it), so it becomes the words "em dash" instead of vanishing as punctuation. */
+function runs(text) {
+  return fold(String(text ?? "").replaceAll("—", " em dash "))
+    .split(/[^a-z0-9 \t\r\n]+/)
+    .map((run) => run.split(/\s+/).filter((token) => token.length > 1));
+}
+
+/** Unigrams and bigrams of the non-stopword syllables; a stopword breaks bigram adjacency. */
+function terms(text) {
+  const out = [];
+  for (const run of runs(text)) {
+    let previous = null;
+    for (const token of run) {
+      if (STOPWORDS.has(token)) {
+        previous = null;
+        continue;
       }
-      if (matched === words.length) score += 10;
-      if (words.length > 1 && (text.includes(phrase) || id.includes(phrase.replace(/\s+/g, "-")))) score += 8;
-      return { rule, score };
-    })
-    .filter((item) => item.score > 0)
+      out.push(token);
+      if (previous) out.push(`${previous}_${token}`);
+      previous = token;
+    }
+  }
+  return out;
+}
+
+const indexCache = new WeakMap();
+
+function indexFor(dataset) {
+  const cached = indexCache.get(dataset.rules);
+  if (cached && cached.size === dataset.rules.length) return cached;
+  const docs = dataset.rules.map((rule) => {
+    const tf = new Map();
+    let length = 0;
+    const add = (text, weight) => {
+      for (const term of terms(text)) {
+        tf.set(term, (tf.get(term) ?? 0) + weight);
+        length += weight;
+      }
+    };
+    add(rule.id.replaceAll("-", " "), FIELD_WEIGHTS.id);
+    add(rule.tags.map((tag) => tag.replaceAll("-", " ")).join(", "), FIELD_WEIGHTS.tags);
+    add(rule.rule, FIELD_WEIGHTS.rule);
+    add(rule.why ?? "", FIELD_WEIGHTS.why);
+    add(rule.check ?? "", FIELD_WEIGHTS.check);
+    add((rule.good ?? []).join(". "), FIELD_WEIGHTS.good);
+    add((rule.bad ?? []).join(". "), FIELD_WEIGHTS.bad);
+    return { tf, length };
+  });
+  const df = new Map();
+  for (const { tf } of docs) for (const term of tf.keys()) df.set(term, (df.get(term) ?? 0) + 1);
+  const size = docs.length;
+  const avgLength = docs.reduce((sum, doc) => sum + doc.length, 0) / Math.max(size, 1);
+  const index = { size, docs, df, avgLength };
+  indexCache.set(dataset.rules, index);
+  return index;
+}
+
+function bm25(index, doc, queryTerms) {
+  let score = 0;
+  for (const term of queryTerms) {
+    const f = doc.tf.get(term);
+    if (!f) continue;
+    const n = index.df.get(term);
+    const idf = Math.log(1 + (index.size - n + 0.5) / (n + 0.5));
+    score += (idf * f * (BM25_K1 + 1)) / (f + BM25_K1 * (1 - BM25_B + (BM25_B * doc.length) / index.avgLength));
+  }
+  return score;
+}
+
+/** Queries with more terms than this (a pasted draft) are scored sentence by sentence. */
+const LONG_QUERY_TERMS = 24;
+const WINDOW_WORDS = 30;
+const WINDOW_STRIDE = 15;
+
+/**
+ * Long queries: a draft is split into sentences (a sentence over 40 words becomes overlapping 30-word
+ * windows) and each segment is scored as its own query; a rule's score is its BEST segment (max).
+ * Scoring the whole draft as one query lets the many generic words in a long text add up to the same
+ * score as a real hit, so a rule that one sentence matches strongly gets drowned. Measured on
+ * data/search-eval.jsonl (`editorial.mjs eval-search`): whole-text 24/34 Hit@3 -> per-sentence max
+ * 26/34; adding a share of the second-best segment gave 26/34 at 0.25 and 25/34 at 0.5, z-scoring each segment
+ * 23/34, and keeping only each sentence's rarest 2-6 terms 21-24/34, so plain max stays.
+ */
+function segments(query) {
+  const out = [];
+  for (const sentence of String(query).split(/(?<=[.!?…])\s+|\r?\n+/)) {
+    const words = sentence.trim().split(/\s+/).filter(Boolean);
+    if (words.length <= 40) {
+      if (words.length > 0) out.push(words.join(" "));
+      continue;
+    }
+    for (let start = 0; start < words.length; start += WINDOW_STRIDE) {
+      out.push(words.slice(start, start + WINDOW_WORDS).join(" "));
+      if (start + WINDOW_WORDS >= words.length) break;
+    }
+  }
+  return out;
+}
+
+export function searchRules(dataset, query, filters = {}) {
+  const queryTerms = [...new Set(terms(query))];
+  if (queryTerms.length === 0) return [];
+  const index = indexFor(dataset);
+  const parts = queryTerms.length > LONG_QUERY_TERMS ? segments(query).map((part) => [...new Set(terms(part))]).filter((part) => part.length > 0) : [queryTerms];
+  const best = dataset.rules.map(() => 0);
+  for (const part of parts) {
+    index.docs.forEach((doc, k) => {
+      const score = bm25(index, doc, part);
+      if (score > best[k]) best[k] = score;
+    });
+  }
+  return dataset.rules
+    .map((rule, k) => ({ rule, score: best[k] }))
+    .filter((item) => item.score > 0 && applies(item.rule, filters))
     .sort((a, b) => b.score - a.score || TIERS.indexOf(a.rule.tier) - TIERS.indexOf(b.rule.tier) || a.rule.id.localeCompare(b.rule.id))
     .map((item) => item.rule);
 }
