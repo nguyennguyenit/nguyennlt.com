@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { loadKnowFiles } from "../../scripts/lib/kb";
-import { hitDocs, isEvidence, isHit, metrics, parseEvalSet, rankQuery, type EvalQuery } from "../../scripts/lib/eval";
+import { isEvidence, isHit, metrics, parseEvalSet, rankQuery, type EvalQuery } from "../../scripts/lib/eval";
 import { buildKb } from "../../src/kb/build";
 import { createKb, type KbData, type KbNote } from "../../src/kb/index";
 
@@ -115,13 +115,7 @@ describe("topics in the kb", () => {
 
 describe("eval metrics", () => {
   const q = (id: string, group: string, any: string[], extra: Partial<EvalQuery> = {}): EvalQuery => ({ id, group, q: id, any, holdout: false, ...extra });
-  const hit = (path: string, score = 1, chars = 100) => ({ ref: path, path, score, chars });
-
-  test("hitDocs dedupes by document in order and maps refs without a path", () => {
-    expect(hitDocs([hit("a"), hit("b"), hit("a")])).toEqual(["a", "b"]);
-    expect(hitDocs([{ ref: "r1", score: 1 }], new Map([["r1", "p1"]]))).toEqual(["p1"]);
-    expect(() => hitDocs([{ ref: "zz", score: 1 }])).toThrow();
-  });
+  const hit = (path: string, score = 1, chars = 100) => ({ path, score, chars });
 
   test("Hit@5 looks at the documents of the top five hits, evidence at the top ten", () => {
     const hits = ["1", "2", "3", "4", "5", "6", "7"].map((p) => hit(p));

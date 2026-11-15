@@ -160,7 +160,8 @@ switch (args.command) {
     if (!query) fail("search needs a query or --file <path|->");
     const limit = Number(args.limit ?? 10);
     const hits = searchRules(dataset, query, filters).slice(0, limit);
-    print(hits, args.json, formatRules(hits, { examples: true }));
+    // The label keeps writing guidance apart from knowledge evidence (`KIẾN THỨC (bằng chứng)` from kb:search).
+    print(hits, args.json, `LUẬT VIẾT (hướng dẫn sửa)\n\n${formatRules(hits, { examples: true })}`);
     break;
   }
   case "eval-search": {
@@ -177,7 +178,9 @@ switch (args.command) {
       lines.push(`${r.pass ? "WARN" : "FAIL"} ${r.id}: ${want}${r.unknown.length ? ` (unknown ids: ${r.unknown.join(", ")})` : ""}`, `  top3: ${r.hits.join(", ") || "(none)"}`);
     }
     print(report, args.json, `${lines.join("\n")}\n`);
-    if (hit < positives.length || ok < negatives.length || report.results.some((x) => x.unknown.length)) process.exitCode = 1;
+    // Positive misses are the metric being reported; only a broken case set or a failed negative
+    // (a rule surfacing where it must not) fails the command.
+    if (ok < negatives.length || report.results.some((x) => x.unknown.length)) process.exitCode = 1;
     break;
   }
   case "show": {

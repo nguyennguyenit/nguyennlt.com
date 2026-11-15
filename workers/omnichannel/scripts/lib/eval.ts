@@ -14,13 +14,11 @@ export interface EvalQuery {
   why?: string;
 }
 
-/** A search hit as far as the eval cares; `path` is missing on hits from builds before topics existed. */
+/** A search hit as far as the eval cares. */
 export interface EvalHit {
-  ref: string;
-  path?: string;
+  path: string;
   score: number;
-  chars?: number;
-  snippet?: string;
+  chars: number;
 }
 
 /** One query's results, as the agent sees them: the first 5 and 10 hits of `kb_search`. */
@@ -55,25 +53,21 @@ export interface Report {
   gaps: { id: string; missing: string[] }[];
 }
 
-/** Maps hits to documents: the hit `path`, else the path registered for its `ref`; order kept, duplicates dropped. */
-export function hitDocs(hits: EvalHit[], pathOfRef?: ReadonlyMap<string, string>): string[] {
+/** Distinct documents of `hits`, in rank order. */
+function hitDocs(hits: EvalHit[]): string[] {
   const docs: string[] = [];
-  for (const h of hits) {
-    const p = h.path ?? pathOfRef?.get(h.ref);
-    if (p === undefined) throw new Error(`hit ${h.ref} has no path`);
-    if (!docs.includes(p)) docs.push(p);
-  }
+  for (const h of hits) if (!docs.includes(h.path)) docs.push(h.path);
   return docs;
 }
 
 /** Packs one search result list into what the metrics need. */
-export function rankQuery(query: EvalQuery, hits: EvalHit[], pathOfRef?: ReadonlyMap<string, string>): RankedQuery {
+export function rankQuery(query: EvalQuery, hits: EvalHit[]): RankedQuery {
   return {
     query,
-    docs5: hitDocs(hits.slice(0, HIT_TOP), pathOfRef),
-    docs10: hitDocs(hits.slice(0, EVIDENCE_TOP), pathOfRef),
+    docs5: hitDocs(hits.slice(0, HIT_TOP)),
+    docs10: hitDocs(hits.slice(0, EVIDENCE_TOP)),
     top: hits[0]?.score ?? 0,
-    chars: hits.slice(0, HIT_TOP).reduce((a, h) => a + (h.chars ?? h.snippet?.length ?? 0), 0),
+    chars: hits.slice(0, HIT_TOP).reduce((a, h) => a + h.chars, 0),
   };
 }
 
