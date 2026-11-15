@@ -175,7 +175,7 @@ switch (args.command) {
     ];
     for (const r of report.results.filter((x) => !x.pass || x.unknown.length > 0)) {
       const want = r.positive ? `expect ${r.expect.join(" | ")}` : r.reject ? `reject ${r.reject.join(" | ")}` : "expect no results";
-      lines.push(`${r.pass ? "WARN" : "FAIL"} ${r.id}: ${want}${r.unknown.length ? ` (unknown ids: ${r.unknown.join(", ")})` : ""}`, `  top3: ${r.hits.join(", ") || "(none)"}`);
+      lines.push(`${r.pass ? "WARN" : r.positive ? "MISS" : "FAIL"} ${r.id}: ${want}${r.unknown.length ? ` (unknown ids: ${r.unknown.join(", ")})` : ""}`, `  top3: ${r.hits.join(", ") || "(none)"}`);
     }
     print(report, args.json, `${lines.join("\n")}\n`);
     // Positive misses are the metric being reported; only a broken case set or a failed negative
