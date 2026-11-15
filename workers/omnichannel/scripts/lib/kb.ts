@@ -4,19 +4,41 @@ import type { KbFile } from "../../src/kb/build";
 
 export const KB_DIR = "kb";
 
-/** Every `<root>/<folder>/notes/*.md`, with `/`-separated paths relative to `root`. */
-export function loadNoteFiles(root: string): KbFile[] {
-  const files: KbFile[] = [];
-  for (const folder of readdirSync(root, { withFileTypes: true })) {
-    if (!folder.isDirectory()) continue;
-    const dir = join(root, folder.name, "notes");
-    let names: string[];
-    try {
-      names = readdirSync(dir).filter((n) => n.endsWith(".md"));
-    } catch {
-      continue;
-    }
-    for (const name of names) files.push({ path: `${folder.name}/notes/${name}`, text: readFileSync(join(dir, name), "utf8") });
+function mdFiles(dir: string, recursive: boolean): string[] {
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
   }
-  return files;
+  const out: string[] = [];
+  for (const e of entries) {
+    if (e.isDirectory() && recursive) out.push(...mdFiles(join(dir, e.name), true).map((p) => `${e.name}/${p}`));
+    else if (e.isFile() && e.name.endsWith(".md")) out.push(e.name);
+  }
+  return out;
+}
+
+const dirs = (dir: string): string[] => {
+  try {
+    return readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * The knowledge files under `root` (the knowledge repo, or `kb/` which mirrors it): source notes
+ * `<domain>/sources/<course>/notes/*.md` and topics `<domain>/topics/<subfolders>/*.md`, with `/`-separated
+ * paths relative to `root`. Transcripts, frames and everything else are ignored.
+ */
+export function loadKnowFiles(root: string): KbFile[] {
+  const paths: string[] = [];
+  for (const domain of dirs(root)) {
+    for (const course of dirs(join(root, domain, "sources"))) {
+      for (const n of mdFiles(join(root, domain, "sources", course, "notes"), false)) paths.push(`${domain}/sources/${course}/notes/${n}`);
+    }
+    for (const t of mdFiles(join(root, domain, "topics"), true)) paths.push(`${domain}/topics/${t}`);
+  }
+  return paths.sort().map((path) => ({ path, text: readFileSync(join(root, path), "utf8") }));
 }

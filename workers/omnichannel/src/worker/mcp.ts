@@ -20,8 +20,8 @@ const INSTRUCTIONS =
   "Mọi mục trả về đều có `url`; khi nhắc tới mục nào, chèn đúng link đó. " +
   "Tên khối có thể trùng giữa các pha; khi nhận `ambiguous`, chọn id trong `candidates`.";
 const KB_INSTRUCTIONS =
-  " Kho kiến thức marketing (Facebook Ads, dataset/CAPI, funnel, chatbot, n8n/automation, AI): " +
-  "kb_search tìm đoạn liên quan, kb_read đọc cả ghi chú hoặc một mục theo `ref`; `related` là các ghi chú liên kết. " +
+  " Kho kiến thức marketing + AI (Facebook Ads, dataset/CAPI, funnel, chatbot, n8n/automation, AI agent): gồm chủ đề tổng hợp (`kind: topic`, nên đọc trước) và ghi chú từng bài học (`kind: note`). " +
+  "kb_search tìm đoạn liên quan, kb_read đọc cả tài liệu hoặc một mục theo `ref` hay `path`; `related` là các tài liệu liên kết. " +
   "Tìm vài lần với từ khoá khác nhau (có/không dấu, tiếng Anh) rồi đọc mục cần thiết trước khi trả lời.";
 
 // One frozen core per isolate; `env` comes from the module import because the MCP factory receives none.
@@ -117,7 +117,7 @@ function createServer(withKb: boolean): McpServer {
     server.registerTool(
       "kb_search",
       {
-        description: "Tìm trong kho kiến thức marketing (không phân biệt dấu). Trả về đoạn trích, mục và `ref` để kb_read.",
+        description: "Tìm trong kho kiến thức marketing + AI (chủ đề tổng hợp và ghi chú bài học; không phân biệt dấu). Trả về đoạn trích, mục, `kind` (topic|note), `path` và `ref` để kb_read.",
         inputSchema: z.object({ q: z.string().min(1), limit: z.number().int().min(1).max(30).optional() }),
         annotations: READ_ONLY,
       },
@@ -126,8 +126,8 @@ function createServer(withKb: boolean): McpServer {
     server.registerTool(
       "kb_read",
       {
-        description: "Đọc một ghi chú theo `ref` (cả bài, hoặc một mục theo tên/số mục). Kèm danh sách mục và ghi chú liên quan.",
-        inputSchema: z.object({ ref: z.string().min(1), section: z.string().optional() }),
+        description: "Đọc một chủ đề hoặc ghi chú trong kho marketing + AI theo `ref` hoặc `path` (cả tài liệu, hoặc một mục theo tên/số mục). Kèm danh sách mục và tài liệu liên quan.",
+        inputSchema: z.object({ ref: z.string().min(1).describe("`ref` hoặc `path` (vd marketing/topics/dataset-capi/dataset-va-capi-co-ban.md) từ kb_search"), section: z.string().optional() }),
         annotations: READ_ONLY,
       },
       async ({ ref, section }) => result(kb.read(ref, section)),

@@ -1,6 +1,6 @@
 # Super Ads v2 — bài trùng với Super Ads v1
 
-> Khoá "2024 | Super Ads v2: Fb Ads + Dataset + Ads Funnel" có 22 bài. Bài 1–20 phát **cùng video** (cùng mã video Bunny) với Super Ads v1 nên không quay lại; xem ghi chú ở bản v1. Chỉ Bài 21–22 là nội dung mới. Mã video từng bài: `scripts/record/super-ads-v2-lessons.json`.
+> Khoá "2024 | Super Ads v2: Fb Ads + Dataset + Ads Funnel" có 22 bài. Bài 1–20 phát **cùng video** (cùng mã video Bunny) với Super Ads v1 nên không quay lại; xem ghi chú ở bản v1. Chỉ Bài 21–22 là nội dung mới. Mã video từng bài: `tools/record/super-ads-v2-lessons.json`.
 
 | Bài v2 | Tên bài | Ghi chú |
 |---|---|---|
