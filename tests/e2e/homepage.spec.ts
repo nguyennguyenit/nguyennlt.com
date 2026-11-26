@@ -112,7 +112,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
   await expect(preview.locator('[data-featured-post-title]')).toHaveText([
-    'MCP là gì? Model Context Protocol giải thích cho marketer và chủ shop',
+    'MCP là gì? Cách AI kết nối với dữ liệu bán hàng của bạn',
     'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
     'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
   ]);
@@ -238,7 +238,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   const cards = page.locator('[data-home-grid] [data-post-card]');
   await expect(cards).toHaveCount(11);
   await expect(cards.nth(0)).toContainText(
-    'MCP là gì? Model Context Protocol giải thích cho marketer và chủ shop',
+    'MCP là gì? Cách AI kết nối với dữ liệu bán hàng của bạn',
   );
   await expect(cards.nth(1)).toContainText(
     'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
