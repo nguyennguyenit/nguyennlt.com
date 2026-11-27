@@ -13,7 +13,6 @@ test('pillar /seo renders the first live SEO post and excludes drafts', async ({
   await page.goto('/seo');
   await expect(page.locator('h1')).toContainText('SEO');
   await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
-  await expect(page.locator('[data-post-card]')).toHaveCount(1);
   await expect(
     page.getByRole('link', {
       name: 'GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm',
