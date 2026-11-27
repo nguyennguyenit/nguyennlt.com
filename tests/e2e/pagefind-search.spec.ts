@@ -50,6 +50,49 @@ test.describe('Pagefind search', () => {
     expect(hrefs).not.toContain('/projects/');
   });
 
+  test('indexes article bodies only and highlights hits', async ({ page }) => {
+    await page.goto('/');
+    await getHeaderTrigger(page).click();
+    await page.locator('#search-input').fill('n8n');
+    const results = page.locator('#search-results');
+    await expect(results).toHaveAttribute('data-search-state', 'ready');
+    const hrefs = await results
+      .locator('a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+    expect(hrefs).toContain('/ai/n8n-la-gi/');
+    expect(hrefs.filter((href) => !/^\/[^/]+\/[^/]+\/$/.test(href))).toEqual([]);
+    await expect(results).not.toContainText('<mark>');
+    await expect(results).not.toContainText('ký tự để tìm');
+    await expect(results.locator('mark').first()).toBeVisible();
+  });
+
+  test('closes on the first Escape and opens the top hit on Enter', async ({ page }) => {
+    await page.goto('/');
+    const trigger = getHeaderTrigger(page);
+    const input = page.locator('#search-input');
+    await trigger.click();
+    await input.fill('n8n');
+    await expect(page.locator('#search-results')).toHaveAttribute('data-search-state', 'ready');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#search-dialog')).toHaveJSProperty('open', false);
+
+    // Enter pressed before results arrive opens the top hit once they render.
+    await trigger.click();
+    await input.fill('n8n');
+    await input.press('Enter');
+    await expect(page).toHaveURL(/\/ai\/n8n-la-gi\/$/);
+  });
+
+  test('finds unaccented đ phrases in the real index', async ({ page }) => {
+    await page.goto('/');
+    await getHeaderTrigger(page).click();
+    const results = page.locator('#search-results');
+    // `đ` is not a tone mark; Pagefind alone returns nothing for "dieu".
+    await page.locator('#search-input').fill('dieu phoi');
+    await expect(results).toHaveAttribute('data-search-state', 'ready');
+    await expect(results.locator('a').first().locator('mark').first()).toHaveText(/^điều phối$/i);
+  });
+
   test('renders hostile fields as text and rejects cross-origin URLs', async ({ page }) => {
     await page.route('**/pagefind/pagefind.js', (route) =>
       route.fulfill({
@@ -62,6 +105,11 @@ test.describe('Pagefind search', () => {
                 url: '/safe',
                 meta: { title: '<img src=x onerror=alert(1)>' },
                 excerpt: '<script>globalThis.pwned=true</script>'
+              }) },
+              { data: async () => ({
+                url: '/safe-content',
+                meta: { title: 'content' },
+                content: 'content <img src=x onerror=alert(1)> <mark>no</mark> hostile'
               }) },
               { data: async () => ({
                 url: 'https://evil.example/x',
@@ -82,8 +130,12 @@ test.describe('Pagefind search', () => {
     await page.locator('#search-input').fill('hostile');
     const results = page.locator('#search-results');
     await expect(results).toHaveAttribute('data-search-state', 'ready');
-    await expect(results.locator('a')).toHaveCount(1);
-    await expect(results.locator('a')).toHaveAttribute('href', '/safe');
+    await expect(results.locator('a')).toHaveCount(2);
+    await expect(results.locator('a[href="/safe"]')).toHaveCount(1);
+    await expect(results.locator('a[href="/safe-content"] mark')).toHaveText(['hostile']);
+    await expect(results.locator('a[href="/safe-content"]')).toContainText(
+      '<img src=x onerror=alert(1)> <mark>no</mark>',
+    );
     await expect(results).toContainText('<img src=x onerror=alert(1)>');
     await expect(results).toContainText('<script>globalThis.pwned=true</script>');
     await expect(results.locator('img, script')).toHaveCount(0);

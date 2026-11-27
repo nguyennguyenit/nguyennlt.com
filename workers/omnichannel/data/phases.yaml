@@ -1,0 +1,54 @@
+- id: P0
+  name: Nền tảng
+  customerQuestion: Mọi nơi khách hỏi đều nhận cùng một câu trả lời chuẩn?
+  producesForNextPhase:
+    - Bộ claim đã duyệt
+    - Website, feed sản phẩm chuẩn
+    - Tracking chung có đồng ý
+  saleSeasonRhythm: Xong trước đợt sale 2-3 tuần, vì CPAS, Merchant Center cần thời gian duyệt
+  rewritten: false
+- id: P1
+  name: Nhận biết
+  customerQuestion: Loại sản phẩm này có hợp với nhu cầu của mình không?
+  producesForNextPhase:
+    - Tệp người xem video
+    - Mention, backlink thương hiệu
+    - Lượt tìm tên thương hiệu
+  saleSeasonRhythm: Gom tệp 2-3 tuần trước ngày sale
+  rewritten: false
+- id: P2
+  name: Tìm hiểu
+  customerQuestion: Thành phần, công dụng, cách dùng có đúng như quảng cáo?
+  producesForNextPhase:
+    - Tệp nhắn tin, quan tâm OA
+    - Traffic tìm kiếm, AI
+    - Kho câu hỏi thật
+  saleSeasonRhythm: Nuôi tệp, trả lời câu hỏi thật
+  rewritten: false
+- id: P3
+  name: So sánh
+  customerQuestion: Thương hiệu này khác gì lựa chọn khác? Người dùng thật nói gì?
+  producesForNextPhase:
+    - Tệp website nóng
+    - Video KOC được ủy quyền
+    - Tệp xem, thêm giỏ trên sàn
+  saleSeasonRhythm: KOC gắn mã riêng cho ngày sale
+  rewritten: false
+- id: P4
+  name: Mua
+  customerQuestion: Mua ở đâu chính hãng? Không hợp thì đổi trả được không?
+  producesForNextPhase:
+    - Đơn gắn nguồn theo kênh
+    - Tệp đã thanh toán
+    - Sự kiện đã khử trùng lặp
+  saleSeasonRhythm: '10.10, 11.11, 12.12: CPAS, LIVE, PMax, chỉnh ROAS mục tiêu'
+  rewritten: false
+- id: P5
+  name: Sau mua
+  customerQuestion: Có nên mua lại, dùng thêm sản phẩm đi kèm không?
+  producesForNextPhase:
+    - Review, UGC thật
+    - Tệp người mua có đồng ý
+    - Kết quả lift, MMM
+  saleSeasonRhythm: Thu review, giữ điểm shop cho đợt sau
+  rewritten: false

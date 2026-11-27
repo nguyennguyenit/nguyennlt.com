@@ -1,0 +1,85 @@
+name: Omnichannel
+
+on:
+  pull_request:
+    paths: ['workers/omnichannel/**', '.github/workflows/omnichannel.yml']
+  push:
+    branches: [main]
+    paths: ['workers/omnichannel/**', '.github/workflows/omnichannel.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: omnichannel-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: workers/omnichannel
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+          cache: 'pnpm'
+          cache-dependency-path: workers/omnichannel/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Blog never references this package
+        working-directory: .
+        run: "! grep -rn 'workers/omnichannel' src public astro.config.mjs"
+
+      - run: pnpm validate
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:worker
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - run: pnpm build:web && pnpm scan:dist
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+          cache: 'pnpm'
+          cache-dependency-path: workers/omnichannel/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Refuse placeholder config
+        run: "! grep -q REPLACED_IN_PHASE_7 wrangler.jsonc"
+
+      - run: pnpm build:web && pnpm scan:dist
+
+      # versions upload/deploy never apply triggers (custom domain, workers_dev, preview_urls).
+      - name: Deploy worker
+        run: |
+          pnpm exec wrangler versions upload --tag "$VERSION_TAG" --message "GitHub Actions ${GITHUB_SHA}"
+          pnpm exec wrangler versions deploy --version-tag "$VERSION_TAG" --yes
+          pnpm exec wrangler triggers deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.OMNICHANNEL_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERSION_TAG: omni-${{ github.run_id }}-${{ github.run_attempt }}

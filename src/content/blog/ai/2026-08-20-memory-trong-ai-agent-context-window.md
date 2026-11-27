@@ -1,5 +1,6 @@
 ---
 title: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?'
+seoTitle: 'Memory trong AI Agent: vì sao context window chưa đủ'
 description: 'Context window chỉ là chỗ model nhìn trong một lần gọi. Memory mới quyết định lưu gì, lấy lại lúc nào, và giữ bao lâu.'
 pubDatetime: 2026-08-20T17:45:00.000Z
 category: AI
