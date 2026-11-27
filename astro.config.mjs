@@ -6,6 +6,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 import { sitemapFilter, createSitemapSerialize } from './src/lib/seo/sitemap-config.ts';
+import { emailOffIntegration } from './src/lib/seo/email-off-integration.ts';
 import { llmsTxtIntegration } from './src/lib/ai-search/llms-integration.ts';
 import { pagefindIntegration } from './src/lib/ai-search/pagefind-integration.ts';
 import { rehypeImageCaptions } from './src/lib/rehype-image-captions.ts';
@@ -23,8 +24,8 @@ export default defineConfig({
     rehypePlugins: [rehypeImageCaptions],
   },
 
-  // Integration order matters: llmsTxt BEFORE pagefind (both use
-  // `astro:build:done`; array order = execution order).
+  // Integration order matters (`astro:build:done` runs in array order):
+  // llmsTxt, then emailOff (rewrites dist HTML), then pagefind.
   integrations: [
     mdx({
       rehypePlugins: [rehypeImageCaptions],
@@ -35,6 +36,7 @@ export default defineConfig({
       entryLimit: 45000,
     }),
     llmsTxtIntegration({ siteUrl: 'https://nguyennlt.com' }),
+    emailOffIntegration(),
     pagefindIntegration(),
   ],
 });

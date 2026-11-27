@@ -1,0 +1,14 @@
+- id: P0
+  name: Nhận biết
+  customerQuestion: Tôi có vấn đề gì?
+  producesForNextPhase:
+    - Tệp người đã xem
+  saleSeasonRhythm: Chạy đều quanh năm
+  rewritten: false
+- id: P1
+  name: Quan tâm
+  customerQuestion: Có giải pháp nào?
+  producesForNextPhase:
+    - Tệp người đã tương tác
+  saleSeasonRhythm: Tăng trước mùa bán
+  rewritten: false

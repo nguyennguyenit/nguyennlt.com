@@ -1,5 +1,6 @@
 ---
 title: 'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn'
+seoTitle: 'Multi-Agent Orchestration là gì? Nhiều Agent chưa đủ'
 description: 'Multi-Agent Orchestration là lớp chia việc, gom kết quả và bắt lỗi giữa nhiều AI Agent. Thêm Agent chưa chắc thông minh hơn nếu không có lớp đó.'
 pubDatetime: 2026-08-22T14:00:00.000Z
 category: AI

@@ -1,0 +1,483 @@
+- id: p0-claim-hop-dong-koc
+  name: Claim + hợp đồng KOC
+  phase: P0
+  channel: kol-koc-pr
+  kind: owned
+  tactic: Claim khớp hồ sơ công bố sản phẩm; KOC dùng thật, gắn nhãn quảng cáo, cấp quyền dùng video
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline
+  name: Kế hoạch điểm đặt offline
+  phase: P0
+  channel: quang-cao-ngoai-troi
+  kind: data
+  tactic: Chọn điểm OOH, tòa nhà, sự kiện theo vùng có khách (dùng chung cho sự kiện, Frame); mỗi điểm một QR + UTM hoặc mã giảm giá riêng; chia vùng thử, vùng đối chứng trước khi chạy
+  rewritten: false
+- id: p0-website-san-pham-faq
+  name: 'Website: sản phẩm + FAQ'
+  phase: P0
+  channel: website-email
+  kind: owned
+  tactic: FAQ thành phần, cách dùng, đổi trả; mở cho bot tìm kiếm, bot AI, bot duyệt quảng cáo
+  rewritten: false
+- id: p0-gian-hang-mall-3-san
+  name: Gian hàng Mall 3 sàn
+  phase: P0
+  channel: san-tmdt
+  kind: owned
+  tactic: Shopee Mall, LazMall, TikTok Shop; mở Affiliate gửi mẫu; nộp hồ sơ CPAS
+  rewritten: false
+- id: p0-tracking-co-dong-y
+  name: Tracking có đồng ý
+  phase: P0
+  channel: du-lieu-do-luong
+  kind: data
+  tactic: Banner đồng ý; Pixel + CAPI Meta, TikTok, OpenAI; Google tag + Consent Mode; chung event_id
+  rewritten: false
+- id: p0-du-lieu-san-pham-goc
+  name: Dữ liệu sản phẩm gốc
+  phase: P0
+  channel: du-lieu-do-luong
+  kind: data
+  tactic: Một bảng gốc xuất cho Merchant Center, OpenAI Product Feed, mẫu từng sàn
+  rewritten: false
+- id: p1-kol-koc-video
+  name: KOL, KOC video
+  phase: P1
+  channel: kol-koc-pr
+  kind: paid
+  tactic: KOL giải thích thành phần, công dụng; KOC đúng tệp khách quay trải nghiệm thật
+  rewritten: false
+- id: p1-bao-chi-youtuber-blog-nganh
+  name: Báo chí, YouTuber, blog ngành
+  phase: P1
+  channel: kol-koc-pr
+  kind: earned
+  tactic: YouTuber, báo, blog ngành review trên kênh của chính họ; nêu rõ tên thương hiệu trong tiêu đề, lời thoại; bài trả phí ghi là quảng cáo
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling
+  name: Sự kiện, pop-up, sampling
+  phase: P1
+  channel: su-kien
+  kind: paid
+  tactic: Gian hàng hội chợ, triển lãm, pop-up ở trung tâm thương mại, phát mẫu thử; KOL giao lưu; góc check-in; QR nhận quà dẫn Zalo OA
+  rewritten: false
+- id: p1-billboard-pano-man-led
+  name: Billboard, pano, màn LED
+  phase: P1
+  channel: quang-cao-ngoai-troi
+  kind: paid
+  tactic: Pano tấm lớn, màn LED trục đường, ngã tư theo vùng khách; thông điệp đọc được trong vài giây + tên thương hiệu dễ gõ tìm; QR chỉ đặt nơi người xem dừng lại
+  rewritten: false
+- id: p1-xe-buyt-taxi-san-bay-nha-cho
+  name: Xe buýt, taxi, sân bay, nhà chờ
+  phase: P1
+  channel: quang-cao-ngoai-troi
+  kind: paid
+  tactic: Bọc xe buýt, taxi, xe công nghệ theo tuyến; màn hình, lightbox sân bay, nhà ga; poster nhà chờ; QR trên lưng ghế, nhà chờ nơi người xem có thời gian quét
+  rewritten: false
+- id: p1-frame-lcd-thang-may
+  name: Frame, LCD thang máy
+  phase: P1
+  channel: frame-toa-nha
+  kind: paid
+  tactic: Frame ảnh tĩnh, màn LCD trong thang máy, sảnh chung cư, văn phòng; chọn theo tòa nhà, khu vực; lặp lại mỗi ngày với cùng cư dân; QR + UTM riêng từng tòa
+  rewritten: false
+- id: p1-tiktok-ads
+  name: TikTok Ads
+  phase: P1
+  channel: tiktok
+  kind: paid
+  tactic: Spark Ads đẩy video KOC bằng mã ủy quyền; mục tiêu Reach, Video Views
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu
+  name: Kênh TikTok thương hiệu
+  phase: P1
+  channel: tiktok
+  kind: owned
+  tactic: Video đều đặn, trả lời bình luận bằng video; video gắn giỏ hàng dẫn vào TikTok Shop; link bio (tài khoản doanh nghiệp) dẫn website, Zalo
+  rewritten: false
+- id: p1-meta-ads
+  name: Meta Ads
+  phase: P1
+  channel: meta-ads
+  kind: paid
+  tactic: Quảng cáo Reels từ bài Fanpage, Instagram; vị trí Threads trong cùng chiến dịch; nhánh CPAS Awareness; loại trừ người mua
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels
+  name: 'Fanpage: bài đăng, Reels'
+  phase: P1
+  channel: facebook-fanpage
+  kind: owned
+  tactic: Bài giáo dục, Reels, album review thật; ghim bài gắn link website, Shopee, TikTok Shop, Zalo OA
+  rewritten: false
+- id: p1-instagram-reels-collab
+  name: Instagram Reels, collab
+  phase: P1
+  channel: instagram
+  kind: owned
+  tactic: Reels, carousel theo nhận diện thương hiệu; bài collab cùng KOC hiện trên cả hai tài khoản
+  rewritten: false
+- id: p1-threads-bai-viet-chu-de
+  name: 'Threads: bài viết, chủ đề'
+  phase: P1
+  channel: threads
+  kind: owned
+  tactic: Bài chữ ngắn kèm ảnh, video, gắn một chủ đề (topic) để vào đúng luồng thảo luận; đăng chéo từ Instagram; link bio tối đa 5 link
+  rewritten: false
+- id: p1-kenh-youtube-shorts-video
+  name: 'Kênh YouTube: Shorts, video'
+  phase: P1
+  channel: youtube
+  kind: owned
+  tactic: Shorts đều đặn, video dài giải thích nhu cầu; tiêu đề, mô tả theo cụm từ người xem tìm trên YouTube; playlist theo chủ đề; link hồ sơ kênh dẫn website, Zalo
+  rewritten: false
+- id: p1-youtube-ads
+  name: YouTube Ads
+  phase: P1
+  channel: google-ads
+  kind: paid
+  tactic: Video KOC, video kênh thương hiệu chạy in-stream, Shorts; Demand Gen gom tệp xem video
+  rewritten: false
+- id: p1-seo-bai-thong-tin
+  name: 'SEO: bài thông tin'
+  phase: P1
+  channel: seo
+  kind: organic
+  tactic: Bài giải thích nhu cầu, thành phần; bắt từ khóa thông tin từ sớm
+  rewritten: false
+- id: p2-workshop-hoi-thao-meetup
+  name: Workshop, hội thảo, meetup
+  phase: P2
+  channel: su-kien
+  kind: owned
+  tactic: Buổi chia sẻ cách dùng, hỏi đáp trực tiếp với chuyên gia; đăng ký qua form hoặc Zalo OA có ô đồng ý; báo trước người dự là buổi được ghi hình, phát trực tiếp cho người không tới được
+  rewritten: false
+- id: p2-tiktok-ads-search
+  name: TikTok Ads + Search
+  phase: P2
+  channel: tiktok
+  kind: paid
+  tactic: Retarget tệp xem 100%; Automatic Search Placement, báo cáo Search Terms
+  rewritten: false
+- id: p2-meta-ads
+  name: Meta Ads
+  phase: P2
+  channel: meta-ads
+  kind: paid
+  tactic: 'Click-to-Messenger, IG Direct: quảng cáo tin nhắn đổ về inbox Fanpage, Instagram'
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan
+  name: 'Fanpage: Messenger, bình luận'
+  phase: P2
+  channel: facebook-fanpage
+  kind: owned
+  tactic: Trả lời bình luận, inbox tư vấn theo FAQ; gửi link website, gian hàng sàn, Zalo Mini App hoặc mời sang Zalo khi khách muốn
+  rewritten: false
+- id: p2-threads-tra-loi-tin-nhan
+  name: 'Threads: trả lời, tin nhắn'
+  phase: P2
+  channel: threads
+  kind: owned
+  tactic: Trả lời câu hỏi thật trong luồng trả lời, quote post; tin nhắn Threads tư vấn riêng (kiểm tra điều kiện nhắn trong tài khoản); mời sang Zalo khi khách muốn
+  rewritten: false
+- id: p2-zalo-oa-tu-van
+  name: Zalo OA tư vấn
+  phase: P2
+  channel: zalo
+  kind: owned
+  tactic: OA đã xác thực, trả lời tự động theo FAQ; menu, tin tư vấn dẫn vào Mini App
+  rewritten: false
+- id: p2-zalo-ca-nhan-tu-van
+  name: Zalo cá nhân tư vấn
+  phase: P2
+  channel: zalo
+  kind: owned
+  tactic: 'Nhân viên tư vấn 1-1: gửi ảnh, video dùng thật, trả lời theo FAQ; không kết bạn, nhắn hàng loạt'
+  rewritten: false
+- id: p2-youtube-video-huong-dan-chapter
+  name: 'YouTube: video hướng dẫn, chapter'
+  phase: P2
+  channel: youtube
+  kind: owned
+  tactic: Video dài trả lời câu hỏi thật (cách dùng, thành phần), chia chapter; mô tả, bình luận ghim gắn link UTM (link trong mô tả Shorts không bấm được); Bài đăng (Posts) hỏi đáp
+  rewritten: false
+- id: p2-google-search-ads
+  name: Google Search Ads
+  phase: P2
+  channel: google-ads
+  kind: paid
+  tactic: Từ khóa câu hỏi, ngành hàng và tên thương hiệu; tiêu đề trả lời đúng câu hỏi
+  rewritten: false
+- id: p2-seo-trang-san-pham-danh-muc
+  name: 'SEO: trang sản phẩm, danh mục'
+  phase: P2
+  channel: seo
+  kind: organic
+  tactic: Chuẩn kỹ thuật, tốc độ, dữ liệu có cấu trúc; nội dung theo cụm từ khóa
+  rewritten: false
+- id: p2-aeo-doan-trich-paa
+  name: 'AEO: đoạn trích, PAA'
+  phase: P2
+  channel: aeo
+  kind: organic
+  tactic: Mỗi H2 là một câu hỏi thật, trả lời ngắn ngay đầu; bảng, danh sách rõ ràng
+  rewritten: false
+- id: p2-geo-chatgpt-gemini
+  name: 'GEO: ChatGPT, Gemini'
+  phase: P2
+  channel: geo
+  kind: organic
+  tactic: Số đo thật, trích chuyên gia có danh tính; không chặn OAI-SearchBot, Bingbot
+  rewritten: false
+- id: p2-openai-ads
+  name: OpenAI Ads
+  phase: P2
+  channel: openai-ads
+  kind: paid
+  tactic: Chat card, Context Hints What, Who, When; mục tiêu Clicks, UTM riêng
+  rewritten: false
+- id: p3-koc-affiliate
+  name: KOC affiliate
+  phase: P3
+  channel: kol-koc-pr
+  kind: earned
+  tactic: TikTok Shop Affiliate Kế hoạch mở (video, LIVE gắn giỏ); Shopee Affiliate, Facebook Affiliate gắn sản phẩm Shopee; link giới thiệu về website qua mạng affiliate
+  rewritten: false
+- id: p3-dooh-programmatic
+  name: DOOH programmatic
+  phase: P3
+  channel: quang-cao-ngoai-troi
+  kind: paid
+  tactic: Màn hình số ở trung tâm thương mại, siêu thị, trục đường mua trực tiếp theo gói hoặc qua DSP ở nơi có kho programmatic (chủ yếu PMP); đổi nội dung theo giờ, ngày sale; báo cáo phát (proof of play) theo màn
+  rewritten: false
+- id: p3-tiktok-ads
+  name: TikTok Ads
+  phase: P3
+  channel: tiktok
+  kind: paid
+  tactic: 'TikTok Ads thường: video KOC dùng thử cho tệp xem sâu, tệp đã vào website; mục tiêu Traffic, Website Conversions dẫn về web'
+  rewritten: false
+- id: p3-meta-ads
+  name: Meta Ads
+  phase: P3
+  channel: meta-ads
+  kind: paid
+  tactic: Partnership Ads review KOC cho tệp nhắn tin, lưu bài, vào website
+  rewritten: false
+- id: p3-instagram-story-link-in-bio
+  name: Instagram Story, link in bio
+  phase: P3
+  channel: instagram
+  kind: owned
+  tactic: Story hỏi đáp, highlight gom review thật; Direct tư vấn; link in bio dẫn website, Shopee, TikTok Shop, Zalo
+  rewritten: false
+- id: p3-threads-thao-luan-review-that
+  name: 'Threads: thảo luận, review thật'
+  phase: P3
+  channel: threads
+  kind: earned
+  tactic: Bài hỏi “X có tốt không”, quote post, chia sẻ trải nghiệm của người dùng thật; thương hiệu trả lời công khai bằng dữ kiện; link trong bài, bio dẫn website, gian hàng
+  rewritten: false
+- id: p3-zalo-ads
+  name: Zalo Ads
+  phase: P3
+  channel: zalo
+  kind: paid
+  tactic: Quảng cáo OA, form, website nhắm người quan tâm OA và danh sách khách có đồng ý
+  rewritten: false
+- id: p3-youtube-so-sanh-review-shopping
+  name: 'YouTube: so sánh, review, Shopping'
+  phase: P3
+  channel: youtube
+  kind: owned
+  tactic: Video so sánh, dùng thử dài; màn hình kết thúc, thẻ dẫn sang video liên quan; YouTube Shopping gắn sản phẩm Shopee (chương trình liên kết, kênh từ 10.000 người đăng ký, ở YPP)
+  rewritten: false
+- id: p3-google-remarketing
+  name: Google remarketing
+  phase: P3
+  channel: google-ads
+  kind: paid
+  tactic: Demand Gen, Display cho tệp website, YouTube; RLSA tăng giá thầu người đã vào web
+  rewritten: false
+- id: p3-seo-trang-so-sanh-review
+  name: 'SEO: trang so sánh, review'
+  phase: P3
+  channel: seo
+  kind: organic
+  tactic: Trang “thương hiệu + review”, “có tốt không”, so sánh với lựa chọn khác
+  rewritten: false
+- id: p3-aeo-cau-tra-loi-so-sanh
+  name: 'AEO: câu trả lời so sánh'
+  phase: P3
+  channel: aeo
+  kind: organic
+  tactic: Câu trả lời ngắn cho “X hay Y”, bảng so sánh; markup Product khớp feed
+  rewritten: false
+- id: p3-geo-so-sanh
+  name: GEO so sánh
+  phase: P3
+  channel: geo
+  kind: organic
+  tactic: Review công khai, trang so sánh; listing trên sàn khớp website
+  rewritten: false
+- id: p3-openai-ads
+  name: OpenAI Ads
+  phase: P3
+  channel: openai-ads
+  kind: paid
+  tactic: Ad group “đang so sánh” có landing riêng; Product Feed ads nếu có
+  rewritten: false
+- id: p3-shopee-ads
+  name: Shopee Ads
+  phase: P3
+  channel: san-tmdt
+  kind: paid
+  tactic: Search Ads từ khóa chung và tên thương hiệu; Discovery ở Sản phẩm tương tự; đặt giá thầu Tối đa doanh thu theo ROAS; chỉ dẫn khách trong sàn
+  rewritten: false
+- id: p4-frame-uu-dai-theo-toa-nha
+  name: Frame ưu đãi theo tòa nhà
+  phase: P4
+  channel: frame-toa-nha
+  kind: paid
+  tactic: Ưu đãi riêng cư dân từng tòa (mã riêng), quét QR đặt qua Zalo Mini App hoặc website, giao tận căn hộ; hợp hàng tiêu dùng, dịch vụ quanh khu
+  rewritten: false
+- id: p4-tiktok-shop-ads
+  name: TikTok Shop Ads
+  phase: P4
+  channel: tiktok
+  kind: paid
+  tactic: Product GMV Max, LIVE GMV Max từ video affiliate; chỉ đưa khách vào gian hàng TikTok Shop, không dẫn ra website
+  rewritten: false
+- id: p4-meta-cpas
+  name: Meta CPAS
+  phase: P4
+  channel: meta-ads
+  kind: paid
+  tactic: Advantage+ catalog ads trên catalog sàn, đích app Shopee, Lazada
+  rewritten: false
+- id: p4-fanpage-livestream
+  name: Fanpage livestream
+  phase: P4
+  channel: facebook-fanpage
+  kind: owned
+  tactic: Livestream chốt đơn qua bình luận, inbox (nhập đơn kèm nguồn phiên live); ghim link website, Shopee; mã giảm giá riêng kênh Fanpage để đối soát
+  rewritten: false
+- id: p4-zalo-mini-app
+  name: Zalo Mini App
+  phase: P4
+  channel: zalo
+  kind: owned
+  tactic: 'Mua ngay trong Zalo: giỏ hàng, thanh toán, theo dõi đơn; hợp nhất với luồng khách từ OA'
+  rewritten: false
+- id: p4-chot-don-qua-zalo-ca-nhan
+  name: Chốt đơn qua Zalo cá nhân
+  phase: P4
+  channel: zalo
+  kind: owned
+  tactic: Lên đơn COD ngay trong tin nhắn, hoặc gửi link website gắn UTM theo từng nhân viên
+  rewritten: false
+- id: p4-performance-max-shopping
+  name: Performance Max, Shopping
+  phase: P4
+  channel: google-ads
+  kind: paid
+  tactic: Merchant Center feed; mục tiêu ROAS; audience signal từ tệp remarketing
+  rewritten: false
+- id: p4-aeo-mua-o-dau-doi-tra
+  name: 'AEO: mua ở đâu, đổi trả'
+  phase: P4
+  channel: aeo
+  kind: organic
+  tactic: Trả lời sẵn “mua ở đâu chính hãng”, phí ship, đổi trả; khớp thông tin trên sàn
+  rewritten: false
+- id: p4-openai-ads-conversions
+  name: OpenAI Ads Conversions
+  phase: P4
+  channel: openai-ads
+  kind: paid
+  tactic: Chiến dịch mới mục tiêu Conversions, order_created; loại trừ người mua
+  rewritten: false
+- id: p4-website-trang-mua
+  name: Website (trang mua)
+  phase: P4
+  channel: website-email
+  kind: owned
+  tactic: Đơn web, form nhận mẫu; đổi trả cạnh nút mua; nút sang sàn gắn UTM
+  rewritten: false
+- id: p4-shopee-mall-lazmall
+  name: Shopee Mall, LazMall
+  phase: P4
+  channel: san-tmdt
+  kind: owned
+  tactic: 'Trang sản phẩm trong gian hàng Mall: voucher shop, Flash Sale, mã giảm giá riêng từng KOC; chính sách trả hàng của sàn'
+  rewritten: false
+- id: p4-gian-hang-tiktok-shop
+  name: Gian hàng TikTok Shop
+  phase: P4
+  channel: san-tmdt
+  kind: owned
+  tactic: Đơn từ video gắn giỏ, LIVE, TikTok Shop Ads và link từ Fanpage, Instagram, Zalo; Affiliate, chính sách đổi trả của sàn
+  rewritten: false
+- id: p5-review-ugc
+  name: Review, UGC
+  phase: P5
+  channel: kol-koc-pr
+  kind: earned
+  tactic: Review ảnh, video trên sàn và web; xin đồng ý trước khi dùng lại
+  rewritten: false
+- id: p5-su-kien-khach-than-thiet
+  name: Sự kiện khách thân thiết
+  phase: P5
+  channel: su-kien
+  kind: owned
+  tactic: Meetup, workshop nâng cao cho người đã mua (mời khi có đồng ý); thu trải nghiệm thật; vé mời, mã giới thiệu cho bạn bè
+  rewritten: false
+- id: p5-tiktok-ads
+  name: TikTok Ads
+  phase: P5
+  channel: tiktok
+  kind: paid
+  tactic: 'Tệp người mua (Complete Payment từ Shop, Customer File có đồng ý): loại trừ, Lookalike cho chiến dịch mới'
+  rewritten: false
+- id: p5-meta-ads
+  name: Meta Ads
+  phase: P5
+  channel: meta-ads
+  kind: paid
+  tactic: Catalog “Purchased” gợi ý sản phẩm đi kèm; nhắc mua lại
+  rewritten: false
+- id: p5-nhom-cong-dong-khach
+  name: Nhóm cộng đồng khách
+  phase: P5
+  channel: facebook-fanpage
+  kind: owned
+  tactic: 'Nhóm Facebook cho người đã mua: hướng dẫn dùng, chia sẻ trải nghiệm, ưu đãi mua lại'
+  rewritten: false
+- id: p5-zalo-zns-oa
+  name: Zalo ZNS, OA
+  phase: P5
+  channel: zalo
+  kind: owned
+  tactic: 'ZNS theo mẫu đã duyệt: xác nhận đơn, hướng dẫn dùng, xin đánh giá'
+  rewritten: false
+- id: p5-email-sms-sau-mua
+  name: Email, SMS sau mua
+  phase: P5
+  channel: website-email
+  kind: owned
+  tactic: Hướng dẫn dùng, nhắc mua lại theo chu kỳ; chỉ gửi khi có đồng ý, có link hủy
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua
+  name: Dữ liệu người mua
+  phase: P5
+  channel: du-lieu-do-luong
+  kind: data
+  tactic: Đơn web, inbox, OA, sự kiện có đồng ý; tải lên Meta, TikTok, Google, Zalo, OpenAI
+  rewritten: false
+- id: p5-do-phan-tang-them
+  name: Đo phần tăng thêm
+  phase: P5
+  channel: du-lieu-do-luong
+  kind: data
+  tactic: Conversion Lift, GeoLift (cả OOH, Frame theo vùng; 34 tỉnh là ít vùng, OOH ở TP.HCM, Hà Nội thì chia theo phường, cụm phường), MMM Meridian hoặc Robyn; chia lại ngân sách
+  rewritten: false

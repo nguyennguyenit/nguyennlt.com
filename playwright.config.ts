@@ -21,7 +21,7 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      testMatch: /cross-browser-shell\.spec\.ts/,
+      testMatch: /(cross-browser-shell|pagefind-search)\.spec\.ts/,
       use: { ...devices['Desktop Safari'] },
     },
   ],
