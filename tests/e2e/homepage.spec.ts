@@ -101,8 +101,13 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 
   const preview = profile.locator('[data-featured-post-preview]');
   await expect(preview).toBeVisible();
-  await expect(preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 })).toBeVisible();
-  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute('aria-hidden', 'true');
+  await expect(
+    preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 }),
+  ).toBeVisible();
+  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute(
+    'aria-hidden',
+    'true',
+  );
   await expect(preview.locator('[data-featured-post-index]')).toHaveText(['01', '02', '03']);
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
@@ -116,7 +121,9 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(previewLinks.nth(2)).toHaveAttribute('href', '/ai/security-cho-ai-agent');
   await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
   await expect(preview).not.toContainText('/ai/rag-co-du-cho-ai-agent');
-  await expect(preview).not.toContainText('Context window chỉ là chỗ model nhìn');
+  await expect(preview).not.toContainText(
+    'Context window chỉ là chỗ model nhìn',
+  );
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -230,9 +237,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
   await expect(cards).toHaveCount(11);
-  await expect(cards.nth(0)).toContainText(
-    'GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm',
-  );
+  await expect(cards.nth(0)).toContainText('GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm');
   await expect(cards.nth(1)).toContainText(
     'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
   );
@@ -257,9 +262,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(cards.nth(8)).toContainText(
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
   );
-  await expect(cards.nth(9)).toContainText(
-    'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
-  );
+  await expect(cards.nth(9)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
   await expect(cards.nth(10)).toContainText(
     'Vì sao AI Agent cần một platform, không chỉ một prompt?',
   );
