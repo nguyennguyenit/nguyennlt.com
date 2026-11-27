@@ -101,29 +101,22 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
 
   const preview = profile.locator('[data-featured-post-preview]');
   await expect(preview).toBeVisible();
-  await expect(
-    preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 }),
-  ).toBeVisible();
-  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute(
-    'aria-hidden',
-    'true',
-  );
+  await expect(preview.getByRole('heading', { name: 'Bài viết nổi bật', level: 2 })).toBeVisible();
+  await expect(preview.locator('[data-featured-post-icon]')).toHaveAttribute('aria-hidden', 'true');
   await expect(preview.locator('[data-featured-post-index]')).toHaveText(['01', '02', '03']);
   const previewLinks = preview.locator('[data-featured-post-link]');
   await expect(previewLinks).toHaveCount(3);
   await expect(preview.locator('[data-featured-post-title]')).toHaveText([
+    'GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm',
     'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
     'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
-    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
   ]);
-  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/ai/n8n-la-gi');
-  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/security-cho-ai-agent');
-  await expect(previewLinks.nth(2)).toHaveAttribute('href', '/ai/multi-agent-orchestration-la-gi');
+  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/seo/geo-la-gi');
+  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/n8n-la-gi');
+  await expect(previewLinks.nth(2)).toHaveAttribute('href', '/ai/security-cho-ai-agent');
   await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
   await expect(preview).not.toContainText('/ai/rag-co-du-cho-ai-agent');
-  await expect(preview).not.toContainText(
-    'Context window chỉ là chỗ model nhìn',
-  );
+  await expect(preview).not.toContainText('Context window chỉ là chỗ model nhìn');
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -236,35 +229,43 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(11);
   await expect(cards.nth(0)).toContainText(
-    'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
+    'GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm',
   );
   await expect(cards.nth(1)).toContainText(
-    'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
+    'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
   );
   await expect(cards.nth(2)).toContainText(
-    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
+    'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
   );
   await expect(cards.nth(3)).toContainText(
-    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
+    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
   );
   await expect(cards.nth(4)).toContainText(
-    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
+    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
   );
   await expect(cards.nth(5)).toContainText(
-    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
+    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
   );
   await expect(cards.nth(6)).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
   );
   await expect(cards.nth(7)).toContainText(
+    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
+  );
+  await expect(cards.nth(8)).toContainText(
     'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
   );
-  await expect(cards.nth(8)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(9)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
-  await expect(cards.nth(2).locator('[data-post-cover="fallback"]')).toHaveCount(1);
-  const cardCover = cards.nth(3).locator('[data-post-cover="image"] img');
+  await expect(cards.nth(9)).toContainText(
+    'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
+  );
+  await expect(cards.nth(10)).toContainText(
+    'Vì sao AI Agent cần một platform, không chỉ một prompt?',
+  );
+  await expect(cards.nth(0).locator('[data-post-cover="fallback"]')).toHaveCount(1);
+  await expect(cards.nth(3).locator('[data-post-cover="fallback"]')).toHaveCount(1);
+  const cardCover = cards.nth(4).locator('[data-post-cover="image"] img');
   await expect(cardCover).toHaveAttribute(
     'src',
     '/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp',
@@ -272,7 +273,7 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(cardCover).toHaveAttribute('alt', '');
   await expect(cardCover).toHaveAttribute('loading', 'lazy');
   await expect(cardCover).toHaveCSS('object-fit', 'contain');
-  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(1);
+  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(2);
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   await expect(page.locator('[data-filter-group]')).toBeVisible();
 
