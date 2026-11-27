@@ -1,9 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-for (const { slug, label } of [
-  { slug: 'seo', label: 'SEO' },
-  { slug: 'digital-marketing', label: 'Digital Marketing' },
-]) {
+for (const { slug, label } of [{ slug: 'digital-marketing', label: 'Digital Marketing' }]) {
   test(`pillar /${slug} renders hero + an empty live-post state`, async ({ page }) => {
     await page.goto(`/${slug}`);
     await expect(page.locator('h1')).toContainText(label);
@@ -11,6 +8,19 @@ for (const { slug, label } of [
     await expect(page.locator('[data-post-card]')).toHaveCount(0);
   });
 }
+
+test('pillar /seo renders the first live SEO post and excludes drafts', async ({ page }) => {
+  await page.goto('/seo');
+  await expect(page.locator('h1')).toContainText('SEO');
+  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', {
+      name: 'GEO là gì? Khác SEO ở đâu và những việc bạn chưa cần làm',
+      exact: true,
+    }),
+  ).toHaveAttribute('href', '/seo/geo-la-gi');
+  await expect(page.getByText('Technical SEO checklist 2026')).toHaveCount(0);
+});
 
 test('pillar /ai renders the first live AI post and excludes non-AI drafts', async ({ page }) => {
   await page.goto('/ai');
