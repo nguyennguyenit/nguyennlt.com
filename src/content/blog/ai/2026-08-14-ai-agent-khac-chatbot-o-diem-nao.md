@@ -1,5 +1,6 @@
 ---
 title: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động'
+seoTitle: 'AI Agent khác chatbot ở điểm nào? Tool và memory'
 description: 'Chatbot trả lời rồi dừng. AI Agent dùng tool, memory và quyền hành động để hoàn thành mục tiêu nhiều bước. Đây là ranh giới thực, không phải nhãn marketing.'
 pubDatetime: 2026-08-14T16:06:03.000Z
 category: AI

@@ -1,5 +1,6 @@
 ---
 title: 'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP'
+seoTitle: 'Security cho AI Agent: injection, quyền tool, sandbox'
 description: 'Giải thích dễ hiểu bốn ranh giới bảo mật của AI Agent: prompt injection, tool permission, sandbox và MCP, cùng checklist trước khi cấp quyền thật.'
 pubDatetime: 2026-08-25T17:27:01Z
 modDatetime: 2026-08-26T10:29:53Z

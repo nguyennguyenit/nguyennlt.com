@@ -1,5 +1,6 @@
 ---
 title: 'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật'
+seoTitle: 'Agent Loop là gì? Vòng đời AI Agent chạy thật'
 description: 'Agent Loop là vòng lặp giúp AI Agent quan sát, chọn hành động, gọi tool, cập nhật state và dừng đúng lúc. Xem một nhiệm vụ chạy từ đầu đến cuối.'
 pubDatetime: 2026-08-19T09:40:09.000Z
 category: AI
