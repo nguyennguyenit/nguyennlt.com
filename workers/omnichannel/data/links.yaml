@@ -1,0 +1,1752 @@
+- id: p0-claim-hop-dong-koc--p1-kol-koc-video
+  order: 1
+  from: p0-claim-hop-dong-koc
+  to: p1-kol-koc-video
+  type: content-reuse
+  label: Brief, mẫu, nhãn quảng cáo
+  why: KOL, KOC nhận hồ sơ công bố, bộ claim và mẫu để dùng thật; công khai là quảng cáo (Luật 75/2025, Điều 15a).
+  rewritten: false
+- id: p0-claim-hop-dong-koc--p1-seo-bai-thong-tin
+  order: 2
+  from: p0-claim-hop-dong-koc
+  to: p1-seo-bai-thong-tin
+  type: content-reuse
+  label: Claim đã duyệt cho bài viết
+  why: Bài blog, bài giải thích dùng đúng claim trong hồ sơ công bố; không nói quá công dụng.
+  rewritten: false
+- id: p0-claim-hop-dong-koc--p2-google-search-ads
+  order: 3
+  from: p0-claim-hop-dong-koc
+  to: p2-google-search-ads
+  type: content-reuse
+  label: Claim cho quảng cáo tìm kiếm
+  why: Tiêu đề, mô tả Responsive Search Ads lấy từ claim đã duyệt; tránh claim điều trị vì chính sách y tế của Google Ads.
+  rewritten: false
+- id: p0-claim-hop-dong-koc--p2-openai-ads
+  order: 4
+  from: p0-claim-hop-dong-koc
+  to: p2-openai-ads
+  type: content-reuse
+  label: Claim ngắn cho chat card
+  why: Chat card chỉ 3-50 ký tự tiêu đề, 100 ký tự mô tả; OpenAI cấm claim điều trị, cả trên landing.
+  rewritten: false
+- id: p0-claim-hop-dong-koc--p3-koc-affiliate
+  order: 5
+  from: p0-claim-hop-dong-koc
+  to: p3-koc-affiliate
+  type: content-reuse
+  label: Brief đi kèm mẫu affiliate
+  why: KOC Kế hoạch mở làm nội dung số lượng lớn nên rủi ro nói quá công dụng cao nhất.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-zalo-oa-tu-van
+  order: 6
+  from: p0-website-san-pham-faq
+  to: p2-zalo-oa-tu-van
+  type: content-reuse
+  label: FAQ làm kịch bản OA
+  why: Cùng bộ FAQ làm tin trả lời tự động, menu OA; câu khó chuyển người tư vấn.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-zalo-ca-nhan-tu-van
+  order: 7
+  from: p0-website-san-pham-faq
+  to: p2-zalo-ca-nhan-tu-van
+  type: content-reuse
+  label: Kịch bản tư vấn 1-1
+  why: Cùng bộ FAQ, claim đã duyệt làm mẫu câu trả lời cho nhân viên tư vấn qua Zalo cá nhân.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-seo-trang-san-pham-danh-muc
+  order: 8
+  from: p0-website-san-pham-faq
+  to: p2-seo-trang-san-pham-danh-muc
+  type: content-reuse
+  label: Trang chuẩn kỹ thuật để index
+  why: Trang sản phẩm, danh mục có tốc độ tốt, dữ liệu có cấu trúc, sitemap; nền cho SEO trên Google, Bing, Cốc Cốc.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-aeo-doan-trich-paa
+  order: 9
+  from: p0-website-san-pham-faq
+  to: p2-aeo-doan-trich-paa
+  type: content-reuse
+  label: FAQ viết theo câu hỏi
+  why: Mỗi câu hỏi một H2, câu trả lời ngắn ngay đầu để có cơ hội được chọn làm đoạn trích, People Also Ask.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-geo-chatgpt-gemini
+  order: 10
+  from: p0-website-san-pham-faq
+  to: p2-geo-chatgpt-gemini
+  type: content-reuse
+  label: FAQ mở cho bot AI
+  why: Trang được index, không bị robots, WAF chặn OAI-SearchBot, Bingbot mới có cơ hội được trích dẫn.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-openai-ads
+  order: 11
+  from: p0-website-san-pham-faq
+  to: p2-openai-ads
+  type: content-reuse
+  label: Cùng trang làm landing
+  why: OAI-AdsBot duyệt landing; nội dung landing là một tín hiệu để chọn khi nào hiện quảng cáo.
+  rewritten: false
+- id: p0-gian-hang-mall-3-san--p3-koc-affiliate
+  order: 12
+  from: p0-gian-hang-mall-3-san
+  to: p3-koc-affiliate
+  type: content-reuse
+  label: Affiliate gửi mẫu cho KOC
+  why: Kế hoạch mở trên TikTok Shop cho gửi mẫu, để nhiều KOC đúng tệp khách dùng thật trước khi quay.
+  rewritten: false
+- id: p0-gian-hang-mall-3-san--p4-meta-cpas
+  order: 13
+  from: p0-gian-hang-mall-3-san
+  to: p4-meta-cpas
+  type: data-insight
+  label: Sàn duyệt, chia sẻ catalog
+  why: Shopee, Lazada chia sẻ catalog segment sang Business Manager; Lazada cần ký TEA; cần thời gian duyệt.
+  rewritten: false
+- id: p0-tracking-co-dong-y--p3-meta-ads
+  order: 14
+  from: p0-tracking-co-dong-y
+  to: p3-meta-ads
+  type: audience
+  label: Pixel + CAPI thành tệp website
+  why: Mọi traffic vào web (tìm kiếm, AI, quảng cáo) thành Website Custom Audience, lưu tới 180 ngày.
+  rewritten: false
+- id: p0-tracking-co-dong-y--p3-google-remarketing
+  order: 15
+  from: p0-tracking-co-dong-y
+  to: p3-google-remarketing
+  type: audience
+  label: Google tag thành tệp remarketing
+  why: Google tag + Consent Mode ghi người vào web (có đồng ý) thành tệp cho Demand Gen, Display, RLSA.
+  rewritten: false
+- id: p0-tracking-co-dong-y--p4-openai-ads-conversions
+  order: 16
+  from: p0-tracking-co-dong-y
+  to: p4-openai-ads-conversions
+  type: data-insight
+  label: event_id chung, lưu oppref
+  why: 'OpenAI CAPI không tự bắt oppref: server lưu và gửi order_created cùng event_id để khử trùng lặp.'
+  rewritten: false
+- id: p0-tracking-co-dong-y--p5-do-phan-tang-them
+  order: 17
+  from: p0-tracking-co-dong-y
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Chuỗi đơn đã khử trùng lặp
+  why: Lift test và MMM cần chuỗi đơn thống nhất theo ngày, theo tỉnh.
+  rewritten: false
+- id: p0-du-lieu-san-pham-goc--p3-aeo-cau-tra-loi-so-sanh
+  order: 18
+  from: p0-du-lieu-san-pham-goc
+  to: p3-aeo-cau-tra-loi-so-sanh
+  type: data-insight
+  label: Merchant Center, markup Product
+  why: Google khuyến nghị Merchant Center feed; markup Product trên website phải khớp feed về giá, tồn kho.
+  rewritten: false
+- id: p0-du-lieu-san-pham-goc--p3-openai-ads
+  order: 19
+  from: p0-du-lieu-san-pham-goc
+  to: p3-openai-ads
+  type: data-insight
+  label: Nạp Product Feed OpenAI
+  why: Feed CSV qua hosted URL hoặc SFTP; kiểm tra Product Feed campaign đã mở cho tài khoản VN.
+  rewritten: false
+- id: p0-du-lieu-san-pham-goc--p4-performance-max-shopping
+  order: 20
+  from: p0-du-lieu-san-pham-goc
+  to: p4-performance-max-shopping
+  type: data-insight
+  label: Feed cho Shopping, PMax
+  why: Cùng Merchant Center feed chạy Shopping ads, Performance Max; giá, tồn kho khớp website.
+  rewritten: false
+- id: p0-website-san-pham-faq--p2-fanpage-messenger-binh-luan
+  order: 21
+  from: p0-website-san-pham-faq
+  to: p2-fanpage-messenger-binh-luan
+  type: content-reuse
+  label: FAQ làm kịch bản Messenger
+  why: Cùng bộ FAQ, claim đã duyệt làm tin trả lời nhanh trong Messenger và câu trả lời bình luận của Fanpage.
+  rewritten: false
+- id: p0-tracking-co-dong-y--p3-tiktok-ads
+  order: 22
+  from: p0-tracking-co-dong-y
+  to: p3-tiktok-ads
+  type: audience
+  label: TikTok Pixel thành tệp website
+  why: TikTok Pixel + Events API (có đồng ý) ghi người vào web từ mọi nguồn (tìm kiếm, AI, quảng cáo) thành tệp cho TikTok Ads thường.
+  rewritten: false
+- id: p0-du-lieu-san-pham-goc--p0-gian-hang-mall-3-san
+  order: 23
+  from: p0-du-lieu-san-pham-goc
+  to: p0-gian-hang-mall-3-san
+  type: data-insight
+  label: Mẫu đăng sản phẩm từng sàn
+  why: 'Cùng bảng gốc xuất ra mẫu đăng Shopee, Lazada, TikTok Shop: tên, ảnh, thành phần, giá khớp website và feed quảng cáo.'
+  rewritten: false
+- id: p0-claim-hop-dong-koc--p0-ke-hoach-diem-dat-offline
+  order: 24
+  from: p0-claim-hop-dong-koc
+  to: p0-ke-hoach-diem-dat-offline
+  type: content-reuse
+  label: Claim đã duyệt cho bảng quảng cáo
+  why: Pano, băng rôn, frame dùng đúng claim trong hồ sơ công bố; nội dung bảng quảng cáo, băng rôn phải thông báo với cơ quan có thẩm quyền về quảng cáo cấp tỉnh (thường là Sở Văn hóa, Thể thao và Du lịch) 15 ngày trước khi treo (Luật Quảng cáo sửa đổi 2025). Đơn vị OOH thường lo thủ tục, kiểm tra với đơn vị.
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline--p1-billboard-pano-man-led
+  order: 25
+  from: p0-ke-hoach-diem-dat-offline
+  to: p1-billboard-pano-man-led
+  type: data-insight
+  label: QR, UTM riêng từng điểm đặt
+  why: Mỗi pano, màn LED một mã QR trỏ link gắn UTM riêng (utm_content là mã điểm) hoặc một mã giảm giá riêng; lượt quét, lượt dùng mã cho biết điểm nào kéo được khách.
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline--p1-xe-buyt-taxi-san-bay-nha-cho
+  order: 26
+  from: p0-ke-hoach-diem-dat-offline
+  to: p1-xe-buyt-taxi-san-bay-nha-cho
+  type: data-insight
+  label: Chọn tuyến, vị trí theo hành trình khách
+  why: Chọn tuyến xe buýt, khu taxi, nhà ga, sân bay đi qua vùng có khách mục tiêu (dữ liệu đơn theo tỉnh, phường, địa giới sau sáp nhập 7/2025); mỗi tuyến, mỗi vị trí một QR hoặc mã riêng để so sánh.
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline--p1-frame-lcd-thang-may
+  order: 27
+  from: p0-ke-hoach-diem-dat-offline
+  to: p1-frame-lcd-thang-may
+  type: data-insight
+  label: Chọn tòa nhà theo vùng khách
+  why: Chọn tòa chung cư, văn phòng theo khu có khách mục tiêu; đơn vị Frame báo danh sách tòa, số màn, tần suất phát để đối chiếu với ngân sách trước khi ký.
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline--p1-su-kien-pop-up-sampling
+  order: 28
+  from: p0-ke-hoach-diem-dat-offline
+  to: p1-su-kien-pop-up-sampling
+  type: data-insight
+  label: Bộ QR, form đồng ý cho sự kiện
+  why: QR đăng ký, form nhận quà dùng chung một mẫu có ô đồng ý nhận tin và UTM riêng từng sự kiện; nhân viên quầy không phải ghi tay số điện thoại lên giấy.
+  rewritten: false
+- id: p0-ke-hoach-diem-dat-offline--p5-do-phan-tang-them
+  order: 29
+  from: p0-ke-hoach-diem-dat-offline
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Vùng thử, vùng đối chứng cho OOH
+  why: 'OOH không có pixel: chọn trước vùng có quảng cáo và vùng tương đồng không có, rồi so doanh số, lượt tìm tên thương hiệu (GeoLift hoặc so sánh chênh lệch trước sau giữa vùng thử và vùng đối chứng). Lượt tìm tên thương hiệu theo tỉnh đo bằng Google Trends và báo cáo vị trí người dùng của chiến dịch Search thương hiệu; Search Console (bộ lọc Branded queries) chỉ cho xu hướng cả nước. 34 tỉnh là ít vùng cho GeoLift; OOH thường chỉ ở TP.HCM, Hà Nội nên chia vùng thử theo phường, cụm phường cần dữ liệu đơn đủ chi tiết.'
+  rewritten: false
+- id: p1-kol-koc-video--p1-tiktok-ads
+  order: 30
+  from: p1-kol-koc-video
+  to: p1-tiktok-ads
+  type: content-reuse
+  label: Mã Spark từ video KOC
+  why: KOC bật Ad settings, tạo mã ủy quyền; tương tác từ quảng cáo ghi về bài gốc.
+  rewritten: false
+- id: p1-kol-koc-video--p1-youtube-ads
+  order: 31
+  from: p1-kol-koc-video
+  to: p1-youtube-ads
+  type: content-reuse
+  label: Video KOC chạy YouTube Ads
+  why: Video đã có quyền sử dụng chạy in-stream, Shorts, Demand Gen; ghi rõ là nội dung quảng cáo.
+  rewritten: false
+- id: p1-kol-koc-video--p1-instagram-reels-collab
+  order: 32
+  from: p1-kol-koc-video
+  to: p1-instagram-reels-collab
+  type: content-reuse
+  label: Bài collab cùng KOC
+  why: Bài collab Instagram hiện trên cả trang của KOC lẫn tài khoản thương hiệu, gộp chung lượt thích, bình luận; KOC vẫn gắn nhãn hợp tác quảng cáo.
+  rewritten: false
+- id: p1-kol-koc-video--p3-meta-ads
+  order: 33
+  from: p1-kol-koc-video
+  to: p3-meta-ads
+  type: content-reuse
+  label: Video KOC chạy Partnership Ads
+  why: Quảng cáo chạy từ handle KOC, dùng tín hiệu của cả hai tài khoản.
+  rewritten: false
+- id: p1-kol-koc-video--p3-shopee-ads
+  order: 34
+  from: p1-kol-koc-video
+  to: p3-shopee-ads
+  type: flow
+  label: Tìm tên thương hiệu trên sàn
+  why: Video tạo nhu cầu tìm thương hiệu; Search Ads từ khóa thương hiệu đón đúng nhu cầu này.
+  rewritten: false
+- id: p1-bao-chi-youtuber-blog-nganh--p2-seo-trang-san-pham-danh-muc
+  order: 35
+  from: p1-bao-chi-youtuber-blog-nganh
+  to: p2-seo-trang-san-pham-danh-muc
+  type: social-proof
+  label: Backlink từ báo, blog ngành
+  why: Bài báo, blog uy tín dẫn link giúp trang có thẩm quyền hơn; bài trả phí gắn rel="sponsored".
+  rewritten: false
+- id: p1-bao-chi-youtuber-blog-nganh--p3-geo-so-sanh
+  order: 36
+  from: p1-bao-chi-youtuber-blog-nganh
+  to: p3-geo-so-sanh
+  type: social-proof
+  label: Mention thương hiệu trên YouTube, báo
+  why: 'Ahrefs 12/2025: mention trên YouTube tương quan mạnh với hiện diện trong câu trả lời AI (tương quan, không phải nhân quả).'
+  rewritten: false
+- id: p1-tiktok-ads--p2-tiktok-ads-search
+  order: 37
+  from: p1-tiktok-ads
+  to: p2-tiktok-ads-search
+  type: audience
+  label: Tệp xem 100%, tới 180 ngày
+  why: Engagement audience từ video Spark, cần tối thiểu 1.000 người để retarget.
+  rewritten: false
+- id: p1-tiktok-ads--p2-seo-trang-san-pham-danh-muc
+  order: 38
+  from: p1-tiktok-ads
+  to: p2-seo-trang-san-pham-danh-muc
+  type: flow
+  label: Tìm “thương hiệu + review”
+  why: Video làm tăng lượt tìm tên thương hiệu; theo dõi bằng bộ lọc Branded queries trong Search Console.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p1-tiktok-ads
+  order: 39
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p1-tiktok-ads
+  type: content-reuse
+  label: Video tự nhiên tốt chạy Spark Ads
+  why: Video trên kênh thương hiệu có tỷ lệ xem hết, tương tác tốt được chạy Spark Ads bằng chính bài gốc; lượt thích, theo dõi từ quảng cáo ghi về kênh.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p1-instagram-reels-collab
+  order: 40
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p1-instagram-reels-collab
+  type: content-reuse
+  label: Video ngắn đăng chéo sang Reels
+  why: Video dọc dùng lại cho Instagram Reels, xuất từ file gốc không có logo TikTok vì Instagram cho biết Reels mang logo ứng dụng khác ít được đề xuất hơn.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p2-zalo-oa-tu-van
+  order: 41
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: Link bio dẫn quan tâm Zalo OA
+  why: Tài khoản doanh nghiệp gắn link quan tâm Zalo OA trong bio; link gắn UTM riêng của kênh TikTok để biết khách đến từ đâu.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p4-gian-hang-tiktok-shop
+  order: 42
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Giỏ hàng trong video dẫn vào gian hàng
+  why: Video và LIVE trên kênh gắn giỏ hàng sản phẩm của gian hàng TikTok Shop; khách bấm giỏ mua ngay trong TikTok, đơn ghi nhận theo từng video.
+  rewritten: false
+- id: p1-meta-ads--p2-meta-ads
+  order: 43
+  from: p1-meta-ads
+  to: p2-meta-ads
+  type: audience
+  label: Tệp ThruPlay, xem 50-95%
+  why: Video engagement audience gom người xem sâu để mời nhắn tin tư vấn.
+  rewritten: false
+- id: p1-meta-ads--p4-meta-cpas
+  order: 44
+  from: p1-meta-ads
+  to: p4-meta-cpas
+  type: audience
+  label: CPAS Awareness gom tệp
+  why: Nhánh Collaborative Ads mục tiêu Awareness tạo tệp prospecting cho chiến dịch Sales về app sàn.
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels--p1-meta-ads
+  order: 45
+  from: p1-fanpage-bai-dang-reels
+  to: p1-meta-ads
+  type: content-reuse
+  label: Bài tự nhiên tốt chạy quảng cáo
+  why: Bài, Reels có tương tác tốt nhất trên Fanpage được chạy quảng cáo bằng chính bài đăng (giữ nguyên lượt thích, bình luận) thay vì làm creative mới.
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels--p1-instagram-reels-collab
+  order: 46
+  from: p1-fanpage-bai-dang-reels
+  to: p1-instagram-reels-collab
+  type: content-reuse
+  label: Đăng chéo bài, Reels sang Instagram
+  why: Meta Business Suite lên lịch đăng cùng lúc lên Fanpage và Instagram; chú thích, tỉ lệ khung hình chỉnh theo từng nơi.
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels--p2-fanpage-messenger-binh-luan
+  order: 47
+  from: p1-fanpage-bai-dang-reels
+  to: p2-fanpage-messenger-binh-luan
+  type: flow
+  label: Bình luận, tin nhắn từ bài đăng
+  why: Người bình luận hỏi giá, hỏi cách dùng được trả lời công khai rồi mời nhắn tin; nút Gửi tin nhắn trên bài dẫn thẳng vào Messenger của Fanpage.
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels--p2-zalo-oa-tu-van
+  order: 48
+  from: p1-fanpage-bai-dang-reels
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: Bài ghim dẫn quan tâm Zalo OA
+  why: Bài ghim đầu Fanpage gắn link quan tâm Zalo OA (kèm UTM) để nhận ưu đãi, tư vấn; khách quan tâm OA nhận được tin tư vấn và ưu đãi tiếp theo.
+  rewritten: false
+- id: p1-instagram-reels-collab--p2-zalo-oa-tu-van
+  order: 49
+  from: p1-instagram-reels-collab
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: Link in bio dẫn Zalo OA
+  why: Link in bio (tối đa 5 link) có một link quan tâm Zalo OA gắn UTM riêng của Instagram; chú thích Reels nhắc xem link ở bio.
+  rewritten: false
+- id: p1-instagram-reels-collab--p3-instagram-story-link-in-bio
+  order: 50
+  from: p1-instagram-reels-collab
+  to: p3-instagram-story-link-in-bio
+  type: audience
+  label: Người xem Reels theo dõi Story
+  why: Người xem Reels bấm theo dõi tài khoản sẽ thấy Story hằng ngày; đây là tệp đã biết thương hiệu, sẵn sàng hỏi đáp, so sánh.
+  rewritten: false
+- id: p1-youtube-ads--p2-google-search-ads
+  order: 51
+  from: p1-youtube-ads
+  to: p2-google-search-ads
+  type: flow
+  label: Xem video rồi tìm tên thương hiệu
+  why: YouTube tạo nhu cầu; Search Ads từ khóa thương hiệu và “thương hiệu + review” đón lượt tìm sau đó.
+  rewritten: false
+- id: p1-youtube-ads--p3-google-remarketing
+  order: 52
+  from: p1-youtube-ads
+  to: p3-google-remarketing
+  type: audience
+  label: Tệp xem video YouTube
+  why: Người xem video, tương tác kênh YouTube thành tệp cho Demand Gen, remarketing.
+  rewritten: false
+- id: p1-seo-bai-thong-tin--p2-aeo-doan-trich-paa
+  order: 53
+  from: p1-seo-bai-thong-tin
+  to: p2-aeo-doan-trich-paa
+  type: content-reuse
+  label: Bài giải thích thành câu trả lời
+  why: Bài thông tin tách thành câu hỏi, trả lời ngắn cho đoạn trích, People Also Ask.
+  rewritten: false
+- id: p1-seo-bai-thong-tin--p3-google-remarketing
+  order: 54
+  from: p1-seo-bai-thong-tin
+  to: p3-google-remarketing
+  type: audience
+  label: Người đọc blog vào tệp remarketing
+  why: Google tag ghi người đọc bài thông tin; nhắm lại bằng Demand Gen với nội dung so sánh.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p4-tiktok-shop-ads
+  order: 55
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p4-tiktok-shop-ads
+  type: content-reuse
+  label: Video kênh chính thức làm creative GMV Max
+  why: GMV Max lấy video từ tài khoản chính thức cùng video affiliate đã ủy quyền; video tự nhiên tốt trên kênh là nguồn creative sẵn có.
+  rewritten: false
+- id: p1-fanpage-bai-dang-reels--p4-fanpage-livestream
+  order: 56
+  from: p1-fanpage-bai-dang-reels
+  to: p4-fanpage-livestream
+  type: flow
+  label: Người theo dõi nhận thông báo live
+  why: Người theo dõi Fanpage nhận thông báo khi phiên live bắt đầu; bài báo trước lịch live gom người xem từ sớm.
+  rewritten: false
+- id: p1-instagram-reels-collab--p1-meta-ads
+  order: 57
+  from: p1-instagram-reels-collab
+  to: p1-meta-ads
+  type: content-reuse
+  label: Reels Instagram tốt chạy quảng cáo
+  why: Reels, bài collab có tương tác tốt trên Instagram được chạy quảng cáo bằng chính bài đăng, giữ nguyên lượt thích, bình luận.
+  rewritten: false
+- id: p1-instagram-reels-collab--p1-threads-bai-viet-chu-de
+  order: 58
+  from: p1-instagram-reels-collab
+  to: p1-threads-bai-viet-chu-de
+  type: content-reuse
+  label: Đăng chéo bài Instagram sang Threads
+  why: Tài khoản Threads gắn với tài khoản Instagram; khi đăng bài Instagram có tùy chọn chia sẻ sang Threads (tùy loại bài, kiểm tra trong ứng dụng). Viết lại chú thích thành một câu mở thảo luận thay vì dán nguyên văn, vì Threads xoay quanh phần trả lời.
+  rewritten: false
+- id: p1-kol-koc-video--p1-threads-bai-viet-chu-de
+  order: 59
+  from: p1-kol-koc-video
+  to: p1-threads-bai-viet-chu-de
+  type: content-reuse
+  label: KOC mở thảo luận trên Threads
+  why: KOC đăng trải nghiệm trên tài khoản Threads của chính họ, nhắc tên thương hiệu và ghi rõ là hợp tác quảng cáo; thương hiệu đăng lại (repost) hoặc trích dẫn (quote) để thảo luận hiện trên trang của mình.
+  rewritten: false
+- id: p1-threads-bai-viet-chu-de--p1-meta-ads
+  order: 60
+  from: p1-threads-bai-viet-chu-de
+  to: p1-meta-ads
+  type: content-reuse
+  label: Bài Threads tốt thành creative, vị trí Threads
+  why: Câu mở đầu có nhiều lượt trả lời trên Threads được dùng lại làm tiêu đề, creative cho quảng cáo nhận biết; Threads là một vị trí trong Meta Ads Manager (nằm sẵn trong Advantage+ placements, xem riêng bằng breakdown theo vị trí).
+  rewritten: false
+- id: p1-threads-bai-viet-chu-de--p2-threads-tra-loi-tin-nhan
+  order: 61
+  from: p1-threads-bai-viet-chu-de
+  to: p2-threads-tra-loi-tin-nhan
+  type: audience
+  label: Người trả lời, theo dõi thành tệp trò chuyện
+  why: Người trả lời, trích dẫn hoặc bấm theo dõi sau một bài viết là tệp đã biết thương hiệu; câu hỏi của họ được trả lời ngay trong luồng trả lời hoặc qua tin nhắn Threads.
+  rewritten: false
+- id: p1-threads-bai-viet-chu-de--p2-zalo-oa-tu-van
+  order: 62
+  from: p1-threads-bai-viet-chu-de
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: Link bio Threads dẫn Zalo OA
+  why: Hồ sơ Threads gắn được tối đa 5 link và Insights đếm lượt bấm từng link; một link quan tâm Zalo OA gắn UTM riêng của Threads để không lẫn với khách đến từ Instagram.
+  rewritten: false
+- id: p1-kol-koc-video--p1-su-kien-pop-up-sampling
+  order: 63
+  from: p1-kol-koc-video
+  to: p1-su-kien-pop-up-sampling
+  type: content-reuse
+  label: KOL, KOC xuất hiện tại sự kiện
+  why: KOL, KOC dùng thật tới quầy, workshop giao lưu và quay trải nghiệm tại chỗ; video của họ kéo người theo dõi tới sự kiện và kéo dài đời sống sự kiện trên mạng; nói rõ là hợp tác quảng cáo (Điều 15a Luật Quảng cáo sửa đổi).
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p1-bao-chi-youtuber-blog-nganh
+  order: 64
+  from: p1-su-kien-pop-up-sampling
+  to: p1-bao-chi-youtuber-blog-nganh
+  type: social-proof
+  label: Báo chí đưa tin sự kiện
+  why: Sự kiện ra mắt có dữ kiện mới (sản phẩm, số liệu, khách mời) cho báo chí, blog ngành lý do để viết; bài đưa tin nhắc tên thương hiệu thành mention, backlink.
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p1-fanpage-bai-dang-reels
+  order: 65
+  from: p1-su-kien-pop-up-sampling
+  to: p1-fanpage-bai-dang-reels
+  type: content-reuse
+  label: Ảnh, video sự kiện thành bài đăng
+  why: Ảnh, video tại sự kiện thành bài, Reels trên Fanpage và các kênh sở hữu khác; xin phép người xuất hiện rõ mặt trước khi đăng.
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p2-zalo-oa-tu-van
+  order: 66
+  from: p1-su-kien-pop-up-sampling
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: 'QR tại quầy: quan tâm Zalo OA nhận quà'
+  why: Khách quét QR quan tâm Zalo OA để nhận mẫu thử, quà tặng; link gắn UTM riêng từng sự kiện, tin tư vấn và ưu đãi tiếp theo gửi qua OA.
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p2-workshop-hoi-thao-meetup
+  order: 67
+  from: p1-su-kien-pop-up-sampling
+  to: p2-workshop-hoi-thao-meetup
+  type: audience
+  label: Người ghé quầy đăng ký workshop
+  why: Người đã thử sản phẩm tại quầy được mời đăng ký buổi workshop, hội thảo sâu hơn; danh sách đăng ký là tệp đang tìm hiểu thật sự.
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p4-fanpage-livestream
+  order: 68
+  from: p1-su-kien-pop-up-sampling
+  to: p4-fanpage-livestream
+  type: content-reuse
+  label: Livestream từ sự kiện
+  why: Phiên livestream quay trực tiếp tại gian hàng, sân khấu sự kiện, kèm mã giảm giá riêng phiên live cho người xem không tới được.
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p5-du-lieu-nguoi-mua
+  order: 69
+  from: p1-su-kien-pop-up-sampling
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Lead, đơn tại sự kiện vào CRM
+  why: Form đăng ký, đơn bán tại quầy nhập CRM, POS kèm nguồn là tên sự kiện; chỉ lưu và dùng cho quảng cáo khi khách đã đồng ý (Luật 91/2025).
+  rewritten: false
+- id: p1-su-kien-pop-up-sampling--p5-review-ugc
+  order: 70
+  from: p1-su-kien-pop-up-sampling
+  to: p5-review-ugc
+  type: social-proof
+  label: Check-in, UGC tại sự kiện
+  why: Góc check-in, hashtag riêng khuyến khích khách đăng ảnh, video thật; người nhận mẫu thử, quà ghi rõ là được tặng; xin phép tác giả trước khi dùng lại; không đổi quà lấy đánh giá tốt (sàn cấm đánh giá có thưởng).
+  rewritten: false
+- id: p1-billboard-pano-man-led--p1-meta-ads
+  order: 71
+  from: p1-billboard-pano-man-led
+  to: p1-meta-ads
+  type: content-reuse
+  label: Cùng hình ảnh, nhắm quanh điểm đặt
+  why: Quảng cáo Meta dùng lại hình ảnh pano, nhắm vị trí theo bán kính quanh điểm đặt (bán kính tối thiểu khoảng 1 km, kiểm tra trong Ads Manager; vùng nhỏ dễ thiếu quy mô tệp) để người vừa thấy ngoài đường gặp lại trên điện thoại. Đây là nhắm theo khu vực, không phải bám theo từng thiết bị đã đi ngang pano.
+  rewritten: false
+- id: p1-billboard-pano-man-led--p2-google-search-ads
+  order: 72
+  from: p1-billboard-pano-man-led
+  to: p2-google-search-ads
+  type: flow
+  label: Thấy pano rồi tìm tên thương hiệu
+  why: 'Pano không bấm được: người xem nhớ tên rồi tìm trên Google; quảng cáo từ khóa thương hiệu đón lượt tìm này, đặt tên thương hiệu dễ gõ ngay trên pano.'
+  rewritten: false
+- id: p1-billboard-pano-man-led--p3-dooh-programmatic
+  order: 73
+  from: p1-billboard-pano-man-led
+  to: p3-dooh-programmatic
+  type: content-reuse
+  label: Thông điệp pano chuyển sang màn hình số
+  why: Cùng thông điệp pano được làm lại thành video ngắn cho màn hình số gần nơi mua, nhắc lại đúng lúc khách đang đi mua sắm.
+  rewritten: false
+- id: p1-xe-buyt-taxi-san-bay-nha-cho--p2-zalo-oa-tu-van
+  order: 74
+  from: p1-xe-buyt-taxi-san-bay-nha-cho
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: QR trên xe, nhà chờ dẫn Zalo OA
+  why: 'Người ngồi taxi, chờ xe buýt, chờ bay có thời gian quét mã: QR trên lưng ghế, nhà chờ dẫn quan tâm Zalo OA nhận ưu đãi, link gắn UTM riêng từng tuyến, từng vị trí.'
+  rewritten: false
+- id: p1-xe-buyt-taxi-san-bay-nha-cho--p2-seo-trang-san-pham-danh-muc
+  order: 75
+  from: p1-xe-buyt-taxi-san-bay-nha-cho
+  to: p2-seo-trang-san-pham-danh-muc
+  type: flow
+  label: Nhớ tên trên xe rồi tìm trên Google
+  why: Người thấy quảng cáo trên xe, nhà chờ nhớ tên rồi tìm trên Google; trang chủ, trang sản phẩm đứng đầu kết quả tự nhiên đón lượt tìm này.
+  rewritten: false
+- id: p1-xe-buyt-taxi-san-bay-nha-cho--p2-google-search-ads
+  order: 76
+  from: p1-xe-buyt-taxi-san-bay-nha-cho
+  to: p2-google-search-ads
+  type: flow
+  label: Thấy quảng cáo trên xe rồi tìm tên thương hiệu
+  why: 'QR không phải ai cũng quét: phần lớn người xem nhớ tên rồi tìm trên Google; quảng cáo từ khóa thương hiệu đón lượt tìm này, báo cáo vị trí người dùng cho biết lượt tìm đến từ tỉnh nào.'
+  rewritten: false
+- id: p1-frame-lcd-thang-may--p1-meta-ads
+  order: 77
+  from: p1-frame-lcd-thang-may
+  to: p1-meta-ads
+  type: content-reuse
+  label: Nhắm quanh tòa đang chạy frame
+  why: Quảng cáo Meta dùng cùng hình ảnh frame, nhắm theo bán kính quanh các tòa nhà đang chạy (vùng quá nhỏ dễ thiếu quy mô tệp) để cư dân gặp lại trên điện thoại. Đây là nhắm theo khu vực, không phải bám theo từng thiết bị trong tòa.
+  rewritten: false
+- id: p1-frame-lcd-thang-may--p2-zalo-oa-tu-van
+  order: 78
+  from: p1-frame-lcd-thang-may
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: QR trên frame dẫn Zalo OA
+  why: 'Cư dân đứng chờ thang máy có vài chục giây để quét mã: QR trên frame dẫn quan tâm Zalo OA, link gắn UTM riêng từng tòa để biết tòa nào có khách.'
+  rewritten: false
+- id: p1-frame-lcd-thang-may--p4-frame-uu-dai-theo-toa-nha
+  order: 79
+  from: p1-frame-lcd-thang-may
+  to: p4-frame-uu-dai-theo-toa-nha
+  type: audience
+  label: 'Cùng cư dân: nhận biết trước, ưu đãi sau'
+  why: Cùng một nhóm cư dân thấy frame nhận biết nhiều ngày liền, đợt sau đổi sang frame ưu đãi riêng của tòa để chốt đơn; tần suất lặp lại là lợi thế của Frame so với OOH ngoài đường.
+  rewritten: false
+- id: p1-kenh-tiktok-thuong-hieu--p1-kenh-youtube-shorts-video
+  order: 80
+  from: p1-kenh-tiktok-thuong-hieu
+  to: p1-kenh-youtube-shorts-video
+  type: content-reuse
+  label: Video dọc đăng lại thành Shorts
+  why: Video dọc của kênh TikTok xuất từ file gốc (không logo TikTok) đăng lại thành YouTube Shorts; tiêu đề, mô tả viết lại theo cụm từ người xem tìm trên YouTube.
+  rewritten: false
+- id: p1-kenh-youtube-shorts-video--p1-youtube-ads
+  order: 81
+  from: p1-kenh-youtube-shorts-video
+  to: p1-youtube-ads
+  type: content-reuse
+  label: Video kênh chạy YouTube Ads
+  why: Video quảng cáo YouTube phải nằm trên một kênh YouTube (công khai hoặc không công khai); video có tỷ lệ xem tốt trên kênh là creative sẵn có cho in-stream, Shorts, Demand Gen.
+  rewritten: false
+- id: p1-kenh-youtube-shorts-video--p2-youtube-video-huong-dan-chapter
+  order: 82
+  from: p1-kenh-youtube-shorts-video
+  to: p2-youtube-video-huong-dan-chapter
+  type: audience
+  label: Người xem Shorts, đăng ký kênh xem video dài
+  why: Người xem Shorts, bấm đăng ký kênh thấy video dài mới trong trang chủ, tab Kênh đăng ký; Shorts gắn được Video liên quan trỏ tới video dài vì link trong mô tả Shorts không bấm được.
+  rewritten: false
+- id: p2-tiktok-ads-search--p3-tiktok-ads
+  order: 83
+  from: p2-tiktok-ads-search
+  to: p3-tiktok-ads
+  type: audience
+  label: Tệp xem sâu sang video dùng thử
+  why: Tệp xem 100%, like, comment là tệp chính cho video KOC dùng thử.
+  rewritten: false
+- id: p2-tiktok-ads-search--p0-website-san-pham-faq
+  order: 84
+  from: p2-tiktok-ads-search
+  to: p0-website-san-pham-faq
+  type: data-insight
+  label: Search Terms thành FAQ
+  why: Báo cáo Search Terms của Automatic Search Placement cho câu hỏi thật để bổ sung FAQ, brief KOC.
+  rewritten: false
+- id: p2-meta-ads--p3-meta-ads
+  order: 85
+  from: p2-meta-ads
+  to: p3-meta-ads
+  type: audience
+  label: Tệp nhắn tin, lưu bài
+  why: Người nhắn tin, lưu bài là nhóm cân nhắc kỹ, nhận review KOC và chính sách đổi trả.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p2-openai-ads
+  order: 86
+  from: p2-fanpage-messenger-binh-luan
+  to: p2-openai-ads
+  type: data-insight
+  label: Câu hỏi inbox thành chat card
+  why: Câu hỏi lặp lại trong inbox Fanpage (thành phần, cách dùng, giá) thành tiêu đề chat card và Context Hints.
+  rewritten: false
+- id: p2-meta-ads--p2-fanpage-messenger-binh-luan
+  order: 87
+  from: p2-meta-ads
+  to: p2-fanpage-messenger-binh-luan
+  type: flow
+  label: Quảng cáo tin nhắn đổ về inbox Fanpage
+  why: Quảng cáo Click-to-Messenger mở cuộc trò chuyện ngay trong hộp thư Fanpage; tin chào tự động hỏi nhu cầu trước khi nhân viên vào tư vấn.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p5-du-lieu-nguoi-mua
+  order: 88
+  from: p2-fanpage-messenger-binh-luan
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Đơn chốt inbox vào CRM, gửi CAPI
+  why: Đơn chốt qua Messenger nhập CRM kèm nguồn, gửi Purchase về Meta bằng CAPI for Business Messaging; có đồng ý mới lưu dữ liệu khách.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p2-zalo-ca-nhan-tu-van
+  order: 89
+  from: p2-fanpage-messenger-binh-luan
+  to: p2-zalo-ca-nhan-tu-van
+  type: flow
+  label: Khách inbox chuyển sang Zalo
+  why: Khách nhắn vào Messenger của Fanpage muốn tư vấn tiếp qua Zalo; nhân viên kết bạn khi khách chủ động gửi số.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p4-website-trang-mua
+  order: 90
+  from: p2-fanpage-messenger-binh-luan
+  to: p4-website-trang-mua
+  type: flow
+  label: Gửi link website gắn UTM
+  why: Tư vấn xong gửi link trang sản phẩm gắn UTM riêng của Messenger để đơn web ghi đúng nguồn Fanpage.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p4-gian-hang-tiktok-shop
+  order: 91
+  from: p2-fanpage-messenger-binh-luan
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Gửi link sản phẩm TikTok Shop
+  why: Khách quen mua trên TikTok Shop được gửi link sản phẩm trong gian hàng; khách mua ngay trong TikTok với chính sách đổi trả của sàn.
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p4-zalo-mini-app
+  order: 92
+  from: p2-fanpage-messenger-binh-luan
+  to: p4-zalo-mini-app
+  type: flow
+  label: Gửi link Zalo Mini App
+  why: Khách dùng Zalo nhận link Mini App để tự đặt hàng, thanh toán, theo dõi đơn ngay trong Zalo.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p3-zalo-ads
+  order: 93
+  from: p2-zalo-oa-tu-van
+  to: p3-zalo-ads
+  type: audience
+  label: Người quan tâm OA
+  why: Người quan tâm OA, đã nhắn tin thành tệp cho Zalo Ads; kiểm tra tùy chọn nhắm trong tài khoản.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p4-zalo-mini-app
+  order: 94
+  from: p2-zalo-oa-tu-van
+  to: p4-zalo-mini-app
+  type: flow
+  label: OA dẫn vào Mini App
+  why: Menu OA, tin tư vấn gắn link Mini App; khách mua ngay trong Zalo, không phải rời ứng dụng.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p4-shopee-mall-lazmall
+  order: 95
+  from: p2-zalo-oa-tu-van
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Tin OA gửi link gian hàng Shopee
+  why: Khách quen mua trên Shopee nhận link gian hàng Shopee Mall trong tin OA, gắn UTM ngoại sàn kèm mã giảm giá riêng kênh Zalo để đối soát đơn.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p4-gian-hang-tiktok-shop
+  order: 96
+  from: p2-zalo-oa-tu-van
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Tin OA gửi link gian hàng TikTok Shop
+  why: Tin OA, menu OA gửi link sản phẩm trong gian hàng TikTok Shop cho khách quen mua trên TikTok; mã giảm giá riêng kênh Zalo giúp tách đơn đến từ OA khi đối soát.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p5-du-lieu-nguoi-mua
+  order: 97
+  from: p2-zalo-oa-tu-van
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Đơn chốt qua OA, có đồng ý
+  why: Số điện thoại, đơn chốt qua OA chỉ lưu vào CRM khi khách đồng ý (Luật 91/2025).
+  rewritten: false
+- id: p2-zalo-ca-nhan-tu-van--p4-chot-don-qua-zalo-ca-nhan
+  order: 98
+  from: p2-zalo-ca-nhan-tu-van
+  to: p4-chot-don-qua-zalo-ca-nhan
+  type: flow
+  label: Tư vấn xong chốt qua tin nhắn
+  why: 'Khách quen mua qua chat: nhân viên xác nhận sản phẩm, địa chỉ, lên đơn COD ngay trong Zalo.'
+  rewritten: false
+- id: p2-zalo-ca-nhan-tu-van--p4-website-trang-mua
+  order: 99
+  from: p2-zalo-ca-nhan-tu-van
+  to: p4-website-trang-mua
+  type: flow
+  label: Gửi link website gắn UTM
+  why: Link sản phẩm gắn UTM riêng từng nhân viên để biết đơn web đến từ Zalo cá nhân.
+  rewritten: false
+- id: p2-google-search-ads--p3-google-remarketing
+  order: 100
+  from: p2-google-search-ads
+  to: p3-google-remarketing
+  type: audience
+  label: Người click quảng cáo tìm kiếm
+  why: Người click vào web thành tệp remarketing; RLSA tăng giá thầu khi họ tìm lại.
+  rewritten: false
+- id: p2-google-search-ads--p0-website-san-pham-faq
+  order: 101
+  from: p2-google-search-ads
+  to: p0-website-san-pham-faq
+  type: data-insight
+  label: Cụm từ tìm kiếm thành FAQ
+  why: Báo cáo cụm từ tìm kiếm cho câu hỏi thật để bổ sung FAQ và trang so sánh.
+  rewritten: false
+- id: p2-seo-trang-san-pham-danh-muc--p3-seo-trang-so-sanh-review
+  order: 102
+  from: p2-seo-trang-san-pham-danh-muc
+  to: p3-seo-trang-so-sanh-review
+  type: content-reuse
+  label: Cụm chủ đề dẫn tới trang so sánh
+  why: Liên kết nội bộ từ trang sản phẩm, bài thông tin sang trang so sánh, review.
+  rewritten: false
+- id: p2-seo-trang-san-pham-danh-muc--p3-aeo-cau-tra-loi-so-sanh
+  order: 103
+  from: p2-seo-trang-san-pham-danh-muc
+  to: p3-aeo-cau-tra-loi-so-sanh
+  type: content-reuse
+  label: Trang top 10 làm nguồn cho AI Overviews
+  why: 'AI Overviews dùng query fan-out; Ahrefs 7/2025: khoảng 76% trang được trích nằm trong top 10 (tương quan).'
+  rewritten: false
+- id: p2-seo-trang-san-pham-danh-muc--p3-geo-so-sanh
+  order: 104
+  from: p2-seo-trang-san-pham-danh-muc
+  to: p3-geo-so-sanh
+  type: content-reuse
+  label: Trang được index làm nguồn cho AI
+  why: ChatGPT, Copilot, Perplexity tìm trên chỉ mục web; trang không được index khó được trích dẫn.
+  rewritten: false
+- id: p2-aeo-doan-trich-paa--p2-google-search-ads
+  order: 105
+  from: p2-aeo-doan-trich-paa
+  to: p2-google-search-ads
+  type: data-insight
+  label: Câu hỏi thật thành từ khóa
+  why: Câu hỏi từ People Also Ask, Search Console làm từ khóa và tiêu đề quảng cáo tìm kiếm.
+  rewritten: false
+- id: p2-aeo-doan-trich-paa--p3-aeo-cau-tra-loi-so-sanh
+  order: 106
+  from: p2-aeo-doan-trich-paa
+  to: p3-aeo-cau-tra-loi-so-sanh
+  type: content-reuse
+  label: Câu hỏi so sánh tiếp theo
+  why: People Also Ask cho thấy câu hỏi tiếp theo của khách; viết thành mục so sánh.
+  rewritten: false
+- id: p2-geo-chatgpt-gemini--p3-openai-ads
+  order: 107
+  from: p2-geo-chatgpt-gemini
+  to: p3-openai-ads
+  type: data-insight
+  label: Câu hỏi AI thành Context Hints
+  why: Impressions AI (Search Console), grounding queries (Bing, dữ liệu Copilot) gợi ý chủ đề; Context Hints không phải từ khóa nhắm.
+  rewritten: false
+- id: p2-geo-chatgpt-gemini--p3-geo-so-sanh
+  order: 108
+  from: p2-geo-chatgpt-gemini
+  to: p3-geo-so-sanh
+  type: content-reuse
+  label: Được trích ở câu hỏi tìm hiểu, rồi câu hỏi so sánh
+  why: Thương hiệu đã được AI trích ở câu hỏi “là gì, dùng thế nào” dễ có mặt trong câu trả lời “X hay Y” hơn (tương quan). Lượt vào web từ chatgpt.com vẫn được pixel ghi thành tệp retarget như mọi nguồn khác.
+  rewritten: false
+- id: p2-openai-ads--p3-meta-ads
+  order: 109
+  from: p2-openai-ads
+  to: p3-meta-ads
+  type: audience
+  label: Click OpenAI Ads vào tệp Meta
+  why: OpenAI không retarget theo website; Meta Pixel trên landing ghi lượt truy cập để retarget.
+  rewritten: false
+- id: p2-openai-ads--p3-geo-so-sanh
+  order: 110
+  from: p2-openai-ads
+  to: p3-geo-so-sanh
+  type: content-reuse
+  label: 'Ask ChatGPT: AI tự thẩm định thương hiệu'
+  why: Khách hỏi ChatGPT về quảng cáo; câu trả lời do nội dung đã index quyết định, advertiser không tác động.
+  rewritten: false
+- id: p2-openai-ads--p4-openai-ads-conversions
+  order: 111
+  from: p2-openai-ads
+  to: p4-openai-ads-conversions
+  type: data-insight
+  label: Click có oppref tích lũy sự kiện
+  why: Giai đoạn Clicks gom order_created, lead_created rồi tạo chiến dịch Conversions mới (không đổi được mục tiêu).
+  rewritten: false
+- id: p2-fanpage-messenger-binh-luan--p4-shopee-mall-lazmall
+  order: 112
+  from: p2-fanpage-messenger-binh-luan
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Gửi link gian hàng Shopee
+  why: Khách quen mua trên Shopee nhận link sản phẩm trong gian hàng Mall kèm mã giảm giá riêng kênh Fanpage để đối soát.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p4-website-trang-mua
+  order: 113
+  from: p2-zalo-oa-tu-van
+  to: p4-website-trang-mua
+  type: flow
+  label: Menu, tin OA dẫn về website
+  why: Menu OA, tin tư vấn gắn link trang sản phẩm có UTM riêng của Zalo OA cho khách muốn thanh toán online trên web.
+  rewritten: false
+- id: p2-google-search-ads--p4-website-trang-mua
+  order: 114
+  from: p2-google-search-ads
+  to: p4-website-trang-mua
+  type: flow
+  label: Tìm tên thương hiệu rồi mua luôn
+  why: Quảng cáo từ khóa thương hiệu dẫn thẳng vào trang sản phẩm; người tìm tên thương hiệu thường đã sẵn sàng mua.
+  rewritten: false
+- id: p2-threads-tra-loi-tin-nhan--p2-zalo-ca-nhan-tu-van
+  order: 115
+  from: p2-threads-tra-loi-tin-nhan
+  to: p2-zalo-ca-nhan-tu-van
+  type: flow
+  label: Khách muốn tư vấn riêng chuyển sang Zalo
+  why: Khách hỏi trong phần trả lời hoặc tin nhắn Threads muốn tư vấn kỹ được mời sang Zalo; nhân viên kết bạn khi khách chủ động gửi số, không xin số điện thoại công khai trong phần trả lời.
+  rewritten: false
+- id: p2-threads-tra-loi-tin-nhan--p0-website-san-pham-faq
+  order: 116
+  from: p2-threads-tra-loi-tin-nhan
+  to: p0-website-san-pham-faq
+  type: data-insight
+  label: Câu hỏi trên Threads thành FAQ
+  why: Câu hỏi lặp lại trong phần trả lời, tin nhắn Threads (thành phần, cách dùng, so với lựa chọn khác) được gom vào FAQ website, kịch bản tư vấn và brief KOC.
+  rewritten: false
+- id: p2-threads-tra-loi-tin-nhan--p3-threads-thao-luan-review-that
+  order: 117
+  from: p2-threads-tra-loi-tin-nhan
+  to: p3-threads-thao-luan-review-that
+  type: content-reuse
+  label: Câu hỏi lặp lại thành bài giải đáp công khai
+  why: Câu hỏi so sánh gặp nhiều lần được viết thành một bài trả lời công khai có số đo, nguồn rõ ràng; người đang so sánh tìm thấy câu trả lời của thương hiệu ngay trong thảo luận thay vì chỉ thấy lời đồn.
+  rewritten: false
+- id: p2-zalo-oa-tu-van--p2-workshop-hoi-thao-meetup
+  order: 118
+  from: p2-zalo-oa-tu-van
+  to: p2-workshop-hoi-thao-meetup
+  type: flow
+  label: Tin OA mời workshop
+  why: Người quan tâm OA nhận tin mời đăng ký workshop, hội thảo theo đúng chủ đề họ đã hỏi; nhắc lịch trước buổi qua OA.
+  rewritten: false
+- id: p2-workshop-hoi-thao-meetup--p0-website-san-pham-faq
+  order: 119
+  from: p2-workshop-hoi-thao-meetup
+  to: p0-website-san-pham-faq
+  type: data-insight
+  label: Câu hỏi tại workshop thành FAQ
+  why: Câu hỏi người dự hỏi trực tiếp (nhất là câu khó, câu phản bác) được ghi lại, bổ sung FAQ website, kịch bản tư vấn và brief KOC.
+  rewritten: false
+- id: p2-workshop-hoi-thao-meetup--p4-website-trang-mua
+  order: 120
+  from: p2-workshop-hoi-thao-meetup
+  to: p4-website-trang-mua
+  type: flow
+  label: Ưu đãi riêng người dự, link UTM
+  why: Cuối buổi gửi link trang sản phẩm gắn UTM riêng từng buổi kèm mã ưu đãi có hạn cho người dự, qua Zalo OA hoặc email đã đồng ý.
+  rewritten: false
+- id: p2-workshop-hoi-thao-meetup--p5-du-lieu-nguoi-mua
+  order: 121
+  from: p2-workshop-hoi-thao-meetup
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Người đăng ký workshop vào CRM
+  why: Danh sách đăng ký, điểm danh nhập CRM kèm nguồn là tên buổi; chỉ dùng cho quảng cáo khi có đồng ý (Luật 91/2025).
+  rewritten: false
+- id: p2-workshop-hoi-thao-meetup--p2-youtube-video-huong-dan-chapter
+  order: 122
+  from: p2-workshop-hoi-thao-meetup
+  to: p2-youtube-video-huong-dan-chapter
+  type: content-reuse
+  label: Ghi hình workshop thành video dài
+  why: Bản ghi chia chapter theo câu hỏi, đăng kênh YouTube cho người không tới được; báo trước người dự là buổi được ghi hình.
+  rewritten: false
+- id: p2-youtube-video-huong-dan-chapter--p2-aeo-doan-trich-paa
+  order: 123
+  from: p2-youtube-video-huong-dan-chapter
+  to: p2-aeo-doan-trich-paa
+  type: content-reuse
+  label: Chapter thành khoảnh khắc chính trên Google
+  why: Video chia chapter (mốc thời gian trong mô tả) có cơ hội hiện phần khoảnh khắc chính (key moments) trong kết quả Google, dẫn thẳng tới đoạn trả lời câu hỏi.
+  rewritten: false
+- id: p2-youtube-video-huong-dan-chapter--p2-zalo-oa-tu-van
+  order: 124
+  from: p2-youtube-video-huong-dan-chapter
+  to: p2-zalo-oa-tu-van
+  type: flow
+  label: Link mô tả, bình luận ghim dẫn Zalo OA
+  why: Mô tả video dài và bình luận ghim gắn link quan tâm Zalo OA có UTM riêng của YouTube cho người muốn hỏi thêm.
+  rewritten: false
+- id: p2-youtube-video-huong-dan-chapter--p3-google-remarketing
+  order: 125
+  from: p2-youtube-video-huong-dan-chapter
+  to: p3-google-remarketing
+  type: audience
+  label: Người xem kênh YouTube thành tệp remarketing
+  why: Liên kết kênh YouTube với tài khoản Google Ads để người xem video, đăng ký kênh thành tệp cho Demand Gen, remarketing (tệp tự nhiên, khác tệp xem quảng cáo).
+  rewritten: false
+- id: p2-youtube-video-huong-dan-chapter--p3-youtube-so-sanh-review-shopping
+  order: 126
+  from: p2-youtube-video-huong-dan-chapter
+  to: p3-youtube-so-sanh-review-shopping
+  type: content-reuse
+  label: Playlist, màn hình kết thúc dẫn sang video so sánh
+  why: Màn hình kết thúc, thẻ và playlist nối video hướng dẫn sang video so sánh, review dài cho người xem đã hiểu sản phẩm.
+  rewritten: false
+- id: p3-koc-affiliate--p4-tiktok-shop-ads
+  order: 127
+  from: p3-koc-affiliate
+  to: p4-tiktok-shop-ads
+  type: content-reuse
+  label: Video affiliate vào GMV Max
+  why: KOC cho phép nhà bán quảng cáo video; Product GMV Max chọn nguồn Affiliate post.
+  rewritten: false
+- id: p3-koc-affiliate--p4-shopee-mall-lazmall
+  order: 128
+  from: p3-koc-affiliate
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Link affiliate riêng từng KOC
+  why: Shopee Affiliate cho KOC link riêng dùng trên mọi nền tảng, Shopee Video, Shopee Live; Facebook Affiliate gắn sản phẩm Shopee (có ở VN từ 10/2025); đơn ghi nhận trong 7 ngày sau click. YouTuber đủ điều kiện gắn sản phẩm Shopee qua YouTube Shopping Affiliate.
+  rewritten: false
+- id: p3-tiktok-ads--p4-tiktok-shop-ads
+  order: 129
+  from: p3-tiktok-ads
+  to: p4-tiktok-shop-ads
+  type: content-reuse
+  label: Video so sánh làm creative LIVE
+  why: TikTok Shop Ads (GMV Max) tự phân phối, không nhận tệp; video so sánh của chiến dịch TikTok Ads thường dùng làm creative kéo vào phiên LIVE.
+  rewritten: false
+- id: p3-tiktok-ads--p4-website-trang-mua
+  order: 130
+  from: p3-tiktok-ads
+  to: p4-website-trang-mua
+  type: flow
+  label: TikTok Ads thường dẫn về website
+  why: Chiến dịch Traffic, Website Conversions đưa người xem về trang mua; TikTok Pixel + Events API ghi đơn web. TikTok Shop Ads thì chỉ chạy về gian hàng TikTok Shop, không dẫn ra website.
+  rewritten: false
+- id: p3-meta-ads--p4-meta-cpas
+  order: 131
+  from: p3-meta-ads
+  to: p4-meta-cpas
+  type: audience
+  label: Tệp tương tác dùng cho CPAS
+  why: Collaborative Ads mục tiêu Sales nhắm tệp đã xem video, nhắn tin, lưu bài.
+  rewritten: false
+- id: p3-meta-ads--p4-website-trang-mua
+  order: 132
+  from: p3-meta-ads
+  to: p4-website-trang-mua
+  type: flow
+  label: Remarketing ưu đãi dùng thử
+  why: Tệp website và tệp tương tác nhận ưu đãi size dùng thử, dẫn về website.
+  rewritten: false
+- id: p3-meta-ads--p4-fanpage-livestream
+  order: 133
+  from: p3-meta-ads
+  to: p4-fanpage-livestream
+  type: audience
+  label: Quảng cáo kéo tệp tương tác vào live
+  why: Quảng cáo video trực tiếp nhắm tệp đã xem video, nhắn tin, tương tác Fanpage để kéo người xem vào phiên livestream chốt đơn.
+  rewritten: false
+- id: p3-instagram-story-link-in-bio--p4-website-trang-mua
+  order: 134
+  from: p3-instagram-story-link-in-bio
+  to: p4-website-trang-mua
+  type: flow
+  label: Link in bio, sticker link về website
+  why: Sticker link trong Story và link in bio dẫn về trang sản phẩm gắn UTM riêng của Instagram.
+  rewritten: false
+- id: p3-instagram-story-link-in-bio--p4-shopee-mall-lazmall
+  order: 135
+  from: p3-instagram-story-link-in-bio
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Link in bio dẫn gian hàng Shopee
+  why: Link in bio, sticker link trỏ gian hàng Shopee Mall, gắn UTM ngoại sàn để đo lượt vào từ Instagram.
+  rewritten: false
+- id: p3-instagram-story-link-in-bio--p4-gian-hang-tiktok-shop
+  order: 136
+  from: p3-instagram-story-link-in-bio
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Link in bio dẫn gian hàng TikTok Shop
+  why: Link sản phẩm TikTok Shop trong bio, Story mở thẳng app TikTok; khách mua với chính sách đổi trả của sàn.
+  rewritten: false
+- id: p3-instagram-story-link-in-bio--p4-zalo-mini-app
+  order: 137
+  from: p3-instagram-story-link-in-bio
+  to: p4-zalo-mini-app
+  type: flow
+  label: Link dẫn vào Zalo Mini App
+  why: Sticker link, link in bio mở Zalo Mini App cho khách quen dùng Zalo tự đặt hàng, theo dõi đơn.
+  rewritten: false
+- id: p3-instagram-story-link-in-bio--p4-chot-don-qua-zalo-ca-nhan
+  order: 138
+  from: p3-instagram-story-link-in-bio
+  to: p4-chot-don-qua-zalo-ca-nhan
+  type: flow
+  label: Direct chuyển sang Zalo cá nhân chốt đơn
+  why: Khách hỏi qua Instagram Direct muốn chốt nhanh được nhân viên kết bạn Zalo khi khách chủ động gửi số, lên đơn ngay trong tin nhắn.
+  rewritten: false
+- id: p3-zalo-ads--p4-website-trang-mua
+  order: 139
+  from: p3-zalo-ads
+  to: p4-website-trang-mua
+  type: flow
+  label: Ưu đãi Zalo dẫn về trang mua
+  why: Quảng cáo Zalo dẫn về trang sản phẩm gắn UTM riêng của Zalo Ads để tách khỏi đơn đến từ tin OA.
+  rewritten: false
+- id: p3-zalo-ads--p4-zalo-mini-app
+  order: 140
+  from: p3-zalo-ads
+  to: p4-zalo-mini-app
+  type: flow
+  label: Quảng cáo Zalo mở Mini App
+  why: Người quan tâm OA nhận quảng cáo dẫn vào Mini App; kiểm tra định dạng đích Mini App trong tài khoản Zalo Ads.
+  rewritten: false
+- id: p3-google-remarketing--p4-performance-max-shopping
+  order: 141
+  from: p3-google-remarketing
+  to: p4-performance-max-shopping
+  type: audience
+  label: Tệp remarketing làm audience signal
+  why: Tệp website, YouTube, Customer Match thêm vào audience signal của Performance Max.
+  rewritten: false
+- id: p3-seo-trang-so-sanh-review--p4-website-trang-mua
+  order: 142
+  from: p3-seo-trang-so-sanh-review
+  to: p4-website-trang-mua
+  type: flow
+  label: Trang so sánh dẫn vào trang mua
+  why: Trang so sánh, review dẫn link nội bộ tới trang sản phẩm; nút sang sàn gắn UTM.
+  rewritten: false
+- id: p3-aeo-cau-tra-loi-so-sanh--p4-aeo-mua-o-dau-doi-tra
+  order: 143
+  from: p3-aeo-cau-tra-loi-so-sanh
+  to: p4-aeo-mua-o-dau-doi-tra
+  type: content-reuse
+  label: Từ so sánh tới câu hỏi mua
+  why: Sau khi so sánh, khách hỏi mua ở đâu, đổi trả thế nào; trang cần trả lời sẵn.
+  rewritten: false
+- id: p3-geo-so-sanh--p4-website-trang-mua
+  order: 144
+  from: p3-geo-so-sanh
+  to: p4-website-trang-mua
+  type: flow
+  label: Click trích dẫn vào trang mua
+  why: Khách bấm link trích dẫn trong ChatGPT, Perplexity, Copilot vào trang sản phẩm (utm_source=chatgpt.com).
+  rewritten: false
+- id: p3-openai-ads--p4-website-trang-mua
+  order: 145
+  from: p3-openai-ads
+  to: p4-website-trang-mua
+  type: flow
+  label: Click về landing, nút sàn gắn UTM
+  why: Giữ oppref và Pixel trên web; OpenAI không đo được đơn sàn nên nút sang sàn gắn UTM riêng.
+  rewritten: false
+- id: p3-shopee-ads--p4-meta-cpas
+  order: 146
+  from: p3-shopee-ads
+  to: p4-meta-cpas
+  type: audience
+  label: Người xem, thêm giỏ trên sàn
+  why: 'Collaborative Ads retarget người đã xem, thêm giỏ sản phẩm trên app sàn (Lazada: 180 ngày).'
+  rewritten: false
+- id: p3-shopee-ads--p4-shopee-mall-lazmall
+  order: 147
+  from: p3-shopee-ads
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Search Ads dẫn vào gian hàng
+  why: Khách tìm từ khóa chung của ngành hàng gặp thương hiệu, mua trong Mall có chính sách trả hàng rõ.
+  rewritten: false
+- id: p3-koc-affiliate--p4-gian-hang-tiktok-shop
+  order: 148
+  from: p3-koc-affiliate
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Video, LIVE affiliate gắn giỏ
+  why: KOC thêm sản phẩm vào giỏ hàng của mình, gắn vào video, LIVE; khách bấm giỏ mua ngay trong gian hàng TikTok Shop, đơn tính hoa hồng cho KOC.
+  rewritten: false
+- id: p3-koc-affiliate--p4-website-trang-mua
+  order: 149
+  from: p3-koc-affiliate
+  to: p4-website-trang-mua
+  type: flow
+  label: Link giới thiệu về website
+  why: Link affiliate qua mạng affiliate (Accesstrade, Ecomobi) hoặc chương trình affiliate riêng của website; mã giới thiệu từng KOC để trả hoa hồng đúng người.
+  rewritten: false
+- id: p3-google-remarketing--p4-website-trang-mua
+  order: 150
+  from: p3-google-remarketing
+  to: p4-website-trang-mua
+  type: flow
+  label: Remarketing dẫn quay lại trang mua
+  why: Demand Gen, Display nhắc lại sản phẩm đã xem, dẫn người đã vào web quay lại trang mua; RLSA đẩy giá thầu khi họ tìm lại.
+  rewritten: false
+- id: p3-threads-thao-luan-review-that--p4-website-trang-mua
+  order: 151
+  from: p3-threads-thao-luan-review-that
+  to: p4-website-trang-mua
+  type: flow
+  label: Link trong bài, bio dẫn về trang mua
+  why: Threads cho gắn link trong bài, trong phần trả lời và ở hồ sơ; Meta cho biết đã chỉnh xếp hạng để bài có link được đề xuất nhiều hơn trước (không phải cam kết lượt hiển thị). Link trang sản phẩm gắn UTM riêng của Threads để đơn web ghi đúng nguồn.
+  rewritten: false
+- id: p3-threads-thao-luan-review-that--p4-shopee-mall-lazmall
+  order: 152
+  from: p3-threads-thao-luan-review-that
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Link gian hàng Shopee trên Threads
+  why: Link gian hàng Shopee Mall trong bio hoặc phần trả lời gắn UTM ngoại sàn, kèm mã giảm giá riêng kênh Threads để đối soát đơn.
+  rewritten: false
+- id: p3-threads-thao-luan-review-that--p4-gian-hang-tiktok-shop
+  order: 153
+  from: p3-threads-thao-luan-review-that
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Link sản phẩm TikTok Shop trên Threads
+  why: Link sản phẩm trong gian hàng TikTok Shop mở thẳng app TikTok cho khách quen mua ở đó; mã giảm giá riêng kênh Threads giúp tách đơn đến từ Threads khi đối soát.
+  rewritten: false
+- id: p3-youtube-so-sanh-review-shopping--p3-geo-so-sanh
+  order: 154
+  from: p3-youtube-so-sanh-review-shopping
+  to: p3-geo-so-sanh
+  type: content-reuse
+  label: Video so sánh làm nguồn cho AI
+  why: Tiêu đề, phụ đề, chapter giúp AI đọc được nội dung video; nói rõ tên thương hiệu và dữ kiện ngay trong lời thoại để AI Overviews, Gemini có thể dẫn đúng video khi trả lời câu hỏi so sánh.
+  rewritten: false
+- id: p3-youtube-so-sanh-review-shopping--p4-website-trang-mua
+  order: 155
+  from: p3-youtube-so-sanh-review-shopping
+  to: p4-website-trang-mua
+  type: flow
+  label: Link mô tả, thẻ về trang mua
+  why: Link trang sản phẩm đầu mô tả, bình luận ghim gắn UTM riêng của YouTube; thẻ, màn hình kết thúc trỏ ra website thì kênh phải ở Chương trình Đối tác YouTube (kiểm tra trong YouTube Studio).
+  rewritten: false
+- id: p3-youtube-so-sanh-review-shopping--p4-shopee-mall-lazmall
+  order: 156
+  from: p3-youtube-so-sanh-review-shopping
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: YouTube Shopping gắn sản phẩm Shopee
+  why: Từ 11/2024 YouTube Shopping Affiliate ở Việt Nam cho gắn sản phẩm Shopee vào video, Shorts, live; kênh phải ở Chương trình Đối tác YouTube, từ 10.000 người đăng ký. Kênh thương hiệu chưa đủ điều kiện dùng link gian hàng trong mô tả, bình luận ghim gắn UTM ngoại sàn.
+  rewritten: false
+- id: p3-dooh-programmatic--p4-shopee-mall-lazmall
+  order: 157
+  from: p3-dooh-programmatic
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: QR trên màn hình số dẫn gian hàng
+  why: Màn hình trong trung tâm thương mại, siêu thị hiện QR dẫn gian hàng Shopee Mall kèm mã giảm giá riêng kênh DOOH, để đếm được đơn đến từ màn hình; mỗi lượt phát chỉ vài giây, QR cần hiện đủ lâu và đủ lớn.
+  rewritten: false
+- id: p3-dooh-programmatic--p5-do-phan-tang-them
+  order: 158
+  from: p3-dooh-programmatic
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Báo cáo phát theo màn, theo giờ
+  why: Báo cáo phát (proof of play) theo từng màn, từng khung giờ đối chiếu với doanh số, lượt tìm theo vùng và khung giờ để ước lượng phần tăng thêm.
+  rewritten: false
+- id: p4-tiktok-shop-ads--p4-gian-hang-tiktok-shop
+  order: 159
+  from: p4-tiktok-shop-ads
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: TikTok Shop Ads đưa khách vào gian hàng
+  why: GMV Max tự phân phối video, LIVE tới người có khả năng mua; khách bấm quảng cáo vào trang sản phẩm trong gian hàng, đơn ghi nhận trong TikTok Shop.
+  rewritten: false
+- id: p4-gian-hang-tiktok-shop--p5-tiktok-ads
+  order: 160
+  from: p4-gian-hang-tiktok-shop
+  to: p5-tiktok-ads
+  type: audience
+  label: Tệp Complete Payment
+  why: Đơn trong gian hàng TikTok Shop sinh tệp đã thanh toán (7-180 ngày) để loại trừ, làm Lookalike.
+  rewritten: false
+- id: p4-gian-hang-tiktok-shop--p5-review-ugc
+  order: 161
+  from: p4-gian-hang-tiktok-shop
+  to: p5-review-ugc
+  type: social-proof
+  label: Đánh giá, tỷ lệ hoàn trên Shop
+  why: Đánh giá là bằng chứng cho lứa video KOC sau; tỷ lệ hoàn ảnh hưởng việc giữ Affiliate.
+  rewritten: false
+- id: p4-meta-cpas--p5-do-phan-tang-them
+  order: 162
+  from: p4-meta-cpas
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Purchases with shared items
+  why: Pixel thuộc sàn, thương hiệu chỉ thấy số tổng hợp để đối soát với đơn thực.
+  rewritten: false
+- id: p4-fanpage-livestream--p4-website-trang-mua
+  order: 163
+  from: p4-fanpage-livestream
+  to: p4-website-trang-mua
+  type: flow
+  label: Link website ghim trong live
+  why: Bình luận ghim trong livestream chứa link trang sản phẩm gắn UTM riêng của phiên live; khách đặt trên web khi muốn thanh toán online.
+  rewritten: false
+- id: p4-fanpage-livestream--p4-shopee-mall-lazmall
+  order: 164
+  from: p4-fanpage-livestream
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Ghim link Shopee trong live
+  why: Ghim link gian hàng Shopee kèm mã giảm giá riêng của kênh Fanpage để đối soát đơn đến từ livestream.
+  rewritten: false
+- id: p4-performance-max-shopping--p5-do-phan-tang-them
+  order: 165
+  from: p4-performance-max-shopping
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Enhanced Conversions để đối soát
+  why: Enhanced Conversions + Consent Mode; tách brand, non-brand; so với đơn thực tế.
+  rewritten: false
+- id: p4-aeo-mua-o-dau-doi-tra--p4-website-trang-mua
+  order: 166
+  from: p4-aeo-mua-o-dau-doi-tra
+  to: p4-website-trang-mua
+  type: flow
+  label: Câu trả lời dẫn tới trang mua
+  why: Khách bấm từ đoạn trích, AI Overviews vào trang sản phẩm; theo dõi trong Search Console.
+  rewritten: false
+- id: p4-openai-ads-conversions--p5-do-phan-tang-them
+  order: 167
+  from: p4-openai-ads-conversions
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Order Created để đối soát
+  why: Cửa sổ click 7/14/30 ngày, view 0 hoặc 1 ngày; đối chiếu mã giảm giá riêng của kênh ChatGPT.
+  rewritten: false
+- id: p4-zalo-mini-app--p5-du-lieu-nguoi-mua
+  order: 168
+  from: p4-zalo-mini-app
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Đơn Mini App về CRM
+  why: Mini App chỉ lấy số điện thoại khi khách cho phép; đơn đồng bộ về CRM để loại trừ quảng cáo, chăm sóc sau mua.
+  rewritten: false
+- id: p4-zalo-mini-app--p5-zalo-zns-oa
+  order: 169
+  from: p4-zalo-mini-app
+  to: p5-zalo-zns-oa
+  type: data-insight
+  label: Xác nhận, cập nhật đơn qua ZNS
+  why: Đơn trong Mini App gửi ZNS xác nhận, báo giao hàng theo mẫu đã duyệt.
+  rewritten: false
+- id: p4-chot-don-qua-zalo-ca-nhan--p5-du-lieu-nguoi-mua
+  order: 170
+  from: p4-chot-don-qua-zalo-ca-nhan
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Nhập đơn chat kèm nguồn
+  why: Đơn chốt qua tin nhắn nhập vào CRM, POS với nguồn “Zalo cá nhân” và tên nhân viên để đối soát.
+  rewritten: false
+- id: p4-website-trang-mua--p4-chot-don-qua-zalo-ca-nhan
+  order: 171
+  from: p4-website-trang-mua
+  to: p4-chot-don-qua-zalo-ca-nhan
+  type: flow
+  label: Nút chat Zalo trên trang mua
+  why: Khách còn phân vân bấm nút chat Zalo trên trang sản phẩm để hỏi nhân viên; link gắn nguồn website để đối soát đơn chốt qua chat.
+  rewritten: false
+- id: p4-website-trang-mua--p5-du-lieu-nguoi-mua
+  order: 172
+  from: p4-website-trang-mua
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Người mua có đồng ý marketing
+  why: Có đồng ý mới được tải danh sách lên Meta, TikTok, Google, Zalo, OpenAI (Luật 91/2025).
+  rewritten: false
+- id: p4-website-trang-mua--p5-email-sms-sau-mua
+  order: 173
+  from: p4-website-trang-mua
+  to: p5-email-sms-sau-mua
+  type: data-insight
+  label: Đơn web kèm đồng ý nhận tin
+  why: Khách chọn nhận email, SMS khi đặt hàng; lưu thời điểm và nội dung đồng ý.
+  rewritten: false
+- id: p4-shopee-mall-lazmall--p5-review-ugc
+  order: 174
+  from: p4-shopee-mall-lazmall
+  to: p5-review-ugc
+  type: social-proof
+  label: Đơn hoàn thành, thưởng Xu review
+  why: Shopee thưởng Xu cho đánh giá có ảnh, video trong thời hạn quy định (kiểm tra điều kiện trên app).
+  rewritten: false
+- id: p4-meta-cpas--p4-shopee-mall-lazmall
+  order: 175
+  from: p4-meta-cpas
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: CPAS dẫn vào trang sản phẩm trên sàn
+  why: Quảng cáo catalog mở thẳng trang sản phẩm trong app Shopee, Lazada; đơn ghi nhận trên sàn và báo về dưới dạng số tổng hợp.
+  rewritten: false
+- id: p4-performance-max-shopping--p4-website-trang-mua
+  order: 176
+  from: p4-performance-max-shopping
+  to: p4-website-trang-mua
+  type: flow
+  label: Shopping, PMax dẫn vào trang sản phẩm
+  why: Quảng cáo mua sắm hiện ảnh, giá từ Merchant Center feed; khách bấm vào đúng trang sản phẩm trên website.
+  rewritten: false
+- id: p4-openai-ads-conversions--p4-website-trang-mua
+  order: 177
+  from: p4-openai-ads-conversions
+  to: p4-website-trang-mua
+  type: flow
+  label: Chiến dịch Conversions dẫn về trang mua
+  why: Khách bấm quảng cáo dưới câu trả lời ChatGPT vào landing; oppref được giữ để gửi order_created về OpenAI.
+  rewritten: false
+- id: p4-website-trang-mua--p4-shopee-mall-lazmall
+  order: 178
+  from: p4-website-trang-mua
+  to: p4-shopee-mall-lazmall
+  type: flow
+  label: Nút mua trên Shopee, Lazada
+  why: Nút “Mua trên Shopee” trên trang sản phẩm gắn UTM ngoại sàn cho khách muốn dùng voucher, ví của sàn.
+  rewritten: false
+- id: p4-website-trang-mua--p4-gian-hang-tiktok-shop
+  order: 179
+  from: p4-website-trang-mua
+  to: p4-gian-hang-tiktok-shop
+  type: flow
+  label: Nút mua trên TikTok Shop
+  why: Nút “Mua trên TikTok Shop” gắn link sản phẩm trong gian hàng cho khách quen thanh toán trong TikTok.
+  rewritten: false
+- id: p4-fanpage-livestream--p5-du-lieu-nguoi-mua
+  order: 180
+  from: p4-fanpage-livestream
+  to: p5-du-lieu-nguoi-mua
+  type: data-insight
+  label: Đơn chốt từ live vào CRM
+  why: Đơn chốt qua bình luận, inbox trong phiên live nhập POS, CRM kèm nguồn phiên live; có đồng ý mới dùng cho quảng cáo.
+  rewritten: false
+- id: p4-shopee-mall-lazmall--p5-do-phan-tang-them
+  order: 181
+  from: p4-shopee-mall-lazmall
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Doanh số sàn cho MMM
+  why: Doanh số Shopee, Lazada theo ngày kèm UTM ngoại sàn, mã giảm giá từng kênh; thiếu doanh số sàn thì MMM chia ngân sách sai.
+  rewritten: false
+- id: p4-gian-hang-tiktok-shop--p5-do-phan-tang-them
+  order: 182
+  from: p4-gian-hang-tiktok-shop
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Doanh số TikTok Shop cho MMM
+  why: Doanh số gian hàng theo ngày, tách video, LIVE, affiliate, GMV Max để đối chiếu phần tăng thêm.
+  rewritten: false
+- id: p4-frame-uu-dai-theo-toa-nha--p4-zalo-mini-app
+  order: 183
+  from: p4-frame-uu-dai-theo-toa-nha
+  to: p4-zalo-mini-app
+  type: flow
+  label: Quét mã đặt qua Zalo Mini App
+  why: 'QR trên frame ưu đãi mở Zalo Mini App kèm mã riêng của tòa: cư dân đặt hàng, chọn giao tận căn hộ ngay trong Zalo.'
+  rewritten: false
+- id: p4-frame-uu-dai-theo-toa-nha--p5-do-phan-tang-them
+  order: 184
+  from: p4-frame-uu-dai-theo-toa-nha
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Mã riêng từng tòa để đo
+  why: Lượt quét, lượt dùng mã riêng từng tòa so với tòa không chạy cho thấy phần tăng thêm của Frame; tòa hiệu quả được giữ ở đợt sau.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-meta-ads
+  order: 185
+  from: p5-du-lieu-nguoi-mua
+  to: p5-meta-ads
+  type: data-insight
+  label: Tệp người mua cho cross-sell
+  why: Catalog “Purchased” gợi ý sản phẩm đi kèm; Existing customers để đọc breakdown khách cũ, khách mới.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-zalo-zns-oa
+  order: 186
+  from: p5-du-lieu-nguoi-mua
+  to: p5-zalo-zns-oa
+  type: data-insight
+  label: Người mua đồng ý nhận tin Zalo
+  why: 'ZNS gửi theo số điện thoại với mẫu đã duyệt: xác nhận đơn, hướng dẫn dùng, xin đánh giá.'
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-nhom-cong-dong-khach
+  order: 187
+  from: p5-du-lieu-nguoi-mua
+  to: p5-nhom-cong-dong-khach
+  type: audience
+  label: Mời người mua vào nhóm (có đồng ý)
+  why: Người mua đã đồng ý nhận tin được gửi lời mời vào nhóm Facebook riêng; nhóm bật duyệt thành viên để giữ đúng người đã mua.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p4-performance-max-shopping
+  order: 188
+  from: p5-du-lieu-nguoi-mua
+  to: p4-performance-max-shopping
+  type: loop
+  label: 'Customer Match: khách mới, khách cũ'
+  why: Danh sách có đồng ý tải lên Customer Match; PMax ưu tiên khách mới hoặc loại trừ người vừa mua.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p4-openai-ads-conversions
+  order: 189
+  from: p5-du-lieu-nguoi-mua
+  to: p4-openai-ads-conversions
+  type: loop
+  label: Danh sách người mua để loại trừ
+  why: 'OpenAI Custom Audiences từ danh sách khách: loại trừ không cần kích thước tối thiểu.'
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p2-zalo-ca-nhan-tu-van
+  order: 190
+  from: p5-du-lieu-nguoi-mua
+  to: p2-zalo-ca-nhan-tu-van
+  type: loop
+  label: Chăm lại khách cũ 1-1
+  why: 'Khách đã đồng ý được nhân viên nhắn khi gần hết sản phẩm: hỏi trải nghiệm, gợi ý mua lại.'
+  rewritten: false
+- id: p5-meta-ads--p1-meta-ads
+  order: 191
+  from: p5-meta-ads
+  to: p1-meta-ads
+  type: loop
+  label: Lookalike người mua, loại khách cũ
+  why: Tệp người mua (tối thiểu 100 người) làm nguồn Lookalike; loại trừ khỏi chiến dịch nhận biết.
+  rewritten: false
+- id: p5-tiktok-ads--p1-tiktok-ads
+  order: 192
+  from: p5-tiktok-ads
+  to: p1-tiktok-ads
+  type: loop
+  label: Loại trừ người mua, Lookalike
+  why: Tệp Complete Payment và Customer File (người đã đồng ý) giúp tìm khách mới, bớt lãng phí.
+  rewritten: false
+- id: p5-nhom-cong-dong-khach--p5-review-ugc
+  order: 193
+  from: p5-nhom-cong-dong-khach
+  to: p5-review-ugc
+  type: social-proof
+  label: Chia sẻ trải nghiệm thành review, UGC
+  why: Bài chia sẻ ảnh, video dùng thật trong nhóm là nguồn review, UGC; xin phép tác giả trước khi dùng lại ở nơi khác.
+  rewritten: false
+- id: p5-nhom-cong-dong-khach--p1-fanpage-bai-dang-reels
+  order: 194
+  from: p5-nhom-cong-dong-khach
+  to: p1-fanpage-bai-dang-reels
+  type: loop
+  label: Câu hỏi trong nhóm thành bài đăng
+  why: Câu hỏi lặp lại trong nhóm (cách dùng, kết hợp sản phẩm) thành bài giáo dục, Reels trên Fanpage cho người chưa mua.
+  rewritten: false
+- id: p5-zalo-zns-oa--p5-review-ugc
+  order: 195
+  from: p5-zalo-zns-oa
+  to: p5-review-ugc
+  type: social-proof
+  label: Nhắc đánh giá sau giao hàng
+  why: Tin ZNS, email nhắc đánh giá có ảnh; không đổi quà lấy đánh giá tốt.
+  rewritten: false
+- id: p5-email-sms-sau-mua--p5-nhom-cong-dong-khach
+  order: 196
+  from: p5-email-sms-sau-mua
+  to: p5-nhom-cong-dong-khach
+  type: flow
+  label: Email mời vào nhóm cộng đồng
+  why: Email hướng dẫn dùng sau mua kèm link xin vào nhóm cộng đồng; có link hủy nhận tin như mọi email marketing.
+  rewritten: false
+- id: p5-email-sms-sau-mua--p4-website-trang-mua
+  order: 197
+  from: p5-email-sms-sau-mua
+  to: p4-website-trang-mua
+  type: loop
+  label: Nhắc mua lại, sản phẩm đi kèm
+  why: Email theo chu kỳ dùng hết sản phẩm, dẫn về trang mua gắn UTM riêng.
+  rewritten: false
+- id: p5-review-ugc--p3-meta-ads
+  order: 198
+  from: p5-review-ugc
+  to: p3-meta-ads
+  type: loop
+  label: Review thật thành creative
+  why: Xin phép người đánh giá, dùng nguyên trạng làm creative Meta, TikTok.
+  rewritten: false
+- id: p5-review-ugc--p3-seo-trang-so-sanh-review
+  order: 199
+  from: p5-review-ugc
+  to: p3-seo-trang-so-sanh-review
+  type: loop
+  label: Review cho trang so sánh
+  why: Trích review thật (có đồng ý) vào trang review, cập nhật định kỳ để trang không cũ.
+  rewritten: false
+- id: p5-review-ugc--p3-geo-so-sanh
+  order: 200
+  from: p5-review-ugc
+  to: p3-geo-so-sanh
+  type: loop
+  label: Review công khai cho AI
+  why: Review thu trên website markup aggregateRating (không lấy điểm từ sàn); AI tóm tắt review công khai.
+  rewritten: false
+- id: p5-review-ugc--p0-website-san-pham-faq
+  order: 201
+  from: p5-review-ugc
+  to: p0-website-san-pham-faq
+  type: loop
+  label: Phàn nàn thành FAQ
+  why: Review tiêu cực (không hợp, khó dùng) thành FAQ xử lý tình huống và chính sách đổi trả.
+  rewritten: false
+- id: p5-do-phan-tang-them--p1-kol-koc-video
+  order: 202
+  from: p5-do-phan-tang-them
+  to: p1-kol-koc-video
+  type: loop
+  label: Lift, MMM chia lại ngân sách
+  why: Kênh nhận biết dễ bị attribution tính thấp; Conversion Lift, GeoLift làm đầu vào cho Meridian, Robyn.
+  rewritten: false
+- id: p5-do-phan-tang-them--p2-google-search-ads
+  order: 203
+  from: p5-do-phan-tang-them
+  to: p2-google-search-ads
+  type: loop
+  label: Tách brand, non-brand
+  why: Search thương hiệu dễ nhận công của kênh nhận biết; thử tắt theo vùng hoặc thời gian để đo phần tăng thêm.
+  rewritten: false
+- id: p5-do-phan-tang-them--p2-openai-ads
+  order: 204
+  from: p5-do-phan-tang-them
+  to: p2-openai-ads
+  type: loop
+  label: Thử bật/tắt để đo OpenAI Ads
+  why: Chưa rõ OpenAI Ads có nhắm cấp tỉnh ở VN; thử bật/tắt theo thời gian để ước lượng phần tăng thêm.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-tiktok-ads
+  order: 205
+  from: p5-du-lieu-nguoi-mua
+  to: p5-tiktok-ads
+  type: data-insight
+  label: Customer File người mua cho TikTok
+  why: 'Danh sách người mua đã đồng ý tải lên TikTok làm Customer File: loại trừ, nguồn Lookalike.'
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-do-phan-tang-them
+  order: 206
+  from: p5-du-lieu-nguoi-mua
+  to: p5-do-phan-tang-them
+  type: data-insight
+  label: Đơn mọi kênh làm chuỗi doanh số thật
+  why: Đơn web, chat, COD, Mini App gộp theo ngày, theo tỉnh; đơn chốt qua tin nhắn không nằm trong số liệu pixel.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p3-zalo-ads
+  order: 207
+  from: p5-du-lieu-nguoi-mua
+  to: p3-zalo-ads
+  type: loop
+  label: Tệp khách có đồng ý cho Zalo Ads
+  why: Danh sách số điện thoại người mua đã đồng ý làm tệp nhắm hoặc loại trừ trong Zalo Ads; kiểm tra tùy chọn trong tài khoản.
+  rewritten: false
+- id: p5-email-sms-sau-mua--p5-review-ugc
+  order: 208
+  from: p5-email-sms-sau-mua
+  to: p5-review-ugc
+  type: social-proof
+  label: Email xin đánh giá sau giao hàng
+  why: Email sau giao hàng mời đánh giá có ảnh trên website; review thu trên web mới dùng được cho markup aggregateRating.
+  rewritten: false
+- id: p5-zalo-zns-oa--p4-zalo-mini-app
+  order: 209
+  from: p5-zalo-zns-oa
+  to: p4-zalo-mini-app
+  type: loop
+  label: Tin OA nhắc mua lại vào Mini App
+  why: Tin OA theo chu kỳ dùng hết sản phẩm dẫn vào Zalo Mini App để khách đặt lại ngay trong Zalo.
+  rewritten: false
+- id: p5-nhom-cong-dong-khach--p3-koc-affiliate
+  order: 210
+  from: p5-nhom-cong-dong-khach
+  to: p3-koc-affiliate
+  type: loop
+  label: Khách tích cực thành affiliate
+  why: Thành viên chia sẻ trải nghiệm tốt trong nhóm được mời làm affiliate, dùng thật nên nội dung đáng tin.
+  rewritten: false
+- id: p5-review-ugc--p3-tiktok-ads
+  order: 211
+  from: p5-review-ugc
+  to: p3-tiktok-ads
+  type: loop
+  label: Review thật thành creative TikTok
+  why: Video review có đồng ý của người mua chạy TikTok Ads thường cho tệp đang cân nhắc.
+  rewritten: false
+- id: p5-review-ugc--p3-instagram-story-link-in-bio
+  order: 212
+  from: p5-review-ugc
+  to: p3-instagram-story-link-in-bio
+  type: loop
+  label: Review vào highlight Instagram
+  why: Ảnh, video review thật (có đồng ý) đăng Story rồi gom vào highlight cho người đang so sánh.
+  rewritten: false
+- id: p5-review-ugc--p1-kenh-tiktok-thuong-hieu
+  order: 213
+  from: p5-review-ugc
+  to: p1-kenh-tiktok-thuong-hieu
+  type: loop
+  label: Đăng lại video review trên kênh
+  why: Video review của người mua (có đồng ý, ghi nguồn) đăng lại trên kênh TikTok thương hiệu cho người chưa biết sản phẩm.
+  rewritten: false
+- id: p5-review-ugc--p3-threads-thao-luan-review-that
+  order: 214
+  from: p5-review-ugc
+  to: p3-threads-thao-luan-review-that
+  type: loop
+  label: Review thật đăng lại trên Threads
+  why: Ảnh, video, nhận xét của người mua (có đồng ý, ghi nguồn) đăng thành bài Threads hoặc dẫn vào thảo luận đang so sánh; giữ nguyên lời người đánh giá.
+  rewritten: false
+- id: p5-du-lieu-nguoi-mua--p5-su-kien-khach-than-thiet
+  order: 215
+  from: p5-du-lieu-nguoi-mua
+  to: p5-su-kien-khach-than-thiet
+  type: audience
+  label: Mời người mua dự sự kiện (có đồng ý)
+  why: Người mua đã đồng ý nhận tin được mời meetup, workshop nâng cao qua Zalo OA, email; chia nhóm theo sản phẩm đã mua để nội dung buổi gặp đúng nhu cầu.
+  rewritten: false
+- id: p5-su-kien-khach-than-thiet--p5-review-ugc
+  order: 216
+  from: p5-su-kien-khach-than-thiet
+  to: p5-review-ugc
+  type: social-proof
+  label: Trải nghiệm tại buổi gặp thành review
+  why: Khách chia sẻ trải nghiệm, quay video tại buổi gặp là nguồn review, UGC thật; xin phép trước khi dùng lại, giữ nguyên lời khách.
+  rewritten: false
+- id: p5-su-kien-khach-than-thiet--p1-su-kien-pop-up-sampling
+  order: 217
+  from: p5-su-kien-khach-than-thiet
+  to: p1-su-kien-pop-up-sampling
+  type: loop
+  label: Khách cũ rủ bạn tới sự kiện sau
+  why: Khách thân thiết nhận vé mời, mã giới thiệu cho bạn bè tới pop-up, sự kiện đợt sau; mã riêng cho biết ai giới thiệu được khách mới.
+  rewritten: false
+- id: p5-review-ugc--p3-dooh-programmatic
+  order: 218
+  from: p5-review-ugc
+  to: p3-dooh-programmatic
+  type: loop
+  label: Review thật lên màn hình số
+  why: Điểm đánh giá, trích lời khách thật (có đồng ý) chạy trên màn hình gần nơi mua cho người đang cân nhắc.
+  rewritten: false
+- id: p5-do-phan-tang-them--p0-ke-hoach-diem-dat-offline
+  order: 219
+  from: p5-do-phan-tang-them
+  to: p0-ke-hoach-diem-dat-offline
+  type: loop
+  label: Kết quả đo theo vùng chọn lại điểm đặt
+  why: So sánh vùng thử, vùng đối chứng và lượt quét từng điểm cho biết pano, tuyến xe, tòa nhà nào hiệu quả; đợt sau dồn ngân sách vào điểm tốt, bỏ điểm yếu.
+  rewritten: false

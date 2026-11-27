@@ -1,0 +1,10 @@
+- id: website
+  name: Website
+  covers: Trang chủ, blog
+  platform: digital
+  rewritten: false
+- id: tiktok
+  name: TikTok
+  covers: Video ngắn
+  platform: digital
+  rewritten: false
