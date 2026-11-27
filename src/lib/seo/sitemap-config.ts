@@ -9,6 +9,8 @@ const POST_RE = /^https?:\/\/[^/]+\/(ai|seo|digital-marketing)\/[^/]+\/?$/;
 export function sitemapFilter(page: string): boolean {
   if (page.includes('/drafts/')) return false;
   if (page.includes('/preview')) return false;
+  // Markdown copies (`/<category>/<slug>.md`) are for agents, not search results.
+  if (/\.md\/?$/.test(page)) return false;
   return true;
 }
 

@@ -7,6 +7,11 @@ describe('sitemapFilter', () => {
     expect(sitemapFilter('https://x/preview')).toBe(false);
     expect(sitemapFilter('https://x/ai/foo')).toBe(true);
   });
+
+  it('excludes Markdown copies', () => {
+    expect(sitemapFilter('https://x/ai/foo.md')).toBe(false);
+    expect(sitemapFilter('https://x/ai/foo.md/')).toBe(false);
+  });
 });
 
 describe('sitemapSerialize', () => {

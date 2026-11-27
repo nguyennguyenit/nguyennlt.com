@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nguyennlt-blog-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "nguyennlt.com/mcp", "zone_name": "nguyennlt.com" },
+    { "pattern": "nguyennlt.com/mcp/*", "zone_name": "nguyennlt.com" }
+  ],
+  "vars": {
+    "PUBLIC_BASE_URL": "https://nguyennlt.com"
+  },
+  "observability": { "enabled": true }
+}

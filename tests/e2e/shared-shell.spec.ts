@@ -72,6 +72,7 @@ test.describe('shared NameThatUI shell', () => {
       '/rss.xml',
       '/#gioi-thieu',
       '/contact',
+      '/ket-noi-mcp',
       'https://facebook.com/nguyennguyen.uit',
       'https://substack.com/@nguyennlt',
       'https://github.com/nguyennguyenit',

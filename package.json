@@ -17,6 +17,7 @@
     "lint": "eslint . --ext .ts,.astro",
     "format": "prettier --write .",
     "launch:content-check": "node --experimental-strip-types scripts/check-launch-content.ts",
+    "mcp:index": "node --experimental-strip-types scripts/build-mcp-index.ts",
     "new:post": "node --experimental-strip-types scripts/new-post.ts",
     "terminology": "node .agents/skills/blog-write/scripts/terminology.mjs",
     "skills:sync": "bash scripts/sync-agent-skills.sh",
