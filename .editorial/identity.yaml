@@ -72,6 +72,25 @@ relationships:
       diễn ý đồ sản phẩm, động cơ người khác, hay kết quả production chưa chứng kiến.
     unaffiliatedReviewForbidden: true
 
+  - subject: AgentKit Build Sprint
+    role: instructor
+    roleExact: người đứng lớp phần Digital Marketing của khoá AgentKit Build Sprint
+    publicHandle: Nguyen Nguyen
+    repo: https://akbuild.vibery.app/
+    allowedWording:
+      - đứng lớp
+      - người đứng lớp phần Digital Marketing
+    forbiddenUpgrades:
+      - tác giả khoá học
+      - người sáng lập khoá học
+      - chủ khoá học
+    discloseWhen: Khi bài có CTA hoặc giới thiệu khoá AgentKit Build Sprint.
+    firstHandScope: >
+      Nguyên xác nhận (2026-10-16): mình đứng lớp nhờ kinh nghiệm Digital Marketing,
+      nội dung dạy là phần chung như trang khoá học mô tả. Không mô tả nội dung khoá
+      ngoài những gì trang khoá học ghi.
+    unaffiliatedReviewForbidden: true
+
 products:
   - name: GoClaw
     kind: public-project

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs><pattern id="g" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#e6edf8" stroke-width="1.6"/></pattern>
+<marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L10 6L1 11" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1672" height="941" fill="#fff"/><rect width="1672" height="941" fill="url(#g)"/>
+<rect x="134" y="75" width="430" height="430" rx="22" fill="#fff" stroke="#111827" stroke-width="3" />
+<path d="M134 185 V97 Q134 75 156 75 H542 Q564 75 564 97 V185 Z" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="349.0" y="144.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Văn skill</text>
+<rect x="621" y="75" width="430" height="430" rx="22" fill="#fff" stroke="#111827" stroke-width="3" />
+<path d="M621 185 V97 Q621 75 643 75 H1029 Q1051 75 1051 97 V185 Z" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="836.0" y="120.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Rule có id</text>
+<text x="836.0" y="168.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >+ revision</text>
+<rect x="1108" y="75" width="430" height="430" rx="22" fill="#fff" stroke="#111827" stroke-width="3" />
+<path d="M1108 185 V97 Q1108 75 1130 75 H1516 Q1538 75 1538 97 V185 Z" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="1323.0" y="144.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle" >Dữ liệu MCP</text>
+<text x="349" y="319.8" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#111827" text-anchor="middle" >Khi nào dùng,</text>
+<text x="349" y="364.0" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#111827" text-anchor="middle" >các bước</text>
+<text x="836" y="253.0" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="30" font-weight="600" fill="#111827" text-anchor="middle" >lookup-missing-</text>
+<text x="836" y="292.0" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="30" font-weight="600" fill="#111827" text-anchor="middle" >is-not-empty</text>
+<rect x="756" y="320" width="160" height="56" rx="28" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="836" y="360" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="700" fill="#111827" text-anchor="middle" >rev 4</text>
+<text x="836" y="430" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="500" fill="#111827" text-anchor="middle" >trả qua</text>
+<text x="836" y="474" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="28" font-weight="600" fill="#111827" text-anchor="middle" >tqccl_get_playbook</text>
+<text x="1323" y="319.8" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="34" font-weight="600" fill="#111827" text-anchor="middle" >releaseId,</text>
+<text x="1323" y="364.0" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="34" font-weight="600" fill="#111827" text-anchor="middle" >dataVersion</text>
+<rect x="636" y="630" width="400" height="120" rx="22" fill="#bbf7d0" stroke="#16a34a" stroke-width="4" />
+<text x="836" y="704" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="700" fill="#1d4ed8" text-anchor="middle" >AI Agent</text>
+<line x1="349" y1="510" x2="720" y2="626" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="836" y1="510" x2="836" y2="626" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<line x1="1323" y1="510" x2="952" y2="626" stroke="#111827" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="252" y="790" width="1168" height="64" rx="32" fill="#fef08a" stroke="#a16207" stroke-width="3" />
+<text x="836" y="833" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle" >Sửa luật = tăng revision, không sửa ngầm văn skill</text>
+</svg>

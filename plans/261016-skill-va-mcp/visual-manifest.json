@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "article": {
+    "slug": "skill-va-mcp-khi-nao-dung",
+    "path": "src/content/blog/ai/2026-10-16-skill-va-mcp-khi-nao-dung.md"
+  },
+  "decisions": [
+    {
+      "id": "skill-mcp-overview-sketchnote",
+      "section": "Sau sapo, trước H2 đầu tiên",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/skill-mcp-overview-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/skill-mcp-overview-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://claude.com/resources/articles/extending-claude-capabilities-with-skills-mcp-servers",
+          "https://agentskills.io/specification"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Sơ đồ AI Agent ở giữa, bên trái là skill giữ cách làm, bên phải là MCP giữ dữ liệu và tính toán, phía dưới là host nạp skill và cấp quyền tool",
+        "caption": "Đường đi của một câu hỏi qua host, skill và MCP trước khi thành câu trả lời.",
+        "longDescriptionRequired": true,
+        "longDescription": "Câu hỏi của người chơi đi vào AI Agent ở giữa. Bên trái là Skill, dạy cách làm, gồm quy trình nhiều bước, chính sách trả lời và luật có version trả qua playbook. Bên phải là MCP, cho truy cập, gồm dữ liệu có phiên bản, tính toán tất định và tên, nhãn, quan hệ hai chiều. Dải Host phía dưới nạp skill và cấp quyền tool cho hai khối đó."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://claude.com/resources/articles/extending-claude-capabilities-with-skills-mcp-servers",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": true,
+        "focalPoint": {
+          "x": 0.5,
+          "y": 0.45
+        },
+        "safeArea": {
+          "x": 0.06,
+          "y": 0.06,
+          "width": 0.88,
+          "height": 0.88
+        }
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "mcp-four-criteria-sketchnote",
+      "section": "H2 Việc gì nên đặt trong MCP?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/mcp-four-criteria-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/mcp-four-criteria-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/docs/mcp-research-server.md",
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/docs/project-changelog.md"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Bốn thẻ tiêu chí đặt việc vào MCP: dữ liệu có phiên bản, tính toán tất định dùng chung với website, rollback code và dữ liệu cùng lúc, bề mặt tool gọn có ngân sách",
+        "caption": "Bốn tiêu chí mình dùng để giữ một việc ở tầng MCP thay vì viết thành lời dặn.",
+        "longDescriptionRequired": true,
+        "longDescription": "Bốn thẻ tiêu chí đặt việc vào MCP: một, dữ liệu có phiên bản với releaseId, dataVersion và link trang để đối chiếu; hai, tính toán tất định qua hàm recommendRoster dùng chung, web và chat ra cùng kết quả; ba, rollback code và dữ liệu cùng lúc trong một Worker version; bốn, bề mặt gọn với 7 tool, tools/list dưới 90 KiB và ý chính của mô tả tool nằm trong 200 byte đầu. Dòng cuối: thứ gì model tự nhớ hay tự tính sẽ sai thì đưa vào tool."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/docs/mcp-research-server.md",
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "skill-playbook-mcp-split-sketchnote",
+      "section": "H2 Việc gì nên viết thành skill?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/skill-playbook-mcp-split-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/skill-playbook-mcp-split-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/agent-knowledge/rules/lookup.jsonl",
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/docs/project-changelog.md"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Sơ đồ tách ba lớp gồm văn bản skill giữ quy trình, playbook giữ luật có phiên bản và MCP giữ dữ liệu gốc",
+        "caption": "Cách tách văn bản quy trình trong skill, bộ luật có phiên bản trong playbook và dữ liệu gốc trong MCP.",
+        "longDescriptionRequired": true,
+        "longDescription": "Ba cột cùng chỉ vào AI Agent. Văn skill nói khi nào dùng và các bước. Rule có id và revision, ví dụ lookup-missing-is-not-empty revision 4, trả qua tqccl_get_playbook. Dữ liệu MCP mang releaseId và dataVersion. Chú thích: sửa luật thì tăng revision, không sửa ngầm văn skill."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/agent-knowledge/rules/lookup.jsonl",
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "tool-output-before-after-sketchnote",
+      "section": "H2 Có cả skill lẫn MCP rồi, vì sao agent vẫn bịa?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/tool-output-before-after-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/tool-output-before-after-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/reports/r5-dewee-2026-10-15.md",
+          "https://tqccl.com/tra-cuu/chien-phap/?id=tactic%3Athua-thien-tinh-the",
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/docs/project-changelog.md"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "So sánh kết quả tool trước và sau khi sửa: trước chỉ trả ID khiến agent đoán sai tên chiến pháp, sau trả kèm tên hiển thị nên agent chép đúng",
+        "caption": "Khác biệt giữa kết quả tool chỉ trả mã thô và kết quả tool đã gắn sẵn tên hiển thị.",
+        "longDescriptionRequired": true,
+        "longDescription": "Trước: tool chỉ trả selfTacticId là tactic:thua-thien-tinh-the, agent đoán và viết sai thành Thừa Thiên Thừa Tộ, tức model tự dựng tên. Sau: tool trả selfTacticId kèm refNames là Thừa Thiên Tĩnh Thế, agent trả lời đúng Thừa Thiên Tĩnh Thế, tức model chép tên có sẵn."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/reports/r5-dewee-2026-10-15.md",
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "host-gate-flow-sketchnote",
+      "section": "H2 Host có thể chặn skill và MCP ra sao?",
+      "role": "explain",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/host-gate-flow-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/host-gate-flow-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+          "https://github.com/nextlevelbuilder/dewee/issues/920"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Sơ đồ cổng kiểm soát của host ở lượt gọi tool đầu tiên: lệnh đọc skill đã cấp quyền và playbook trong safe context được đi qua",
+        "caption": "Cách cổng kiểm soát của host xử lý lượt gọi tool đầu tiên trước và sau khi cấu hình quyền.",
+        "longDescriptionRequired": true,
+        "longDescription": "Lượt tool đầu tiên đi qua cổng session_tasks. use_skill kèm đọc SKILL.md được qua vì skill đã cấp. tqccl_get_playbook được qua vì admin duyệt safe context. Tool MCP khác phải chờ vì cần ledger trước. Chú thích: host không tin readOnlyHint do server tự khai."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+        "publicSource": true,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "when-not-to-use-sketchnote",
+      "section": "H2 Khi nào không nên dùng skill + MCP?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/when-not-to-use-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/when-not-to-use-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/phase-04-integration.md"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Cây quyết định năm trường hợp không nên dùng skill và MCP gồm câu hỏi ngoài phạm vi, dữ liệu không ai bảo trì, việc làm một lần, qua model trung gian và chưa có bộ đo",
+        "caption": "Năm dấu hiệu cho thấy việc dựng thêm skill hoặc MCP sẽ tốn công hoặc làm giảm độ tin cậy.",
+        "longDescriptionRequired": true,
+        "longDescription": "Cây quyết định từ trên xuống. Câu hỏi có trong dữ liệu của bạn không; nếu không, nói không có và chuyển research có hạn mức. Có người cập nhật dữ liệu không; nếu không, chưa dựng MCP. Việc có lặp lại nhiều lần không; nếu không, prompt một lần là đủ. Câu trả lời có đi qua model trung gian không; nếu có, cân nhắc kênh riêng. Đã có cách đo chưa; nếu chưa, dựng bộ eval trước. Qua hết thì dùng Skill và MCP."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/phase-04-integration.md",
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills.",
+        "Cây quyết định là phân tích của tác giả rút từ dự án, không phải kết quả đo."
+      ]
+    },
+    {
+      "id": "eval-loop-sketchnote",
+      "section": "H2 Đo thế nào để biết skill + MCP đang chạy đúng?",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "diagram",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/eval-loop-sketchnote.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/visuals/eval-loop-sketchnote.svg",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "verified",
+        "evidence": [
+          "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/reports/r5-dewee-2026-10-15.md"
+        ]
+      },
+      "textPolicy": "deterministic-labels",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Vòng lặp eval từ lỗi thật sang viết case thất bại trước, sửa MCP hoặc skill rồi đo lại với tiêu chí đã khoá",
+        "caption": "Quy trình sửa lỗi theo hướng kiểm thử: ghi nhận lỗi thật, viết case thất bại trước rồi mới sửa và đo lại.",
+        "longDescriptionRequired": true,
+        "longDescription": "Vòng năm bước: khoá tiêu chí trước, chạy trên agent thật với model thật, đọc trace và không chạy lại câu FAIL, biến lỗi thật thành case mới ở trạng thái RED, sửa tool hoặc skill rồi quay lại bước một. Ở giữa là thẻ R5c: 33 câu, 30 PASS, 3 gần đạt, 0 FAIL."
+      },
+      "provenance": {
+        "tool": "Hand-authored SVG (rsvg-convert + cwebp)",
+        "model": null,
+        "sourceUrl": "https://github.com/nguyennguyenit/CamNangTQCCL/blob/81a07eccdad11f70f2bfa792101c70c6167388a4/plans/260927-1727-mcp-skill-redesign/reports/r5-dewee-2026-10-15.md",
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": "Accessed 2026-10-16",
+        "promptReviewedBy": null
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Sơ đồ khái niệm dựng từ dự án của tác giả, không phải kiến trúc chuẩn của MCP hay Agent Skills."
+      ]
+    },
+    {
+      "id": "skill-mcp-rounds-comparison",
+      "section": "H2 Đo thế nào để biết skill + MCP đang chạy đúng?",
+      "role": "compare",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "clean-technical-vector",
+      "assetPath": "public/images/blog/skill-va-mcp-khi-nao-dung/skill-mcp-rounds-comparison.webp",
+      "sourcePath": "plans/261016-skill-va-mcp/imagegen/prompt.txt",
+      "aspectRatio": "16:9",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": []
+      },
+      "textPolicy": "generated-text-inspected",
+      "accessibility": {
+        "decorative": false,
+        "alt": "Biểu đồ cột xếp chồng PASS, gần đạt và FAIL qua các vòng R0, R1, R2, R3 trên bộ 24 câu và R5, R5b, R5c trên bộ 33 câu, kèm thay đổi ở MCP và skill của từng vòng",
+        "caption": "Cú nhảy lớn nhất đến từ việc sửa MCP (R0 sang R1); thêm skill riêng lẻ ở R2 chưa làm kết quả tốt lên.",
+        "longDescriptionRequired": true,
+        "longDescription": "Hai nhóm cột. Bộ 24 câu ngày 09/10: R0, MCP 8 tool cũ, chưa có skill, 5 PASS, 2 gần đạt, 17 FAIL; R1, MCP 7 tool mới, chưa có skill, 19 PASS, 4 gần đạt, 1 FAIL; R2, MCP giữ nguyên, thêm 3 skill, 18 PASS, 2 gần đạt, 4 FAIL; R3, MCP normalize tự tra tên, skill sửa theo lỗi R2, 22 PASS, 2 gần đạt, 0 FAIL. Bộ 33 câu ngày 15/10: R5, MCP và skill sau R4, 27 PASS, 4 gần đạt, 2 FAIL bịa tên; R5b, MCP trả tên hiển thị refNames, skill chỉ lấy thuộc tính từ tool, 30 PASS, 1 gần đạt, 2 FAIL sai dữ kiện; R5c, MCP get_team trả build của đội, skill lấy build từ đúng đội, 30 PASS, 3 gần đạt, 0 FAIL. Chú thích: sửa MCP cộng 14 PASS từ R0 sang R1; thêm skill chưa cải thiện ở R2. Hai bộ câu khác nhau, không cộng dồn."
+      },
+      "provenance": {
+        "tool": "Codex CLI image_generation (codex exec -m gpt-6-astra)",
+        "model": "gpt-image (Codex image_generation)",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": "2026-10-16",
+        "sourceVersion": "Constraint packet plans/261016-skill-va-mcp/imagegen/packet.md",
+        "promptReviewedBy": "Claude Opus 5.5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Ảnh sinh bằng model; số liệu trong ảnh đối chiếu tay với report R0–R5 của dự án (repo private) và bảng chữ ngay trên ảnh.",
+        "Hậu kỳ bằng ImageMagick: bỏ kênh alpha lên nền trắng, thay cụm \"4 FAIL\" ở R3 bằng \"0 FAIL\" cắt từ cột R5c của cùng ảnh, vẽ lại hộp ghi chú cuối bằng Inter Bold vì model viết sai \"không cộng dồn\".",
+        "Chiều cao thanh do model vẽ, chỉ xấp xỉ tỉ lệ; số chính xác nằm ở nhãn và bảng."
+      ],
+      "preference": null
+    }
+  ]
+}

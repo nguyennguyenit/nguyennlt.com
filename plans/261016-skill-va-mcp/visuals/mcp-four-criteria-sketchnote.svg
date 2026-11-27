@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+<defs><pattern id="g" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#e6edf8" stroke-width="1.6"/></pattern></defs>
+<rect width="1672" height="941" fill="#fff"/><rect width="1672" height="941" fill="url(#g)"/>
+<rect x="436" y="52" width="800" height="84" rx="42" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="836" y="108" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">Đặt vào MCP khi việc cần…</text>
+<rect x="116" y="170" width="690" height="290" rx="22" fill="#fff" stroke="#111827" stroke-width="3"/>
+<circle cx="178" cy="232" r="34" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="178" y="245" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="236" y="246" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="start">Dữ liệu có phiên bản</text>
+<rect x="152" y="288" width="618" height="146" rx="16" fill="#dbeafe" stroke="#111827" stroke-width="2.5"/>
+<text x="461" y="350" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="32" font-weight="600" fill="#111827" text-anchor="middle">releaseId, dataVersion</text>
+<text x="461" y="404" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">+ link trang để đối chiếu</text>
+<rect x="866" y="170" width="690" height="290" rx="22" fill="#fff" stroke="#111827" stroke-width="3"/>
+<circle cx="928" cy="232" r="34" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="928" y="245" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="986" y="246" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="start">Tính toán tất định</text>
+<rect x="902" y="288" width="618" height="146" rx="16" fill="#dbeafe" stroke="#111827" stroke-width="2.5"/>
+<text x="1211" y="350" font-family="Menlo, 'SF Mono', Consolas, monospace" font-size="32" font-weight="600" fill="#111827" text-anchor="middle">recommendRoster</text>
+<text x="1211" y="404" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">một engine, web = chat</text>
+<rect x="116" y="500" width="690" height="290" rx="22" fill="#fff" stroke="#111827" stroke-width="3"/>
+<circle cx="178" cy="562" r="34" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="178" y="575" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="236" y="576" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="start">Rollback cùng lúc</text>
+<rect x="152" y="618" width="618" height="146" rx="16" fill="#dbeafe" stroke="#111827" stroke-width="2.5"/>
+<text x="461" y="680" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">code + dữ liệu</text>
+<text x="461" y="734" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">trong một Worker version</text>
+<rect x="866" y="500" width="690" height="290" rx="22" fill="#fff" stroke="#111827" stroke-width="3"/>
+<circle cx="928" cy="562" r="34" fill="#1d4ed8" stroke="#111827" stroke-width="3"/>
+<text x="928" y="575" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="986" y="576" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#1d4ed8" text-anchor="start">Bề mặt gọn</text>
+<rect x="902" y="618" width="618" height="146" rx="16" fill="#dbeafe" stroke="#111827" stroke-width="2.5"/>
+<text x="1211" y="680" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">7 tool · tools/list &lt; 90 KiB</text>
+<text x="1211" y="734" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="33" font-weight="500" fill="#111827" text-anchor="middle">ý chính trong 200 byte đầu</text>
+<rect x="336" y="834" width="1000" height="64" rx="32" fill="#fef08a" stroke="#a16207" stroke-width="3"/>
+<text x="836" y="877" font-family="Inter, 'Be Vietnam Pro', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="600" fill="#111827" text-anchor="middle">Thứ gì model tự nhớ hay tự tính sẽ sai thì đưa vào tool</text>
+</svg>

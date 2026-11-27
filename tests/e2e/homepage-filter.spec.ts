@@ -4,9 +4,9 @@ test('renders topic filters for the first live post', async ({ page }) => {
   await page.goto('/');
   const filters = page.getByRole('group', { name: 'Lọc bài viết theo chủ đề' });
   await expect(filters).toBeVisible();
-  await expect(filters.getByRole('button')).toHaveText(['Tất cả 10', 'AI 10']);
-  await expect(page.locator('[data-post-card]')).toHaveCount(10);
-  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 10 bài viết.');
+  await expect(filters.getByRole('button')).toHaveText(['Tất cả 11', 'AI 11']);
+  await expect(page.locator('[data-post-card]')).toHaveCount(11);
+  await expect(page.locator('[data-filter-status]')).toHaveText('Đang hiển thị 11 bài viết.');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
 });
 
@@ -15,7 +15,7 @@ test('the first live post remains visible without JavaScript', async ({ browser 
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
-  await expect(page.locator('[data-post-card]')).toHaveCount(10);
+  await expect(page.locator('[data-post-card]')).toHaveCount(11);
   const grid = page.locator('#home-post-grid');
   await expect(
     grid.getByRole('link', {

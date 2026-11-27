@@ -1,0 +1,38 @@
+Create one clean technical vector infographic, 16:9 landscape (1672x941). Flat design, white background with a very faint square grid. Rounded rectangles with 3px black outlines. Bold sans-serif text (Inter-like). Accent color blue #1d4ed8. All text is Vietnamese with diacritics, copied EXACTLY as written in quotes below. Text must be large and readable on mobile (min ~24px equivalent).
+
+TITLE at top center: "Skill và MCP qua từng round đo"
+
+LAYOUT: a horizontal timeline of 7 columns, split into two groups with a clear gap between them. Left group has 4 columns, right group has 3. Above each group, a group label in a rounded box: left "Bộ 24 câu · 09/10", right "Bộ 33 câu · 15/10".
+
+Each column, top to bottom: round label in bold; a small blue (#1d4ed8) line starting "MCP:"; a small purple/orange line starting "Skill:" (only where listed); then one vertical stacked bar whose segment heights are strictly proportional to the counts (bar total = 24 in left group, 33 in right group; same pixel scale per group). Segments bottom to top: PASS (light green), gần đạt (light yellow), FAIL (light red), each with a black outline; a segment with 0 has no height. Under each bar, the numbers on exactly two lines (PASS and gần đạt on line 1, FAIL on line 2).
+
+Columns (copy text exactly):
+Left group:
+1. "R0" / "MCP: 8 tool cũ" / "Skill: chưa có"
+2. "R1" / "MCP: 7 tool mới" / "Skill: chưa có"
+3. "R2" / "MCP: giữ nguyên" / "Skill: thêm 3 skill"
+4. "R3" / "MCP: normalize tự tra tên" / "Skill: sửa theo lỗi R2"
+Right group:
+5. "R5" / "MCP + Skill sau R4" (single line, no separate Skill line)
+6. "R5b" / "MCP: trả tên hiển thị (refNames)" / "Skill: chỉ lấy thuộc tính từ tool"
+7. "R5c" / "MCP: get_team trả build của đội" / "Skill: lấy build từ đúng đội"
+
+THREE HAND-DRAWN STYLE CALLOUTS with arrows, blue accent:
+- Arrow from R0 to R1: "sửa MCP: +14 PASS"
+- Arrow from R1 to R2: "thêm skill: chưa cải thiện"
+- Pointing at R5c: "0 FAIL"
+
+SMALL NOTE near the bottom: "Hai bộ câu khác nhau (24 và 33 câu), không cộng dồn."
+
+COLOR LEGEND (small, bottom): light green swatch "PASS", light yellow swatch "gần đạt", light red swatch "FAIL".
+
+EXACT NUMBER STRINGS (must match, one per column, shown under each bar on two lines split at the last " · "):
+R0: "5 PASS · 2 gần đạt · 17 FAIL"
+R1: "19 PASS · 4 gần đạt · 1 FAIL"
+R2: "18 PASS · 2 gần đạt · 4 FAIL"
+R3: "22 PASS · 2 gần đạt · 0 FAIL"
+R5: "27 PASS · 4 gần đạt · 2 FAIL (bịa tên)"
+R5b: "30 PASS · 1 gần đạt · 2 FAIL (sai dữ kiện)"
+R5c: "30 PASS · 3 gần đạt · 0 FAIL"
+
+STRICTLY FORBIDDEN: any extra text, labels, numbers or tool names beyond those quoted; logos; people; watermarks; gradients; 3D effects; shadows; photos; decorative icons. Do not alter, translate or misspell any Vietnamese text. Do not change any number.
