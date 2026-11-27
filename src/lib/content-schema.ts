@@ -5,7 +5,14 @@ import { z } from 'zod';
  * without needing the Astro runtime (`astro:content`).
  */
 export const blogSchema = z.object({
-  title: z.string().min(1).max(120).describe('Post title, ≤120 chars'),
+  title: z.string().min(1).max(120).describe('Post title, ≤120 chars; visible H1'),
+  seoTitle: z
+    .string()
+    .trim()
+    .min(1)
+    .max(60)
+    .optional()
+    .describe('Optional SERP <title>, ≤60 chars; H1 stays title'),
   description: z.string().max(160).describe('Meta description, ≤160 chars'),
   pubDatetime: z.coerce.date().describe('Publish datetime (ISO)'),
   modDatetime: z.coerce.date().optional().describe('Last modified datetime'),

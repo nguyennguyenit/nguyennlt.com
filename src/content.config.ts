@@ -10,8 +10,7 @@ const blog = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
     base: './src/content/blog',
-    generateId: ({ entry }: { entry: string }) =>
-      stripDatePrefix(entry.replace(/\.(md|mdx)$/, '')),
+    generateId: ({ entry }: { entry: string }) => stripDatePrefix(entry.replace(/\.(md|mdx)$/, '')),
   }),
   schema: blogSchema,
 });
@@ -23,7 +22,14 @@ const pillars = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
+    seoTitle: z
+      .string()
+      .trim()
+      .min(1)
+      .max(44)
+      .optional()
+      .describe('SERP title without site name; full <title> appends — nguyennlt.com'),
+    description: z.string().max(160),
     heroImage: z.string().optional(),
   }),
 });

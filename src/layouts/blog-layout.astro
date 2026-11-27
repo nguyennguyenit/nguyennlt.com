@@ -14,6 +14,7 @@ import { getAuthor } from '../lib/authors';
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../lib/seo/schemas';
 import { articleSchemaImage } from '../lib/seo/article-image';
 import { canonicalUrl } from '../lib/seo/canonical';
+import { resolveSeoTitle } from '../lib/seo/document-title';
 
 interface Props {
   entry: CollectionEntry<'blog'>;
@@ -21,8 +22,18 @@ interface Props {
 }
 
 const { entry, headings } = Astro.props;
-const { title, description, pubDatetime, modDatetime, category, tags, author, lang, ogImage } =
-  entry.data;
+const {
+  title,
+  seoTitle,
+  description,
+  pubDatetime,
+  modDatetime,
+  category,
+  tags,
+  author,
+  lang,
+  ogImage,
+} = entry.data;
 
 const toc = buildToc(headings);
 const pubIso = pubDatetime.toISOString();
@@ -51,7 +62,7 @@ const ogImageAbs = ogImage
 const authorData = getAuthor(author);
 
 const seo = {
-  title,
+  title: resolveSeoTitle(title, seoTitle),
   description,
   url: canonical,
   image: ogImageAbs,

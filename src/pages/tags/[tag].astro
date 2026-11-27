@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/base-layout.astro';
 import PostList from '../../components/blog/post-list.astro';
 import { filterNonDraft, sortByDateDesc, byTag, uniqueTags } from '../../lib/posts';
 import { defaultShareImage } from '../../lib/seo/share-image';
+import { tagPageDescription } from '../../lib/seo/site-copy';
+import { withSiteName } from '../../lib/seo/document-title';
 
 export async function getStaticPaths() {
   const all = filterNonDraft(await getCollection('blog'));
@@ -16,8 +18,8 @@ const posts = sortByDateDesc(byTag(filterNonDraft(all), tag!));
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const seo = {
-  title: `#${tag} — nguyennlt.com`,
-  description: `Bài viết gắn tag ${tag}.`,
+  title: withSiteName(`#${tag}`),
+  description: tagPageDescription(tag!, posts.length),
   url: `${site}/tags/${tag}`,
   image: defaultShareImage(site),
 };
