@@ -1,5 +1,6 @@
 ---
 title: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự'
+seoTitle: 'Harness Engineering là gì? Lớp biến LLM thành Agent'
 description: 'Harness Engineering là lớp bọc quanh LLM: tool, memory, vòng lặp và điểm dừng. Nó biến model thành AI Agent, không chỉ chatbot biết trả lời.'
 pubDatetime: 2026-08-17T11:48:07.000Z
 category: AI

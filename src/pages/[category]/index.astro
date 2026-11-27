@@ -9,6 +9,7 @@ import { CATEGORY_SLUGS_ARRAY, type Category } from '../../lib/category';
 import { filterNonDraft, sortByDateDesc, byCategory } from '../../lib/posts';
 import { canonicalUrl } from '../../lib/seo/canonical';
 import { defaultShareImage } from '../../lib/seo/share-image';
+import { withSiteName } from '../../lib/seo/document-title';
 
 export async function getStaticPaths() {
   return CATEGORY_SLUGS_ARRAY.map((slug) => ({ params: { category: slug } }));
@@ -34,15 +35,17 @@ const posts = sortByDateDesc(byCategory(filterNonDraft(all), enumKey));
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
 const pageUrl = canonicalUrl(`/${slug}`, site);
 
+const documentTitle = withSiteName(pillar.data.seoTitle ?? pillar.data.title);
+
 const seo = {
-  title: `${pillar.data.title} — nguyennlt.com`,
+  title: documentTitle,
   description: pillar.data.description,
   url: pageUrl,
   image: defaultShareImage(site),
 };
 
 const collectionPage = buildCollectionPageSchema({
-  name: pillar.data.title,
+  name: pillar.data.seoTitle ?? pillar.data.title,
   description: pillar.data.description,
   url: pageUrl,
 });

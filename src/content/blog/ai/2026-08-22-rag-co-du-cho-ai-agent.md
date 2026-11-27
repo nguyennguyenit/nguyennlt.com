@@ -1,5 +1,6 @@
 ---
 title: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory'
+seoTitle: 'RAG có đủ cho AI Agent không? Knowledge và memory'
 description: 'RAG tìm đoạn gần nghĩa cho một lượt. Knowledge giữ sự thật đang đúng. Long-term memory nhớ từng khách. Ba việc khác nhau, agent thường cần cả ba.'
 pubDatetime: 2026-08-22T05:30:00.000Z
 category: AI
