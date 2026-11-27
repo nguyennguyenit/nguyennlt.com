@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 
+import fs from "node:fs";
+
 import {
+  SEARCH_EVAL_FILE,
   STAGES,
   TIERS,
   SEVERITIES,
   WHEN_KEYS,
   addRule,
+  evalSearch,
   formatPacket,
   formatRules,
   loadCoreRules,
   loadRules,
+  loadSearchEval,
   loadSiteOverlay,
   packetForStage,
   saveCoreRules,
@@ -24,7 +29,10 @@ function usage() {
   return `Usage (run from the site repository; $BW is the blog-write skill directory):
   node $BW/scripts/editorial.mjs packet <stage> [--funnel TOFU|MOFU|BOFU] [--format la-gi|so-sanh|...] [--risk YMYL]
                                     [--first-hand co|khong] [--route <visual route>] [--tier <tier>] [--guide] [--no-examples] [--json]
-  node $BW/scripts/editorial.mjs search <query...> [--stage <stage>] [--tag <tag>] [--tier <tier>] [--limit N] [--json]
+  node $BW/scripts/editorial.mjs search <query...> | --file <path|-> [--stage <stage>] [--tag <tag>] [--tier <tier>] [--limit N] [--json]
+                                    (BM25, diacritic-insensitive; --file uses the file, or stdin for -, as the query: pass a draft and each
+                                     sentence is scored so one rule is not drowned)
+  node $BW/scripts/editorial.mjs eval-search [<cases.jsonl>]   (Hit@3 for positives, pass rate for negatives; data/search-eval.jsonl)
   node $BW/scripts/editorial.mjs show <id...> [--json]
   node $BW/scripts/editorial.mjs list [--stage <stage>] [--tag <tag>] [--tier <tier>] [--json]
   node $BW/scripts/editorial.mjs tags
@@ -51,7 +59,7 @@ const REPEATABLE = { "--stage": "stages", "--tag": "tags", "--good": "good", "--
 const SINGLE = {
   "--id": "id", "--tier": "tier", "--severity": "severity", "--rule": "rule", "--why": "why", "--check": "check",
   "--source": "source", "--funnel": "funnel", "--format": "format", "--risk": "risk", "--first-hand": "firstHand",
-  "--route": "route", "--limit": "limit",
+  "--route": "route", "--limit": "limit", "--file": "file",
 };
 
 function parseArgs(argv) {
@@ -141,11 +149,38 @@ switch (args.command) {
     break;
   }
   case "search": {
-    const query = args.positionals.join(" ");
-    if (!query) fail("search needs a query");
+    let query = args.positionals.join(" ");
+    if (args.file !== undefined) {
+      try {
+        query = `${query} ${fs.readFileSync(args.file === "-" ? 0 : args.file, "utf8")}`.trim();
+      } catch (error) {
+        fail(`Cannot read --file ${args.file}: ${error.message}`);
+      }
+    }
+    if (!query) fail("search needs a query or --file <path|->");
     const limit = Number(args.limit ?? 10);
     const hits = searchRules(dataset, query, filters).slice(0, limit);
-    print(hits, args.json, formatRules(hits, { examples: true }));
+    // The label keeps writing guidance apart from knowledge evidence (`KIẾN THỨC (bằng chứng)` from kb:search).
+    print(hits, args.json, `LUẬT VIẾT (hướng dẫn sửa)\n\n${formatRules(hits, { examples: true })}`);
+    break;
+  }
+  case "eval-search": {
+    const report = evalSearch(dataset, loadSearchEval(args.positionals[0] ?? SEARCH_EVAL_FILE));
+    const { positives, negatives } = report;
+    const hit = positives.filter((r) => r.pass).length;
+    const ok = negatives.filter((r) => r.pass).length;
+    const lines = [
+      `Hit@3 positives: ${hit}/${positives.length} (${((100 * hit) / positives.length).toFixed(1)}%)`,
+      `Negatives passed: ${ok}/${negatives.length} (${((100 * ok) / negatives.length).toFixed(1)}%)`,
+    ];
+    for (const r of report.results.filter((x) => !x.pass || x.unknown.length > 0)) {
+      const want = r.positive ? `expect ${r.expect.join(" | ")}` : r.reject ? `reject ${r.reject.join(" | ")}` : "expect no results";
+      lines.push(`${r.pass ? "WARN" : r.positive ? "MISS" : "FAIL"} ${r.id}: ${want}${r.unknown.length ? ` (unknown ids: ${r.unknown.join(", ")})` : ""}`, `  top3: ${r.hits.join(", ") || "(none)"}`);
+    }
+    print(report, args.json, `${lines.join("\n")}\n`);
+    // Positive misses are the metric being reported; only a broken case set or a failed negative
+    // (a rule surfacing where it must not) fails the command.
+    if (ok < negatives.length || report.results.some((x) => x.unknown.length)) process.exitCode = 1;
     break;
   }
   case "show": {

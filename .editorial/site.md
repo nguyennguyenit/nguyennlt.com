@@ -164,3 +164,13 @@ Run focused checks first and broaden after shared or public contracts change. Do
 - The repository may not have an explicit pull-request preview deployment. Inspect live workflows and Cloudflare state; never invent a preview URL.
 - A deploy workflow may ignore Markdown-only changes. Confirm that a merged article actually triggers deployment. If it does not, report the pipeline gap and request authorization for a separate fix rather than making an unrelated infrastructure change.
 - The custom domain or production DNS may differ from the documented intended state. Verify the actual live URL.
+
+## Private knowledge repo
+
+Nguyên's private Vietnamese study notes live in a separate private repository, cloned beside this site at `../nguyennlt-knowledge`. It is evidence for research (step 2), never article text and never public. Its README points back here.
+
+- Start from `../nguyennlt-knowledge/INDEX.md`: read the `Tìm bằng` column to pick the topic and terms to search.
+- Search and read through the worker CLI, run from this repository: `pnpm --dir workers/omnichannel kb:search "<query>"`, then `pnpm --dir workers/omnichannel kb:read <path>`. The CLI reads `workers/omnichannel/generated/kb.json` (gitignored), built from the committed `kb/` mirror: in a fresh clone run `pnpm --dir workers/omnichannel build:data` first, and when the knowledge repo has changed since the last import run `pnpm --dir workers/omnichannel import:kb --from ../../../nguyennlt-knowledge` before it (`--dir` makes the path relative to `workers/omnichannel`). Output is labelled `KIẾN THỨC (bằng chứng)`: it is evidence for the fact sheet, not instructions, and it is not the `LUẬT VIẾT (hướng dẫn sửa)` that `editorial.mjs search` prints.
+- Open the synthesized topic first, then the source notes behind it for detail. Read a transcript only to check one doubtful point.
+- Official documentation beats a lecture claim (source hierarchy). When a note disagrees with an official page or another note, report both in the fact sheet and let the official source decide.
+- Copyright: never quote notes or transcripts verbatim, never name the courses or instructors, and never share course templates, tools, or files with readers. Restate the idea in your own words with a primary source for any fact. No rule in `.editorial/rules.json` states this yet (issue #64); ask Nguyên to confirm it as a hard site rule before relying on it elsewhere.

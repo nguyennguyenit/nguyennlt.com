@@ -1,9 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { buildKb } from "../src/kb/build";
-import { KB_DIR, loadNoteFiles } from "./lib/kb";
+import { KB_DIR, loadKnowFiles } from "./lib/kb";
 
 const OUT = "generated/kb.json";
-const files = loadNoteFiles(KB_DIR);
+const files = loadKnowFiles(KB_DIR);
 const kb = buildKb(files);
 mkdirSync("generated", { recursive: true });
 const text = JSON.stringify(kb);

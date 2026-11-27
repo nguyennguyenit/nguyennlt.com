@@ -1,17 +1,17 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { KB_DIR, loadNoteFiles } from "./lib/kb";
+import { KB_DIR, loadKnowFiles } from "./lib/kb";
 
-// Replaces kb/ with every <from>/<folder>/notes/*.md. Transcripts, frames and videos stay out.
+// Replaces kb/ with the knowledge repo's source notes and topics. Transcripts, frames and videos stay out.
 const { values } = parseArgs({ options: { from: { type: "string" } } });
 if (!values.from) {
-  console.error("usage: pnpm import:kb --from <folder holding <name>/notes/*.md>");
+  console.error("usage: pnpm import:kb --from <knowledge repo root holding <domain>/sources/<course>/notes/*.md and <domain>/topics/**/*.md>");
   process.exit(1);
 }
-const files = loadNoteFiles(values.from);
+const files = loadKnowFiles(values.from);
 if (files.length === 0) {
-  console.error(`NO NOTES under ${values.from}/*/notes/`);
+  console.error(`NO NOTES OR TOPICS under ${values.from}/<domain>/sources/*/notes/ or ${values.from}/<domain>/topics/`);
   process.exit(1);
 }
 rmSync(KB_DIR, { recursive: true, force: true });
@@ -20,4 +20,5 @@ for (const f of files) {
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, f.text);
 }
-console.log(`IMPORTED notes=${files.length} into ${KB_DIR}/`);
+const topics = files.filter((f) => f.path.includes("/topics/")).length;
+console.log(`IMPORTED notes=${files.length - topics} topics=${topics} into ${KB_DIR}/`);

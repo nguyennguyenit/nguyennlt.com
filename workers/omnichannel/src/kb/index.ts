@@ -11,12 +11,27 @@ const RERANK = 50;
 const SNIPPET = 320;
 const K1 = 1.2;
 const B = 0.75;
+/**
+ * Preference for synthesized topics, applied after BM25 so tuning never touches the index.
+ * A topic chunk scores TOPIC_BOOST × its BM25 score, so it wins over a note chunk when the raw
+ * scores are within that factor of each other.
+ */
+const TOPIC_BOOST = 1.15;
+/**
+ * Field boost: the score is multiplied by 1 + TITLE_BOOST × (share of the distinct query terms
+ * found in the note title and, for topics, aliases). A query that names the topic outranks
+ * chunks that merely mention the words.
+ */
+const TITLE_BOOST = 0.5;
 /** A body longer than this is returned as an outline unless a section is asked for. */
 const BODY_MAX = 30_000;
 
 /** Answers the kb_* MCP tools over a prebuilt `KbData`. */
 export function createKb(data: KbData): Kb {
   const byRef = new Map(data.notes.map((n) => [n.ref, n]));
+  const byPath = new Map(data.notes.flatMap((n) => [n.path, ...(n.copies ?? [])].map((p) => [p, n] as const)));
+  // Title + alias tokens per note, for the field boost.
+  const headTerms = data.notes.map((n) => new Set(tokenize([n.title, ...(n.aliases ?? [])].join("\n"))));
   const n = data.chunks.length;
 
   return {
@@ -50,7 +65,12 @@ export function createKb(data: KbData): Kb {
         .slice(0, RERANK)
         .map(([id, score]) => {
           const x = textOf(id);
-          let bonus = 1;
+          const note = data.notes[data.chunks[id]!.n]!;
+          let bonus = note.kind === "topic" ? TOPIC_BOOST : 1;
+          if (indexed.length > 0) {
+            const head = headTerms[data.chunks[id]!.n]!;
+            bonus *= 1 + (TITLE_BOOST * indexed.filter((t) => head.has(t)).length) / indexed.length;
+          }
           if (terms.length > 1 && normalizeVi(x).includes(phrase)) bonus += 1;
           if (x.toLowerCase().includes(exact)) bonus += 0.25;
           return { id, score: score * bonus };
@@ -62,9 +82,12 @@ export function createKb(data: KbData): Kb {
           const note = data.notes[c.n]!;
           return {
             ref: note.ref,
+            path: note.path,
+            kind: note.kind,
             title: note.title,
             section: note.sections[c.s]!.heading,
             snippet: snippet(textOf(id), phrase, indexed),
+            chars: c.b - c.a,
             score: Math.round(score * 100) / 100,
           };
         });
@@ -76,10 +99,13 @@ export function createKb(data: KbData): Kb {
     },
 
     read(ref, sectionQ) {
-      const note = byRef.get(ref.trim().toLowerCase());
-      if (!note) return { error: "not_found", query: ref, hint: "Lấy `ref` từ kb_search." };
+      const key = ref.trim();
+      const note = byRef.get(key.toLowerCase()) ?? byPath.get(key.replace(/\\/g, "/").replace(/^\.\//, ""));
+      if (!note) return { error: "not_found", query: ref, hint: "Lấy `ref` hoặc `path` từ kb_search." };
       const base = {
         ref: note.ref,
+        path: note.path,
+        kind: note.kind,
         title: note.title,
         sections: note.sections.map((s) => s.heading),
         related: note.related.map((r) => ({ ref: r, title: byRef.get(r)!.title })),

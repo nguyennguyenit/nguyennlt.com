@@ -9,6 +9,14 @@ export interface KbData {
 export interface KbNote {
   /** Stable 8-hex id derived from the source path. */
   ref: string;
+  /** Canonical source path, relative to the knowledge root (`marketing/topics/x/y.md`). */
+  path: string;
+  /** Topics (`/topics/` in the path) are synthesized pages; notes are single course lessons. */
+  kind: "topic" | "note";
+  /** Other source paths whose body is identical to this note (lessons copied between courses). */
+  copies?: string[];
+  /** Topic frontmatter `aliases`; searchable with the title and overview, not part of `body`. */
+  aliases?: string[];
   title: string;
   /** Markdown with the source header removed and links to other notes turned into plain text. */
   body: string;
@@ -47,9 +55,13 @@ export interface KbMiss {
 
 export interface KbHit {
   ref: string;
+  path: string;
+  kind: "topic" | "note";
   title: string;
   section: string;
   snippet: string;
+  /** Length in characters of the matching chunk (what kb_read would add as context). */
+  chars: number;
   score: number;
 }
 
@@ -61,6 +73,8 @@ export interface KbSearchResult {
 
 export interface KbNoteResult {
   ref: string;
+  path: string;
+  kind: "topic" | "note";
   title: string;
   sections: string[];
   related: { ref: string; title: string }[];
@@ -73,5 +87,6 @@ export interface KbNoteResult {
 
 export interface Kb {
   search(query: string, limit?: number): KbSearchResult;
+  /** `ref` is a hit ref or a knowledge-root-relative source path. */
   read(ref: string, section?: string): KbNoteResult | KbMiss;
 }
