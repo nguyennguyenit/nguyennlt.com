@@ -7,7 +7,12 @@ on:
       - 'workers/**'
       - 'plans/**'
       - 'docs/**'
-      - '**.md'
+      # Only Markdown outside the build: root notes and agent skill mirrors.
+      # Article Markdown under src/content/** must still trigger deploy.
+      - '*.md'
+      - '.agents/**/*.md'
+      - '.claude/**/*.md'
+      - '.cursor/**/*.md'
 
 concurrency:
   group: deploy-pages
