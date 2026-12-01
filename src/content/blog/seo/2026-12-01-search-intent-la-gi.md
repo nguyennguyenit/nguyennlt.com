@@ -12,7 +12,7 @@ lang: vi
 ---
 
 > **Trả lời nhanh:** Search intent (ý định tìm kiếm) là mục đích đằng sau một lượt tìm kiếm, tức người gõ từ khóa đó thật sự muốn làm gì.
-> - **Có mấy loại?** Giới làm SEO thường chia 4 loại: informational (tìm hiểu), navigational (tìm tới một thương hiệu, website), commercial (so sánh trước khi mua) và transactional (muốn mua, đăng ký, tải ngay).
+> - **Có mấy loại?** Giới làm SEO (Search Engine Optimization) thường chia 4 loại: informational (tìm hiểu), navigational (tìm tới một thương hiệu, website), commercial (so sánh trước khi mua) và transactional (muốn mua, đăng ký, tải ngay).
 > - **Đây có phải bảng chính thức của Google không?** Không. Đó là cách phân loại của giới làm SEO. Google dùng bộ nhãn khác trong tài liệu của họ.
 > - **Tự xác định bằng cách nào?** Gõ từ khóa lên Google rồi nhìn top kết quả: phần lớn là loại trang gì, viết theo định dạng nào, nhấn vào góc nào.
 > - **Hay sai ở đâu?** Đẩy trang bán hàng cho từ khóa người ta chỉ muốn tìm hiểu, viết blog cho từ khóa người ta muốn mua ngay, nhồi nhiều ý định vào một trang.
@@ -27,7 +27,7 @@ Bạn viết một bài rất kỹ, nhét đủ từ khóa, trang vẫn nằm im
 
 Search intent, tiếng Việt là ý định tìm kiếm, là mục đích đằng sau một lượt tìm kiếm: người gõ từ khóa đó thật sự muốn làm gì.
 
-User intent hay keyword intent vẫn là khái niệm này, theo [Yoast](https://yoast.com/search-intent/) và [bảng thuật ngữ của Ahrefs](https://ahrefs.com/seo/glossary/search-intent).
+User intent là tên gọi khác của khái niệm này, theo [Yoast](https://yoast.com/search-intent/) và [bảng thuật ngữ của Ahrefs](https://ahrefs.com/seo/glossary/search-intent). [Semrush](https://www.semrush.com/blog/keyword-intent/) thì gọi là keyword intent và ghi rõ đó cũng là search intent.
 
 Để dễ hình dung, giả sử bạn có một tiệm bánh kem nhỏ ở Đà Nẵng, mình gọi tạm là tiệm bánh Mây (tên bịa cho ví dụ), có nhận đặt bánh qua web. Một người gõ "cách bảo quản bánh kem qua đêm", người khác gõ "đặt bánh sinh nhật giao trong ngày Đà Nẵng". Cả 2 đều nhắc tới bánh kem, nhưng người đầu đang lo bánh chảy, người sau đang cầm sẵn tiền.
 
@@ -38,7 +38,7 @@ Theo [trang giải thích cách Google xếp hạng kết quả](https://www.goo
 - Truy vấn có từ như "cooking" hay "pictures" thì hệ thống ưu tiên công thức nấu ăn hay hình ảnh.
 - Tìm "pizza" thì ra các quán gần đó có giao hàng, vì nhiều truy vấn mang ý định địa phương.
 
-Cũng theo trang đó, trang có cùng từ khóa với truy vấn chỉ là tín hiệu liên quan cơ bản nhất, không phải tất cả. Nói bằng lời thường: có đúng chữ mới là điều kiện để được xét, chưa phải lý do để được chọn.
+Cũng theo trang đó, trang có cùng từ khóa với truy vấn chỉ là tín hiệu liên quan cơ bản nhất, không phải tất cả. Nói bằng lời thường: có từ khóa phù hợp giúp trang được xem là liên quan, nhưng Google còn xét nghĩa và ngữ cảnh, nên không cần trùng từng chữ. Ngược lại, trùng chữ cũng chưa đủ để trang được chọn.
 
 Đoán từng người thì mệt, nên dân làm SEO gom lại thành vài nhóm cho dễ nói chuyện.
 
@@ -59,9 +59,9 @@ Theo mình, có mẹo đoán nhanh qua chữ trong từ khóa: "là gì", "cách
 
 ### 4 loại này từ đâu ra, có phải của Google không?
 
-Năm 2002, Andrei Broder viết [bài A Taxonomy of Web Search](https://cse.hkust.edu.hk/zsearch/qualify/DistributedSearch/ATaxonomyOfWebSearch.pdf), chia truy vấn thành 3 loại: navigational (muốn tới một trang cụ thể), informational (muốn biết thông tin), transactional (muốn làm một việc trên web như mua, tải). Giới làm SEO sau này tách thêm commercial thành 4 loại.
+Năm 2002, Andrei Broder viết [bài A Taxonomy of Web Search](https://doi.org/10.1145/792550.792552) trên tạp chí ACM SIGIR Forum, chia truy vấn thành 3 loại: navigational (muốn tới một trang cụ thể), informational (muốn biết thông tin), transactional (muốn làm một việc trên web như mua, tải). Cách chia 4 loại phổ biến trong SEO hiện nay có thêm nhóm commercial.
 
-Google thì dùng nhãn khác. Trong [Quality Rater Guidelines](https://services.google.com/fh/files/misc/hsw-sqrg.pdf), bộ hướng dẫn Google viết cho những người được thuê để đánh giá chất lượng kết quả tìm kiếm, có 4 nhãn:
+Google thì dùng nhãn khác. Trong [Search Quality Rater Guidelines](https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf) (bản đầy đủ, mục 12.7 Understanding User Intent), bộ hướng dẫn Google viết cho những người được thuê để đánh giá chất lượng kết quả tìm kiếm, có 4 nhãn:
 
 | Nhãn của Google | Người tìm muốn gì |
 |---|---|
@@ -70,7 +70,7 @@ Google thì dùng nhãn khác. Trong [Quality Rater Guidelines](https://services
 | Website | Muốn tới một trang cụ thể |
 | Visit-in-person | Muốn tới một địa điểm thật |
 
-Một truy vấn có thể mang 2 nhãn cùng lúc, ví dụ tìm một khách sạn vừa là Website vừa là Visit-in-person.
+Một truy vấn có thể mang nhiều nhãn cùng lúc. Ví dụ của chính Google là "walmart": người tìm có thể muốn vào website để mua online (Website), tới cửa hàng gần nhà (Visit-in-person) hoặc đọc thông tin về công ty (Know).
 
 Theo mình, không có bảng phân loại chính thức duy nhất. 2 bộ nhãn là 2 cách gọi cho cùng một câu hỏi: người này muốn gì. Bạn không cần thuộc tên, chỉ cần trả lời được câu đó. 4 cái tên tiếng Anh đọc lên nghe như 4 môn thi, may là không ai thi.
 
@@ -90,7 +90,7 @@ Các bước, kèm cách chủ tiệm bánh Mây làm (giả định):
 4. **Content angle (góc tiếp cận):** các bài đó nhấn vào điểm nào, ví dụ "mới nhất năm nay", "cho người mới"?
 5. **Ghi lại 3 câu trả lời rồi so với trang bạn định làm.** Lệch cả 3 thì nên dừng lại nghĩ tiếp.
 
-Ví dụ của chính Ahrefs: với "best air fryer", kết quả toàn bài danh sách, góc là gợi ý cập nhật mới.
+Ví dụ của chính Ahrefs: với "best air fryer", phần lớn kết quả là bài danh sách, góc là gợi ý cập nhật mới.
 
 Với tiệm bánh, giả sử chủ tiệm gõ và thấy phần lớn kết quả là bài danh sách gợi ý nhiều tiệm, góc nhấn là địa chỉ và giá tham khảo. Khi đó trang chủ của một tiệm khó là thứ người tìm muốn thấy. Kết quả bạn gõ ra có thể khác, vì trang kết quả đổi theo người, nơi và lúc tìm: hãy tự gõ rồi đọc.
 
@@ -120,13 +120,13 @@ Bảng dưới là cách mình ghép 4 loại intent với các loại trang tro
 
 Dòng "Địa phương" không phải loại thứ 5, mà là một lớp ý định đi kèm 4 loại kia, giống ví dụ pizza của Google và nhãn Visit-in-person.
 
-Người hỏi đường thì chỉ đường, đừng dúi hộp bánh vào tay họ. Theo mình, mỗi trang nên trả lời trọn một ý định chính. Bài hướng dẫn vẫn có thể dẫn link sang trang đặt bánh, nhưng đừng biến thành trang bán hàng. Ví dụ ngay trên blog này: người gõ "n8n là gì" muốn hiểu, nên bài [n8n là gì](/ai/n8n-la-gi) là một bài giải thích. Người gõ tên công cụ kèm chữ giá thì muốn so giá, cần một trang khác.
+Người hỏi đường thì chỉ đường, đừng dúi hộp bánh vào tay họ. Theo mình, mỗi trang nên trả lời trọn một ý định chính, các ý phụ đi kèm thì gọn lại. Bài hướng dẫn vẫn có thể dẫn link sang trang đặt bánh, nhưng đừng biến thành trang bán hàng. Ví dụ ngay trên blog này: người gõ "n8n là gì" muốn hiểu, nên bài [n8n là gì](/ai/n8n-la-gi) là một bài giải thích. Bài đó có nói chi phí, nhưng đó là ý phụ cho người đang tìm hiểu. Người cần đặt mua hoặc so giá từng gói chi tiết thì hợp với một trang làm riêng cho việc đó hơn.
 
 ## Một từ khóa có nhiều intent, hoặc intent thay đổi thì sao?
 
 Chuyện này thường gặp. Một truy vấn có thể mang nhiều ý định cùng lúc, gọi là mixed intent (intent hỗn hợp). Ý định cũng có thể đổi theo thời gian, sự kiện và nơi người ta tìm.
 
-[Semrush](https://www.semrush.com/blog/keyword-intent/) lấy ví dụ "coffee beans": kết quả ra cả trang bán lẫn bài thông tin. [Search Engine Land](https://searchengineland.com/guide/search-intent-seo) cũng nói nhiều truy vấn không xếp gọn vào một trong 4 nhóm.
+[Semrush](https://www.semrush.com/blog/keyword-intent/) lấy ví dụ "make coffee at home": từ khóa này vừa là informational (tìm hiểu) vừa là commercial (cân nhắc mua). [Search Engine Land](https://searchengineland.com/guide/search-intent-seo) cũng nói nhiều truy vấn không xếp gọn vào một trong 4 nhóm.
 
 Với tiệm bánh (giả định), thử từ khóa "bánh kem" trơ trọi. Người gõ có thể muốn xem hình, tìm tiệm gần nhà hoặc tìm công thức. Theo mình, từ khóa càng ngắn thường càng khó đoán, nên có 2 lối: chọn phần ý định hợp nhất với thứ bạn làm tốt rồi làm một trang cho đúng phần đó, hoặc chuyển sang từ khóa dài hơn, rõ ý hơn, như "đặt bánh sinh nhật giao trong ngày Đà Nẵng".
 
@@ -154,7 +154,7 @@ Phần trên đã trả lời câu chính, dưới đây là vài câu còn lạ
 
 ### Search intent, user intent và keyword intent có khác nhau không?
 
-Không. Đó là 3 tên gọi của cùng một khái niệm, theo [Yoast](https://yoast.com/search-intent/) và [Ahrefs](https://ahrefs.com/seo/glossary/search-intent). Tiếng Việt thường gọi là ý định tìm kiếm.
+Về cơ bản là không. [Yoast](https://yoast.com/search-intent/) và [Ahrefs](https://ahrefs.com/seo/glossary/search-intent) dùng user intent như tên gọi khác của search intent, còn [Semrush](https://www.semrush.com/blog/keyword-intent/) gọi là keyword intent và ghi rõ đó cũng là search intent. Tiếng Việt thường gọi là ý định tìm kiếm.
 
 ### Có cần tool trả tiền để xác định search intent không?
 
