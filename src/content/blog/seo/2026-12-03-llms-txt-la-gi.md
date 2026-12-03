@@ -4,7 +4,7 @@ seoTitle: 'llms.txt là gì? Ai đang đọc nó và khi nào bạn chưa cần 
 description: 'llms.txt là file Markdown đặt ở gốc website để tóm tắt site cho AI agent. Bài giải thích cách hoạt động, ai thật sự đọc nó và khi nào bạn chưa cần đến.'
 pubDatetime: 2026-12-03T00:00:00.000Z
 category: SEO
-tags: ['llms.txt', 'SEO', 'GEO', 'AI Agent']
+tags: [llms-txt, seo, geo, ai-agent]
 draft: false
 featured: false
 author: nguyennlt
@@ -57,7 +57,7 @@ Cấu trúc theo bản v2.1 trên llmstxt.org gồm 5 phần:
 
 Các phần đi đúng thứ tự trên. File đặt ở `/llms.txt`, hoặc ở thư mục con, ví dụ `/docs/llms.txt` chỉ mô tả các trang trong `/docs/`.
 
-Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://nguyennlt.com/llms.txt), sinh tự động từ code của site. Vài dòng đầu trong file thật (kiểm ngày 3/12/2026) trông như sau:
+Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://nguyennlt.com/llms.txt), sinh tự động từ code của site. Vài dòng đầu trong file thật trông như sau:
 
 ```markdown
 # nguyennlt
@@ -72,11 +72,11 @@ Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://
 
 ## Posts
 
-- [n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến](https://nguyennlt.com/ai/n8n-la-gi/): n8n là công cụ tự động hóa workflow. Bài giải thích cách n8n chạy, giấy phép fair-code, cách tính tiền theo execution và khi nào nên dùng.
-- [Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP](https://nguyennlt.com/ai/security-cho-ai-agent/): Giải thích dễ hiểu bốn ranh giới bảo mật của AI Agent: prompt injection, tool permission, sandbox và MCP, cùng checklist trước khi cấp quyền thật.
+- [llms.txt là gì? Cách hoạt động, ai đang đọc nó và khi nào bạn chưa cần đến](https://nguyennlt.com/seo/llms-txt-la-gi/) — llms.txt là file Markdown đặt ở gốc website để tóm tắt site cho AI agent. Bài giải thích cách hoạt động, ai thật sự đọc nó và khi nào bạn chưa cần đến.
+- [n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến](https://nguyennlt.com/ai/n8n-la-gi/) — n8n là công cụ tự động hóa workflow. Bài giải thích cách n8n chạy, giấy phép fair-code, cách tính tiền theo execution và khi nào nên dùng.
 ```
 
-Đối chiếu với bảng trên: dòng `# nguyennlt` là H1 bắt buộc, dòng `>` là câu tóm tắt, tiếp theo là 2 mục H2 `Categories` và `Posts` chứa link kèm mô tả, cuối file có thêm dòng `Generated` ghi ngày tạo. Mình chưa có số log để khoe. File của mình do máy sinh ra, nên công của mình trong đó khiêm tốn hơn mình muốn kể.
+Đối chiếu với bảng trên: dòng `# nguyennlt` là H1 bắt buộc, dòng `>` là câu tóm tắt, tiếp theo là 2 mục H2 `Categories` và `Posts` chứa link kèm mô tả. Đề xuất trên llmstxt.org ghi chú sau dấu `:`; file của blog này dùng dấu gạch ngang dài (` — `) giữa link và mô tả. Cuối file có thêm dòng `Generated` ghi ngày tạo. Mình chưa có số log để khoe. File của mình do máy sinh ra, nên công của mình trong đó khiêm tốn hơn mình muốn kể.
 
 Đề xuất trên llmstxt.org còn khuyên mỗi trang có thêm một bản Markdown sạch ở cùng URL thêm đuôi `.md` (trang không có tên file thì dùng `index.md`). Theo mình, phần này dành cho site có người làm kỹ thuật, shop nhỏ bỏ qua được.
 
@@ -86,19 +86,21 @@ Một file đặt ở gốc site, tên cố định, nghe quen quen. Đúng, nó
 
 ## llms.txt khác gì robots.txt và sitemap.xml?
 
-robots.txt nói bot nào được vào đâu, sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm, còn llms.txt là bản tổng quan có chọn lọc cho AI agent. Ba file làm 3 việc khác nhau, llms.txt không thay được 2 file kia.
+robots.txt là lời nhờ bot nào đừng vào khu nào, sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm, còn llms.txt là bản tổng quan có chọn lọc cho AI agent. Ba file làm 3 việc khác nhau, llms.txt không thay được 2 file kia.
 
 Ở đây bot (hay crawler) là chương trình tự động đi tải trang web. Theo llmstxt.org, 3 file này phân vai như sau:
 
 | File | Nói gì | Viết cho ai | Liệt kê bao nhiêu trang |
 |---|---|---|---|
-| robots.txt | Công cụ nào được vào khu nào của site | Các bot | Không liệt kê trang, chỉ nêu luật ra vào |
+| robots.txt | Bot nào được nhờ đừng vào khu nào của site | Các bot | Không liệt kê trang, chỉ nêu lời nhờ ra vào |
 | sitemap.xml | Danh sách mọi trang | Công cụ tìm kiếm | Tất cả, thường không có bản dễ đọc cho LLM |
 | llms.txt | Tổng quan site và các trang đáng đọc nhất | AI agent, khi nó cần thông tin | Có chọn lọc |
 
 Điểm chung của cả 3 là đều đặt ở gốc site với một cái tên cố định.
 
-Chỗ hay bị hiểu nhầm là tưởng llms.txt dùng để mời hay chặn bot AI. llms.txt không chặn được ai và cũng không mở cửa cho ai, nó chỉ bổ sung ngữ cảnh khi agent cần đọc thông tin. Muốn cho phép hay chặn bot thì đó là việc của robots.txt. Tờ giấy dán cửa không phải ổ khóa.
+Chỗ hay bị hiểu nhầm là tưởng llms.txt dùng để mời hay chặn bot AI. llms.txt không chặn được ai và cũng không mở cửa cho ai, nó chỉ bổ sung ngữ cảnh khi agent cần đọc thông tin.
+
+robots.txt cũng không phải ổ khóa. File đó là lời nhờ các bot tử tế đừng vào khu nào, không phải kiểm soát truy cập: bot nào muốn bỏ qua thì vẫn tải được trang. Tờ giấy dán cửa không khóa được cửa, robots.txt cũng vậy.
 
 Tờ giấy dán xong rồi, câu hỏi thật là có ai dừng lại đọc không.
 
@@ -135,13 +137,13 @@ Kết luận của Ahrefs là nếu mục tiêu của bạn là xuất hiện tr
 
 Theo mình, chi tiết thú vị nhất trong bảng là khách gọi file nhiều nhất lại là công cụ đi kiểm tra xem bạn có file hay chưa. Mình dán tờ giấy lên cửa xong, người ghé đọc đông nhất là mấy anh đi đếm xem phố này bao nhiêu nhà có dán giấy.
 
-Nói vậy không có nghĩa file này vô dụng. Nó có ích, ở một chỗ khác chỗ người ta đang rao.
+Nói vậy không có nghĩa file này vô dụng ở mọi chỗ. Ahrefs chỉ đếm lượt gọi file, không đo trích dẫn hay traffic, nên mình không có cơ sở để nói llms.txt giúp bạn được AI nhắc tới nhiều hơn.
 
 ## Vậy llms.txt có ích ở đâu?
 
-Chỗ llms.txt có ích rõ nhất hiện nay là tài liệu kỹ thuật: khi một AI agent, nhất là agent viết code, cần đọc hướng dẫn dùng một sản phẩm phần mềm.
+Chỗ nhìn rõ hơn trong số liệu gọi file là tài liệu kỹ thuật: khi một AI agent, nhất là agent viết code, cần đọc hướng dẫn dùng một sản phẩm phần mềm. Đó vẫn chưa phải bằng chứng agent đã dùng nội dung hay đã trích dẫn site.
 
-Cũng trong nghiên cứu của Ahrefs ở trên, Claude Code (một agent viết code) gọi llms.txt nhiều hơn mọi bot tìm kiếm và trợ lý AI, chỉ xếp sau statespace-indexer và GPTBot.
+Cũng trong nghiên cứu của Ahrefs ở trên, Claude Code (một agent viết code) gọi llms.txt nhiều hơn mọi bot tìm kiếm và trợ lý AI, chỉ xếp sau statespace-indexer và GPTBot. Đó vẫn chỉ là lượt tải.
 
 Theo mình, điều này khá hợp lý. Agent viết code làm việc theo một [vòng lặp agent loop](/ai/agent-loop-la-gi), cần gì thì tự đi tra tài liệu rồi quay lại làm tiếp. Một tờ mục lục gọn chỉ tới đúng trang hướng dẫn là thứ nó dùng được ngay.
 
@@ -149,7 +151,7 @@ Theo trang llmstxt.org, đã có hàng nghìn site dùng đề xuất này. Open
 
 Ngay trong Google cũng không phải một khối. Cũng theo bài của Search Engine Journal ngày 20/5/2026 ở trên, Lighthouse 13.3 (công cụ kiểm tra trang web của Chrome) có thêm nhóm "Agentic Browsing" với một mục kiểm llms.txt. Tháng 12/2025 một file llms.txt từng xuất hiện trên trang tài liệu Search Central rồi bị gỡ trong vài giờ, còn developer.chrome.com và web.dev vẫn có file. Theo mình, mảng tìm kiếm thì bỏ qua, còn nhóm làm công cụ cho trình duyệt và agent thì có quan tâm.
 
-Theo mình, dịch ra cho dễ quyết là vầy: nếu bạn bán phần mềm, có API (cổng kết nối để phần mềm khác gọi vào) hay có trang tài liệu kỹ thuật thì llms.txt đáng làm tử tế. Nếu bạn bán gốm, bán áo, làm dịch vụ thì khách của bạn hiện chưa tới từ đường này.
+Theo mình, dịch ra cho dễ quyết là vầy: nếu bạn bán phần mềm, có API (cổng kết nối để phần mềm khác gọi vào) hay có trang tài liệu kỹ thuật thì đáng viết file cho tử tế, vì đúng nhóm đang gọi file. Nếu bạn bán gốm, bán áo, làm dịch vụ thì chưa có bằng chứng khách đang tới từ đường này.
 
 ## Shop nhỏ có nên làm llms.txt không, làm thế nào?
 
@@ -213,7 +215,7 @@ Chưa có nguồn nào đo được điều đó. Nghiên cứu của Ahrefs ch�
 
 ### llms.txt có thay được robots.txt hay sitemap không?
 
-Không. llms.txt chỉ bổ sung ngữ cảnh. Chuyện bot nào được vào đâu vẫn là việc của robots.txt, còn danh sách mọi trang vẫn là việc của sitemap.
+Không. llms.txt chỉ bổ sung ngữ cảnh. Chuyện bot nào được nhờ đừng vào đâu là việc của robots.txt, còn danh sách mọi trang vẫn là việc của sitemap. robots.txt không phải kiểm soát truy cập: nó không khóa được trang nào.
 
 ### llms-full.txt là gì, có cần không?
 
@@ -227,9 +229,11 @@ Với Google Search thì không sao, vì họ bỏ qua file này. Còn với cá
 
 - **llms.txt là gì:** một file Markdown đặt ở gốc website, tóm tắt site và dẫn link tới các trang quan trọng cho AI agent.
 - **Của ai:** một đề xuất đăng từ tháng 9/2024, không phải tiêu chuẩn. Google Search bỏ qua nó.
-- **Ai đang đọc:** rất ít. 97% file trong mẫu của Ahrefs không có lượt gọi nào trong một tháng, chỗ dùng rõ nhất là agent lập trình đi đọc tài liệu kỹ thuật.
+- **Ai đang đọc:** rất ít. 97% file trong mẫu của Ahrefs không có lượt gọi nào trong một tháng; trong số liệu gọi file, nhóm nổi hơn là agent lập trình đi đọc tài liệu kỹ thuật.
 - **Shop nhỏ nên làm gì:** làm thì 15 phút, không trả tiền cho lời hứa lên AI, ưu tiên vẫn là nội dung rõ ràng trên từng trang.
 
 Nếu một AI agent ghé web của bạn hôm nay, trang sản phẩm đã đủ chữ để nó hiểu bạn bán gì, giá bao nhiêu, giao thế nào chưa? Bạn đang định dành 15 phút cho llms.txt hay cho việc viết lại trang đó?
 
 Mở trang sản phẩm bán chạy nhất của bạn ra, đọc lại phần mô tả như một người lạ. Xong việc đó rồi hãy dán tờ giấy lên cửa.
+
+Nếu bạn muốn rõ agent đang đọc file này thật ra làm gì, đọc tiếp [AI Agent khác Chatbot ở điểm nào](/ai/ai-agent-khac-chatbot-o-diem-nao). Còn nếu muốn thấy chỗ một tờ mục lục có thể được gọi trong vòng lặp làm việc của agent, đọc [Agent Loop là gì](/ai/agent-loop-la-gi).
