@@ -44,11 +44,11 @@ Luồng đi 4 bước, dù app gửi là GitHub, Stripe hay một sàn bán hàn
 1. **Bạn đưa URL nhận.** Trên Stripe, [endpoint đăng ký phải là URL HTTPS công khai](https://docs.stripe.com/webhooks). Máy chỉ chạy localhost thì Stripe không gửi tới được, trừ khi bạn dùng đường hầm tạm để thử. Stripe dùng webhook cho chuyện bất đồng bộ, ví dụ ngân hàng khách xác nhận thanh toán, khách tranh chấp giao dịch, hoặc thanh toán định kỳ thành công.
 2. **Bạn chọn sự kiện.** Một endpoint có thể nhận nhiều loại sự kiện, hoặc mỗi loại một URL, tùy nền tảng.
 3. **Khi sự kiện xảy ra, bên gửi đẩy một yêu cầu HTTP** tới URL đó, kèm payload. Stripe gửi sự kiện dạng JSON qua HTTPS. GitHub gửi một HTTP request chứa dữ liệu sự kiện tới URL bạn khai.
-4. **Bên nhận xử lý rồi trả lời.** Thường trả mã HTTP 200 để báo đã nhận. Xử lý nghiệp vụ (ghi đơn, gửi Telegram) nên làm sau khi đã kiểm đây đúng là tin của bên gửi.
+4. **Bên nhận xử lý rồi trả lời.** Thường trả mã HTTP 2xx (ví dụ 200) để báo đã nhận. Cùng tài liệu Stripe ở bước 1: endpoint phải trả `2xx` trước logic nặng, lấy ví dụ trả `200` trước khi cập nhật hóa đơn. [GitHub đòi `2xx` trong 10 giây](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks). Xử lý nghiệp vụ (ghi đơn, gửi Telegram) nên làm sau khi đã kiểm chữ ký và ghi nhận sự kiện.
 
-Theo ví dụ shop Áo Mười: bạn dán URL webhook của n8n vào Stripe, chọn sự kiện thanh toán thành công. Khách trả tiền xong, Stripe gửi payload tới n8n. Workflow chạy: ghi dòng vào Google Sheets, rồi nhắn Telegram cho người bán.
+Theo ví dụ shop Áo Mười: bạn dán URL webhook của n8n vào Stripe, chọn sự kiện thanh toán thành công. Khách trả tiền xong, Stripe gửi payload tới n8n. Workflow nên chạy theo thứ tự: kiểm header `Stripe-Signature`, ghi nhận mã sự kiện (event ID) để khỏi xử lý trùng, trả HTTP 2xx, rồi mới ghi Google Sheets và nhắn Telegram.
 
-Chỗ hay nhầm là tưởng đã gửi nghĩa là đã xử lý xong. Bên gửi chỉ biết bạn đã nhận request. Việc ghi đơn có thành công hay không là việc của hệ thống nhận. Mạng chậm, URL ngủ, hoặc bạn trả 500 thì tin có thể phải gửi lại. Đừng viết logic như thể mỗi sự kiện chỉ tới đúng một lần nếu bạn chưa xử lý trùng.
+Chỗ hay nhầm là tưởng đã gửi nghĩa là đã xử lý xong. Bên gửi chỉ biết bạn đã nhận request. Việc ghi đơn có thành công hay không là việc của hệ thống nhận. Có gửi lại hay không tùy nền tảng. Stripe thử lại tối đa 3 ngày ở live mode, mỗi lần cách xa hơn lần trước. [GitHub không tự gửi lại khi thất bại](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries): bạn xem log rồi gửi lại tay, hoặc viết script. Đừng viết logic như thể mỗi sự kiện chỉ tới đúng một lần nếu bạn chưa xử lý trùng. Stripe khuyên theo dõi mã sự kiện để nhận ra lần gửi trùng.
 
 ## Webhook khác API và polling chỗ nào?
 
@@ -91,7 +91,7 @@ Hai URL, đừng lẫn:
 
 Payload tối đa 16MB. Bản tự host đổi được bằng biến `N8N_PAYLOAD_SIZE_MAX`. Node nhận GET, POST, PUT, PATCH, DELETE và HEAD.
 
-Phản hồi về cho bên gửi có thể trả ngay, trả khi node cuối xong, hoặc trả bằng node Respond to Webhook. Cổng thanh toán thường chỉ cần 200 nhanh. Việc ghi sheet và nhắn Telegram để chạy tiếp phía sau, đừng bắt Stripe chờ bạn gửi hết tin nhắn.
+Phản hồi về cho bên gửi có thể trả ngay, trả khi node cuối xong, hoặc trả bằng node Respond to Webhook. Cổng thanh toán thường chỉ cần HTTP 2xx nhanh sau khi đã kiểm chữ ký và ghi nhận sự kiện. Việc ghi sheet và nhắn Telegram để chạy tiếp phía sau, đừng bắt Stripe chờ bạn gửi hết tin nhắn.
 
 Mình dùng n8n cho workflow viết bài SEO (Search Engine Optimization), auto care Facebook Ads và phân tích Ads. Webhook là loại trigger mình gặp mỗi khi app bên ngoài có chuyện thì báo, thay vì mình hẹn giờ hỏi lại.
 
@@ -103,7 +103,7 @@ Bạn chưa cần webhook nếu rơi vào ít nhất một trong các trường 
 
 - **Sự kiện thưa và không gấp:** Ngày vài đơn, bạn đang xem tay thì polling mỗi 15 phút hoặc mở app đối soát là đủ.
 - **Bạn chưa có URL HTTPS công khai:** Stripe không gửi tới máy local. Tự host n8n sau NAT mà chưa mở cổng thì URL production cũng chết.
-- **Không ai trực khi URL hỏng:** Webhook im thì bạn tưởng không có đơn. Cần ít nhất một cách biết khi workflow lỗi, ví dụ error workflow trên n8n.
+- **Không ai trực khi URL hỏng:** Webhook im thì bạn tưởng không có đơn. [Error workflow trên n8n](https://docs.n8n.io/flow-logic/error-handling/) chỉ chạy khi một execution đã fail. Request chưa tới máy chủ (URL chết, tên miền không ra, tường lửa chặn) thì n8n không có execution nên error workflow không bắt được. Cần xem cả log gửi của Stripe hay GitHub, không chỉ error workflow.
 - **Nền tảng không hỗ trợ webhook:** Lúc đó chỉ còn gọi API hoặc polling.
 
 Ngược lại, webhook đáng dựng khi việc lặp lại, cần biết sớm và app nguồn có sẵn webhook: thanh toán, form, đơn sàn, tin nhắn, CI.
@@ -122,13 +122,13 @@ Cả hai đều đi trên HTTP. API thường do bạn gọi đi. Webhook do bê
 
 Tùy nền tảng. Chung một ý: một gói tên-giá trị, ví dụ mã đơn, số tiền, trạng thái. Bạn không cần thuộc hết schema. Cần biết field nào quyết định việc bạn sắp làm và không tin field đó trước khi chữ ký khớp.
 
-### Không trả HTTP 200 thì sao?
+### Không trả HTTP 2xx thì sao?
 
-Bên gửi thường hiểu là chưa nhận được, có thể gửi lại. Gửi lại là tốt cho mạng lỗi, tệ nếu bạn ghi đơn hai lần. Hãy trả 200 khi đã nhận và ghi nhận sự kiện (kể cả khi xử lý nặng chạy sau). Xử lý trùng theo mã sự kiện nếu nền tảng có gửi.
+Bên gửi thường hiểu là chưa nhận được. Stripe coi mã khác `2xx` là chưa giao thành công và có thể thử lại. GitHub ghi nhận thất bại nếu bạn trả 4xx/5xx hoặc chậm hơn 10 giây. GitHub không tự gửi lại. Hãy trả 2xx khi đã kiểm chữ ký và ghi nhận sự kiện (kể cả khi xử lý nặng chạy sau). Xử lý trùng theo mã sự kiện nếu nền tảng có gửi.
 
 ### Webhook khác MCP (Model Context Protocol) chỗ nào?
 
-[MCP là gì](/ai/mcp-la-gi) là chuẩn để ứng dụng AI nối với tool và dữ liệu. Webhook không phải MCP. Một workflow n8n có thể bắt đầu bằng webhook, rồi phía sau mới gọi AI. Hai lớp khác nhau: một lớp nhận sự kiện, một lớp cho agent gọi tool.
+[MCP là gì](/ai/mcp-la-gi) là chuẩn để ứng dụng AI nối với tool và dữ liệu. Webhook không phải MCP: webhook đẩy sự kiện nghiệp vụ tới URL, MCP lo cửa tool cho agent. MCP vẫn có thông báo server đẩy (đổi danh sách tool), khác mục đích với webhook thanh toán. Một workflow n8n có thể bắt đầu bằng webhook, rồi phía sau mới gọi AI.
 
 ### Dán URL webhook lên nhóm chat được không?
 
