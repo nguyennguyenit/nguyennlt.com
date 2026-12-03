@@ -7,7 +7,7 @@ on:
       - 'workers/**'
       - 'plans/**'
       - 'docs/**'
-      - '**.md'
+      - 'README.md'
 
 concurrency:
   group: deploy-pages
