@@ -33,7 +33,7 @@ Mấy chữ chuyên môn trong câu trên chỉ có vậy:
 - **LLM (mô hình ngôn ngữ lớn):** loại AI đứng sau ChatGPT, Claude, Gemini. Chữ "llms" trong tên file là từ đó.
 - **AI agent:** phần mềm AI tự đi làm một việc qua nhiều bước thay người, khác với chatbot chỉ trả lời từng câu. Mình có giải thích riêng [AI agent khác chatbot ở điểm nào](/ai/ai-agent-khac-chatbot-o-diem-nao) nếu bạn muốn đọc sâu hơn.
 
-File này do Jeremy Howard của Answer.AI đề xuất, [đăng ngày 3/9/2024](https://www.answer.ai/posts/2024-09-03-llmstxt.md). Trang [llmstxt.org](https://llmstxt.org/) hiện ghi là bản v2.1, tác giả nói đã cập nhật sau 2 năm áp dụng. Trang này tự mô tả llms.txt là một đề xuất chuẩn hóa việc dùng file `/llms.txt` để cung cấp thông tin giúp agent dùng website.
+File này do Jeremy Howard của Answer.AI đề xuất, [đăng ngày 3/9/2024](https://www.answer.ai/posts/2024-09-03-llmstxt.html). Trang [llmstxt.org](https://llmstxt.org/) hiện ghi là bản v2.1, tác giả nói đã cập nhật sau 2 năm áp dụng. Trang này tự mô tả llms.txt là một đề xuất chuẩn hóa việc dùng file `/llms.txt` để cung cấp thông tin giúp agent dùng website.
 
 Đây là đề xuất của một người, không phải tiêu chuẩn. Không có nghĩa vụ nào buộc Google, OpenAI hay ai khác phải đọc file này.
 
@@ -57,7 +57,7 @@ Cấu trúc theo bản v2.1 trên llmstxt.org gồm 5 phần:
 
 Các phần đi đúng thứ tự trên. File đặt ở `/llms.txt`, hoặc ở thư mục con, ví dụ `/docs/llms.txt` chỉ mô tả các trang trong `/docs/`.
 
-Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://nguyennlt.com/llms.txt), sinh tự động từ code của site. Vài dòng đầu trong file thật trông như sau:
+Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://nguyennlt.com/llms.txt), sinh tự động từ code của site. Vài dòng đầu dưới đây lấy từ file `llms.txt` do bản build của bài này sinh ra:
 
 ```markdown
 # nguyennlt
@@ -127,17 +127,18 @@ Theo [Search Engine Journal](https://www.searchenginejournal.com/googles-mueller
 | Tỷ lệ tên miền có llms.txt | 28% (Ahrefs nói đây là mức trần, vì khách hàng của họ rành kỹ thuật hơn mặt bằng chung) |
 | File llms.txt không nhận request nào trong tháng 5/2026 | 97% (request là một lượt máy khác gọi tới để tải file) |
 | 3% file còn lại | Nhận khoảng 22 nghìn request, 96% là bot |
-| Nhóm gọi nhiều nhất: công cụ audit SEO (phần mềm soát lỗi website) | 21,7% |
-| Tất cả bot AI gộp lại | 19,5% (riêng GPTBot, bot của OpenAI, là 4,51%) |
+| Nhóm gọi nhiều nhất: công cụ audit SEO (bot kiểm sức khỏe SEO truyền thống, không quan tâm riêng tới llms.txt) | 21,7% |
+| Bot chuyên quét, kiểm và lập danh mục file llms.txt | 3,6% |
+| Tất cả bot AI gộp lại | 19,5% (GPTBot là bot AI gọi nhiều nhất trong nhóm này) |
 | Bot tìm kiếm AI (OAI-SearchBot, PerplexityBot...) gộp lại | 1,1% |
 
 Có 2 điểm cần lưu ý khi đọc bảng này. Một là Ahrefs nhắc file được tải về chưa chắc đã được đọc và dùng. Hai là nghiên cứu này không đo trích dẫn hay traffic, nó chỉ đếm ai gọi file.
 
 Kết luận của Ahrefs là nếu mục tiêu của bạn là xuất hiện trên ChatGPT, Perplexity hay AI Overviews (phần tóm tắt bằng AI ở đầu trang kết quả Google) thì llms.txt phần lớn chỉ là đồ trang trí.
 
-Theo mình, chi tiết thú vị nhất trong bảng là khách gọi file nhiều nhất lại là công cụ đi kiểm tra xem bạn có file hay chưa. Mình dán tờ giấy lên cửa xong, người ghé đọc đông nhất là mấy anh đi đếm xem phố này bao nhiêu nhà có dán giấy.
+Theo mình, chi tiết dễ hiểu nhầm trong bảng là nhóm 21,7% đứng đầu. Ahrefs xếp nhóm này là công cụ audit SEO: chúng crawl site để kiểm sức khỏe SEO truyền thống, không có mối quan tâm riêng tới llms.txt. Nhóm bot chuyên quét, kiểm và lập danh mục file llms.txt chỉ chiếm 3,6%. Mình dán tờ giấy lên cửa xong, người ghé đông nhất không phải mấy anh đi đếm nhà nào có dán giấy, mà là mấy anh đang kiểm tra cửa tiệm có chắc không, tờ giấy chỉ tình cờ nằm trên đường họ đi.
 
-Nói vậy không có nghĩa file này vô dụng ở mọi chỗ. Ahrefs chỉ đếm lượt gọi file, không đo trích dẫn hay traffic, nên mình không có cơ sở để nói llms.txt giúp bạn được AI nhắc tới nhiều hơn.
+Nói vậy không có nghĩa file này vô dụng ở mọi chỗ. Ahrefs chỉ đếm lượt gọi file, không đo trích dẫn hay traffic.
 
 ## Vậy llms.txt có ích ở đâu?
 
@@ -157,9 +158,9 @@ Theo mình, dịch ra cho dễ quyết là vầy: nếu bạn bán phần mềm,
 
 Làm cũng được, vì một file cơ bản chỉ tốn chừng 15 phút và không gây hại gì. Nhưng đừng trả tiền cho lời hứa "lên AI nhờ llms.txt", cũng đừng làm nó trước những việc quan trọng hơn.
 
-Con số 15 phút là ước lượng của mình cho một shop có vài trang, không phải số đo. Chưa có nguồn nào đo được llms.txt giúp bạn được AI nhắc tới nhiều hơn.
+Con số 15 phút là ước lượng của mình cho một shop có vài trang, không phải số đo. Ahrefs không đo trích dẫn. Nghiên cứu tương quan của [SE Ranking](https://seranking.com/blog/llms-txt/) trên khoảng 300 nghìn tên miền và của [Search Atlas](https://searchatlas.com/blog/limits-of-llms-txt-for-ai-search-citation-study/) trên 13.911 tên miền đều không thấy tác động đo được lên việc được AI nhắc tới; tương quan không chứng minh được quan hệ nhân quả.
 
-Lý do không nên trả tiền nằm gọn ở phần trên: Google Search bỏ qua file này, đa số file trong mẫu đo không ai gọi, chưa có nghiên cứu nào đo được hiệu quả lên trích dẫn hay traffic. Một việc 15 phút tự làm được thì không cần mua gói dịch vụ.
+Lý do không nên trả tiền nằm gọn ở phần trên: Google Search bỏ qua file này, đa số file trong mẫu đo của Ahrefs không ai gọi, còn hai nghiên cứu tương quan kia không thấy hiệu quả đo được lên trích dẫn. Một việc 15 phút tự làm được thì không cần mua gói dịch vụ.
 
 Giả sử bạn có một shop nhỏ bán gốm làm tay ở Huế, mình gọi tạm là gốm Nhà Lò (tên bịa cho ví dụ), bán qua web và tự quản web. Cách tự làm gồm 5 bước:
 
@@ -211,7 +212,7 @@ Với Google Search thì không. Tài liệu của Google ghi rõ họ bỏ qua 
 
 ### Có llms.txt thì web có được ChatGPT hay AI Overviews nhắc tới không?
 
-Chưa có nguồn nào đo được điều đó. Nghiên cứu của Ahrefs chỉ đếm ai gọi file chứ không đo trích dẫn, kết luận của họ là với mục tiêu này llms.txt phần lớn chỉ là đồ trang trí.
+Ahrefs không đo trích dẫn, họ chỉ đếm ai gọi file. Hai nghiên cứu tương quan nêu ở phần trên (SE Ranking khoảng 300 nghìn tên miền, Search Atlas 13.911 tên miền) không thấy tác động đo được lên việc được AI nhắc tới, nhưng không chứng minh được quan hệ nhân quả. Kết luận của Ahrefs với mục tiêu này vẫn là llms.txt phần lớn chỉ là đồ trang trí.
 
 ### llms.txt có thay được robots.txt hay sitemap không?
 
