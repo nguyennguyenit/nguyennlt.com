@@ -33,7 +33,7 @@ Mấy chữ chuyên môn trong câu trên chỉ có vậy:
 - **LLM (mô hình ngôn ngữ lớn):** loại AI đứng sau ChatGPT, Claude, Gemini. Chữ "llms" trong tên file là từ đó.
 - **AI agent:** phần mềm AI tự đi làm một việc qua nhiều bước thay người, khác với chatbot chỉ trả lời từng câu. Mình có giải thích riêng [AI agent khác chatbot ở điểm nào](/ai/ai-agent-khac-chatbot-o-diem-nao) nếu bạn muốn đọc sâu hơn.
 
-File này do Jeremy Howard của Answer.AI đề xuất, [đăng ngày 3/9/2024](https://www.answer.ai/posts/2024-09-03-llmstxt.html). Trang [llmstxt.org](https://llmstxt.org/) hiện ghi là bản v2.1, tác giả nói đã cập nhật sau 2 năm áp dụng. Trang này tự mô tả llms.txt là một đề xuất chuẩn hóa việc dùng file `/llms.txt` để cung cấp thông tin giúp agent dùng website.
+File này do Jeremy Howard của Answer.AI đề xuất, [đăng ngày 3/9/2024](https://www.answer.ai/posts/2024-09-03-llmstxt.html). Trang [llmstxt.org](https://llmstxt.org/) hiện ghi là bản v2.1, tác giả nói đã cập nhật sau hai năm áp dụng. Trang này tự mô tả llms.txt là một đề xuất chuẩn hóa việc dùng file `/llms.txt` để cung cấp thông tin giúp agent dùng website.
 
 Đây là đề xuất của một người, không phải tiêu chuẩn. Không có nghĩa vụ nào buộc Google, OpenAI hay ai khác phải đọc file này.
 
@@ -76,19 +76,19 @@ Blog này cũng có một file như vậy, ở [nguyennlt.com/llms.txt](https://
 - [n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến](https://nguyennlt.com/ai/n8n-la-gi/) — n8n là công cụ tự động hóa workflow. Bài giải thích cách n8n chạy, giấy phép fair-code, cách tính tiền theo execution và khi nào nên dùng.
 ```
 
-Đối chiếu với bảng trên: dòng `# nguyennlt` là H1 bắt buộc, dòng `>` là câu tóm tắt, tiếp theo là 2 mục H2 `Categories` và `Posts` chứa link kèm mô tả. Đề xuất trên llmstxt.org ghi chú sau dấu `:`; file của blog này dùng dấu gạch ngang dài (` — `) giữa link và mô tả. Cuối file có thêm dòng `Generated` ghi ngày tạo. Mình chưa có số log để khoe. File của mình do máy sinh ra, nên công của mình trong đó khiêm tốn hơn mình muốn kể.
+Đối chiếu với bảng trên: dòng `# nguyennlt` là H1 bắt buộc, dòng `>` là câu tóm tắt, tiếp theo là hai mục H2 `Categories` và `Posts` chứa link kèm mô tả. Đề xuất trên llmstxt.org ghi chú sau dấu `:`; file của blog này dùng dấu gạch ngang dài (` — `) giữa link và mô tả. Cuối file có thêm dòng `Generated` ghi ngày tạo. Mình chưa có số log để khoe. File của mình do máy sinh ra, nên công của mình trong đó khiêm tốn hơn mình muốn kể.
 
 Đề xuất trên llmstxt.org còn khuyên mỗi trang có thêm một bản Markdown sạch ở cùng URL thêm đuôi `.md` (trang không có tên file thì dùng `index.md`). Theo mình, phần này dành cho site có người làm kỹ thuật, shop nhỏ bỏ qua được.
 
 Ngoài ra, một số nền tảng tài liệu còn sinh thêm file llms-full.txt, gộp toàn văn các trang vào một file. File này không nằm trong đề xuất trên llmstxt.org, nó là quy ước do bên thứ ba phổ biến, [theo Ahrefs](https://ahrefs.com/blog/what-is-llms-txt/) là Mintlify, nền tảng đã bật llms.txt cho mọi trang tài liệu họ host từ tháng 11/2024.
 
-Một file đặt ở gốc site, tên cố định, nghe quen quen. Đúng, nó có 2 người hàng xóm.
+Một file đặt ở gốc site, tên cố định, nghe quen quen. Đúng, nó có hai người hàng xóm.
 
 ## llms.txt khác gì robots.txt và sitemap.xml?
 
-robots.txt là lời nhờ bot nào đừng vào khu nào, sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm, còn llms.txt là bản tổng quan có chọn lọc cho AI agent. Ba file làm 3 việc khác nhau, llms.txt không thay được 2 file kia.
+robots.txt là lời nhờ bot nào đừng vào khu nào, sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm, còn llms.txt là bản tổng quan có chọn lọc cho AI agent. Ba file làm ba việc khác nhau, llms.txt không thay được hai file kia.
 
-Ở đây bot (hay crawler) là chương trình tự động đi tải trang web. Theo llmstxt.org, 3 file này phân vai như sau:
+Ở đây bot (hay crawler) là chương trình tự động đi tải trang web. Theo llmstxt.org, ba file này phân vai như sau:
 
 | File | Nói gì | Viết cho ai | Liệt kê bao nhiêu trang |
 |---|---|---|---|
@@ -96,7 +96,7 @@ robots.txt là lời nhờ bot nào đừng vào khu nào, sitemap.xml liệt k�
 | sitemap.xml | Danh sách mọi trang | Công cụ tìm kiếm | Tất cả, thường không có bản dễ đọc cho LLM |
 | llms.txt | Tổng quan site và các trang đáng đọc nhất | AI agent, khi nó cần thông tin | Có chọn lọc |
 
-Điểm chung của cả 3 là đều đặt ở gốc site với một cái tên cố định.
+Điểm chung của cả ba là đều đặt ở gốc site với một cái tên cố định.
 
 Chỗ hay bị hiểu nhầm là tưởng llms.txt dùng để mời hay chặn bot AI. llms.txt không chặn được ai và cũng không mở cửa cho ai, nó chỉ bổ sung ngữ cảnh khi agent cần đọc thông tin.
 
@@ -110,7 +110,7 @@ Google Search nói thẳng là bỏ qua llms.txt. Còn theo số liệu Ahrefs �
 
 ### Google Search: bỏ qua
 
-Trong [tài liệu của Google về tối ưu cho các tính năng AI trên Search](https://developers.google.com/search/docs/appearance/ai-features), mục gỡ hiểu lầm về những việc bạn không cần làm có gạch tên llms.txt: bạn không cần tạo file đọc bằng máy, file văn bản cho AI, markup (phần mã đánh dấu thêm vào trang để máy đọc) hay Markdown mới để xuất hiện trên Google Search. Tài liệu này ghi rõ có chúng không hại cũng không giúp thứ hạng, vì Google Search bỏ qua. Trang của Google không ghi ngày cập nhật, còn Search Engine Journal đưa tin về hướng dẫn này ngày 20/5/2026.
+Trong [tài liệu của Google về tối ưu cho các tính năng AI trên Search](https://developers.google.com/search/docs/appearance/ai-features), mục gỡ hiểu lầm về những việc bạn không cần làm có gạch tên llms.txt: bạn không cần tạo file đọc bằng máy, file văn bản cho AI, markup (phần mã đánh dấu thêm vào trang để máy đọc) hay Markdown mới để xuất hiện trên Google Search. Tài liệu này ghi rõ có chúng không hại cũng không giúp thứ hạng, vì Google Search bỏ qua. Trang ghi Last updated 2026-12-02 UTC. Search Engine Journal đưa tin về hướng dẫn này ngày 20/5/2026.
 
 ### Người của Google nói gì
 
@@ -120,7 +120,7 @@ Theo [Search Engine Journal](https://www.searchenginejournal.com/googles-mueller
 
 ### Số liệu đo thật từ Ahrefs
 
-[Nghiên cứu của Ahrefs](https://ahrefs.com/blog/llmstxt-study/) công bố ngày 15/6/2026, tác giả Louise Linehan, đo dữ liệu tháng 5/2026 trên 137.210 tên miền trong Ahrefs Web Analytics:
+[Nghiên cứu của Ahrefs](https://ahrefs.com/blog/llmstxt-study/) công bố ngày 15/6/2026, tác giả Louise Linehan và Xibeijia Guan, đo dữ liệu tháng 5/2026 trên 137.210 tên miền trong Ahrefs Web Analytics:
 
 | Ahrefs đo gì | Kết quả |
 |---|---|
@@ -132,7 +132,7 @@ Theo [Search Engine Journal](https://www.searchenginejournal.com/googles-mueller
 | Tất cả bot AI gộp lại | 19,5% (GPTBot là bot AI gọi nhiều nhất trong nhóm này) |
 | Bot tìm kiếm AI (OAI-SearchBot, PerplexityBot...) gộp lại | 1,1% |
 
-Có 2 điểm cần lưu ý khi đọc bảng này. Một là Ahrefs nhắc file được tải về chưa chắc đã được đọc và dùng. Hai là nghiên cứu này không đo trích dẫn hay traffic, nó chỉ đếm ai gọi file.
+Có hai điểm cần lưu ý khi đọc bảng này. Một là Ahrefs nhắc file được tải về chưa chắc đã được đọc và dùng. Hai là nghiên cứu này không đo trích dẫn hay traffic, nó chỉ đếm ai gọi file.
 
 Kết luận của Ahrefs là nếu mục tiêu của bạn là xuất hiện trên ChatGPT, Perplexity hay AI Overviews (phần tóm tắt bằng AI ở đầu trang kết quả Google) thì llms.txt phần lớn chỉ là đồ trang trí.
 
@@ -195,7 +195,7 @@ Shop nhận đặt làm theo yêu cầu. Mỗi món làm tay nên màu men có t
 
 Trong file trên, chỉ dòng đầu `# Gốm Nhà Lò` là bắt buộc, phần còn lại có càng rõ càng tốt.
 
-Theo mình, trước khi đụng tới llms.txt, có 3 việc đáng làm hơn:
+Theo mình, trước khi đụng tới llms.txt, có ba việc đáng làm hơn:
 - Trang sản phẩm ghi rõ giá, chất liệu, kích thước, cách giao hàng bằng chữ, không chỉ bằng hình.
 - Nội dung trả lời đúng câu khách hay hỏi.
 - Trang mở được, bot vào đọc được (không chặn nhầm trong robots.txt).
@@ -204,7 +204,7 @@ Tờ giấy dán cửa chỉ có ích khi trong tiệm có hàng. File mục l�
 
 ## Câu hỏi thường gặp
 
-Phần trên đã trả lời câu chính, dưới đây là vài câu còn lại.
+Phần trên đã trả lời những câu chính. Dưới đây là vài câu còn lại mà người mới hay hỏi.
 
 ### llms.txt có giúp SEO không?
 
