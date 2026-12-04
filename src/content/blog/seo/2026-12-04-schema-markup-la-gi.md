@@ -14,7 +14,7 @@ lang: vi
 > **Trả lời nhanh:** Schema markup là một đoạn mã nhỏ gắn vào trang web để nói rõ với Google trang đó là gì: một sản phẩm, một bài viết hay một cửa hàng, kèm thông tin như tên, giá, địa chỉ.
 > - **Có giúp lên top không?** Không trực tiếp. Schema giúp trang đủ điều kiện hiện rich result (kết quả tìm kiếm có thêm hình, giá, sao đánh giá), bản thân nó không làm trang lên hạng.
 > - **Làm xong có chắc hiện không?** Không. Google nói rõ họ không bảo đảm.
-> - **Loại nào hết dùng được?** HowTo từ năm 2023, FAQ từ tháng 5/2026, cùng 7 loại ít dùng khác từ tháng 6/2025.
+> - **Loại nào hết dùng được?** HowTo từ năm 2023, FAQ từ tháng 5/2026, cùng 6 loại ít dùng khác từ tháng 6/2025. Google từng thông báo 7 loại, nhưng Book Actions vẫn còn được hỗ trợ.
 > - **Shop nhỏ nên làm gì?** Vài loại cơ bản như sản phẩm, cửa hàng, đường dẫn danh mục, kiểm bằng công cụ của Google. Đừng trả tiền cho lời hứa "lên top nhờ schema".
 
 Làm web bán hàng một thời gian thì bạn sẽ nghe câu web phải cài schema thì Google mới ưu ái, có nơi chào luôn gói "lên top nhờ schema". Còn mấy bài hướng dẫn vẫn dạy làm FAQ schema để chiếm thêm chỗ trên Google, một chỗ Google đã dọn đi rồi.
@@ -84,13 +84,15 @@ CTR là tỷ lệ người thấy kết quả rồi bấm vào. Đây là case s
 
 ## Những loại schema Google đã cắt
 
-Google đã ngừng hiện rich result cho HowTo từ năm 2023, cho FAQ từ tháng 5/2026 và bỏ dần 7 loại ít dùng khác từ tháng 6/2025. Hướng dẫn nào còn khuyên làm FAQ schema để chiếm chỗ là đã cũ.
+Google đã ngừng hiện rich result cho HowTo từ năm 2023, cho FAQ từ tháng 5/2026. Từ tháng 6/2025 Google thông báo sẽ bỏ dần 7 loại ít dùng, rồi loại 6 loại; Book Actions vẫn còn được hỗ trợ. Hướng dẫn nào còn khuyên làm FAQ schema để chiếm chỗ là đã cũ.
 
 | Thời điểm | Google làm gì | Loại |
 |---|---|---|
 | 8/8/2023 | Theo [bài trên Google Search Central Blog](https://developers.google.com/search/blog/2023/08/howto-faq-changes) của John Mueller: FAQ chỉ còn hiện cho website chính phủ và y tế uy tín, nổi tiếng. HowTo chỉ còn ở desktop (máy tính để bàn) | FAQ, HowTo |
 | 13/9/2023 | HowTo không còn hiện | HowTo |
-| 12/6/2025 | Theo [bài của Google về đơn giản hóa trang kết quả](https://developers.google.com/search/blog/2025/06/simplifying-search-results): bỏ dần 7 loại vì ít dùng, không còn thêm nhiều giá trị | Book Actions, Course Info, Claim Review, Estimated Salary, Learning Video, Special Announcement, Vehicle Listing |
+| 12/6/2025 | Theo [bài của Google về đơn giản hóa trang kết quả](https://developers.google.com/search/blog/2025/06/simplifying-search-results): thông báo sẽ bỏ dần 7 loại vì ít dùng, không còn thêm nhiều giá trị | Book Actions, Course Info, Claim Review, Estimated Salary, Learning Video, Special Announcement, Vehicle Listing |
+| 8/9/2025 | Cùng bài trên, Google cập nhật: 6 loại đã bị loại khỏi Search results; Search Console gỡ hỗ trợ từ 9/9/2025 | Course Info, Claim Review, Estimated Salary, Learning Video, Special Announcement, Vehicle Listing |
+| 5/11/2025 | Theo [nhật ký cập nhật tài liệu của Google](https://developers.google.com/search/updates): gỡ cảnh báo deprecation của Book Actions vì Search vẫn còn tính năng dùng markup này. [Tài liệu Book Actions](https://developers.google.com/search/docs/appearance/structured-data/book) vẫn hướng dẫn nhà cung cấp đủ điều kiện gửi feed để mua/mượn sách | Book Actions |
 | 7/5/2026 | FAQ rich result không còn xuất hiện trên Google Search, theo [nhật ký cập nhật tài liệu của Google](https://developers.google.com/search/updates) ghi ngày 8/5/2026 | FAQ |
 | 15/6/2026 | Google gỡ tài liệu FAQ rich result | FAQ |
 
@@ -99,7 +101,7 @@ FAQ schema là khai phần hỏi đáp để Google hiện câu hỏi xổ xuố
 Đọc cho đúng:
 - "Cắt" nghĩa là Google không còn hiện rich result cho loại đó, không phải cấm bạn khai.
 - Năm 2023, Google nói không cần chủ động gỡ markup. Đó là lời ở thời điểm 2023.
-- Với 7 loại năm 2025, Google ghi việc dùng chúng ngoài Google Search không bị ảnh hưởng.
+- Với 7 loại năm 2025, Google ghi việc dùng chúng ngoài Google Search không bị ảnh hưởng. 6 loại đã bị loại khỏi Search; Book Actions vẫn còn tính năng được hỗ trợ.
 
 Theo mình, cuối năm 2026 mà còn nơi bán gói "làm FAQ schema để chiếm thêm chỗ trên Google" thì gói đó đã hết hạn. Phần hỏi đáp thì vẫn đáng viết: bài này cuối bài vẫn có mục Câu hỏi thường gặp, mình viết cho bạn đọc chứ không còn trông gì ở Google.
 
@@ -182,7 +184,7 @@ Có thể bị xử phạt thủ công, trang mất điều kiện hiện rich r
 
 - **Schema markup là gì:** đoạn mã khai cho Google biết trang là gì, theo từ vựng schema.org.
 - **Làm được gì:** giúp trang đủ điều kiện hiện rich result. Không phải yếu tố xếp hạng, không bảo đảm hiện.
-- **Loại nào đã cắt:** HowTo từ 2023, FAQ từ tháng 5/2026, 7 loại ít dùng từ tháng 6/2025. Với tìm kiếm AI, Google nói không cần schema đặc biệt.
+- **Loại nào đã cắt:** HowTo từ 2023, FAQ từ tháng 5/2026, 6 loại ít dùng từ tháng 6/2025. Google từng thông báo 7 loại, nhưng Book Actions vẫn còn được hỗ trợ. Với tìm kiếm AI, Google nói không cần schema đặc biệt.
 - **Shop nhỏ nên làm gì:** vài loại cơ bản, kiểm bằng Rich Results Test, không trả tiền cho lời hứa lên top.
 
 Trang sản phẩm bán chạy nhất của bạn đang khai gì với Google? Giá trong đó có khớp giá khách đang thấy không? Dán địa chỉ trang vào Rich Results Test, đọc kết quả. Thấy đủ rồi thì quay về lo món hàng trong hộp.
