@@ -114,6 +114,7 @@ Confirm against `src/lib/content-schema.ts`. The known fields are:
 ```yaml
 ---
 title: ''
+seoTitle: '' # optional; SERP <title> ≤60 chars. Visible H1 stays `title`.
 description: ''
 pubDatetime: 2026-08-04T00:00:00.000Z
 modDatetime: 2026-08-04T00:00:00.000Z # optional; only after a substantive update
@@ -127,7 +128,7 @@ lang: vi
 ---
 ```
 
-Use a current ISO timestamp. Keep title at most 120 characters and description at most 160 characters; these are project caps, not Google limits. Set or change `modDatetime` only for a substantive content update, never for a typo, a link fix, or apparent freshness. Do not add unsupported frontmatter fields.
+Use a current ISO timestamp. Keep title at most 120 characters and description at most 160 characters; these are project caps, not Google limits. When the H1 is longer than a SERP listing (~50–60 characters), set `seoTitle` (≤60) so `<title>` / `og:title` fit; do not shorten `title` or change the slug. Set or change `modDatetime` only for a substantive content update, never for a typo, a link fix, or apparent freshness. Do not add unsupported frontmatter fields.
 
 ## Safe publication model
 

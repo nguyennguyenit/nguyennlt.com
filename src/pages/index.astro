@@ -11,10 +11,11 @@ import NewsletterSignup from '../components/newsletter/newsletter-signup.astro';
 import { getAuthor } from '../lib/authors';
 import { loadFeaturedProjects } from '../lib/projects';
 import { defaultShareImage } from '../lib/seo/share-image';
+import { HOME_DESCRIPTION, SITE_NAME } from '../lib/seo/site-copy';
 
 const site = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://nguyennlt.com';
-const siteName = 'nguyennlt.com';
-const description = 'AI, SEO và Digital Marketing cho thị trường Việt Nam.';
+const siteName = SITE_NAME;
+const description = HOME_DESCRIPTION;
 const blogEntries = await getCollection('blog');
 const posts = sortByDateDesc(filterNonDraft(blogEntries));
 const featuredPosts = selectLatestPosts(posts);
