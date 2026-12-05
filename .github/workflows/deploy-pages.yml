@@ -1,13 +1,16 @@
 name: Deploy Pages
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - 'workers/**'
-      - 'plans/**'
-      - 'docs/**'
-      - '**.md'
+    paths:
+      - '**'
+      - '!workers/**'
+      - '!plans/**'
+      - '!docs/**'
+      - '!**.md'
+      - 'src/content/**'
 
 concurrency:
   group: deploy-pages
