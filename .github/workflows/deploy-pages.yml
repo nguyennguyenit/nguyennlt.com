@@ -1,18 +1,16 @@
 name: Deploy Pages
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore:
-      - 'workers/**'
-      - 'plans/**'
-      - 'docs/**'
-      # Only Markdown outside the build: root notes and agent skill mirrors.
-      # Article Markdown under src/content/** must still trigger deploy.
-      - '*.md'
-      - '.agents/**/*.md'
-      - '.claude/**/*.md'
-      - '.cursor/**/*.md'
+    paths:
+      - '**'
+      - '!workers/**'
+      - '!plans/**'
+      - '!docs/**'
+      - '!**.md'
+      - 'src/content/**'
 
 concurrency:
   group: deploy-pages
@@ -20,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
@@ -55,6 +54,7 @@ jobs:
           command: pages deploy dist --project-name=nguyennlt --branch=main
 
   smoke:
+    if: github.ref == 'refs/heads/main'
     needs: deploy
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -87,6 +87,7 @@ jobs:
         run: pnpm exec playwright test production-smoke
 
   indexnow:
+    if: github.ref == 'refs/heads/main'
     needs: smoke
     runs-on: ubuntu-latest
     timeout-minutes: 5
