@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { isNewestFirst, livePosts, postsByRenderedUrls } from './helpers/blog-content-posts';
+
+// The profile dashboard previews at most this many of the newest posts.
+const FEATURED_POST_LIMIT = 3;
 
 test('homepage renders the approved profile, projects, posts, and newsletter hierarchy', async ({
   page,
@@ -108,22 +112,23 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
     'aria-hidden',
     'true',
   );
-  await expect(preview.locator('[data-featured-post-index]')).toHaveText(['01', '02', '03']);
   const previewLinks = preview.locator('[data-featured-post-link]');
-  await expect(previewLinks).toHaveCount(3);
-  await expect(preview.locator('[data-featured-post-title]')).toHaveText([
-    'ChatGPT Ads là gì? Cách quảng cáo trên ChatGPT hoạt động và cách bắt đầu ở Việt Nam',
-    'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
-    'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
-  ]);
-  await expect(previewLinks.nth(0)).toHaveAttribute('href', '/digital-marketing/chatgpt-ads-la-gi');
-  await expect(previewLinks.nth(1)).toHaveAttribute('href', '/ai/n8n-la-gi');
-  await expect(previewLinks.nth(2)).toHaveAttribute('href', '/ai/security-cho-ai-agent');
-  await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
-  await expect(preview).not.toContainText('/ai/rag-co-du-cho-ai-agent');
-  await expect(preview).not.toContainText(
-    'Context window chỉ là chỗ model nhìn',
+  await expect(previewLinks).toHaveCount(Math.min(FEATURED_POST_LIMIT, livePosts.length));
+  const featuredPosts = postsByRenderedUrls(
+    await previewLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
   );
+  await expect(preview.locator('[data-featured-post-index]')).toHaveText(
+    featuredPosts.map((_, index) => String(index + 1).padStart(2, '0')),
+  );
+  await expect(preview.locator('[data-featured-post-title]')).toHaveText(
+    featuredPosts.map((post) => post.title),
+  );
+  await expect(preview.locator('[data-post-cover]')).toHaveCount(0);
+  // The preview lists titles only: no post path and no description text.
+  for (const post of featuredPosts) {
+    await expect(preview).not.toContainText(post.url);
+    await expect(preview).not.toContainText(post.description);
+  }
 
   const projects = page.locator('[data-featured-projects] [data-project-card]');
   await expect(projects).toHaveCount(4);
@@ -236,46 +241,36 @@ test('homepage renders the approved profile, projects, posts, and newsletter hie
   await expect(page.locator('[data-projects-heading-icon] rect')).toHaveCount(2);
 
   const cards = page.locator('[data-home-grid] [data-post-card]');
-  await expect(cards).toHaveCount(11);
-  await expect(cards.nth(0)).toContainText(
-    'ChatGPT Ads là gì? Cách quảng cáo trên ChatGPT hoạt động và cách bắt đầu ở Việt Nam',
+  await expect(cards).toHaveCount(livePosts.length);
+  const gridPosts = postsByRenderedUrls(
+    await cards
+      .locator('h3 a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
   );
-  await expect(cards.nth(1)).toContainText(
-    'n8n là gì? Cách hoạt động, chi phí thật và khi nào bạn chưa cần đến',
+  // Every live post appears exactly once, newest first, and the preview above
+  // is the head of that same list.
+  expect(gridPosts.map((post) => post.url).sort()).toEqual(
+    livePosts.map((post) => post.url).sort(),
   );
-  await expect(cards.nth(2)).toContainText(
-    'Security cho AI Agent: Prompt Injection, Tool Permission, Sandbox và MCP',
+  expect(isNewestFirst(gridPosts)).toBe(true);
+  expect(gridPosts[0]!.publishedAt).toBe(livePosts[0]!.publishedAt);
+  expect(featuredPosts).toEqual(gridPosts.slice(0, FEATURED_POST_LIMIT));
+  for (const [index, post] of gridPosts.entries()) {
+    const card = cards.nth(index);
+    await expect(card).toContainText(post.title);
+    if (post.coverImage === null) {
+      await expect(card.locator('[data-post-cover="fallback"]')).toHaveCount(1);
+      continue;
+    }
+    const cardCover = card.locator('[data-post-cover="image"] img');
+    await expect(cardCover).toHaveAttribute('src', post.coverImage);
+    await expect(cardCover).toHaveAttribute('alt', '');
+    await expect(cardCover).toHaveAttribute('loading', 'lazy');
+    await expect(cardCover).toHaveCSS('object-fit', 'contain');
+  }
+  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(
+    gridPosts.filter((post) => post.coverImage === null).length,
   );
-  await expect(cards.nth(3)).toContainText(
-    'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
-  );
-  await expect(cards.nth(4)).toContainText(
-    'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
-  );
-  await expect(cards.nth(5)).toContainText(
-    'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
-  );
-  await expect(cards.nth(6)).toContainText(
-    'Agent Loop là gì? Giải phẫu vòng đời của một AI Agent chạy thật',
-  );
-  await expect(cards.nth(7)).toContainText(
-    'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
-  );
-  await expect(cards.nth(8)).toContainText(
-    'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
-  );
-  await expect(cards.nth(9)).toContainText('GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering');
-  await expect(cards.nth(10)).toContainText('Vì sao AI Agent cần một platform, không chỉ một prompt?');
-  await expect(cards.nth(3).locator('[data-post-cover="fallback"]')).toHaveCount(1);
-  const cardCover = cards.nth(4).locator('[data-post-cover="image"] img');
-  await expect(cardCover).toHaveAttribute(
-    'src',
-    '/images/blog/rag-co-du-cho-ai-agent/three-jobs-overview.webp',
-  );
-  await expect(cardCover).toHaveAttribute('alt', '');
-  await expect(cardCover).toHaveAttribute('loading', 'lazy');
-  await expect(cardCover).toHaveCSS('object-fit', 'contain');
-  await expect(cards.locator('[data-post-cover="fallback"]')).toHaveCount(1);
   await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   await expect(page.locator('[data-filter-group]')).toBeVisible();
 

@@ -1,73 +1,48 @@
 import { test, expect } from '@playwright/test';
+import {
+  allPosts,
+  isNewestFirst,
+  livePostsIn,
+  postsByRenderedUrls,
+} from './helpers/blog-content-posts';
 
-test('pillar /seo renders hero + an empty live-post state', async ({ page }) => {
-  await page.goto('/seo');
-  await expect(page.locator('h1')).toContainText('SEO');
-  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toBeVisible();
-  await expect(page.locator('[data-post-card]')).toHaveCount(0);
-});
+const EMPTY_PILLAR_TEXT = 'Chưa có bài trong chuyên mục này.';
 
-test('pillar /digital-marketing renders its live post and excludes the draft fixture', async ({
-  page,
-}) => {
-  await page.goto('/digital-marketing');
-  await expect(page.locator('h1')).toContainText('Digital Marketing');
-  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
-  await expect(
-    page.getByRole('link', {
-      name: 'ChatGPT Ads là gì? Cách quảng cáo trên ChatGPT hoạt động và cách bắt đầu ở Việt Nam',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/digital-marketing/chatgpt-ads-la-gi');
-  await expect(page.getByText('Funnel marketing 101')).toHaveCount(0);
-});
+for (const { slug, label, category } of [
+  { slug: 'ai', label: 'AI', category: 'AI' },
+  { slug: 'seo', label: 'SEO', category: 'SEO' },
+  { slug: 'digital-marketing', label: 'Digital Marketing', category: 'DigitalMarketing' },
+] as const) {
+  test(`pillar /${slug} renders hero + its live posts, excluding drafts and other pillars`, async ({
+    page,
+  }) => {
+    const pillarPosts = livePostsIn(category);
+    await page.goto(`/${slug}`);
+    await expect(page.locator('h1')).toContainText(label);
+    // Pillar pages use list cards, never the homepage tile cards.
+    await expect(page.locator('[data-post-card]')).toHaveCount(0);
 
-test('pillar /ai renders the first live AI post and excludes non-AI drafts', async ({ page }) => {
-  await page.goto('/ai');
-  await expect(page.locator('h1')).toContainText('AI');
-  await expect(page.getByText('Chưa có bài trong chuyên mục này.')).toHaveCount(0);
-  await expect(
-    page.getByRole('link', {
-      name: 'Multi-Agent Orchestration là gì? Vì sao nhiều Agent chưa chắc thông minh hơn',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/multi-agent-orchestration-la-gi');
-  await expect(
-    page.getByRole('link', {
-      name: 'RAG có đủ cho AI Agent không? Từ Vector Search đến Knowledge và Long-term Memory',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/rag-co-du-cho-ai-agent');
-  await expect(
-    page.getByRole('link', {
-      name: 'Memory trong AI Agent: Vì sao Context Window không bao giờ là đủ?',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/memory-trong-ai-agent-context-window');
-  await expect(
-    page.getByRole('link', {
-      name: 'Harness Engineering là gì? Lớp kỹ thuật biến một LLM thành AI Agent thực sự',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/harness-engineering-la-gi');
-  await expect(
-    page.getByRole('link', {
-      name: 'AI Agent khác Chatbot ở điểm nào? Khi AI bắt đầu có Tool, Memory và quyền hành động',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/ai-agent-khac-chatbot-o-diem-nao');
-  await expect(
-    page.getByRole('link', {
-      name: 'GoClaw là gì? Nhìn AI Agent từ góc độ Platform Engineering',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/goclaw-la-gi');
-  await expect(
-    page.getByRole('link', {
-      name: 'Vì sao AI Agent cần một platform, không chỉ một prompt?',
-      exact: true,
-    }),
-  ).toHaveAttribute('href', '/ai/vi-sao-ai-agent-can-platform-thay-vi-prompt');
-  await expect(page.getByText('Technical SEO checklist 2026')).toHaveCount(0);
-  await expect(page.getByText('Funnel marketing 101')).toHaveCount(0);
-});
+    const postLinks = page.getByRole('main').locator('article h3 a');
+    await expect(postLinks).toHaveCount(pillarPosts.length);
+    await expect(page.getByText(EMPTY_PILLAR_TEXT)).toHaveCount(pillarPosts.length === 0 ? 1 : 0);
+    if (pillarPosts.length === 0) {
+      await expect(page.getByText(EMPTY_PILLAR_TEXT)).toBeVisible();
+    }
+
+    for (const post of pillarPosts) {
+      await expect(page.getByRole('link', { name: post.title, exact: true })).toHaveAttribute(
+        'href',
+        post.url,
+      );
+    }
+    const listedPosts = postsByRenderedUrls(
+      await postLinks.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    );
+    expect(isNewestFirst(listedPosts)).toBe(true);
+
+    // Drafts and posts that belong to another pillar stay off this page.
+    for (const post of allPosts.filter((candidate) => !pillarPosts.includes(candidate))) {
+      await expect(page.getByText(post.title, { exact: true })).toHaveCount(0);
+    }
+  });
+}
