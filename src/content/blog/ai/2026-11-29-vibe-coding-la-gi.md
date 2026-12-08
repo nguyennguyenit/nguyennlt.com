@@ -90,13 +90,15 @@ Công cụ gộp đơn của shop giả định hỏng thì chủ shop cộng ta
 
 ## Vibe coding có thật sự nhanh hơn không?
 
-Chưa chắc. Cảm giác cũng không phải cái đồng hồ đáng tin: 1 thử nghiệm cho thấy người dùng AI tin mình nhanh hơn trong khi thực tế chậm đi.
+Chưa chắc. Cảm giác cũng không phải cái đồng hồ đáng tin.
 
-Ngày 10/7/2025, METR công bố [thử nghiệm ngẫu nhiên có đối chứng trên 16 lập trình viên mã nguồn mở giàu kinh nghiệm](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (việc được chia ngẫu nhiên vào nhóm dùng AI và nhóm không, rồi so thời gian). Họ làm 246 việc thật trên kho code họ quen, chủ yếu dùng Cursor với Claude 3.5/3.7 Sonnet. Trước khi làm, họ đoán AI giúp nhanh hơn 24%. Đo thật thì dùng AI mất thời gian hơn 19%. Làm xong, họ vẫn tin mình đã nhanh hơn 20%.
+Ngày 10/7/2025, METR công bố [thử nghiệm ngẫu nhiên có đối chứng trên 16 lập trình viên mã nguồn mở giàu kinh nghiệm](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) (việc được chia ngẫu nhiên vào nhóm dùng AI và nhóm không, rồi so thời gian). Họ làm 246 việc thật trên kho code họ quen, chủ yếu dùng Cursor với Claude 3.5/3.7 Sonnet. Trước khi làm, họ đoán AI giúp nhanh hơn 24%. Đo thật thì dùng AI mất thời gian hơn 19% (khoảng tin cậy +2% đến +39%). Làm xong, họ vẫn tin mình đã nhanh hơn 20%.
 
-Tác giả nghiên cứu nói kết quả không đại diện cho mọi kiểu lập trình và không nói mô hình sau này cũng vậy. Người tham gia cũng là lập trình viên giàu kinh nghiệm, không phải người không biết code, nên bài không dùng số 19% để kết luận vibe coding làm bạn chậm đi.
+Chính trang đó của METR hiện ghi kết quả này đã cũ: không còn phản ánh tác động hiện tại của mô hình AI lên năng suất lập trình viên mã nguồn mở. Ngày 24/2/2026, METR [công bố dữ liệu mới về công cụ AI cuối 2025](https://metr.org/blog/2026-02-24-uplift-update/). Họ viết lập trình viên đầu năm 2026 nhiều khả năng được tăng tốc từ công cụ AI hơn so với ước lượng đầu năm 2025, nhưng dữ liệu thí nghiệm mới là tín hiệu không đáng tin vì nhiều người từ chối tham gia hoặc không nộp việc họ nghĩ AI sẽ giúp nhiều, và cách đo thời gian không vững khi người dùng nhiều AI agent cùng lúc. Dữ liệu thô, theo METR, cho thấy một tín hiệu tăng tốc: nhóm lập trình viên cũ còn lại, METR ước lượng tăng tốc -18% (khoảng tin cậy -38% đến +9%); nhóm mới tuyển -4% (khoảng tin cậy -15% đến +9%). METR nói đây chỉ là bằng chứng rất yếu về mức tăng, tốc độ thật có thể cao hơn ở những người và việc đã bị lọc ra khỏi thí nghiệm, và cảm giác tự báo cáo về tốc độ có thể không đáng tin như họ đã ghi năm 2025.
 
-Theo mình, điều đáng lấy là khoảng cách giữa cảm giác và số đo. Với người không code, câu hỏi đúng hơn là tổng thời gian bỏ ra, tính cả lúc sửa đi sửa lại, có đáng với thứ nhận về không. Chủ shop giả định có thể mất cả buổi tối qua lại với AI cho 1 việc vốn cộng tay mất 15 phút mà vẫn thấy "nhanh hơn hẳn".
+Người tham gia là lập trình viên giàu kinh nghiệm, không phải người không biết code, nên bài không dùng số 19% để kết luận vibe coding làm bạn chậm đi, cũng không dùng số 2026 để kết luận vibe coding làm bạn nhanh hơn.
+
+Theo mình, điều đáng lấy vẫn là khoảng cách giữa cảm giác và số đo. Với người không code, câu hỏi đúng hơn là tổng thời gian bỏ ra, tính cả lúc sửa đi sửa lại, có đáng với thứ nhận về không. Chủ shop giả định có thể mất cả buổi tối qua lại với AI cho 1 việc vốn cộng tay mất 15 phút mà vẫn thấy "nhanh hơn hẳn".
 
 ## Khi nào nên và không nên vibe coding?
 
