@@ -1,7 +1,9 @@
 ---
 title: 'ChatGPT Ads là gì? Cách quảng cáo trên ChatGPT hoạt động và cách bắt đầu ở Việt Nam'
-description: 'ChatGPT Ads là quảng cáo có nhãn dưới câu trả lời ChatGPT, mở tại Việt Nam từ 23/09/2026, từ 19.000 đồng/ngày. Cách hoạt động và ngành hàng bị chặn.'
+seoTitle: 'ChatGPT Ads là gì? Cách chạy và bắt đầu ở Việt Nam'
+description: 'ChatGPT Ads là quảng cáo có nhãn dưới câu trả lời ChatGPT, mở tại Việt Nam từ 23/09/2026, từ 120.000 đồng/ngày. Cách hoạt động và ngành hàng bị chặn.'
 pubDatetime: 2026-09-27T00:00:00.000Z
+modDatetime: 2026-12-08T06:10:00.000Z
 category: DigitalMarketing
 tags: ['ChatGPT Ads', 'quảng cáo', 'OpenAI', 'Digital Marketing']
 ogImage: /images/blog/chatgpt-ads-la-gi/chatgpt-ads-overview-sketchnote.webp
@@ -13,7 +15,7 @@ lang: vi
 
 > **Trả lời nhanh:** ChatGPT Ads là quảng cáo trả tiền của OpenAI. Quảng cáo hiện bên dưới câu trả lời của ChatGPT, có gắn nhãn được tài trợ và tách riêng khỏi phần trả lời.
 > - **Người Việt chạy được chưa?** Được. [OpenAI bắt đầu mở ChatGPT Ads tại Việt Nam từ 23/09/2026](https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/), doanh nghiệp đặt tại Việt Nam tự đăng ký qua Ads Manager (công cụ tự mua quảng cáo của OpenAI).
-> - **Tốn bao nhiêu?** [Tối thiểu 19.000 đồng/ngày nếu thanh toán bằng VND](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads), trả tiền theo lượt hiển thị hoặc theo lượt bấm.
+> - **Tốn bao nhiêu?** [Tối thiểu 120.000 đồng/ngày nếu thanh toán bằng VND](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads), trả tiền theo lượt hiển thị hoặc theo lượt bấm.
 > - **Có làm lệch câu trả lời không?** [OpenAI nói không](https://help.openai.com/en/articles/20001047-ads-in-chatgpt): quảng cáo chạy trên hệ thống riêng, nhà quảng cáo không đọc được cuộc trò chuyện.
 > - **Ai thấy quảng cáo?** Người dùng gói Free và Go. Các gói Plus, Pro, Business, Enterprise và Edu không có quảng cáo.
 
@@ -27,7 +29,7 @@ _Ví dụ minh họa: quảng cáo nằm dưới câu trả lời, tách riêng 
 
 ## ChatGPT Ads là gì và hiện ra ở đâu?
 
-ChatGPT Ads là quảng cáo trả tiền, [hiện bên dưới phần cuối câu trả lời của ChatGPT, có nhãn được tài trợ và tách riêng khỏi phần trả lời](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics). OpenAI [bắt đầu thử nghiệm quảng cáo ở Mỹ từ 09/02/2026](https://help.openai.com/en/articles/20001047-ads-in-chatgpt), rồi mở dần sang các nước khác.
+ChatGPT Ads là quảng cáo trả tiền, [hiện bên dưới phần cuối câu trả lời của ChatGPT, có nhãn được tài trợ và tách riêng khỏi phần trả lời](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics). OpenAI bắt đầu thử nghiệm quảng cáo ở Mỹ từ 09/02/2026, rồi mở dần sang các nước khác.
 
 Để dễ hình dung, giả sử có một shop nhỏ ở Việt Nam bán máy lọc nước gia đình. Một người dùng ChatGPT gói Free hỏi: "máy lọc nước nào hợp căn hộ chung cư có trẻ nhỏ?". ChatGPT trả lời như bình thường. Bên dưới câu trả lời đó, tách riêng và có nhãn được tài trợ, là một ô quảng cáo của shop.
 
@@ -68,7 +70,7 @@ Nếu người dùng bật cá nhân hóa, hệ thống có thể dùng thêm t�
 
 Context hints dễ bị hiểu nhầm nhất. [Context hints không phải từ khóa khớp chính xác và không đảm bảo quảng cáo sẽ được hiện](https://help.openai.com/en/articles/20001211-create-ad-groups-for-chatgpt-ads). Theo ví dụ trên, shop máy lọc nước có thể mô tả: "máy lọc nước cho căn hộ chung cư, gia đình có trẻ nhỏ, lắp dưới bồn rửa". Đây là lời mô tả nhu cầu khách để hệ thống hiểu, không phải danh sách chữ mà người dùng phải gõ đúng.
 
-Sau khi chấm mức liên quan, hệ thống xếp hạng bằng đấu giá giá thứ hai có tính trọng số theo mức liên quan. Nói đơn giản theo cách hiểu chung về kiểu đấu giá này: người thắng thường không phải trả hết mức mình đặt mà chỉ trả mức đủ để vượt người đứng sau, còn chữ "trọng số theo mức liên quan" nghĩa là một quảng cáo hợp ngữ cảnh hơn có thể thắng dù đặt giá thầu thấp hơn. Bài này không đi vào công thức cụ thể của OpenAI.
+Sau khi chấm mức liên quan, hệ thống chọn quảng cáo theo mức liên quan cộng với giá thầu. Trang tiếng Anh hiện tại của OpenAI không công bố công thức đấu giá. Một quảng cáo hợp ngữ cảnh hơn vẫn có thể được chọn dù giá thầu thấp hơn.
 
 Nếu bạn đã quen Google Ads hoặc Facebook Ads, bảng dưới đây là so sánh đơn giản hóa do mình tự tóm tắt, chỉ để bạn thấy khác biệt về cách nghĩ:
 
@@ -101,13 +103,13 @@ Có 3 đường để mua quảng cáo:
 - **Đối tác agency:** Các công ty quảng cáo làm việc với OpenAI chạy giúp bạn.
 - **OpenAI Ads Solutions:** Đội bán hàng của OpenAI, thường dành cho nhà quảng cáo lớn.
 
-Một điểm dễ bỏ sót: [tài khoản tự phục vụ mới có thể ban đầu chỉ được quảng cáo tại nước của mình](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads), cho tới khi hoàn tất xác minh và tiêu đủ mức chi tiêu yêu cầu.
+Một điểm dễ bỏ sót: một số tài khoản tự phục vụ mới ban đầu chỉ được quảng cáo tại nước gắn với tài khoản. OpenAI xét nhiều tín hiệu, gồm lịch sử tài khoản, rồi mới mở thêm nước khác; bộ phận hỗ trợ không công bố mức chi tiêu cần để đủ điều kiện.
 
 ### Ngành hàng nào được chạy
 
-Theo [chính sách quảng cáo của OpenAI](https://openai.com/policies/ad-policies/) tính đến 10/09/2026 (có thể thay đổi), các nhóm ngành được mở ban đầu gồm: hàng gia dụng và hàng tiêu dùng, dịch vụ tại địa phương, du lịch và giải trí, sản phẩm số và giáo dục.
+Theo [chính sách quảng cáo của OpenAI](https://openai.com/policies/ad-policies/) tính đến 20/11/2026 (có thể thay đổi), các nhóm ngành được mở ban đầu gồm: hàng gia dụng và hàng tiêu dùng, dịch vụ tại địa phương, du lịch và giải trí, sản phẩm số và giáo dục.
 
-Các nhóm bị cấm gồm nội dung người lớn, rượu bia và thuốc lá, cờ bạc, quảng cáo chính trị, chất kích thích và hàng giả. Ngoài nước Mỹ, dịch vụ tài chính và dịch vụ y tế nhìn chung bị cấm, còn dịch vụ pháp lý hiện bị cấm hẳn. Sản phẩm chăm sóc sức khỏe kèm công dụng không được chứng minh cũng không được chạy. Quảng cáo cho từng tin rao nhà đất hay từng tin tuyển dụng cụ thể cũng bị cấm. Ngoài 4 nhóm được mở ở trên, các nhóm khác hiện chưa được chạy.
+Các nhóm bị cấm gồm nội dung người lớn, rượu bia và thuốc lá, cờ bạc, quảng cáo chính trị, chất kích thích và hàng giả. Ngoài nước Mỹ, dịch vụ tài chính, dịch vụ y tế và dịch vụ pháp lý hiện không được chạy cho nhà quảng cáo thông thường; ở Mỹ thì từng nhóm này chỉ xét duyệt hẹp, dịch vụ pháp lý dành cho luật sư có giấy phép. Sản phẩm chăm sóc sức khỏe kèm công dụng không được chứng minh cũng không được chạy. Quảng cáo cho từng tin rao nhà đất hay từng tin tuyển dụng cụ thể cũng bị cấm. Ngoài 4 nhóm được mở ở trên, các nhóm khác hiện chưa được chạy.
 
 Đặt vào các ngành quen thuộc của doanh nghiệp nhỏ ở Việt Nam, đây là cách mình đọc chính sách trên:
 
@@ -115,24 +117,24 @@ Các nhóm bị cấm gồm nội dung người lớn, rượu bia và thuốc l
 - **Spa:** Chính sách không nói riêng về spa. Spa làm liệu trình thẩm mỹ hoặc hứa công dụng cho sức khỏe thì dễ rơi vào nhóm dịch vụ y tế hoặc nhóm tuyên bố sức khỏe, nên bạn nên đọc kỹ chính sách trước khi làm hồ sơ.
 - **Cho vay, bảo hiểm:** Thuộc nhóm dịch vụ tài chính, nhìn chung bị cấm ngoài Mỹ.
 - **Văn phòng luật:** Thuộc nhóm dịch vụ pháp lý, hiện bị cấm ngoài Mỹ.
-- **Thực phẩm chức năng:** Chính sách xếp thực phẩm bổ sung vào nhóm dịch vụ y tế, chỉ xét duyệt từng trường hợp ở Mỹ. Ngoài Mỹ chỉ còn khe hẹp: loại bán rộng rãi ở các chuỗi bán lẻ lớn, không kèm tuyên bố y tế, có thể được xét.
+- **Thực phẩm chức năng:** [Bảng điều kiện ngành của OpenAI](https://help.openai.com/en/articles/20001534-troubleshooting-common-onboarding-and-policy-issues) xếp dietary supplements (thực phẩm bổ sung) được xét ở Mỹ và không được chạy ở các nước khác.
 - **Hàng nhái:** Thuộc nhóm hàng giả, bị cấm.
 
 Shop máy lọc nước trong ví dụ thuộc nhóm hàng gia dụng nên hợp lệ. Nhưng nội dung quảng cáo không được viết kiểu y tế như "chữa bệnh" hay "tốt cho sức khỏe trẻ", vì câu chữ đó kéo quảng cáo sang nhóm tuyên bố sức khỏe.
 
-## Chạy ChatGPT Ads tốn bao nhiêu? Mức tính đến 27/09/2026
+## Chạy ChatGPT Ads tốn bao nhiêu? Mức tính đến 08/12/2026
 
-Không có bảng giá cố định. Bạn tự chọn cách trả tiền và tự đặt ngân sách. [Ngân sách tối thiểu mỗi ngày là 19.000 đồng nếu thanh toán bằng VND, hoặc 25 USD nếu thanh toán bằng USD](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads).
+Không có bảng giá cố định. Bạn tự chọn cách trả tiền và tự đặt ngân sách. Khi tạo chiến dịch, bạn chọn ngân sách cả chiến dịch hoặc ngân sách ngày. [Ngân sách ngày tối thiểu là 120.000 đồng nếu thanh toán bằng VND, hoặc 25 USD nếu thanh toán bằng USD](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads).
 
-Có [3 mục tiêu chiến dịch](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics), nhưng chỉ có 2 cách tính tiền là theo lượt hiển thị và theo lượt bấm:
+Có 3 mục tiêu chiến dịch, nhưng chỉ có 2 cách tính tiền là theo lượt hiển thị và theo lượt bấm:
 
 - **Views:** Trả theo CPM (cost per mille, trả tiền theo mỗi 1.000 lượt hiển thị).
 - **Clicks:** Trả theo CPC (cost per click, trả tiền theo lượt bấm).
 - **Conversions:** Hệ thống tối ưu để có nhiều chuyển đổi (ví dụ mua hàng, để lại thông tin), nhưng bạn vẫn bị tính tiền theo lượt bấm hoặc theo 1.000 lượt hiển thị, không tính theo từng chuyển đổi.
 
-Ngân sách ngày là [mức trung bình trong 7 ngày](https://help.openai.com/en/articles/20001413-daily-budgets). Một ngày có thể tiêu tới gấp đôi, nhưng cả 7 ngày không vượt quá 7 lần mức ngày. Giả sử shop máy lọc nước đặt 100.000 đồng/ngày: có ngày tiêu tới 200.000 đồng, nhưng tổng 7 ngày không quá 700.000 đồng.
+Ngân sách ngày là [mức trung bình trong 7 ngày](https://help.openai.com/en/articles/20001413-daily-budgets). Một ngày có thể tiêu tới gấp đôi, nhưng cả 7 ngày không vượt quá 7 lần mức ngày. Giả sử shop máy lọc nước đặt 200.000 đồng/ngày: có ngày tiêu tới 400.000 đồng, nhưng tổng 7 ngày không quá 1.400.000 đồng.
 
-Về giá thầu, OpenAI gợi ý mức CPC tối đa ban đầu khoảng 3 đến 5 USD mỗi lượt bấm. Đây là gợi ý chung tính bằng USD, không phải giá cho thị trường Việt. Hiện chưa có số liệu chuẩn nào được công bố cho Việt Nam. Lưu ý thêm: nếu bạn dùng ngân sách ngày với giá thầu cố định (bạn tự đặt mức giá thầu thay vì để hệ thống tự đặt), [ngân sách ngày phải ít nhất bằng giá thầu cao nhất](https://help.openai.com/en/articles/20001413-daily-budgets) trong các nhóm quảng cáo của chiến dịch đó, nên 19.000 đồng chỉ là mức sàn: giá thầu càng cao thì ngân sách ngày cũng phải cao theo.
+Về giá thầu, với chiến dịch lượt bấm mới Ads Manager cho Intelligent bidding (hệ thống tự chỉnh giá thầu) và Target CPC (mức CPC trung bình bạn muốn). [Max CPC kiểu tự đặt trần sẽ ngừng từ 01/01/2027](https://help.openai.com/en/articles/20001634-bidding-strategies-and-how-pricing-works-in-chatgpt-ads). Khi còn dùng giá thầu thủ công, OpenAI gợi ý mức CPC tối đa ban đầu khoảng 3 đến 5 USD mỗi lượt bấm. Đây là gợi ý chung tính bằng USD, không phải giá cho thị trường Việt. Hiện chưa có số liệu chuẩn nào được công bố cho Việt Nam. Lưu ý thêm: nếu bạn dùng ngân sách ngày với giá thầu cố định (bạn tự đặt mức giá thầu thay vì để hệ thống tự đặt), [ngân sách ngày phải ít nhất bằng giá thầu cao nhất](https://help.openai.com/en/articles/20001413-daily-budgets) trong các nhóm quảng cáo của chiến dịch đó, nên 120.000 đồng chỉ là mức sàn: giá thầu càng cao thì ngân sách ngày cũng phải cao theo.
 
 Thêm một điều nên quyết kỹ ngay từ đầu: [quốc gia, loại tiền và múi giờ không đổi được sau khi tạo tài khoản](https://help.openai.com/en/articles/20001213-ads-manager-beta-account-setup). Nếu bạn muốn đọc ngân sách bằng đồng cho dễ quản lý, hãy chọn VND ngay lúc tạo.
 
@@ -144,10 +146,10 @@ Gồm 2 giai đoạn: dựng tài khoản, sau đó tạo chiến dịch. Khi ch
 
 Phần tài khoản gồm các bước chính dưới đây, mình tóm từ [hướng dẫn của OpenAI](https://help.openai.com/en/articles/20001213-ads-manager-beta-account-setup):
 
-- **Bước 1:** Tạo tài khoản ở [ads.openai.com](https://ads.openai.com/) bằng tài khoản OpenAI.
-- **Bước 2:** Khai thông tin doanh nghiệp (tên, website, logo, ngành), rồi chọn quốc gia, loại tiền và múi giờ.
-- **Bước 3:** Xác minh qua Persona, sau đó chờ duyệt theo hàng đợi. Bước này có thể mất thời gian.
-- **Bước 4:** Khi nhận email báo đã được cấp quyền, hoàn tất tên và logo sẽ hiển thị trên quảng cáo.
+- **Bước 1:** Tạo tài khoản ở [ads.openai.com](https://ads.openai.com/) bằng tài khoản OpenAI. Có thể tạo quảng cáo đầu từ URL website ngay lúc đăng ký, hoặc bỏ qua bước đó rồi vào Ads Manager.
+- **Bước 2:** Khai tên nhà quảng cáo và thông tin tài khoản, rồi chọn quốc gia, loại tiền và múi giờ. 3 thông tin này không đổi được sau khi tạo.
+- **Bước 3:** [Hoàn tất xác minh doanh nghiệp khi Ads Manager yêu cầu](https://help.openai.com/en/articles/20001534-troubleshooting-common-onboarding-and-policy-issues). Việc xét có thể mất tới 7 ngày làm việc. Một số tài khoản có thể bắt đầu chạy quảng cáo trước khi bước xác minh bổ sung được yêu cầu.
+- **Bước 4:** Kiểm tra tên và logo sẽ hiển thị trên quảng cáo trong Settings.
 - **Bước 5:** Tạo hồ sơ thanh toán và thêm thẻ tín dụng.
 
 ### Tạo campaign, ad group và ad
@@ -160,7 +162,7 @@ _Ví dụ minh họa với shop máy lọc nước: campaign đặt mục tiêu 
 
 Lấy shop máy lọc nước làm ví dụ:
 
-- **Campaign (chiến dịch):** Chứa mục tiêu, ngân sách, ngày chạy, quốc gia, kèm tùy chọn nền tảng cùng tệp khách hàng riêng. Shop đặt 100.000 đồng/ngày, nhắm Việt Nam, có thể chọn nền tảng như ứng dụng Android, iOS hoặc web trên máy tính.
+- **Campaign (chiến dịch):** Chứa mục tiêu, ngân sách, ngày chạy, quốc gia, kèm tùy chọn nền tảng cùng tệp khách hàng riêng. Shop đặt 200.000 đồng/ngày, nhắm Việt Nam, có thể chọn nền tảng như ứng dụng Android, iOS hoặc web trên máy tính.
 - **Ad group (nhóm quảng cáo):** Mỗi ad group xoay quanh một nhu cầu. Shop tạo một ad group cho nhu cầu "máy lọc nước cho chung cư có trẻ nhỏ", kèm context hints đã viết ở trên.
 - **Ad:** Quảng cáo cụ thể gồm tiêu đề, mô tả, ảnh và landing page. Shop dùng ảnh máy lắp dưới bồn rửa và dẫn về trang sản phẩm đúng mẫu máy đó.
 
@@ -170,7 +172,7 @@ Landing page cần mở được bình thường và [không được chặn OAI
 
 Bạn gắn UTM (đoạn tham số thêm vào cuối đường link để biết khách đến từ quảng cáo nào) vào link landing page. Để đo chuyển đổi, OpenAI hỗ trợ [pixel và Conversions API](https://openai.com/index/new-ways-to-buy-chatgpt-ads/): pixel là đoạn mã gắn lên website để ghi nhận hành động của khách, còn API (Application Programming Interface) là cổng để 2 phần mềm gửi dữ liệu cho nhau, ở đây là gửi dữ liệu chuyển đổi từ hệ thống của bạn sang OpenAI.
 
-Trong báo cáo, bạn xem được lượt hiển thị, lượt bấm, tiền đã tiêu, tỉ lệ bấm, CPC trung bình, CPM trung bình và số chuyển đổi. Theo OpenAI, [lượt hiển thị và lượt bấm cập nhật khoảng mỗi 15 phút, còn số tiền đã tiêu có thể trễ 7 đến 8 tiếng](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics). Nên đừng hoảng khi thấy có lượt bấm mà tiền tiêu vẫn bằng 0.
+Trong báo cáo, bạn xem được lượt hiển thị, lượt bấm, tiền đã tiêu, tỉ lệ bấm, CPC trung bình, CPM trung bình và số chuyển đổi. Theo OpenAI, lượt hiển thị và lượt bấm cập nhật khoảng mỗi 15 phút, còn số tiền đã tiêu có thể trễ 7 đến 8 tiếng. Nên đừng hoảng khi thấy có lượt bấm mà tiền tiêu vẫn bằng 0.
 
 ## Đọc tin về ChatGPT Ads, điểm nào hay bị nói sai?
 
@@ -178,12 +180,12 @@ Chủ yếu là các con số chép lại từ giai đoạn thử nghiệm ở M
 
 | Bạn có thể đọc thấy | Thực tế | Nguồn |
 |---|---|---|
-| Quảng cáo được lồng vào câu trả lời | Nằm dưới câu trả lời, có nhãn và tách riêng | [OpenAI Help](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics) |
-| Ngân sách tối thiểu 500 USD/tháng hoặc 30.000 đồng/ngày | 19.000 đồng/ngày nếu thanh toán bằng VND, 25 USD/ngày nếu bằng USD | [OpenAI Help](https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads) |
-| CPM khoảng 60 USD là giá của ChatGPT Ads | OpenAI không công bố bảng giá, chỉ gợi ý giá thầu CPC ban đầu 3 đến 5 USD | [OpenAI Help](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics) |
-| Chỉ Plus và Pro không có quảng cáo | Plus, Pro, Business, Enterprise và Edu đều không có | [OpenAI Help](https://help.openai.com/en/articles/20001047-ads-in-chatgpt) |
+| Quảng cáo được lồng vào câu trả lời | Nằm dưới câu trả lời, có nhãn và tách riêng | OpenAI Help |
+| Ngân sách tối thiểu 500 USD/tháng hoặc 30.000 đồng/ngày | 120.000 đồng/ngày nếu thanh toán bằng VND, 25 USD/ngày nếu bằng USD | OpenAI Help |
+| CPM khoảng 60 USD là giá của ChatGPT Ads | OpenAI không công bố bảng giá, chỉ gợi ý giá thầu CPC ban đầu 3 đến 5 USD | OpenAI Help |
+| Chỉ Plus và Pro không có quảng cáo | Plus, Pro, Business, Enterprise và Edu đều không có | OpenAI Help |
 | Context hints là từ khóa | Không phải từ khóa khớp chính xác, không đảm bảo hiển thị | [OpenAI Help](https://help.openai.com/en/articles/20001211-create-ad-groups-for-chatgpt-ads) |
-| ChatGPT Ads chưa có ở Việt Nam | Mở từ 23/09/2026 | [OpenAI](https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/) |
+| ChatGPT Ads chưa có ở Việt Nam | Mở từ 23/09/2026 | OpenAI |
 
 ## Khi nào bạn chưa nên chạy ChatGPT Ads?
 
@@ -207,11 +209,11 @@ Không, theo OpenAI. Quảng cáo và câu trả lời chạy trên 2 hệ thố
 
 ### Cá nhân hoặc hộ kinh doanh có tự chạy được không?
 
-Ads Manager có mục chọn loại nhà quảng cáo là cá nhân hoặc doanh nghiệp [ở những nơi có hỗ trợ](https://help.openai.com/en/articles/20001213-ads-manager-beta-account-setup). Riêng trình kết nối Ads Manager ngay trong ChatGPT chỉ hỗ trợ tài khoản doanh nghiệp. Mình chưa thấy tài liệu của OpenAI nói rõ giấy tờ riêng cho Việt Nam như mã số thuế hay hóa đơn; yêu cầu cụ thể sẽ hiện ra trong bước xác minh qua Persona.
+Hướng dẫn dựng tài khoản hiện tại của OpenAI mô tả tài khoản nhà quảng cáo với tên pháp lý của doanh nghiệp. [Trình kết nối Ads Manager trong ChatGPT chỉ hướng dẫn tài khoản doanh nghiệp](https://help.openai.com/en/articles/20001558-use-the-chatgpt-ads-manager-plugin). Mình chưa thấy tài liệu chính thức nói rõ hộ kinh doanh hay cá nhân Việt Nam có một đường đăng ký riêng, cũng chưa thấy danh sách giấy tờ như mã số thuế hay hóa đơn; yêu cầu cụ thể sẽ hiện trong bước xác minh doanh nghiệp.
 
 ### Quảng cáo có hiện bằng tiếng Việt không?
 
-Theo OpenAI, [ngôn ngữ của quảng cáo có thể khác ngôn ngữ cuộc trò chuyện hoặc giao diện](https://help.openai.com/en/articles/20001047-ads-in-chatgpt); hệ thống có xét vị trí, cài đặt ngôn ngữ và ngôn ngữ cuộc trò chuyện. Nội dung quảng cáo do chính nhà quảng cáo viết, nên nếu khách của bạn là người Việt, viết bằng tiếng Việt là lựa chọn hợp lý.
+Theo OpenAI, ngôn ngữ của quảng cáo có thể khác ngôn ngữ cuộc trò chuyện hoặc giao diện; hệ thống có xét vị trí, cài đặt ngôn ngữ và ngôn ngữ cuộc trò chuyện. Nội dung quảng cáo do chính nhà quảng cáo viết, nên nếu khách của bạn là người Việt, viết bằng tiếng Việt là lựa chọn hợp lý.
 
 ### Người dùng có tắt quảng cáo được không?
 
@@ -219,10 +221,10 @@ Có vài cách. Nâng lên gói Plus hoặc Pro thì không còn quảng cáo. N
 
 ### Chạy từ Việt Nam nhắm khách ở Mỹ được không?
 
-Chưa chắc được ngay. Tài khoản tự phục vụ mới có thể bị giới hạn chỉ quảng cáo tại nước của mình, cho tới khi hoàn tất xác minh và tiêu đủ mức chi tiêu yêu cầu.
+Chưa chắc được ngay. Một số tài khoản tự phục vụ mới ban đầu chỉ được quảng cáo tại nước gắn với tài khoản; OpenAI không công bố mức chi tiêu cần để mở thêm nước khác.
 
 ## Kết luận
 
-ChatGPT Ads là chỗ quảng cáo trả tiền nằm dưới câu trả lời của ChatGPT, được chọn chủ yếu theo mức liên quan với cuộc trò chuyện cộng với giá thầu. Doanh nghiệp Việt tự chạy được từ 23/09/2026, tối thiểu 19.000 đồng/ngày nếu thanh toán bằng VND. Việc đầu tiên là đối chiếu ngành hàng của bạn với chính sách quảng cáo. Tiếp theo là chuẩn bị landing page tử tế, gắn đo lường và xem khoản ngân sách đầu tiên như một lần chạy thử nhỏ.
+ChatGPT Ads là chỗ quảng cáo trả tiền nằm dưới câu trả lời của ChatGPT, được chọn chủ yếu theo mức liên quan với cuộc trò chuyện cộng với giá thầu. Doanh nghiệp Việt tự chạy được từ 23/09/2026, tối thiểu 120.000 đồng/ngày nếu thanh toán bằng VND. Việc đầu tiên là đối chiếu ngành hàng của bạn với chính sách quảng cáo. Tiếp theo là chuẩn bị landing page tử tế, gắn đo lường và xem khoản ngân sách đầu tiên như một lần chạy thử nhỏ.
 
 Mình từng chạy Facebook Ads tới mức quen tay, còn với ChatGPT Ads thì mình cũng đang đọc tài liệu giống bạn, chưa tiêu đồng nào vào kênh này. Nếu sau này bạn chạy ChatGPT Ads song song với Facebook Ads và Google Ads, câu hỏi kế tiếp sẽ là gom số liệu từ nhiều nền tảng quảng cáo vào một báo cáo thế nào. Bài [n8n là gì và khi nào bạn chưa cần đến](/ai/n8n-la-gi) sẽ giúp bạn hình dung cách tự động kéo các con số đó về một chỗ.
