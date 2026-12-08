@@ -1,0 +1,18 @@
+A hand-drawn whiteboard-doodle explainer sketchnote in 16:9 landscape (1536x864). It shows a three-level top-to-bottom tree of how an ad account is organised. The background is clean off-white paper (#FAFAFA) with a very faint light-blue graph-paper grid. All lines are slightly wobbly black marker ink (#111111), like a confident hand sketch rather than straight CAD vectors. All labels are in a clear, legible handwritten sans-serif in solid black ink, bold enough to read when the image is shrunk to 390px wide. Pastel fills mark each level: light blue for the top box, pale green for the middle box, soft peach for the bottom cards and a warm yellow sticky note. Every connecting arrow is a hand-drawn marker arrow in solid blue #2563EB. Muted grey #6B6B70 is used only for small decorative details, never for text. Leave generous white space. Keep all content inside an 8% safe margin on every side, centred with a clear top-to-bottom reading order.
+
+TIER 1 (top, centred): one large rounded rectangle with a light-blue fill and a small hand-drawn flag doodle in its top-left corner. The bold header inside reads "Campaign". Below it are three short handwritten lines, stacked:
+"Mục tiêu: lượt bấm"
+"Ngân sách mỗi ngày"
+"Quốc gia: Việt Nam"
+
+One thick blue #2563EB marker arrow points straight down from Tier 1 to Tier 2.
+
+TIER 2 (middle, centred): one rounded rectangle with a pale-green fill. The bold header inside reads "Ad group", with one handwritten line below it: "Máy lọc nước cho chung cư". A small yellow sticky note is attached to the right edge of this box. It is slightly tilted, with a tiny bit of tape doodle, and is labelled "Context hints".
+
+Two blue #2563EB marker arrows fan out downward from Tier 2 to Tier 3.
+
+TIER 3 (bottom): two smaller rounded card doodles side by side, each with a soft peach fill and evenly spaced. The left card has the bold header "Ad" and one line below it: "Tiêu đề + mô tả + ảnh". The right card is identical: header "Ad", line "Tiêu đề + mô tả + ảnh". A short blue arrow runs sideways and slightly downward from each card to a tiny simple web-page doodle. The doodle is a small browser-window rectangle with three dots on top, a wavy grey line and a small image placeholder square. The label under each web-page doodle reads "Landing page".
+
+TEXT RULES: Render only these exact labels with correct Vietnamese diacritics, spelled exactly as written: "Campaign", "Mục tiêu: lượt bấm", "Ngân sách mỗi ngày", "Quốc gia: Việt Nam", "Ad group", "Máy lọc nước cho chung cư", "Context hints", "Ad", "Ad", "Tiêu đề + mô tả + ảnh", "Tiêu đề + mô tả + ảnh", "Landing page", "Landing page". Add no other words, letters, numbers, prices, currency symbols, percentages, title banner, captions or paragraphs. Do not put gibberish text inside the web-page doodles; use only abstract wavy lines.
+
+EXCLUSIONS: no OpenAI or ChatGPT logos, no brand logos of any kind, no realistic software or Ads Manager interface, nothing that looks like a screenshot, no dashboards, charts, metrics or star ratings, no people or faces, no water-purifier product photos, no watermark or signature. It must also have no wood texture, dark background, 3D rendering, glass effects, paper-cut, clay or photorealism, and no side panels or extra decorative clutter. It should read clearly as a friendly hand-drawn illustration, not evidence.
