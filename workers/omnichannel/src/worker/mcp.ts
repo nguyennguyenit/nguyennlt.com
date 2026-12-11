@@ -4,10 +4,12 @@ import { createMcpHandler } from "agents/mcp/server";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
 import framework from "../../generated/framework.json";
+import kbData from "../../generated/kb.json";
 import { version } from "../../package.json";
 import { createCore } from "../core/index";
+import { createKb, type KbData } from "../kb/index";
 import type { PublicData } from "../schema/public";
-import { isAllowed, type WorkerEnv } from "./env";
+import { isAllowed, isOwner, type WorkerEnv } from "./env";
 import { json } from "./http";
 
 export const MCP_SCOPE = "mcp:read";
@@ -17,9 +19,14 @@ const INSTRUCTIONS =
   "Framework marketing đa kênh: 6 pha × 19 kênh. Gọi omni_overview trước để biết tên pha/kênh hợp lệ. " +
   "Mọi mục trả về đều có `url`; khi nhắc tới mục nào, chèn đúng link đó. " +
   "Tên khối có thể trùng giữa các pha; khi nhận `ambiguous`, chọn id trong `candidates`.";
+const KB_INSTRUCTIONS =
+  " Kho kiến thức marketing (Facebook Ads, dataset/CAPI, funnel, chatbot, n8n/automation, AI): " +
+  "kb_search tìm đoạn liên quan, kb_read đọc cả ghi chú hoặc một mục theo `ref`; `related` là các ghi chú liên kết. " +
+  "Tìm vài lần với từ khoá khác nhau (có/không dấu, tiếng Anh) rồi đọc mục cần thiết trước khi trả lời.";
 
 // One frozen core per isolate; `env` comes from the module import because the MCP factory receives none.
 const core = createCore(framework as PublicData, { baseUrl: env.PUBLIC_BASE_URL });
+const kb = createKb(kbData as KbData);
 
 const Status = z.enum(["present", "absent", "unknown", "not_applicable"]);
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
@@ -30,8 +37,9 @@ const result = (value: object) => ({
   structuredContent: value as Record<string, unknown>,
 });
 
-function createServer(): McpServer {
-  const server = new McpServer({ name: "omnichannel", version }, { instructions: INSTRUCTIONS });
+/** The owner also gets the kb_* tools; other allow-listed users see only the framework. */
+function createServer(withKb: boolean): McpServer {
+  const server = new McpServer({ name: "omnichannel", version }, { instructions: withKb ? INSTRUCTIONS + KB_INSTRUCTIONS : INSTRUCTIONS });
   server.registerTool(
     "omni_overview",
     { description: "Tổng quan: 6 pha, nhóm kênh, 19 kênh, loại khối, loại liên kết, số lượng.", inputSchema: z.object({}), annotations: READ_ONLY },
@@ -105,13 +113,32 @@ function createServer(): McpServer {
     },
     async ({ topic }) => result(core.notes(topic)),
   );
+  if (withKb) {
+    server.registerTool(
+      "kb_search",
+      {
+        description: "Tìm trong kho kiến thức marketing (không phân biệt dấu). Trả về đoạn trích, mục và `ref` để kb_read.",
+        inputSchema: z.object({ q: z.string().min(1), limit: z.number().int().min(1).max(30).optional() }),
+        annotations: READ_ONLY,
+      },
+      async ({ q, limit }) => result(kb.search(q, limit)),
+    );
+    server.registerTool(
+      "kb_read",
+      {
+        description: "Đọc một ghi chú theo `ref` (cả bài, hoặc một mục theo tên/số mục). Kèm danh sách mục và ghi chú liên quan.",
+        inputSchema: z.object({ ref: z.string().min(1), section: z.string().optional() }),
+        annotations: READ_ONLY,
+      },
+      async ({ ref, section }) => result(kb.read(ref, section)),
+    );
+  }
   return server;
 }
 
-const mcp = createMcpHandler(createServer, {
-  route: "/mcp",
-  allowedHostnames: [new URL(env.PUBLIC_BASE_URL).hostname, "localhost"],
-});
+const handlerOptions = { route: "/mcp", allowedHostnames: [new URL(env.PUBLIC_BASE_URL).hostname, "localhost"] };
+const mcp = createMcpHandler(() => createServer(false), handlerOptions);
+const ownerMcp = createMcpHandler(() => createServer(true), handlerOptions);
 
 /**
  * The OAuth provider's API handler. Re-checks the allowlist on every request (a secret update
@@ -120,5 +147,5 @@ const mcp = createMcpHandler(createServer, {
 export async function guardedMcp(request: Request, workerEnv: WorkerEnv, ctx: OAuthResourceContext<McpProps>): Promise<Response> {
   if (!isAllowed(ctx.props?.email, workerEnv)) return json({ error: "forbidden" }, 403);
   if (!ctx.auth.scope.includes(MCP_SCOPE)) return insufficientScope(ctx.auth, [MCP_SCOPE]);
-  return mcp(request, workerEnv, ctx);
+  return (isOwner(ctx.props.email, workerEnv) ? ownerMcp : mcp)(request, workerEnv, ctx);
 }

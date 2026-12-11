@@ -22,4 +22,4 @@
 
 ## Brand rule
 
-The source brand may appear only in `docs/`, `scripts/import-noti.ts`, `src/import/**`, and test fixtures/tests that prove the scanners work; it must never appear in `data/`, `generated/`, `dist/`, or any MCP/HTTP response. These outputs are scanned by `src/schema/patterns.ts` (Phase 2) and `scripts/scan-dist.ts` (Phase 7).
+The source brand may appear only in `docs/`, `scripts/import-noti.ts`, `src/import/**`, and test fixtures/tests that prove the scanners work; it must never appear in `data/`, `generated/framework.json`, `dist/`, or any `omni_*`/HTTP response. The rule covers the framework only: `kb/` and the owner-only `kb_*` tools hold the owner's notes from courses he bought, outside this permission. These outputs are scanned by `src/schema/patterns.ts` (Phase 2) and `scripts/scan-dist.ts` (Phase 7).
