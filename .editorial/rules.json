@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-27",
+  "updated": "2026-10-20",
   "rules": [
     {
       "id": "callout-no-unexplained-concepts",
@@ -147,6 +147,55 @@
       ],
       "rule": "Attach an external source link to the words that make the claim, inside the sentence; do not add a separate 'Theo X' sentence just to host the link.",
       "source": "owner:2026-09-26 phase-5 comparison"
+    },
+    {
+      "id": "house-faq-before-close",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "faq",
+        "close"
+      ],
+      "rule": "On a là gì / TOFU explainer, answer genuine leftover questions in `## Câu hỏi thường gặp` (H3 per question) placed right before the closing H2, never as the last H2.",
+      "source": "owner:2026-10-21 keep house format after core loosening"
+    },
+    {
+      "id": "house-h2-chain",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "structure",
+        "headings"
+      ],
+      "rule": "Prefer a chained argument: each H2 answers the next question the previous answer raises, with a one-line joint between them; parallel lists of options or criteria are the exception.",
+      "source": "owner:2026-10-21 keep house format after core loosening"
+    },
+    {
+      "id": "house-opening-callout-sapo",
+      "stages": [
+        "outline",
+        "draft",
+        "audit"
+      ],
+      "tier": "taste",
+      "severity": "MINOR",
+      "tags": [
+        "opening",
+        "callout",
+        "sapo"
+      ],
+      "rule": "Open every article with the `> **Trả lời nhanh:**` callout (2–4 sentences answering the primary intent), then a sapo of 2–3 paragraphs, before the first H2.",
+      "source": "owner:2026-10-21 keep house format after core loosening"
     },
     {
       "id": "internal-link-in-sentence",

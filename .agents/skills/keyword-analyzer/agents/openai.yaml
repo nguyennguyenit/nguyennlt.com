@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keyword analyzer"
+  short_description: "Cluster keywords into a Pillar-Cluster plan"
+  default_prompt: "Use $keyword-analyzer to cluster this cleaned keyword file into a Pillar-Cluster plan. Confirm the Parent Pillar before running."

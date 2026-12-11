@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { fileURLToPath } from "node:url";
 import {
   STAGES,
   TIERS,
@@ -18,21 +19,24 @@ import {
   tagCounts,
   validateOverlay,
 } from "./lib/editorial-rules.mjs";
-import { SITE_DIR, findSitePack, sitePath } from "./lib/site-pack.mjs";
+import { KEYWORD_COMPONENTS, SITE_DIR, findSitePack, missingComponents, sitePath } from "./lib/site-pack.mjs";
+
+/** Quoted so the printed commands stay copyable when the install path has spaces. */
+const SELF = `"${fileURLToPath(import.meta.url)}"`;
 
 function usage() {
-  return `Usage (run from the site repository; $BW is the blog-write skill directory):
-  node $BW/scripts/editorial.mjs packet <stage> [--funnel TOFU|MOFU|BOFU] [--format la-gi|so-sanh|...] [--risk YMYL]
+  return `Usage (run from the site repository):
+  node ${SELF} packet <stage> [--funnel TOFU|MOFU|BOFU] [--format la-gi|so-sanh|...] [--risk YMYL]
                                     [--first-hand co|khong] [--route <visual route>] [--tier <tier>] [--guide] [--no-examples] [--json]
-  node $BW/scripts/editorial.mjs search <query...> [--stage <stage>] [--tag <tag>] [--tier <tier>] [--limit N] [--json]
-  node $BW/scripts/editorial.mjs show <id...> [--json]
-  node $BW/scripts/editorial.mjs list [--stage <stage>] [--tag <tag>] [--tier <tier>] [--json]
-  node $BW/scripts/editorial.mjs tags
-  node $BW/scripts/editorial.mjs add --id <id> --stage <stage> --tier <tier> --tag <tag> --rule <text> --source <text>
+  node ${SELF} search <query...> [--stage <stage>] [--tag <tag>] [--tier <tier>] [--limit N] [--json]
+  node ${SELF} show <id...> [--json]
+  node ${SELF} list [--stage <stage>] [--tag <tag>] [--tier <tier>] [--json]
+  node ${SELF} tags
+  node ${SELF} add --id <id> --stage <stage> --tier <tier> --tag <tag> --rule <text> --source <text>
                                  [--severity ${SEVERITIES.join("|")}] [--why <text>] [--check <text>]
                                  [--good <text>] [--bad <text>] [--when key=value] [--core]
                                  (--stage/--tag/--good/--bad/--when repeat; writes the site layer unless --core)
-  node $BW/scripts/editorial.mjs validate
+  node ${SELF} validate
 
 Stages: ${STAGES.join(", ")}
 Tiers:  ${TIERS.join(", ")}
@@ -61,7 +65,10 @@ function parseArgs(argv) {
     if (flag === "--json") args.json = true;
     else if (flag === "--no-examples") args.examples = false;
     else if (flag === "--guide") args.includeGuide = true;
-    else if (flag === "--core") args.core = true;
+    else if (flag === "--core") {
+      if (process.env.SEOKIT_DEV !== "1") fail("--core chỉ dùng khi phát triển bộ skill (SEOKIT_DEV=1). Trong gói đã cài, hãy ghi vào lớp site (.editorial/), bỏ cờ --core.");
+      args.core = true;
+    }
     else if (flag === "-h" || flag === "--help") args.command = "help";
     else if (flag in REPEATABLE || flag in SINGLE) {
       const value = argv[i + 1];
@@ -110,8 +117,18 @@ if (args.command === "validate") {
     const errors = validateOverlay(overlay, core);
     if (errors.length > 0) fail(`Invalid site editorial rules:\n- ${errors.join("\n- ")}`);
   }
-  const site = overlay ? `, site ${overlay.rules.length} rules + ${overlay.disable.length} disabled` : packDir ? ", site layer empty" : ", no site pack";
-  process.stdout.write(`OK: core ${core.rules.length} rules${site}\n`);
+  if (!packDir) {
+    process.stdout.write(`OK: core ${core.rules.length} rules, no site pack\n`);
+    process.exit(0);
+  }
+  const lines = [`OK: core ${core.rules.length} rules, site ${overlay ? overlay.rules.length : 0} rules`];
+  const missing = missingComponents(packDir);
+  const optional = new Set(KEYWORD_COMPONENTS.filter((c) => c.optional).map((c) => c.name));
+  const required = missing.filter((name) => !optional.has(name));
+  const unset = missing.filter((name) => optional.has(name));
+  if (required.length > 0) lines.push(`Thiếu: ${required.join(", ")}`);
+  if (unset.length > 0) lines.push(`Tuỳ chọn chưa thiết lập: ${unset.join(", ")}`);
+  process.stdout.write(`${lines.join("\n")}\n`);
   process.exit(0);
 }
 

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "gia",
+    "label": "Giá / Chi phí",
+    "pattern": "giá|bảng giá|báo giá|chi phí|bao nhiêu|trả góp|miễn phí|rẻ|đắt|phí",
+    "wordBoundary": true
+  },
+  {
+    "name": "so_sanh",
+    "label": "So sánh",
+    "pattern": "so sánh|khác nhau|khác gì|vs|versus|hay là",
+    "wordBoundary": true
+  },
+  {
+    "name": "review",
+    "label": "Review & kinh nghiệm",
+    "pattern": "review|đánh giá|kinh nghiệm|trải nghiệm|nhận xét|chia sẻ|uy tín",
+    "wordBoundary": true
+  },
+  {
+    "name": "dia_diem",
+    "label": "Địa chỉ & địa điểm",
+    "pattern": "địa chỉ|ở đâu|gần đây|tphcm|tp hcm|hồ chí minh|hà nội|đà nẵng|cần thơ|hải phòng|quận|huyện|tỉnh|thành phố",
+    "wordBoundary": true
+  },
+  {
+    "name": "cach_lam",
+    "label": "Cách làm & hướng dẫn",
+    "pattern": "cách|hướng dẫn|quy trình|các bước|làm sao|làm thế nào|thủ tục|bí quyết|mẹo",
+    "wordBoundary": true
+  },
+  {
+    "name": "la_gi",
+    "label": "Là gì & khái niệm",
+    "pattern": "là gì|là sao|nghĩa là|định nghĩa|khái niệm",
+    "wordBoundary": true
+  },
+  {
+    "name": "co_nen",
+    "label": "Có nên & lợi ích",
+    "pattern": "có nên|nên không|có tốt|tốt không|có hiệu quả|lợi ích|ưu điểm|nhược điểm|tại sao|vì sao",
+    "wordBoundary": true
+  }
+]

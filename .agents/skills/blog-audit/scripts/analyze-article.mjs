@@ -91,7 +91,7 @@ function imageDensityRange(wordCount) {
   return { min, target };
 }
 
-function analyzeImageRhythm(body, wordCount, imageCount) {
+function analyzeImageRhythm(body, wordCount, imageCount, leadQuote) {
   const blocks = body
     .trimStart()
     .split(/\r?\n(?:[ \t]*\r?\n)+/)
@@ -108,10 +108,7 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
   let imagesBeforeFirstH2 = 0;
 
   for (const block of blocks) {
-    if (
-      !seenCallout &&
-      /^(?:>[ \t]*)+\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(block)
-    ) {
+    if (!seenCallout && leadQuote.test(block)) {
       seenCallout = true;
       continue;
     }
@@ -131,19 +128,17 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
     if (isMarkdownImageBlock(block)) {
       imageIndex += 1;
       if (!seenFirstH2) {
-        if (!seenCallout) {
+        if (!seenSapo) {
           placementIssues.push(
-            `image ${imageIndex} sits before Trả lời nhanh`,
-          );
-        } else if (!seenSapo) {
-          placementIssues.push(
-            `image ${imageIndex} sits before the sapo; the article representative belongs after the sapo`,
+            seenCallout
+              ? `image ${imageIndex} sits before the sapo; a lead image belongs after the opening text`
+              : `image ${imageIndex} sits before the opening text`,
           );
         } else {
           imagesBeforeFirstH2 += 1;
           if (imagesBeforeFirstH2 > 1) {
             placementIssues.push(
-              `image ${imageIndex} is a second lead image; only the article representative belongs after the sapo`,
+              `image ${imageIndex} is a second lead image before the first H2`,
             );
           }
         }
@@ -162,15 +157,13 @@ function analyzeImageRhythm(body, wordCount, imageCount) {
   }
 
   if (imageCount > 0 && imagesBeforeFirstH2 === 0) {
-    placementIssues.push(
-      "missing article-overview image after the sapo, before the first H2",
-    );
+    placementIssues.push("no lead image between the opening text and the first H2");
   }
 
   const density = imageDensityRange(wordCount);
   const densityIssue =
     imageCount > 0 && imageCount < density.min
-      ? `image count ${imageCount} is below the minimum ${density.min} for ${wordCount} words (at least one image per 500–600 words; extra explainers are allowed)`
+      ? `${imageCount} image(s) for ${wordCount} words, fewer than the usual pace of about one per 600 words (not a quota; judge whether a section needs one)`
       : null;
 
   return {
@@ -215,11 +208,12 @@ function analyzeH2H3Bridges(body) {
   return missing;
 }
 
-function isFaqH2(text) {
+function isFaqH2(text, siteFaqHeading) {
   const normalized = text
     .toLocaleLowerCase("vi")
     .replace(/[:：].*$/, "")
     .trim();
+  if (siteFaqHeading && normalized === siteFaqHeading.toLocaleLowerCase("vi")) return true;
   return /^(câu hỏi thường gặp|những câu hỏi thường gặp|faq)$/i.test(normalized);
 }
 
@@ -229,16 +223,41 @@ function looksLikeLaGiExplainer(frontmatter, filePath) {
   return /là gì/i.test(title) || /(?:^|-)la-gi(?:-|$)/i.test(slugBits);
 }
 
-function analyzeCloseAndFaq(headings, frontmatter, filePath) {
+function analyzeCloseAndFaq(headings, frontmatter, filePath, siteFaqHeading) {
   const h2s = headings.filter((heading) => heading.level === 2);
   const lastH2 = h2s.at(-1)?.text ?? null;
-  const faqH2s = h2s.filter((heading) => isFaqH2(heading.text)).map((heading) => heading.text);
+  const faqH2s = h2s.filter((heading) => isFaqH2(heading.text, siteFaqHeading)).map((heading) => heading.text);
   return {
     lastH2,
     faqH2s,
-    lastH2IsFaq: lastH2 != null && isFaqH2(lastH2),
+    lastH2IsFaq: lastH2 != null && isFaqH2(lastH2, siteFaqHeading),
     hasFaqH2: faqH2s.length > 0,
     terminologyExplainer: looksLikeLaGiExplainer(frontmatter, filePath),
+  };
+}
+
+const DEFAULT_LEAD_LABELS = ["Trả lời nhanh", "Tóm tắt ngắn"];
+
+/** Lead-answer label and FAQ heading named in the site contract (`.editorial/site.md`); defaults when absent. */
+function loadSiteContract() {
+  const packDir = findSitePack();
+  const file = packDir ? sitePath(packDir, "contract") : null;
+  const text = file && fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  const cleanLabel = (raw) => raw.replace(/^[>\s]*/, "").replace(/^\*\*|\*\*$/g, "").replace(/:\s*(\*\*)?$/, "").replace(/\*\*$/, "").trim();
+  const lead = text.match(/^\s*-\s*Lead-answer(?: callout)? label:\s*`([^`]+)`/im)?.[1];
+  const faq = text.match(/^\s*-\s*FAQ heading:\s*`([^`]+)`/im)?.[1];
+  const leadLabels = lead ? [cleanLabel(lead)].filter(Boolean) : [];
+  return {
+    leadLabels: leadLabels.length > 0 ? leadLabels : DEFAULT_LEAD_LABELS,
+    faqHeading: faq ? faq.replace(/^#+\s*/, "").trim() : null,
+  };
+}
+
+function leadLabelPatterns(labels) {
+  const alternatives = labels.map(escapeRegExp).join("|");
+  return {
+    first: new RegExp(`^(?:>[ \\t]*)+\\*\\*(?:${alternatives}):\\*\\*`),
+    anywhere: new RegExp(`\\*\\*(?:${alternatives}):\\*\\*`),
   };
 }
 
@@ -275,25 +294,15 @@ function collectForeignBrandInvites(text, writer) {
   return found;
 }
 
-function hasSapoInvitationClose(lastSapo, writer) {
-  if (!writer) return true;
-  if (!lastSapo) return false;
-  if (!new RegExp(`\\b${escapeRegExp(writer)}\\b`, "i").test(lastSapo)) return false;
-  return /(?:sẽ\b|cùng\s+\S[\s\S]{0,80}?\s+tìm hiểu|(?:giải thích|nói rõ|tách|nhìn|viết về)\b)/i.test(
-    lastSapo,
-  );
-}
-
-function analyzeOpeningSummary(body, writer) {
+function analyzeOpeningSummary(body, writer, leadPatterns) {
   const blocks = body
     .trimStart()
     .split(/\r?\n(?:[ \t]*\r?\n)+/)
     .map((block) => block.trim())
     .filter(Boolean);
   const firstBlock = blocks[0] ?? "";
-  const leadQuote = /^(?:>[ \t]*)+\*\*(Tóm tắt ngắn|Trả lời nhanh):\*\*/;
-  const present = leadQuote.test(firstBlock);
-  const labelAnywhere = /\*\*(?:Tóm tắt ngắn|Trả lời nhanh):\*\*/.test(body);
+  const present = leadPatterns.first.test(firstBlock);
+  const labelAnywhere = leadPatterns.anywhere.test(body);
   const beforeFirstHeading = body.split(/^##\s+/m)[0] ?? body;
   const preHeadingBlocks = beforeFirstHeading
     .trimStart()
@@ -304,7 +313,6 @@ function analyzeOpeningSummary(body, writer) {
   const sapoParagraphs = preHeadingBlocks.slice(sapoStart).filter(isSapoParagraph);
   const lastSapo = sapoParagraphs.at(-1) ?? "";
   const sapoText = sapoParagraphs.join("\n");
-  const sapoInvitationClose = hasSapoInvitationClose(lastSapo, writer);
   const sapoBrandCta = collectForeignBrandInvites(sapoText, writer).length > 0;
   const sapoOutlineDump = /trong bài này bạn sẽ/i.test(sapoText);
   const sapoTocHandoff =
@@ -330,7 +338,6 @@ function analyzeOpeningSummary(body, writer) {
     present,
     misplaced: !present && labelAnywhere,
     sapoParagraphCount: sapoParagraphs.length,
-    sapoInvitationClose,
     sapoBrandCta,
     sapoOutlineDump,
     sapoTocHandoff,
@@ -703,17 +710,23 @@ function analyze(file) {
   const sentencePunctuation = analyzeSentencePunctuation(proseBody);
   const terminology = analyzeTerminology(proseBody);
   const identityVoice = loadIdentityVoice();
-  const openingSummary = analyzeOpeningSummary(proseBody, identityVoice.writer);
+  const siteContract = loadSiteContract();
+  const leadPatterns = leadLabelPatterns(siteContract.leadLabels);
+  const leadLabel = siteContract.leadLabels[0];
+  const openingSummary = analyzeOpeningSummary(proseBody, identityVoice.writer, leadPatterns);
   const voiceProxies = analyzeVoiceProxies(proseBody, identityVoice);
   const missingH2H3Bridges = analyzeH2H3Bridges(proseBody);
-  const imageRhythm = analyzeImageRhythm(proseBody, wordCount, images.length);
-  const closeAndFaq = analyzeCloseAndFaq(headings, frontmatter, file.resolved);
+  const imageRhythm = analyzeImageRhythm(proseBody, wordCount, images.length, leadPatterns.first);
+  const closeAndFaq = analyzeCloseAndFaq(headings, frontmatter, file.resolved, siteContract.faqHeading);
+  // Lint: mechanical defects a tool can check; fix before audit.
   const warnings = [];
+  // Shape signals: house-form and voice patterns; evidence for the auditor to judge, never a fix list.
+  const signals = [];
 
   if (headingCounts.h1 > 1) warnings.push("More than one Markdown H1");
   if (headingJumps.length > 0) warnings.push("Heading level jump detected");
   if (headingCounts.h2 >= 8 && headingCounts.h3 === 0) {
-    warnings.push("Flat hierarchy: at least 8 H2 headings and no H3 headings");
+    signals.push("Flat hierarchy: at least 8 H2 headings and no H3 headings");
   }
   if (duplicateHeadings.length > 0) warnings.push("Duplicate heading text detected");
   if (images.some((image) => image.alt.length === 0)) warnings.push("Image with empty alt text detected");
@@ -810,10 +823,10 @@ function analyze(file) {
     );
   }
   if (!openingSummary.present) {
-    warnings.push(
+    signals.push(
       openingSummary.misplaced
-        ? "Trả lời nhanh is present but is not the first body element"
-        : "Opening is not a Trả lời nhanh blockquote as the first body element",
+        ? `${leadLabel} callout is present but is not the first body element`
+        : `Opening has no ${leadLabel} callout (the default form; fine when the opening still answers the intent)`,
     );
   }
   if (
@@ -821,18 +834,8 @@ function analyze(file) {
     (openingSummary.sapoParagraphCount < 2 ||
       openingSummary.sapoParagraphCount > 3)
   ) {
-    warnings.push(
-      `Sapo is not 2 or 3 paragraphs before the first H2 (${openingSummary.sapoParagraphCount})`,
-    );
-  }
-  if (
-    openingSummary.present &&
-    openingSummary.sapoParagraphCount >= 2 &&
-    openingSummary.sapoParagraphCount <= 3 &&
-    !openingSummary.sapoInvitationClose
-  ) {
-    warnings.push(
-      `Sapo close is missing the identity speaker and a forward move into the piece (writer: ${identityVoice.writer ?? "not recorded"})`,
+    signals.push(
+      `Sapo is ${openingSummary.sapoParagraphCount} paragraph(s) before the first H2 (default 2 or 3)`,
     );
   }
   if (openingSummary.sapoBrandCta) {
@@ -841,35 +844,35 @@ function analyze(file) {
     );
   }
   if (openingSummary.sapoOutlineDump) {
-    warnings.push("Sapo dumps the outline as trong bài này bạn sẽ");
+    signals.push("Sapo dumps the outline as trong bài này bạn sẽ");
   }
   if (openingSummary.sapoTocHandoff) {
-    warnings.push(
+    signals.push(
       "Sapo previews upcoming sections (Phần dưới / rồi lần lượt / từ việc X tới Y) instead of naming one topic focus",
     );
   }
   if (openingSummary.sapoRepeatedBai) {
-    warnings.push(
+    signals.push(
       "Sapo repeats bài này then bài viết dưới đây in the same paragraph",
     );
   }
   if (openingSummary.sapoAudienceAnnounce) {
-    warnings.push(
+    signals.push(
       "Sapo announces the audience or the skip instead of using easy language",
     );
   }
   if (openingSummary.sapoEpochCliche) {
-    warnings.push(
+    signals.push(
       "Sapo uses epoch/cliché stakes (Trong kỷ nguyên số / tốc độ và sự chính xác)",
     );
   }
   if (identityVoice.writer && voiceProxies.writerCount === 0) {
-    warnings.push(
+    signals.push(
       `No first-person ${identityVoice.writer} detected; identity file records ${identityVoice.writer}–${identityVoice.reader ?? "?"}`,
     );
   }
   if (voiceProxies.companyTheaterCount > 0) {
-    warnings.push(
+    signals.push(
       `In-house company theater phrasing detected (${voiceProxies.companyTheaterCount})`,
     );
   }
@@ -884,25 +887,25 @@ function analyze(file) {
     );
   }
   if (openingSummary.headingAsSummary.length > 0) {
-    warnings.push(
-      `Lead summary written as a heading instead of a Trả lời nhanh blockquote (${openingSummary.headingAsSummary.join("; ")})`,
+    signals.push(
+      `Lead summary written as a heading, so it enters the table of contents (${openingSummary.headingAsSummary.join("; ")})`,
     );
   }
   if (missingH2H3Bridges.length > 0) {
-    warnings.push(
+    signals.push(
       `H2 jumps to H3 with no bridge paragraph (${missingH2H3Bridges.join("; ")})`,
     );
   }
-  if (imageRhythm.densityIssue) warnings.push(imageRhythm.densityIssue);
-  for (const issue of imageRhythm.placementIssues) warnings.push(issue);
+  if (imageRhythm.densityIssue) signals.push(imageRhythm.densityIssue);
+  for (const issue of imageRhythm.placementIssues) signals.push(issue);
   if (closeAndFaq.lastH2IsFaq) {
-    warnings.push(
-      `Last H2 is a FAQ (missing a close section after FAQ): ${closeAndFaq.lastH2}`,
+    signals.push(
+      `Last H2 is a FAQ; check the reader still gets the takeaway or decision: ${closeAndFaq.lastH2}`,
     );
   }
   if (closeAndFaq.terminologyExplainer && !closeAndFaq.hasFaqH2) {
-    warnings.push(
-      "Title or slug looks like a là gì / terminology explainer but there is no FAQ H2",
+    signals.push(
+      "Title or slug looks like a là gì explainer and has no FAQ H2 (fine when the body answers the leftover questions)",
     );
   }
 
@@ -945,6 +948,7 @@ function analyze(file) {
     imageRhythm,
     closeAndFaq,
     warnings,
+    signals,
   };
 }
 
@@ -1116,10 +1120,10 @@ function renderMarkdown(report) {
     `- Sentence punctuation: semicolon=${candidate.sentencePunctuation.semicolonCount}, question=${candidate.sentencePunctuation.questionCount}, exclamation=${candidate.sentencePunctuation.exclamationCount}, ellipsis=${candidate.sentencePunctuation.ellipsisCount}, spaced slash=${candidate.sentencePunctuation.spacedSlashCount}, slash-stack=${candidate.sentencePunctuation.slashStackCount}, , thì=${candidate.sentencePunctuation.commaThiCount}, , và=${candidate.sentencePunctuation.commaVaCount}, . Và=${candidate.sentencePunctuation.periodVaCount}`,
     `- Terminology: false-friend glosses=${candidate.terminology.falseFriendGlossCount}, repeated gloss pairs=${candidate.terminology.repeatedGlossPairCount}`,
     `- Voice proxies: writer=${candidate.voiceProxies.writer ?? "unrecorded"} (${candidate.voiceProxies.writerCount ?? candidate.voiceProxies.minhCount}), reader=${candidate.voiceProxies.reader ?? "unrecorded"} (${candidate.voiceProxies.readerCount ?? candidate.voiceProxies.banCount}), company theater=${candidate.voiceProxies.companyTheaterCount}, brand CTA=${candidate.voiceProxies.brandCtaCount}, unglossed initialisms=${candidate.voiceProxies.unglossedInitialismCount}${candidate.voiceProxies.unglossedInitialisms.length ? ` (${candidate.voiceProxies.unglossedInitialisms.join(", ")})` : ""}. Humor is not scored.`,
-    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoInvitationClose ? "; sapo invitation close=yes" : candidate.openingSummary.present ? "; sapo invitation close=missing" : ""}${candidate.openingSummary.sapoBrandCta ? "; sapo brand invite not identity speaker" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.sapoAudienceAnnounce ? "; sapo audience announce" : ""}${candidate.openingSummary.sapoEpochCliche ? "; sapo epoch cliché" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
+    `- Opening quick summary: ${candidate.openingSummary.present ? "present" : candidate.openingSummary.misplaced ? "misplaced" : "missing"}; sapo paragraphs=${candidate.openingSummary.sapoParagraphCount}${candidate.openingSummary.sapoBrandCta ? "; sapo brand invite not identity speaker" : ""}${candidate.openingSummary.sapoOutlineDump ? "; sapo outline dump" : ""}${candidate.openingSummary.sapoTocHandoff ? "; sapo TOC handoff" : ""}${candidate.openingSummary.sapoRepeatedBai ? "; sapo repeated bài" : ""}${candidate.openingSummary.sapoAudienceAnnounce ? "; sapo audience announce" : ""}${candidate.openingSummary.sapoEpochCliche ? "; sapo epoch cliché" : ""}${candidate.openingSummary.headingAsSummary.length ? `; heading-as-summary=${candidate.openingSummary.headingAsSummary.join(", ")}` : ""}`,
     `- H2-to-H3 bridges missing: ${candidate.missingH2H3Bridges.length ? candidate.missingH2H3Bridges.join("; ") : "none"}`,
-    `- Image placement issues: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
-    `- Last H2: ${candidate.closeAndFaq.lastH2 ?? "none"}${candidate.closeAndFaq.lastH2IsFaq ? "; last H2 is FAQ (missing close)" : ""}`,
+    `- Image placement notes: ${candidate.imageRhythm.placementIssues.length ? candidate.imageRhythm.placementIssues.join("; ") : "none"}`,
+    `- Last H2: ${candidate.closeAndFaq.lastH2 ?? "none"}${candidate.closeAndFaq.lastH2IsFaq ? "; last H2 is FAQ" : ""}`,
     `- FAQ H2: ${candidate.closeAndFaq.hasFaqH2 ? candidate.closeAndFaq.faqH2s.join("; ") : "none"}${candidate.closeAndFaq.terminologyExplainer && !candidate.closeAndFaq.hasFaqH2 ? "; là gì explainer with no FAQ" : ""}`,
   ];
 
@@ -1160,11 +1164,18 @@ function renderMarkdown(report) {
     );
   }
 
-  lines.push("", "## Review signals", "");
+  lines.push("", "## Lint (fix before audit)", "");
   if (candidate.warnings.length === 0) {
-    lines.push("- None. Metrics still require editorial judgment.");
+    lines.push("- None.");
   } else {
     for (const warning of candidate.warnings) lines.push(`- ${warning}`);
+  }
+
+  lines.push("", "## Shape signals (evidence for the auditor; not a fix list)", "");
+  if (candidate.signals.length === 0) {
+    lines.push("- None. Metrics still require editorial judgment.");
+  } else {
+    for (const signal of candidate.signals) lines.push(`- ${signal}`);
   }
 
   if (candidate.longParagraphs.length > 0) {

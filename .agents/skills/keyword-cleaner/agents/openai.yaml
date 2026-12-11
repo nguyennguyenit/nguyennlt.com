@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keyword cleaner"
+  short_description: "Clean and normalize an SEO keyword list"
+  default_prompt: "Use $keyword-cleaner to clean this keyword file. Run from the site repository and add --map when .editorial/ exists."
