@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/hreflang-la-gi/hreflang-ban-ngon-ngu-tro-qua-lai.webp
 lang: vi
 ---
 
@@ -24,6 +25,10 @@ Bài viết này giới thiệu hreflang là gì, các tình huống áp dụng 
 ## Hreflang là gì?
 
 Hreflang là cách bạn báo cho Google biết các biến thể nội dung theo ngôn ngữ hoặc khu vực trên trang web. Dùng hreflang để báo Google về các biến thể nội dung, để Google có thể hiểu rằng các trang đó là biến thể bản địa hóa của cùng một nội dung.
+
+![Người tìm tiếng Việt hỏi Google Search. Google Search chọn bản tiếng Việt (vi) là phiên bản phù hợp nhất. Bản tiếng Việt (vi) và bản tiếng Anh (en) có mũi tên hai chiều, ghi chú trỏ qua lại.](/images/blog/hreflang-la-gi/hreflang-ban-ngon-ngu-tro-qua-lai.webp)
+
+_Hreflang báo cho Google các bản của cùng một nội dung, để đưa người dùng tới đúng phiên bản._
 
 Nhờ thông tin này, [Google Search đưa người dùng tới phiên bản phù hợp nhất](https://developers.google.com/search/docs/specialty/international/localized-versions) theo ngôn ngữ hoặc khu vực, dựa trên cài đặt trình duyệt của họ. Để minh họa, giả sử bạn có một bài viết với bản tiếng Việt cho người đọc ở Việt Nam và bản tiếng Anh cho người đọc ở Mỹ. Khi người dùng có cài đặt trình duyệt tiếng Việt tìm kiếm, khai báo này giúp Google đưa họ tới đúng bản tiếng Việt phù hợp.
 
@@ -104,6 +109,10 @@ Hệ thống chỉ hỗ trợ mã ngôn ngữ trong ISO 639-1 và mã khu vực 
 
 Giá trị dành riêng `x-default` được dùng khi không có ngôn ngữ hay khu vực nào khác khớp với cài đặt trình duyệt của người dùng. Google khuyến nghị dùng giá trị này để chỉ định trang dự phòng cho người dùng có ngôn ngữ không khớp với bất kỳ phiên bản bản địa hóa nào trên site.
 
+![Người dùng có ngôn ngữ không khớp. Mũi tên tới trang vi và trang en bị gạch X đỏ. Mũi tên đậm dẫn tới khối x-default, ghi chú trang dự phòng.](/images/blog/hreflang-la-gi/hreflang-x-default-trang-du-phong.webp)
+
+_x-default là trang dự phòng cho người dùng có ngôn ngữ không khớp bản nào._
+
 Bạn có thể dùng `x-default` cho bất kỳ trang nào, nhưng nó hoạt động tốt nhất với trang chọn ngôn ngữ. Giá trị này thường phù hợp với trang chọn ngôn ngữ/quốc gia hoặc trang chủ tự chuyển hướng. Không cần khai báo mã ngôn ngữ cho `x-default`, vì trang này nhắm tới nhóm cài đặt ngôn ngữ không khớp nên ngôn ngữ của trang không quan trọng.
 
 Để triển khai, bạn thêm 1 thẻ `<link>` với `hreflang="x-default"` vào bộ chú thích hiện có và đặt `href` trỏ tới URL dự phòng mong muốn. Dưới đây là ví dụ ngắn với tên miền giả định `example.com`.
@@ -117,6 +126,10 @@ Bạn có thể dùng `x-default` cho bất kỳ trang nào, nhưng nó hoạt �
 ## Các lỗi hay gặp khi khai báo hreflang
 
 Khi khai báo sai quy tắc, thẻ hreflang có thể bị bỏ qua hoặc không phát huy tác dụng như mong muốn.
+
+![Trang X trỏ tới trang Y bằng mũi tên liền. Mũi tên nét đứt quay về từ trang Y sang trang X bị gạch X đỏ, nhãn thiếu link trả về. Ô nét đứt bên dưới: chú thích có thể bị bỏ qua.](/images/blog/hreflang-la-gi/hreflang-thieu-link-tra-ve.webp)
+
+_Trang X trỏ tới trang Y thì Y phải trỏ ngược lại X, nếu không chú thích có thể bị bỏ qua._
 
 - **Thiếu link trả về:** nếu trang X trỏ tới trang Y thì trang Y phải trỏ ngược lại trang X. Nếu thiếu chiều ngược lại trên các trang dùng hreflang, chú thích đó có thể bị bỏ qua hoặc hiểu sai.
 - **Sai mã ngôn ngữ:** mọi mã phải xác định ngôn ngữ theo ISO 639-1 và có thể kèm khu vực theo ISO 3166-1 Alpha 2. Việc chỉ khai báo mỗi mã khu vực là không hợp lệ.
