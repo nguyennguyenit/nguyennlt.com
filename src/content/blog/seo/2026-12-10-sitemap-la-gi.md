@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/sitemap-la-gi/sitemap-danh-sach-trang-cho-google.webp
 lang: vi
 ---
 
@@ -25,6 +26,10 @@ Khi mới tự làm web hoặc bắt đầu làm SEO, bạn rất dễ bắt g�
 
 Theo [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview), sitemap là file cung cấp thông tin về các trang, video, file khác trên site và mối quan hệ giữa chúng. Các công cụ tìm kiếm như Google đọc file này để thu thập dữ liệu site của bạn hiệu quả hơn.
 
+![Cụm thẻ Trang, video, file trên site dẫn tới tờ Sitemap có danh sách dấu tích, mũi tên tới khối Google kèm kính lúp, ghi chú gợi ý, không bảo đảm thu thập. Tiêu đề: Sitemap: danh sách các trang cho Google.](/images/blog/sitemap-la-gi/sitemap-danh-sach-trang-cho-google.webp)
+
+_Sitemap cho Google biết các trang, video và file bạn xem là quan trọng, nhưng chỉ là gợi ý._
+
 Cụ thể, sitemap cho công cụ tìm kiếm biết những trang và file nào bạn xem là quan trọng. File này cũng cung cấp thông tin về thời điểm trang cập nhật lần cuối hoặc các phiên bản ngôn ngữ khác của trang. Ngoài ra, bạn có thể dùng sitemap để bổ sung thông tin về nội dung video, hình ảnh và tin tức trên trang.
 
 Bạn có thể hình dung sitemap giống trang mục lục đặt ở đầu một cuốn sách dày để người đọc tìm nhanh từng chương. Đây chỉ là cách ví von cho dễ nhớ về mối quan hệ giữa các trang, không phải mô tả kỹ thuật về cách máy tìm kiếm hoạt động.
@@ -32,6 +37,10 @@ Bạn có thể hình dung sitemap giống trang mục lục đặt ở đầu m
 ## Khi nào bạn cần sitemap và khi nào không?
 
 Nếu các trang trên site được liên kết đúng cách, Google thường có thể khám phá phần lớn site của bạn. Dù vậy, [tài liệu tổng quan sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) ghi nhận sitemap có thể cải thiện việc thu thập dữ liệu với các site lớn, phức tạp hơn hoặc có file chuyên biệt hơn.
+
+![Hai cột so sánh. Cột Có thể cần sitemap: Site lớn; Site mới, ít link ngoài trỏ tới; Nhiều media hoặc Google News. Cột Có thể không cần: Site nhỏ (khoảng 500 trang trở xuống); Liên kết nội bộ toàn diện.](/images/blog/sitemap-la-gi/sitemap-khi-nao-can.webp)
+
+_Site lớn, site mới hay site nhiều media có thể cần sitemap; site nhỏ hoặc liên kết nội bộ toàn diện có thể không cần._
 
 ### Trường hợp bạn có thể cần sitemap
 
@@ -104,6 +113,10 @@ Website của bạn đang chạy trên CMS có sẵn hay tự code riêng, và b
 ## Cách gửi sitemap cho Google
 
 Việc gửi sitemap chỉ là một gợi ý, không bảo đảm Google sẽ tải sitemap hoặc dùng nó để thu thập dữ liệu các URL trên site. Theo [Google Search Console Help](https://support.google.com/webmasters/answer/7451001?hl=en), sitemap phải truy cập được với Googlebot và không bị chặn bởi yêu cầu đăng nhập. Bạn có thể kiểm tra điều này bằng cách chạy kiểm tra URL trực tiếp và xem `Page fetch` có phải `Successful` không.
+
+![Tờ nhỏ Sitemap ở góc trên, ba thẻ Search Console, API, File robots.txt; ba mũi tên từ các thẻ tới khối Google. Tiêu đề: 3 cách gửi sitemap.](/images/blog/sitemap-la-gi/sitemap-ba-cach-gui.webp)
+
+_Có 3 cách gửi sitemap cho Google: qua Search Console, qua API hoặc khai trong file robots.txt._
 
 Dưới đây là 3 cách gửi sitemap cho Google:
 
