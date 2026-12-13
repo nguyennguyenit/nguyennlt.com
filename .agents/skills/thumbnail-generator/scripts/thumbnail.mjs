@@ -189,6 +189,9 @@ function runBrowser(browser, html) {
           "--disable-gpu",
           "--no-first-run",
           "--disable-extensions",
+          // A fresh profile otherwise asks macOS Keychain for "Chrome Safe Storage", which pops a dialog from headless runs.
+          "--use-mock-keychain",
+          "--password-store=basic",
           `--user-data-dir=${path.join(work, `profile${attempt}`)}`,
           "--virtual-time-budget=15000",
           "--dump-dom",
