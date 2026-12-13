@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { livePosts } from './helpers/blog-content-posts';
 
 for (const width of [320, 768, 1280] as const) {
   test(`homepage first live post fits at ${width}px`, async ({ page }) => {
@@ -6,7 +7,7 @@ for (const width of [320, 768, 1280] as const) {
     await page.goto('/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('[data-post-grid]')).toBeVisible();
-    await expect(page.locator('[data-post-card]')).toHaveCount(10);
+    await expect(page.locator('[data-post-card]')).toHaveCount(livePosts.length);
     await expect(page.locator('[data-empty-posts]')).toHaveCount(0);
   });
 }

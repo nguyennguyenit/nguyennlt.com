@@ -1,0 +1,124 @@
+{
+ "version": 1,
+ "article": {
+  "slug": "chatgpt-ads-la-gi",
+  "path": "src/content/blog/digital-marketing/2026-09-27-chatgpt-ads-la-gi.md"
+ },
+ "decisions": [
+  {
+   "id": "chatgpt-ads-overview",
+   "section": "after sapo",
+   "role": "orient",
+   "status": "asset",
+   "format": "raster",
+   "route": "imagegen",
+   "styleFamily": "explainer-sketchnote",
+   "preference": {
+    "styleVariant": "whiteboard-doodle"
+   },
+   "aspectRatio": "16:9",
+   "assetPath": "public/images/blog/chatgpt-ads-la-gi/chatgpt-ads-overview-sketchnote.webp",
+   "groundTruth": {
+    "status": "not-applicable",
+    "evidence": [
+     "https://help.openai.com/en/articles/20001047-ads-in-chatgpt",
+     "https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics"
+    ]
+   },
+   "textPolicy": "short-factual-labels",
+   "provenance": {
+    "tool": "Codex CLI image_generation",
+    "model": "Codex gpt-5.5 image_generation",
+    "sourceUrl": null,
+    "publicSource": false,
+    "license": null,
+    "capturedAt": null,
+    "sourceVersion": null,
+    "promptReviewedBy": "Claude Opus 5.5"
+   },
+   "inspection": {
+    "factual": "pass",
+    "accessibility": "pass",
+    "responsive": "pass",
+    "brand": "pass"
+   },
+   "accessibility": {
+    "decorative": false,
+    "alt": "Minh họa màn hình chat: người dùng hỏi máy lọc nước nào hợp nhà có trẻ nhỏ, bên dưới câu trả lời là một ô quảng cáo tách riêng gồm nhãn tài trợ, tên và logo, tiêu đề, mô tả, ảnh và phần bấm vào để tới landing page. Bên phải: mức hợp ngữ cảnh cộng giá thầu quyết định quảng cáo nào được hiện.",
+    "caption": "Ví dụ minh họa: quảng cáo nằm dưới câu trả lời, tách riêng và có nhãn. Quảng cáo nào được hiện chủ yếu phụ thuộc vào mức hợp với cuộc trò chuyện cộng với giá thầu.",
+    "longDescriptionRequired": false
+   },
+   "homepage": {
+    "suitable": true,
+    "focalPoint": {
+     "x": 0.35,
+     "y": 0.5
+    },
+    "safeArea": {
+     "x": 0.04,
+     "y": 0.04,
+     "width": 0.92,
+     "height": 0.92
+    }
+   },
+   "limitations": [
+    "Generator delivered 1672x941 (≈16:9); resized to 1600x900 webp.",
+    "Hypothetical example; hand-drawn phone is not a real ChatGPT interface; trophy carries a decorative star, not a rating.",
+    "Labels are small at 390px but remain legible."
+   ],
+   "promptPacket": "plans/reports/chatgpt-ads-la-gi/visuals/chatgpt-ads-overview.packet.md"
+  },
+  {
+   "id": "chatgpt-ads-campaign-structure",
+   "section": "Bắt đầu chạy ChatGPT Ads gồm những bước nào? > Tạo campaign, ad group và ad",
+   "role": "explain",
+   "status": "asset",
+   "format": "raster",
+   "route": "imagegen",
+   "styleFamily": "explainer-sketchnote",
+   "preference": {
+    "styleVariant": "whiteboard-doodle"
+   },
+   "aspectRatio": "16:9",
+   "assetPath": "public/images/blog/chatgpt-ads-la-gi/chatgpt-ads-campaign-structure-sketchnote.webp",
+   "groundTruth": {
+    "status": "not-applicable",
+    "evidence": [
+     "https://help.openai.com/en/articles/20001224-quickstart-launch-your-first-campaign",
+     "https://help.openai.com/en/articles/20001211-create-ad-groups-for-chatgpt-ads",
+     "https://help.openai.com/en/articles/20001210-create-campaigns-for-chatgpt-ads"
+    ]
+   },
+   "textPolicy": "short-factual-labels",
+   "provenance": {
+    "tool": "Codex CLI image_generation",
+    "model": "Codex gpt-5.5 image_generation",
+    "sourceUrl": null,
+    "publicSource": false,
+    "license": null,
+    "capturedAt": null,
+    "sourceVersion": null,
+    "promptReviewedBy": "Claude Opus 5.5"
+   },
+   "inspection": {
+    "factual": "pass",
+    "accessibility": "pass",
+    "responsive": "pass",
+    "brand": "pass"
+   },
+   "accessibility": {
+    "decorative": false,
+    "alt": "Sơ đồ 3 tầng của ChatGPT Ads: Campaign chứa mục tiêu lượt bấm, ngân sách mỗi ngày và quốc gia Việt Nam; bên dưới là Ad group máy lọc nước cho chung cư kèm context hints; dưới cùng là 2 Ad, mỗi Ad gồm tiêu đề, mô tả, ảnh và dẫn tới một landing page.",
+    "caption": "Ví dụ minh họa với shop máy lọc nước: campaign đặt mục tiêu và ngân sách, ad group gom theo một nhu cầu của khách, còn mỗi ad là một phiên bản quảng cáo dẫn về landing page.",
+    "longDescriptionRequired": false
+   },
+   "homepage": {
+    "suitable": false
+   },
+   "limitations": [
+    "Illustration of a hypothetical shop, not a real Ads Manager screen; no brand logos."
+   ],
+   "promptPacket": "plans/reports/chatgpt-ads-la-gi/visuals/chatgpt-ads-campaign-structure.packet.md"
+  }
+ ]
+}
