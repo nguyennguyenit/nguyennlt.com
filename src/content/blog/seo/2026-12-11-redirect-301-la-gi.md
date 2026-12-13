@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/redirect-301-la-gi/redirect-301-url-cu-sang-url-moi.webp
 lang: vi
 ---
 
@@ -25,6 +26,10 @@ Bài viết này giúp bạn hiểu rõ chuyển hướng vĩnh viễn là gì, 
 
 Chuyển hướng URL là việc [phân giải một URL hiện có sang URL khác](https://developers.google.com/search/docs/crawling-indexing/301-redirects), báo cho khách và Google Search biết trang đã có vị trí mới. Trong nhóm chuyển hướng vĩnh viễn, mã trạng thái 301 và 308 đều có nghĩa là một trang đã chuyển vĩnh viễn sang vị trí mới.
 
+![Thẻ URL cũ bên trái, biển chỉ đường 301: đã chuyển vĩnh viễn ở giữa, thẻ URL mới bên phải. Người que và kính lúp nhãn khách và Google cùng đi tới URL mới. Tiêu đề: Redirect 301.](/images/blog/redirect-301-la-gi/redirect-301-url-cu-sang-url-moi.webp)
+
+_Redirect 301 báo cho khách và Google rằng trang đã chuyển vĩnh viễn sang URL mới._
+
 Về phía người dùng, họ thường không nhận ra sự khác biệt giữa các loại chuyển hướng. Tuy nhiên, Google Search lại dùng một số loại chuyển hướng như tín hiệu cho biết đích chuyển hướng nên là URL ưu tiên (canonical).
 
 Để dễ hình dung, ví dụ giả định bạn dọn sang nhà mới và dán tờ giấy ghi địa chỉ mới ngay cửa cũ. Hình ảnh này chỉ giúp hiểu chuyện đổi địa chỉ, không phải mô tả kỹ thuật của giao thức web.
@@ -38,9 +43,17 @@ Về phía người dùng, họ thường không nhận ra sự khác biệt gi�
 
 Về thời gian áp dụng, bạn dùng chuyển hướng vĩnh viễn khi chắc chắn chuyển hướng đó sẽ không bị đảo ngược. Ngược lại, nếu chỉ muốn đưa người dùng sang trang khác trong thời gian ngắn, bạn dùng chuyển hướng tạm thời. Ví dụ, khi một dịch vụ trên site tạm ngưng, chuyển hướng tạm thời giúp đưa khách tới trang giải thích mà không ảnh hưởng URL gốc trong kết quả tìm kiếm.
 
+![Lưới bốn thẻ: Chuyển sang domain mới, Một trang có nhiều URL, Gộp 2 website, Xóa một trang cũ, mỗi thẻ có icon và mũi tên nhỏ. Tiêu đề: Khi nào dùng chuyển hướng.](/images/blog/redirect-301-la-gi/redirect-khi-nao-dung.webp)
+
+_Bốn tình huống hay dùng chuyển hướng: đổi domain, một trang nhiều URL, gộp 2 website và xóa trang cũ._
+
 ## Chuyển hướng vĩnh viễn và tạm thời khác nhau thế nào?
 
 Việc chọn loại chuyển hướng phụ thuộc vào thời gian bạn dự kiến giữ chuyển hướng và trang bạn muốn Google Search hiển thị trong kết quả tìm kiếm.
+
+![Hai hàng so sánh: Vĩnh viễn (301, 308) dẫn tới Google hiển thị: đích mới; Tạm thời (302, 307) dẫn tới Google hiển thị: trang nguồn.](/images/blog/redirect-301-la-gi/redirect-vinh-vien-va-tam-thoi.webp)
+
+_Chuyển hướng vĩnh viễn để Google hiển thị đích mới, chuyển hướng tạm thời giữ trang nguồn trong kết quả._
 
 | Loại chuyển hướng | Các cách và mã phổ biến | Trang Google hiển thị | Tín hiệu canonical |
 |---|---|---|---|
