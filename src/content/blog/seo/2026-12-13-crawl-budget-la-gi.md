@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/crawl-budget-la-gi/crawl-budget-co-the-va-muon.webp
 lang: vi
 ---
 
@@ -25,6 +26,10 @@ Bài viết này giải đáp các câu hỏi cốt lõi cho người mới. B�
 
 Không gian web gần như vô hạn, vượt quá khả năng của Google để khám phá mọi URL công khai. Vì vậy, thời gian và tài nguyên Google dành để thu thập dữ liệu một site luôn có giới hạn. Phần tài nguyên được phân bổ đó thường được gọi là crawl budget của site.
 
+![Ba khối nối bằng dấu cộng và dấu bằng: Có thể thu thập (máy chủ chịu được, crawl capacity limit) cộng Muốn thu thập (trang đáng thu thập, crawl demand) bằng Crawl budget (tập hợp URL của site).](/images/blog/crawl-budget-la-gi/crawl-budget-co-the-va-muon.webp)
+
+_Crawl budget là tập hợp URL Google có thể và muốn thu thập trên một site._
+
 Gộp cả khả năng thu thập lẫn nhu cầu thu thập, [tài liệu của Google Crawling Infrastructure định nghĩa crawl budget](https://developers.google.com/crawling/docs/crawl-budget) là tập hợp URL Google có thể và muốn thu thập dữ liệu.
 
 Ví dụ, địa chỉ `https://www.example.com/` và `https://code.example.com/` được tính là 2 site khác nhau và có crawl budget riêng.
@@ -32,6 +37,10 @@ Ví dụ, địa chỉ `https://www.example.com/` và `https://code.example.com/
 ## Site của bạn có cần lo về crawl budget không?
 
 Hướng dẫn tối ưu crawl budget mô tả cách tối ưu việc Google thu thập dữ liệu trên các site rất lớn và cập nhật thường xuyên. Các khuyến nghị trong hướng dẫn này nhìn chung là cách làm tốt, nhưng đây là tài liệu nâng cao dành cho một số loại site nhất định.
+
+![Ba thẻ: từ 1 triệu trang đổi mỗi tuần; từ 10.000 trang đổi hằng ngày; nhiều URL Discovered - currently not indexed. Khối nét đứt bên dưới: site nhỏ có trang được thu thập ngay trong ngày thì chưa cần lo.](/images/blog/crawl-budget-la-gi/crawl-budget-khi-nao-can-lo.webp)
+
+_Hướng dẫn tối ưu crawl budget chủ yếu dành cho site lớn hoặc đổi nhanh, không phải site nhỏ._
 
 Nếu site không có nhiều trang thay đổi nhanh, hoặc trang có vẻ được thu thập dữ liệu ngay trong ngày xuất bản, bạn không cần đọc hướng dẫn tối ưu này. Riêng với Google Search, giữ sitemap luôn cập nhật và thường xuyên xem báo cáo Page Indexing là đủ.
 
@@ -75,6 +84,10 @@ Bên cạnh đó, các sự kiện trên toàn site như chuyển site có thể
 ## Cách giúp Google thu thập dữ liệu hiệu quả hơn
 
 Nguyên tắc gốc là quản lý danh sách URL: dùng công cụ phù hợp để báo Google trang nào nên và không nên thu thập dữ liệu. Nếu Google tốn quá nhiều thời gian thu thập những URL thừa, crawler có thể không khám phá phần còn lại của site, hoặc có thể không tăng crawl budget của bạn.
+
+![Ba thẻ gạch X đỏ: URL trùng lặp, trang soft 404, chuỗi chuyển hướng dài, cùng dẫn tới khối đồng hồ Tốn thời gian thu thập, rồi tới ô nét đứt: phần còn lại của site có thể bị bỏ sót.](/images/blog/crawl-budget-la-gi/crawl-budget-url-thua-ton-thoi-gian.webp)
+
+_URL thừa tốn thời gian thu thập, nên crawler có thể chưa khám phá phần còn lại của site._
 
 Bảng dưới đây gom các việc cụ thể từ hướng dẫn của Google và lý do chúng giúp việc thu thập gọn hơn:
 
