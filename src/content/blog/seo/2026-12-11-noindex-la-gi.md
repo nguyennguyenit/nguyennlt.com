@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/noindex-la-gi/noindex-khong-lap-chi-muc.webp
 lang: vi
 ---
 
@@ -25,11 +26,19 @@ Bài viết này giải thích noindex là gì, khác gì với chặn bằng ro
 
 noindex là quy tắc đặt bằng thẻ `<meta>` hoặc HTTP response header nhằm ngăn công cụ tìm kiếm hỗ trợ quy tắc này, như Google, lập chỉ mục nội dung. Quy tắc này báo cho hệ thống không hiển thị trang, media hoặc tài nguyên đó trong kết quả tìm kiếm. Nếu bạn không khai báo noindex, trang, media hoặc tài nguyên đó có thể được lập chỉ mục và xuất hiện trên kết quả tìm kiếm.
 
+![Thẻ Trang có noindex, mũi tên tới khối Công cụ tìm kiếm như Google kèm kính lúp, rồi bị biển STOP chặn trước hộp nét đứt Không lập chỉ mục nội dung có dấu X đỏ. Tiêu đề: noindex.](/images/blog/noindex-la-gi/noindex-khong-lap-chi-muc.webp)
+
+_noindex ngăn các công cụ tìm kiếm hỗ trợ quy tắc này, như Google, lập chỉ mục nội dung._
+
 Theo [Google Search Central](https://developers.google.com/search/docs/crawling-indexing/block-indexing), khi Googlebot thu thập dữ liệu và đọc được thẻ hoặc header này, Google sẽ loại hoàn toàn trang đó khỏi Google Search. Việc loại bỏ này diễn ra bất kể các site khác có liên kết tới trang đó hay không.
 
 ## noindex khác chặn bằng robots.txt ở đâu?
 
 Nhiều người mới tự làm web hay gộp chung 2 thứ này, nhưng thực tế Google không hỗ trợ khai báo quy tắc noindex trong file `robots.txt`. Nếu bạn chưa nắm rõ file này dùng để làm gì, đọc thêm bài [robots.txt là gì](/seo/robots-txt-la-gi) trước khi chỉnh sửa cấu hình.
+
+![Bốn bước nối mũi tên: robots.txt chặn URL, Googlebot không vào được trang, Không thấy thẻ noindex, Trang vẫn có thể còn trên Google. Tiêu đề: Vì sao noindex không có tác dụng?](/images/blog/noindex-la-gi/noindex-bi-robots-chan.webp)
+
+_Nếu robots.txt chặn URL, Googlebot không đọc được thẻ noindex nên trang vẫn có thể còn trên Google._
 
 Thẻ meta robots và HTTP header `X-Robots-Tag` được phát hiện khi một URL được thu thập dữ liệu. Google phải thu thập dữ liệu trang thì mới thấy được thẻ `<meta>` và HTTP header. Các cài đặt này chỉ được đọc và tuân theo nếu crawler được phép truy cập những trang chứa chúng.
 
@@ -44,6 +53,10 @@ Nếu một trang bị chặn thu thập dữ liệu qua `robots.txt`, [mọi qu
 ## Khai báo noindex bằng cách nào?
 
 Có 2 cách triển khai noindex: bằng thẻ `<meta>` và bằng HTTP response header. 2 cách này có cùng tác dụng; bạn chọn cách thuận tiện hơn cho site và phù hợp với loại nội dung.
+
+![Thẻ Thẻ meta trên trang và thẻ Header X-Robots-Tag cùng dẫn tới khối noindex, ghi chú cùng tác dụng. Ô nét đứt bên dưới: chữ robots.txt bị gạch X đỏ, cạnh nhãn Google không hỗ trợ noindex ở đây.](/images/blog/noindex-la-gi/noindex-hai-cach-khai-bao.webp)
+
+_Thẻ meta và header X-Robots-Tag có cùng tác dụng; Google không hỗ trợ noindex trong robots.txt._
 
 | Cách khai báo | Dùng cho | Ghi chú |
 |---|---|---|
