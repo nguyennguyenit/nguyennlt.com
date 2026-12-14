@@ -8,6 +8,7 @@ tags: ['Topic Cluster', 'SEO', 'Internal Link', 'Content']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/topic-cluster-la-gi/cluster-tru-cot-bai-con.webp
 lang: vi
 ---
 
@@ -26,6 +27,10 @@ Tin đỡ lo là bạn không phải đập gì cả. Đi từ định nghĩa tr
 ## Topic cluster là gì?
 
 Topic cluster, tiếng Việt là cụm chủ đề, là một nhóm trang cùng chủ đề trên một website, gồm một trang trụ cột viết tổng quan, nhiều bài con đi sâu từng chủ đề phụ và các link nội bộ nối chúng với nhau.
+
+![Sơ đồ sketchnote kiểu bánh xe: khối trung tâm Trang trụ cột viết tổng quan, xung quanh năm thẻ Bài con. Mũi tên hai chiều nối trang trụ cột với từng bài con, nhãn Link nội bộ.](/images/blog/topic-cluster-la-gi/cluster-tru-cot-bai-con.webp)
+
+_Topic cluster gồm một trang trụ cột viết tổng quan, nhiều bài con đi sâu và các link nội bộ nối chúng với nhau._
 
 Theo cách định nghĩa của [HubSpot](https://blog.hubspot.com/marketing/topic-clusters-seo), [Semrush](https://www.semrush.com/blog/topic-clusters/) và [Ahrefs](https://ahrefs.com/blog/topic-clusters/), một cụm chủ đề có 3 phần:
 
@@ -102,6 +107,10 @@ Theo mình, một cụm bài được làm tử tế thì tự nhiên khớp v�
 
 Chọn một chủ đề bạn rành, viết 1 trang trụ cột và 4-6 bài con, mỗi bài trả lời một câu hỏi riêng, rồi nối chúng với nhau bằng link 2 chiều có anchor text mô tả rõ trang đích. Bạn không cần mua tool trả tiền để làm việc này.
 
+![Sơ đồ sketchnote bốn bước đánh số nối bằng mũi tên: một, chọn một chủ đề bạn rành; hai, viết một trang trụ cột; ba, viết bốn đến sáu bài con, mỗi bài một câu hỏi riêng; bốn, nối link hai chiều với anchor text mô tả rõ trang đích.](/images/blog/topic-cluster-la-gi/cluster-tu-dung.webp)
+
+_Bản tối giản: một chủ đề bạn rành, 1 trang trụ cột, 4-6 bài con và link 2 chiều có anchor text rõ._
+
 Đây là bản tối giản do mình đề xuất cho các website nhỏ, không phải chuẩn của Google hay của HubSpot. Con số 4-6 bài con chỉ là điểm bắt đầu cho vừa sức một người tự viết, không phải ngưỡng bắt buộc nào cả.
 
 Dưới đây là 5 bước thực hiện, kèm cách chủ tiệm cây Lá Nhỏ làm trong ví dụ giả định:
@@ -144,6 +153,10 @@ Còn về khái niệm "topical authority" mà dân làm SEO hay bàn tán, theo
 ## 4 chỗ hay làm sai khi làm topic cluster
 
 4 chỗ sai hay gặp là viết nhiều bài gần giống nhau tranh cùng một từ khóa, chọn chủ đề quá rộng, rải bài sang chủ đề không liên quan cho đủ số và đặt link kiểu "xem thêm".
+
+![Sơ đồ sketchnote bốn thẻ đào nhạt xếp lưới hai nhân hai, mỗi thẻ có dấu X đỏ: nhiều bài gần giống nhau tranh cùng một từ khóa, chọn chủ đề quá rộng, rải bài sang chủ đề không liên quan cho đủ số, link kiểu xem thêm.](/images/blog/topic-cluster-la-gi/cluster-bon-cho-sai.webp)
+
+_4 chỗ sai hay gặp: bài trùng từ khóa, chủ đề quá rộng, rải bài lan man và link kiểu xem thêm._
 
 4 chỗ này là quan sát của người làm nghề, không phải số liệu thống kê. Mình cũng không hứa sửa xong thì thứ hạng từ khóa sẽ thay đổi. Thứ mình chắc hơn là khách vào web của bạn sẽ đỡ bị lạc đường. Dưới đây là chi tiết từng chỗ sai, gắn với tình huống giả định ở tiệm cây Lá Nhỏ:
 
