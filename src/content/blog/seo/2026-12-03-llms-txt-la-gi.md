@@ -8,6 +8,7 @@ tags: [llms-txt, seo, geo, ai-agent]
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/llms-txt-la-gi/llms-file-markdown.webp
 lang: vi
 ---
 
@@ -26,6 +27,10 @@ Nói trước cho đỡ hồi hộp: bạn chưa bỏ lỡ chuyến tàu nào c�
 ## llms.txt là gì?
 
 llms.txt là một file văn bản đặt ở gốc website, viết bằng Markdown, tóm tắt site của bạn có gì và dẫn link tới các trang quan trọng để AI agent đọc cho nhanh.
+
+![Sơ đồ sketchnote: một tờ giấy gập góc tên llms.txt, viết bằng Markdown và đặt ở gốc website, chứa ba dòng gồm tên site bắt buộc, một câu tóm tắt và nhóm link kèm ghi chú ngắn. Mũi tên dẫn sang robot nhỏ có bong bóng AI agent đọc cho nhanh.](/images/blog/llms-txt-la-gi/llms-file-markdown.webp)
+
+_llms.txt là file Markdown ở gốc website, tóm tắt site và dẫn link tới các trang quan trọng để AI agent đọc nhanh._
 
 Mấy chữ chuyên môn trong câu trên chỉ có vậy:
 - **Gốc website:** địa chỉ ngay sau tên miền, ví dụ `tenmien.com/llms.txt`.
@@ -88,6 +93,10 @@ Một file đặt ở gốc site, tên cố định, nghe quen quen. Đúng, nó
 
 robots.txt là lời nhờ bot nào đừng vào khu nào, sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm, còn llms.txt là bản tổng quan có chọn lọc cho AI agent. 3 file làm 3 việc khác nhau, llms.txt không thay được 2 file kia.
 
+![Sơ đồ sketchnote ba cột pastel. Cột robots.txt nhờ bot nào đừng vào khu nào với icon biển STOP. Cột sitemap.xml liệt kê mọi trang cho công cụ tìm kiếm với icon danh sách. Cột llms.txt là bản tổng quan có chọn lọc cho AI agent với icon robot. Dải dưới ghi llms.txt không thay được hai file kia.](/images/blog/llms-txt-la-gi/llms-khac-robots-sitemap.webp)
+
+_robots.txt, sitemap.xml và llms.txt làm 3 việc khác nhau; llms.txt không thay được 2 file kia._
+
 Ở đây bot (hay crawler) là chương trình tự động đi tải trang web. Theo llmstxt.org, 3 file này phân vai như sau:
 
 | File | Nói gì | Viết cho ai | Liệt kê bao nhiêu trang |
@@ -107,6 +116,10 @@ Tờ giấy dán xong rồi, câu hỏi thật là có ai dừng lại đọc kh
 ## Google và các công cụ AI có đọc llms.txt không?
 
 Google Search nói thẳng là bỏ qua llms.txt. Còn theo số liệu Ahrefs đo trên hơn 137 nghìn tên miền, 97% file llms.txt không nhận lượt gọi nào trong cả một tháng.
+
+![Sơ đồ sketchnote hai thẻ lớn. Thẻ trái Google Search bỏ qua llms.txt, có icon chữ G và dấu X đỏ. Thẻ phải Ahrefs đo trên hơn 137 nghìn tên miền cho thấy 97% file llms.txt không nhận lượt gọi nào trong cả một tháng, có icon biểu đồ cột. Dòng nhỏ ghi số liệu Ahrefs công bố ngày 15 tháng 6 năm 2026.](/images/blog/llms-txt-la-gi/llms-google-co-doc.webp)
+
+_Google Search bỏ qua llms.txt; theo Ahrefs, 97% file llms.txt không nhận lượt gọi nào trong cả một tháng._
 
 ### Google Search: bỏ qua
 
