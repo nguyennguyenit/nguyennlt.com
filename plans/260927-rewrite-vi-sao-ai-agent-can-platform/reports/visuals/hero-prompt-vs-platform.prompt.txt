@@ -1,0 +1,23 @@
+A 16:9 landscape (1536x864) whiteboard-doodle explainer sketchnote illustration for a blog article on why an AI agent needs a platform and not only a prompt. It must clearly look like a hand-drawn illustration and never like a screenshot or app interface.
+
+STYLE: Hand-drawn sketchnote on off-white paper (#FAFAFA) with a very faint light-blue graph-paper grid. Use black marker ink (#111111) with slightly wobbly, confident, imperfect lines. Labels are in clear, legible handwritten-style sans lettering in solid dark ink (#111111), or in the accent blue (#2563EB) where noted. Keep meaningful text out of faint or pale colours. Use pastel fills sparingly and only where they carry meaning: light blue for flow, pale green for success, soft yellow for highlight, peach for the external resource, and soft red for limits. Leave generous negative space and give the image one obvious focal hierarchy. Do not use wood texture, dark backgrounds, studio lighting, CAD-straight vector lines, 3D rendering, glass effects, paper-cut, clay, photorealism or stock-photo elements.
+
+CENTRE FOCAL POINT: A friendly boxy robot (the shop's refund agent) sits in the exact centre. It has a simple rectangular head, round dot eyes, a small smile and stubby arms. It stands behind a small hand-drawn shop counter. On the counter is a simple shoe box doodle with a lid and a small shoe outline, drawn in peach, which marks a small online shoe shop. The robot holds up a small paper note with a light yellow highlight. The note has two labels. The first is the bold handwritten word "Prompt". The second is a smaller line directly below it: "lời dặn". The robot, counter, shoe box and note form a compact cluster with clear space around it.
+
+THE RING: A large, loose, hand-drawn dashed circle in accent blue (#2563EB) surrounds the robot cluster. It should be wide enough to fill most of the frame height, with comfortable clear space between the circle and the centre cluster. Write the label "Platform" in bold accent-blue handwritten lettering at the top of the circle.
+
+SIX ICONS ON THE RING: Space six small, simple doodle icons evenly around the dashed circle, sitting on its line. Each icon has a short handwritten label in dark ink placed just outside the circle. Make them large and bold enough to read when the image is cropped to 16:9 and viewed at 390px wide on mobile. Going clockwise from the upper right:
+1. An open notebook with a few lines, light blue tint, labelled "Nhớ tiến độ"
+2. A key with a small padlock beside it, labelled "Giới hạn quyền"
+3. An octagonal stop sign in soft red, labelled "Biết lúc dừng"
+4. A simple stick figure holding a pen next to a large check mark in pale green, labelled "Người duyệt". The figure has no facial detail.
+5. A rolled paper scroll with a few written lines, labelled "Nhật ký"
+6. A clipboard with a checklist of ticked boxes in pale green, labelled "Kiểm thử"
+
+Add optional tiny light-blue dotted tick marks linking each icon softly toward the circle line. Do not draw arrows into the robot, and keep the centre uncluttered.
+
+TEXT POLICY: Render ONLY these exact labels, in Vietnamese with correct diacritics, spelled exactly as given: "Prompt", "lời dặn", "Platform", "Nhớ tiến độ", "Giới hạn quyền", "Biết lúc dừng", "Người duyệt", "Nhật ký", "Kiểm thử". No other words, letters, title banner, captions, numbers, or pseudo-text scribbles.
+
+EXCLUSIONS: No brand logos of any kind (no OpenAI, Anthropic, Stripe, bank or payment logos). No UI screenshots, app windows, dashboards, charts, graphs, metrics, percentages, star ratings, money amounts, currency symbols, version strings, signatures or watermarks. No detailed or realistic human faces.
+
+COMPOSITION AND SAFE AREA: Keep all content, including every label and the full circle, inside an 8% safe margin on all sides. Keep the image balanced and centred, with the robot as the clear focal point and the dashed "Platform" circle as the secondary element. The image must stay legible when shown at 800px wide and at 390px wide on mobile.
