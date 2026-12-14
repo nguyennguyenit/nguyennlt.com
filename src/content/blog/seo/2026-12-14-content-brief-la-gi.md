@@ -22,7 +22,7 @@ Bài này giải thích content brief là gì, bài SEO cần những mục nào
 
 ## Content brief là gì?
 
-Trước khi mở trình soạn thảo cho một bài viết mới, bạn ghi lại những thông tin và câu hỏi nào để chuẩn bị cho bản nháp?
+Content brief là tài liệu đưa ra chỉ dẫn và hướng dẫn cho người viết khi tạo nội dung.
 
 Bạn có thể hình dung brief giống tờ phác mặt bằng trước khi dựng vách cho một căn phòng. Các phần bên dưới lần lượt đi qua những câu hỏi từ tài liệu chính thức để bạn tự đối chiếu khi chuẩn bị bài viết.
 
@@ -141,7 +141,7 @@ Bảng dưới đây đối chiếu một số thói quen hay gặp khi lên bri
 | Thói quen hay gặp trong brief | Điều tài liệu ghi nhận |
 |---|---|
 | Ép bài theo một mốc số chữ cố định | Dấu hiệu cảnh báo là viết theo một số chữ cụ thể vì nghe nói Google có số chữ ưa thích, trong khi Google nói là không có. |
-| Đặt chỉ tiêu lặp lại từ khóa chính nhiều lần | [Nhồi từ khóa](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) (lặp quá mức cùng một từ) gây mệt cho người dùng và vi phạm chính sách spam của Google. |
+| Đặt chỉ tiêu lặp lại từ khóa chính nhiều lần | Lặp đi lặp lại quá mức các từ giống nhau (ngay cả ở dạng biến thể) gây mệt cho người dùng, và [nhồi từ khóa](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) (keyword stuffing) vi phạm chính sách spam của Google. |
 | Lên dàn ý bằng cách gom lại các bài viết có sẵn | Dấu hiệu cảnh báo là chủ yếu tóm tắt điều người khác nói mà không thêm nhiều giá trị. |
 | Bỏ qua ý khó để viết cho nhanh | Dấu hiệu cảnh báo là nội dung khiến người đọc thấy cần tìm lại để có thông tin tốt hơn từ nguồn khác. |
 
@@ -149,7 +149,7 @@ Bảng dưới đây đối chiếu một số thói quen hay gặp khi lên bri
 
 ### Content brief khác gì với dàn ý bài viết?
 
-Bạn xem lại mẫu trống và ví dụ ở các mục phía trên để đối chiếu phần dàn ý với các mục chuẩn bị còn lại trước khi viết bài.
+Dàn ý chỉ là một phần trong brief: từ khóa chính ảnh hưởng tới các phần chính của brief như từ khóa phụ, dàn ý nội dung, chủ đề con và cơ hội liên kết nội bộ. Trong brief, dàn ý tạm là điểm xuất phát cho người viết.
 
 ### Có cần điền thẻ meta keywords vào content brief không?
 
