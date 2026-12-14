@@ -8,6 +8,7 @@ tags: ['SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/robots-txt-la-gi/robots-cong-vao-cua-crawler.webp
 lang: vi
 ---
 
@@ -25,11 +26,19 @@ Bạn tự dựng web hoặc tự làm SEO, mở thư mục gốc lên thấy fi
 
 Theo tài liệu của Google Search Central, `robots.txt` là file văn bản thuần tuân theo Robots Exclusion Standard. File này cho các crawler của công cụ tìm kiếm biết chúng được truy cập những URL nào trên site của bạn.
 
+![Robot nhỏ nhãn Crawler đứng trước tờ giấy robots.txt có ghi chú ở thư mục gốc của site, mũi tên đi qua tờ robots.txt tới các thẻ trang nhãn URL được truy cập. Tiêu đề: robots.txt: crawler được vào URL nào.](/images/blog/robots-txt-la-gi/robots-cong-vao-cua-crawler.webp)
+
+_robots.txt cho crawler biết chúng được truy cập những URL nào trên site của bạn._
+
 Một file `robots.txt` gồm 1 hoặc nhiều quy tắc. Mỗi quy tắc chặn hoặc cho phép tất cả hay 1 crawler cụ thể truy cập vào đường dẫn file xác định trên domain hoặc subdomain nơi file được đặt. Trừ khi bạn quy định khác trong `robots.txt`, tất cả file mặc định được phép thu thập dữ liệu.
 
 ## robots.txt dùng để làm gì theo từng loại file?
 
 File `robots.txt` chủ yếu dùng để quản lý lưu lượng crawler đến site. Ngoài ra, nó thường dùng để giữ 1 file khỏi Google, tùy vào từng loại file.
+
+![Ba thẻ theo loại file: Trang web với ghi chú quản lý lưu lượng thu thập, File media với ghi chú ngăn xuất hiện trên Google Search, File tài nguyên với ghi chú chỉ chặn nếu thiếu cũng không ảnh hưởng.](/images/blog/robots-txt-la-gi/robots-ba-loai-file.webp)
+
+_Công dụng của robots.txt khác nhau theo loại file: trang web, file media và file tài nguyên._
 
 | Loại file | Công dụng của `robots.txt` |
 |---|---|
@@ -42,6 +51,10 @@ Với nhóm tài nguyên, nếu việc thiếu chúng làm crawler của Google 
 ## robots.txt có dùng để ẩn trang khỏi Google không?
 
 File `robots.txt` không phải cơ chế để giữ 1 trang web khỏi Google. Tài liệu cũng [cảnh báo không dùng file này để giấu trang web](https://developers.google.com/search/docs/crawling-indexing/robots/intro) của bạn khỏi kết quả Google Search.
+
+![Khối robots.txt với ghi chú chủ yếu để tránh quá tải site, dấu X đỏ cạnh nhãn không phải cách ẩn trang. Bên dưới người que hỏi Muốn ẩn trang khỏi Google? và hai thẻ noindex, đặt mật khẩu.](/images/blog/robots-txt-la-gi/robots-khong-phai-cach-an-trang.webp)
+
+_robots.txt không phải cách ẩn trang khỏi Google; muốn ẩn trang thì dùng noindex hoặc đặt mật khẩu._
 
 ### URL bị chặn và kết quả tìm kiếm
 
