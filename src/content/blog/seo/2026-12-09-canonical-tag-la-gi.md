@@ -8,6 +8,7 @@ tags: ['Canonical', 'SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/canonical-tag-la-gi/canonical-nhieu-url-mot-noi-dung.webp
 lang: vi
 ---
 
@@ -24,6 +25,10 @@ Bài viết này giúp bạn hiểu canonical tag là gì, vì sao xuất hiện
 ## Canonical tag là gì?
 
 Canonical tag (thẻ `rel="canonical"`) là phần tử đặt trong phần `head` của HTML để chỉ ra rằng một trang khác đại diện cho nội dung của trang này. Khi web có một nhóm trang trùng lặp, quá trình [canonical hóa giúp Google chọn ra 1 URL đại diện nhất](https://developers.google.com/search/docs/crawling-indexing/canonicalization) gọi là URL canonical.
+
+![Ba thẻ URL A, URL B, URL C nằm trong ô nét đứt cùng một nội dung, mũi tên dẫn tới khối URL canonical rồi tới khối Kết quả tìm kiếm: 1 phiên bản. Tiêu đề: Canonical hóa: chọn URL đại diện.](/images/blog/canonical-tag-la-gi/canonical-nhieu-url-mot-noi-dung.webp)
+
+_Canonical hóa giúp Google chọn 1 URL đại diện cho một nhóm trang trùng lặp và chỉ hiển thị một phiên bản._
 
 Quá trình này thường được gọi là khử trùng lặp. Quá trình này giúp Google chỉ hiển thị một phiên bản của nội dung trùng lặp trong kết quả tìm kiếm.
 
@@ -49,6 +54,10 @@ Tin nhẹ đầu cho bạn là có một ít nội dung trùng lặp trên site 
 
 Nhiều người mới gắn thẻ `rel="canonical"` xong thường nghĩ Google chắc chắn phải lấy đúng URL mình ghi. Thực tế có đúng như vậy không?
 
+![Người que cầm thẻ Trang A với bong bóng Bạn khai: trang A, mũi tên nét đứt tới khối Google với bong bóng Có thể chọn trang khác, rồi mũi tên tới thẻ Trang B. Ở giữa có ô nét đứt gợi ý, không phải quy tắc.](/images/blog/canonical-tag-la-gi/canonical-chi-la-goi-y.webp)
+
+_Khai báo canonical là gợi ý, không phải quy tắc: Google có thể chọn trang canonical khác._
+
 Bạn có thể báo lựa chọn của mình cho Google, nhưng Google có thể chọn trang canonical khác; khai báo canonical là gợi ý, không phải quy tắc. Ngoài ra, không cách nào là bắt buộc, vì nếu bạn không khai canonical, Google sẽ tự xác định phiên bản URL tốt nhất để hiển thị.
 
 Với các bản trùng lặp theo giao thức, [Google ưu tiên trang HTTPS hơn trang HTTP tương đương](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) khi chọn canonical, trừ khi có vấn đề hoặc tín hiệu mâu thuẫn.
@@ -58,6 +67,10 @@ Sau khi chọn được bản đại diện, trang canonical được thu thập
 ## Các cách khai canonical và mức độ tín hiệu
 
 Ngoài thẻ `rel="canonical"` trong phần `head` của HTML, Google Search Central còn nêu các cách khác như chuyển hướng, HTTP header `rel="canonical"` hay đưa URL vào sitemap. Các cách này có thể cộng dồn, nên dùng từ 2 cách trở lên làm tăng khả năng URL canonical bạn muốn xuất hiện trong kết quả tìm kiếm.
+
+![Ba thẻ xếp dọc kèm thanh đo: Chuyển hướng và Thẻ canonical (HTML hoặc HTTP header) là tín hiệu mạnh, Sitemap là tín hiệu yếu. Ô nét đứt bên cạnh ghi dùng từ 2 cách trở lên: cộng dồn.](/images/blog/canonical-tag-la-gi/canonical-muc-do-tin-hieu.webp)
+
+_Chuyển hướng và thẻ canonical là tín hiệu mạnh, sitemap là tín hiệu yếu; dùng từ 2 cách trở lên thì cộng dồn._
 
 Bảng dưới đây tóm tắt từng cách khai báo theo mức độ tín hiệu và tình huống áp dụng:
 
