@@ -8,6 +8,7 @@ tags: [automation, workflow, n8n, 'AI Automation']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/webhook-la-gi/wh-su-kien-tu-bao.webp
 lang: vi
 ---
 
@@ -27,6 +28,10 @@ Hiểu sai thì dán một URL trần lên internet rồi tin mọi gói tin g�
 
 Webhook là cách bạn đăng ký nhận dữ liệu mỗi khi một sự kiện xảy ra trên hệ thống khác. Hệ thống đó tự gửi một yêu cầu HTTP tới URL bạn đưa, kèm dữ liệu về sự kiện. [Tài liệu GitHub](https://docs.github.com/en/webhooks/about-webhooks) viết đúng ý đó: bạn bày tỏ quan tâm một lần lúc tạo webhook, rồi nhận dữ liệu khi sự kiện xảy ra, thay vì cứ gọi API lúc được lúc không để xem đã có gì mới chưa.
 
+![Sơ đồ sketchnote ba khối nối bằng mũi tên: Một sự kiện xảy ra trên hệ thống khác với icon tia chớp, Hệ thống đó tự gửi yêu cầu HTTP với icon phong bì bay, rồi tới URL bạn đưa kèm dữ liệu về sự kiện với icon hộp thư.](/images/blog/webhook-la-gi/wh-su-kien-tu-bao.webp)
+
+_Webhook là cách bạn đăng ký nhận dữ liệu mỗi khi một sự kiện xảy ra trên hệ thống khác._
+
 Nếu cần một hình để nhớ, hãy nghĩ tới chuông cửa. Có khách thì chuông kêu. Bạn không cần ra cổng mỗi 5 phút xem đã có ai không. Hình này chỉ giúp nhớ quan hệ có sự kiện thì bên kia chủ động báo, không mô tả mạng internet chạy bên trong.
 
 Ba thứ luôn đi cùng một webhook:
@@ -41,6 +46,10 @@ Ba thứ luôn đi cùng một webhook:
 
 Luồng đi 4 bước, dù app gửi là GitHub, Stripe hay một sàn bán hàng:
 
+![Sơ đồ sketchnote bốn bước đánh số nối bằng mũi tên: một, bạn đưa URL nhận; hai, bạn chọn sự kiện; ba, bên gửi đẩy yêu cầu HTTP kèm payload; bốn, bên nhận xử lý rồi trả mã 2xx. Mỗi bước là một thẻ pastel có icon đường link, dấu tích, phong bì và dấu tích xanh lá.](/images/blog/webhook-la-gi/wh-bon-buoc.webp)
+
+_Webhook chạy theo 4 bước: đưa URL nhận, chọn sự kiện, bên gửi đẩy yêu cầu HTTP, bên nhận xử lý rồi trả 2xx._
+
 1. **Bạn đưa URL nhận.** Trên Stripe, [endpoint đăng ký phải là URL HTTPS công khai](https://docs.stripe.com/webhooks). Máy chỉ chạy localhost thì Stripe không gửi tới được, trừ khi bạn dùng đường hầm tạm để thử. Stripe dùng webhook cho chuyện bất đồng bộ, ví dụ ngân hàng khách xác nhận thanh toán, khách tranh chấp giao dịch, hoặc thanh toán định kỳ thành công.
 2. **Bạn chọn sự kiện.** Một endpoint có thể nhận nhiều loại sự kiện, hoặc mỗi loại một URL, tùy nền tảng.
 3. **Khi sự kiện xảy ra, bên gửi đẩy một yêu cầu HTTP** tới URL đó, kèm payload. Stripe gửi sự kiện dạng JSON qua HTTPS. GitHub gửi một HTTP request chứa dữ liệu sự kiện tới URL bạn khai.
@@ -53,6 +62,10 @@ Chỗ hay nhầm là tưởng đã gửi nghĩa là đã xử lý xong. Bên g�
 ## Webhook khác API và polling chỗ nào?
 
 Khác ở bên nào chủ động và lúc nào dữ liệu được gửi. Cả ba đều có thể dùng HTTP. Việc khác nhau là ai gọi trước.
+
+![Sơ đồ sketchnote ba hàng trả lời câu hỏi ai gọi trước: Gọi API khi cần là hệ thống của bạn hỏi khi bạn cần, Polling hỏi lặp là hệ thống của bạn hỏi theo lịch, còn Webhook là hệ thống có sự kiện tự gửi tới bạn. Mỗi hàng có mũi tên chỉ chiều gọi.](/images/blog/webhook-la-gi/wh-ai-goi-truoc.webp)
+
+_Khác nhau ở bên nào chủ động và lúc nào dữ liệu được gửi: API và polling do bạn hỏi, webhook do bên kia gửi khi có sự kiện._
 
 | Cách | Ai chủ động | Lúc nào chạy | Hợp khi nào |
 |---|---|---|---|
