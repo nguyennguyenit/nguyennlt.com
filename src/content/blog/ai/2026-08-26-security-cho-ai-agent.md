@@ -204,7 +204,7 @@ Không, và trộn hai khái niệm này là nhầm lẫn phổ biến nhất. T
 
 ### Dùng MCP có tự làm agent an toàn hơn không?
 
-Không tự động. MCP chuẩn hóa cách kết nối, còn phần đồng ý, phân quyền, kiểm soát truy cập và kiểm tra dữ liệu vẫn thuộc về bên triển khai ([MCP specification](https://modelcontextprotocol.io/specification/2025-03-26/index)). Thêm một server MCP là thêm một cửa vào không gian làm việc của agent, nên cái được thêm vào là kết nối, còn an toàn thì vẫn phải tự làm.
+Không tự động. MCP chuẩn hóa cách kết nối, còn phần đồng ý, phân quyền, kiểm soát truy cập và kiểm tra dữ liệu vẫn thuộc về bên triển khai ([MCP specification](https://modelcontextprotocol.io/specification/2025-03-26/index)). Thêm một server MCP là thêm một cửa vào không gian làm việc của agent, nên cái được thêm vào là kết nối, còn an toàn thì vẫn phải tự làm. Nếu bạn chưa rõ MCP là gì trước khi bàn lớp này, đọc [MCP là gì](/ai/mcp-la-gi).
 
 ### Có cần người duyệt mọi tool call không?
 

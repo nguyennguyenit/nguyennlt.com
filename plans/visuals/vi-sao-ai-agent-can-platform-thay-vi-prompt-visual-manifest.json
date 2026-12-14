@@ -6,24 +6,34 @@
   },
   "decisions": [
     {
+      "id": "hero-prompt-vs-platform",
+      "section": "after sapo",
+      "role": "summarize",
+      "status": "asset",
       "format": "raster",
       "route": "imagegen",
       "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
+      "preference": {
+        "styleVariant": "whiteboard-doodle"
+      },
+      "aspectRatio": "16:9",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp",
       "groundTruth": {
         "status": "not-applicable",
-        "evidence": []
+        "evidence": [
+          "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+        ]
       },
       "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
+        "tool": "Codex CLI image_generation",
+        "model": "Codex gpt-5.5 image_generation",
         "sourceUrl": null,
         "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
+        "promptReviewedBy": "Claude Opus 5.5"
       },
       "inspection": {
         "factual": "pass",
@@ -31,98 +41,60 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "id": "hero-prompt-vs-platform",
-      "section": "Mở bài",
-      "role": "orient",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/hero-prompt-vs-platform.webp",
       "accessibility": {
         "decorative": false,
-        "alt": "Hai cột: Prompt nghĩ trong một lượt bằng câu chữ; Platform làm được việc, đặt giới hạn và xử lý khi sai.",
-        "caption": "Prompt quyết định agent nghĩ gì. Platform quyết định agent làm được gì, đi được bao xa, và chuyện gì xảy ra khi nó làm sai.",
+        "alt": "Robot agent của shop giày cầm tờ giấy ghi Prompt, lời dặn. Quanh robot là vòng Platform gồm sáu thứ: nhớ tiến độ, giới hạn quyền, biết lúc dừng, người duyệt, nhật ký và kiểm thử.",
+        "caption": "Prompt chỉ là tờ lời dặn agent cầm trong tay. Platform là sáu thứ bao quanh giúp agent làm việc thật mà không hoàn tiền hai lần hay vượt quyền.",
         "longDescriptionRequired": false
       },
       "homepage": {
         "suitable": true,
         "focalPoint": {
           "x": 0.5,
-          "y": 0.48
+          "y": 0.5
         },
         "safeArea": {
-          "x": 0.08,
-          "y": 0.08,
-          "width": 0.84,
-          "height": 0.84
+          "x": 0.04,
+          "y": 0.04,
+          "width": 0.92,
+          "height": 0.92
         }
       },
       "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
-      ]
+        "Generator delivered 1672x941; flattened on #FAFAFA and resized to 1536x864 webp."
+      ],
+      "promptPacket": "plans/260927-rewrite-vi-sao-ai-agent-can-platform/reports/visuals/hero-prompt-vs-platform.packet.md"
     },
     {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "when-prompt-workflow-agent",
-      "section": "Khi nào prompt là đủ?",
+      "id": "prompt-workflow-agent",
+      "section": "H2 Khi nào chỉ cần prompt là đủ?",
       "role": "compare",
       "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/when-prompt-workflow-agent.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Ba cột: Prompt một lượt chỉ đọc có người duyệt; Workflow đường đi đã biết; Agent tự định hướng tool.",
-        "caption": "Bắt đầu từ lựa chọn đơn giản nhất. Prompt khi tác vụ một lượt. Workflow khi đường đi đã biết. Agent khi model phải tự định hướng tool.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "The Agent column includes a short English aside on the generated asset; the article caption owns the claim."
-      ]
-    },
-    {
       "format": "raster",
       "route": "imagegen",
       "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
+      "preference": {
+        "styleVariant": "whiteboard-doodle"
+      },
+      "aspectRatio": "16:9",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-workflow-agent.webp",
       "groundTruth": {
         "status": "not-applicable",
-        "evidence": []
+        "evidence": [
+          "https://www.anthropic.com/engineering/building-effective-agents",
+          "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+        ]
       },
       "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
+        "tool": "Codex CLI image_generation",
+        "model": "Codex gpt-5.5 image_generation",
         "sourceUrl": null,
         "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
+        "promptReviewedBy": "Claude Opus 5.5"
       },
       "inspection": {
         "factual": "pass",
@@ -130,43 +102,49 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "id": "six-failure-modes",
-      "section": "Sáu dấu hiệu bạn đã vượt khỏi phạm vi của prompt",
-      "role": "summarize",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/six-failure-modes.webp",
       "accessibility": {
         "decorative": false,
-        "alt": "Sáu dấu hiệu: restart quên state, sai credential, lặp vô hạn, tự hoàn quá ngưỡng, chỉ có câu trả lời cuối, sửa prompt làm hỏng ca cũ.",
-        "caption": "Mỗi dấu hiệu trỏ tới một lớp hệ thống. Không dấu hiệu nào được giải bằng cách viết lại câu chữ trong prompt.",
+        "alt": "Ba cột từ đơn giản đến phức tạp: Prompt chạy một lượt, Workflow đi theo các bước do code quyết định, Agent tự chọn đường và tool vì model quyết định bước.",
+        "caption": "Code quyết định bước thì là workflow, model quyết định bước thì là agent. Hãy bắt đầu từ cột đơn giản nhất còn làm được việc.",
         "longDescriptionRequired": false
       },
       "homepage": {
         "suitable": false
       },
       "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
-      ]
+        "Generator delivered 1672x941; flattened on #FAFAFA and resized to 1536x864 webp."
+      ],
+      "promptPacket": "plans/260927-rewrite-vi-sao-ai-agent-can-platform/reports/visuals/prompt-workflow-agent.packet.md"
     },
     {
+      "id": "six-failures",
+      "section": "H2 Agent hoàn tiền hỏng ở đâu khi làm việc thật?",
+      "role": "explain",
+      "status": "asset",
       "format": "raster",
       "route": "imagegen",
       "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
+      "preference": {
+        "styleVariant": "whiteboard-doodle"
+      },
+      "aspectRatio": "16:9",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/six-failures.webp",
       "groundTruth": {
         "status": "not-applicable",
-        "evidence": []
+        "evidence": [
+          "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+        ]
       },
       "textPolicy": "short-factual-labels",
       "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
+        "tool": "Codex CLI image_generation",
+        "model": "Codex gpt-5.5 image_generation",
         "sourceUrl": null,
         "publicSource": false,
         "license": null,
         "capturedAt": null,
         "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
+        "promptReviewedBy": "Claude Opus 5.5"
       },
       "inspection": {
         "factual": "pass",
@@ -174,327 +152,124 @@
         "responsive": "pass",
         "brand": "pass"
       },
-      "id": "prompt-harness-runtime",
-      "section": "Platform là gì: prompt, harness và runtime",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/prompt-harness-runtime.webp",
       "accessibility": {
         "decorative": false,
-        "alt": "Ba lớp lồng nhau: Prompt chứa instructions và định dạng; Harness nạp context, chọn tool và chạy vòng lặp; Runtime giữ state, session, lịch chạy và observability.",
-        "caption": "Prompt nằm trong harness. Harness quyết định context và tool. Runtime giữ cho toàn bộ chạy được qua thời gian và lỗi.",
+        "alt": "Sáu ô minh họa robot hoàn tiền gặp sự cố: quên đã hoàn, quyền quá rộng, lặp mãi, tự hoàn khoản lớn, không tra được, sửa chỗ này hỏng chỗ kia.",
+        "caption": "Sáu kiểu hỏng của agent hoàn tiền. Không kiểu nào sửa được bằng cách viết lại câu chữ trong prompt.",
         "longDescriptionRequired": false
       },
       "homepage": {
         "suitable": false
       },
       "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "Cloudflare's harness/runtime split is one vendor's layering. Labels on the raster are short English/Vietnamese mix matching the article."
-      ]
+        "Generator delivered 1672x941; flattened on #FAFAFA and resized to 1536x864 webp."
+      ],
+      "promptPacket": "plans/260927-rewrite-vi-sao-ai-agent-can-platform/reports/visuals/six-failures.packet.md"
     },
     {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "refund-durable-flow",
-      "section": "1. Trạng thái bền vững và idempotency",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-durable-flow.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Bốn bước hoàn tiền: xác minh đơn ghi checkpoint, chờ duyệt nếu vượt ngưỡng, khóa chống trùng, rồi gọi API thanh toán một lần.",
-        "caption": "Mỗi bước ghi checkpoint. Run có thể dừng chờ người duyệt rồi tiếp tục. Lệnh thanh toán đi qua khóa chống trùng.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "The four labeled steps are the article's refund scenario, not a vendor diagram."
-      ]
-    },
-    {
-      "id": "identity-tools",
-      "section": "2. Danh tính và quyền ở lớp tool",
-      "role": "explain",
-      "status": "no-visual",
-      "reason": "The six-failure taxonomy already maps credential misuse to identity and tool permissions; the section prose names AWS identity/authorization without adding a new information type."
-    },
-    {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "bounded-agent-loop",
-      "section": "3. Orchestration có giới hạn",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/bounded-agent-loop.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Vòng lặp lập kế hoạch, hành động, quan sát, điều chỉnh với các chốt giới hạn số bước, token, gọi tool, thời gian và retry nằm trong code.",
-        "caption": "Bốn bước của vòng lặp. Năm giới hạn được thực thi bằng code, không bằng câu chữ trong prompt.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "JetBrains names five stages including route; the article and raster use four nodes."
-      ]
-    },
-    {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "guardrail-funnel",
-      "section": "4. Guardrail nhiều lớp và phê duyệt của người",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/guardrail-funnel.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Phễu guardrail: input check, lọc nhạy cảm, tách đọc và ghi, output check, rồi rẽ dưới ngưỡng agent tự hoàn hoặc vượt ngưỡng chờ người duyệt.",
-        "caption": "Prompt định hướng hành vi. Guardrail phải chặn được hành vi. Khoản vượt ngưỡng dừng lại chờ người duyệt.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
-      ]
-    },
-    {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "agent-trace-anatomy",
-      "section": "5. Observability và trace",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/agent-trace-anatomy.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Từ kết quả hoàn sai số tiền lần ngược: kết quả và phê duyệt, tool call, context đã truy xuất, rồi model và prompt.",
-        "caption": "Một trace đủ dùng để lần từ kết quả sai về đúng nhóm lỗi: model, context, tool, hoặc workflow.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "The four stations are equally plausible candidates. The raster does not name a single root cause."
-      ]
-    },
-    {
-      "id": "evals",
-      "section": "6. Evals chạy trước và sau mỗi thay đổi",
-      "role": "explain",
-      "status": "no-visual",
-      "reason": "The eval lifecycle is a textual procedure with a Databricks source link; a decorative scorecard would invent pass/fail scores the article refuses."
-    },
-    {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "three-platform-levels",
-      "section": "Ba mức trưởng thành",
-      "role": "compare",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-platform-levels.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Ba mức: prompted feature một lượt chỉ đọc; agent runtime tối thiểu với tool, state và phê duyệt; shared platform với control plane dùng chung.",
-        "caption": "Mỗi mức là một điểm dừng hợp lệ. Leo lên mức cao hơn khi mức hiện tại không còn giữ được rủi ro thực tế.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area.",
-        "Box titles are the article's maturity frame, not Microsoft's Direct / Single / Multiagent names."
-      ]
-    },
-    {
-      "format": "raster",
-      "route": "imagegen",
-      "styleFamily": "explainer-sketchnote",
-      "aspectRatio": "3:2",
-      "groundTruth": {
-        "status": "not-applicable",
-        "evidence": []
-      },
-      "textPolicy": "short-factual-labels",
-      "provenance": {
-        "tool": "Cursor image generation",
-        "model": "Cursor GenerateImage",
-        "sourceUrl": null,
-        "publicSource": false,
-        "license": null,
-        "capturedAt": null,
-        "sourceVersion": null,
-        "promptReviewedBy": "Claude Opus 5"
-      },
-      "inspection": {
-        "factual": "pass",
-        "accessibility": "pass",
-        "responsive": "pass",
-        "brand": "pass"
-      },
-      "id": "min-architecture",
-      "section": "Kiến trúc tối thiểu cho một team nhỏ",
-      "role": "explain",
-      "status": "asset",
-      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/min-architecture.webp",
-      "accessibility": {
-        "decorative": false,
-        "alt": "Bảy thành phần mức 2: API và run_id, orchestrator có giới hạn, tool registry, database checkpoint, approval queue, trace store, eval suite.",
-        "caption": "Bảy thành phần này đã là một platform theo nghĩa kiến trúc. Chúng có thể nằm gọn trong một codebase và phục vụ đúng một agent hoàn tiền.",
-        "longDescriptionRequired": false
-      },
-      "homepage": {
-        "suitable": false
-      },
-      "limitations": [
-        "Generator delivered 3:2 (1536x1024) rather than 16:9; homepage/social crops use object-fit cover within the recorded safe area."
-      ]
-    },
-    {
-      "id": "decision-checklist",
-      "section": "Checklist quyết định",
-      "role": "summarize",
-      "status": "no-visual",
-      "reason": "The section is already a six-question checklist in HTML; a second visual checklist would duplicate selectable text."
-    },
-    {
-      "id": "faq",
-      "section": "Câu hỏi thường gặp",
-      "role": "explain",
-      "status": "no-visual",
-      "reason": "FAQ answers are short prose; an image would not add a new relationship."
-    },
-    {
-      "id": "next-step",
-      "section": "Việc nên làm tiếp theo",
+      "id": "refund-with-platform",
+      "section": "H2 Sáu thứ platform lo mà prompt không lo được",
       "role": "demonstrate",
-      "status": "no-visual",
-      "reason": "The next-step is a writing exercise for the reader's own agent, not a topology to draw."
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "preference": {
+        "styleVariant": "whiteboard-doodle"
+      },
+      "aspectRatio": "16:9",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/refund-with-platform.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": [
+          "https://docs.langchain.com/oss/javascript/langgraph/checkpointers",
+          "https://docs.stripe.com/api/idempotent_requests",
+          "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Codex CLI image_generation",
+        "model": "Codex gpt-5.5 image_generation",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5.5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Luồng hoàn tiền có platform: tin nhắn khách, xác minh đơn kèm lưu tiến độ, hỏi có vượt mức không, khoản lớn thì chờ chủ shop duyệt, hoàn tiền qua khóa chống trùng rồi báo khách. Bên dưới là nhật ký ghi từng bước.",
+        "caption": "Cùng một ca hoàn tiền, giờ có chỗ lưu tiến độ, bước chờ chủ shop duyệt với khoản lớn, khóa chống hoàn trùng và nhật ký ghi lại từng bước.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Generator delivered 1672x941; flattened on #FAFAFA and resized to 1536x864 webp."
+      ],
+      "promptPacket": "plans/260927-rewrite-vi-sao-ai-agent-can-platform/reports/visuals/refund-with-platform.packet.md"
+    },
+    {
+      "id": "three-levels",
+      "section": "H2 Có cần dựng một hệ thống lớn ngay từ đầu không? (after bridge, before first H3)",
+      "role": "summarize",
+      "status": "asset",
+      "format": "raster",
+      "route": "imagegen",
+      "styleFamily": "explainer-sketchnote",
+      "preference": {
+        "styleVariant": "whiteboard-doodle"
+      },
+      "aspectRatio": "16:9",
+      "assetPath": "public/images/blog/vi-sao-ai-agent-can-platform-thay-vi-prompt/three-levels.webp",
+      "groundTruth": {
+        "status": "not-applicable",
+        "evidence": [
+          "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+          "https://www.ibm.com/think/topics/ai-agent-management"
+        ]
+      },
+      "textPolicy": "short-factual-labels",
+      "provenance": {
+        "tool": "Codex CLI image_generation",
+        "model": "Codex gpt-5.5 image_generation",
+        "sourceUrl": null,
+        "publicSource": false,
+        "license": null,
+        "capturedAt": null,
+        "sourceVersion": null,
+        "promptReviewedBy": "Claude Opus 5.5"
+      },
+      "inspection": {
+        "factual": "pass",
+        "accessibility": "pass",
+        "responsive": "pass",
+        "brand": "pass"
+      },
+      "accessibility": {
+        "decorative": false,
+        "alt": "Ba bậc thang: Mức 1 là prompt có người kiểm tra, Mức 2 là agent có khung chạy với sổ, khóa và biển dừng, Mức 3 là platform dùng chung cho nhiều agent. Mũi tên từ mức 1 lên mức 2 ghi rủi ro hành động, mũi tên từ mức 2 lên mức 3 ghi nhiều agent dùng chung.",
+        "caption": "Hành động rủi ro hơn thì lên mức 2. Nhiều agent cần dùng chung một bộ kiểm soát thì mới lên mức 3. Agent hoàn tiền của shop giày dừng ở mức 2.",
+        "longDescriptionRequired": false
+      },
+      "homepage": {
+        "suitable": false
+      },
+      "limitations": [
+        "Audit round 1 (MAJOR-1): regenerated with two transition arrows (action risk for 1→2, shared agents for 2→3) instead of one risk axis.",
+        "Second regeneration came back with a broken alpha channel and illegible arrow labels; rejected. Third run added an opaque-background sentence to the Codex call; accepted.",
+        "Generator delivered 1672x941; flattened on #FAFAFA and resized to 1536x864 webp."
+      ],
+      "promptPacket": "plans/260927-rewrite-vi-sao-ai-agent-can-platform/reports/visuals/three-levels.packet.md"
     }
   ]
 }

@@ -1,0 +1,19 @@
+A hand-drawn whiteboard-doodle explainer sketchnote in 16:9 landscape, about 1536x864. The background is clean off-white paper (#FAFAFA) with a faint light-blue graph-paper grid. Everything is drawn in slightly wobbly black marker ink (#111111). Labels are legible handwritten sans-serif lettering. Pastel fills are used sparingly and only where they carry meaning. The accent colour is #2563EB, and muted grey #6B6B70 is used only for non-text details. Leave plenty of empty space. Keep all content inside an 8% safe margin on every side. Labels must be large and bold enough to read when the image is shown 390px wide on a phone.
+
+Layout: three side-by-side columns of equal width, read left to right, separated by loose hand-drawn vertical dividers. Each column has a loose handwritten header at the top. Complexity visibly increases from the left column to the right. The robot in the right column is the main focal point, and the left column stays the most sparse.
+
+Recurring character: a friendly boxy robot with a square head, round dot eyes, a small antenna and simple stick arms, drawn in black ink with a pale-blue body fill. It is the refund helper for a small online shoe shop. It appears once in each column. Draw a small shoe-box doodle with a lid (no logo, no text) next to the robot in each column to mark the shop.
+
+LEFT column, header "Prompt": a single pale-green speech bubble with an arrow points into the robot, and one sheet of paper with scribbled lines comes out the other side. Nothing else. Directly underneath, a small handwritten line reads "một lượt".
+
+MIDDLE column, header "Workflow": at the start sits a tiny code-bracket sign "< >" in blue ink. After it come three small rounded boxes in a fixed straight horizontal row, joined by thin blue arrows. The robot sits inside or beside the middle box, following the fixed track. The line looks rigid and predetermined. Underneath, a small handwritten line reads "code quyết định bước".
+
+RIGHT column, header "Agent": the robot stands at a fork where one path splits into three wobbly paths, looking around thoughtfully. At the end of each path is a small peach-filled circle with a simple tool icon: a magnifying glass, a wrench, and an envelope. Short blue dashed arrows suggest the robot chooses its own path. Underneath, a small handwritten line reads "model quyết định bước".
+
+Bottom: a thin blue (#2563EB) hand-drawn arrow runs horizontally under all three columns, pointing right. Label it in handwriting beneath or just above the arrow near its right end: "phức tạp dần".
+
+Bottom-left corner: a small yellow highlighter swipe, like a sticky note, with black handwritten text that reads "bắt đầu từ cột đơn giản nhất". A tiny hand-drawn arrow points up toward the left column.
+
+Text rules: render ONLY these exact labels, in Vietnamese with correct diacritics, in dark ink (never faint): "Prompt", "một lượt", "Workflow", "code quyết định bước", "Agent", "model quyết định bước", "phức tạp dần", "bắt đầu từ cột đơn giản nhất". The only other characters allowed are the bracket symbol "< >". No title banner. No other words, letters, numbers or captions anywhere. The paper and boxes contain only abstract scribble lines.
+
+Exclusions: no brand logos of any kind, no UI screenshots or app interfaces, no dashboards, charts, metrics, percentages, stars, money, currency symbols, version strings or watermarks. No detailed human faces. No photorealism, 3D, glass, clay, paper-cut, wood texture, dark studio background or perfectly straight CAD-like vector lines. It should look like a friendly illustration drawn on a whiteboard, not a screenshot or evidence.

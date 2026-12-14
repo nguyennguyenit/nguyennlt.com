@@ -1,0 +1,17 @@
+A whiteboard-doodle explainer sketchnote illustration, 16:9 landscape (about 1536x864). It is drawn on faint light-blue graph paper with a #FAFAFA off-white base, in slightly wobbly black marker ink (#111111). The linework is loose and hand-drawn, never CAD-straight. Use generous negative space and one clear focal hierarchy. Keep all content inside an 8% safe margin on every side.
+
+COMPOSITION: Three wide, simple stair-step blocks rise from left to right across the frame. The lowest block is on the left, the middle block is in the center and a little higher, and the highest block is on the right. Each block has a flat front face with a legible handwritten sans-serif label in solid black ink. The labels are large enough to read when the image is shown 390px wide on a phone.
+
+- Step 1 (lowest, left). Front-face label: "Mức 1: prompt". On top of it, draw a single paper note with a folded corner. A simple stick figure with no facial detail holds a magnifying glass over the note to check it. Add a light pale-green wash behind the note to mark it as input.
+- Step 2 (middle). Front-face label: "Mức 2: agent có khung chạy". On top of it, draw a friendly boxy robot with rounded corners, antenna and dot eyes, holding an open notebook. Beside the robot, draw a small padlock with a thin red accent and a small octagonal stop sign outlined in red. A small yellow flag is planted on this step, and next to the flag is a tiny doodled shoe box (a simple lidded box with a shoe outline), marking the online shoe shop's refund agent.
+- Step 3 (highest, right). Front-face label: "Mức 3: platform dùng chung". On top of it, draw three small boxy robots (smaller versions of the same robot) standing side by side under one shared roof-shaped awning. The awning has soft light-blue stripes and covers all three robots.
+
+ARROWS: Draw two separate short curved arrows in accent blue #2563EB marker. Do NOT draw one long continuous arrow.
+- Arrow 1 curves up from the top edge of step 1 to step 2. Place the handwritten label "rủi ro hành động" in solid dark ink next to it.
+- Arrow 2 curves up from the top edge of step 2 to step 3. Place the handwritten label "nhiều agent dùng chung" in solid dark ink next to it.
+
+COLOR: Use pastels sparingly and only where they carry meaning: light blue for the arrows and awning, pale green for the input note, yellow for the flag highlight, peach for the shoe box, and red for the padlock and stop sign. Use muted gray #6B6B70 only for minor shading lines, never for text. All text is solid black or dark blue, fully legible.
+
+TEXT: The image contains exactly these five labels and no other text, with the Vietnamese diacritics reproduced exactly: "Mức 1: prompt", "Mức 2: agent có khung chạy", "Mức 3: platform dùng chung", "rủi ro hành động", "nhiều agent dùng chung". Add no title banner, captions, paragraphs, numbers or extra words.
+
+EXCLUSIONS: No brand logos of any kind. No UI screenshots, app interfaces, dashboards, charts, metrics, percentages, stars, money amounts, currency symbols, version strings or watermarks. No detailed human faces, and no photorealism, stock photos, 3D rendering, glass effects, paper-cut, clay, wood texture or dark studio backgrounds. It must read clearly as a hand-drawn illustration, never as a screenshot.
