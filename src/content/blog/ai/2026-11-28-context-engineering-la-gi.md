@@ -8,6 +8,7 @@ tags: ['context engineering', 'prompt engineering', 'AI Agent', 'context window'
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/context-engineering-la-gi/ce-mo-hinh-thay-gi.webp
 lang: vi
 ---
 
@@ -25,6 +26,10 @@ Bạn đã học cách viết prompt, đã thử "hãy đóng vai chuyên gia", 
 
 Context engineering (hay được gọi là kỹ thuật ngữ cảnh) là việc chọn và duy trì đúng lượng thông tin AI cần thấy ở mỗi lượt, tính cả những thứ nằm ngoài câu lệnh bạn gõ.
 
+![Sơ đồ sketchnote vẽ tay: một khung nét đứt lớn ghi Mô hình thấy ở mỗi lượt, bên trong có năm thẻ pastel gồm System prompt, Công cụ, Dữ liệu ngoài, Lịch sử tin nhắn và Câu lệnh bạn gõ. Thẻ Câu lệnh bạn gõ được tô đậm hơn kèm chú thích chỉ là một phần, cạnh đó là robot nhỏ cầm kính lúp.](/images/blog/context-engineering-la-gi/ce-mo-hinh-thay-gi.webp)
+
+_Câu lệnh bạn gõ chỉ là một phần của những gì mô hình thấy ở mỗi lượt._
+
 Trong bài viết ngày 29/9/2025 về [cách làm context engineering cho AI agent của Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), đây là tập hợp chiến lược để chọn lọc và duy trì bộ token tối ưu khi LLM chạy. Token là đơn vị chữ mà mô hình đọc. LLM là mô hình ngôn ngữ lớn đứng sau ChatGPT, Claude. Theo Anthropic, ngữ cảnh gồm cả system prompt (phần hướng dẫn nền đặt sẵn trước khi bạn gõ gì), công cụ, dữ liệu ngoài, lịch sử tin nhắn.
 
 Toàn bộ phần đó nằm trong [context window, tức lượng token mô hình được nhìn thấy trong 1 lần gọi](/ai/memory-trong-ai-agent-context-window). Dùng tiếp hình mặt bàn làm việc ở bài đó, context engineering là việc chọn bày gì lên mặt bàn ở mỗi lượt. Hình này chỉ để nhớ ý "chỗ có hạn, phải chọn", không mô tả cách mô hình chạy bên trong.
@@ -38,6 +43,10 @@ Giới công nghệ cứ vài tháng lại đổi tên một việc, lần này 
 ## Context engineering khác prompt engineering ở đâu?
 
 Prompt engineering lo viết lệnh. Context engineering lo toàn bộ những gì mô hình thấy ở mỗi lượt. Cái sau không thay cái trước.
+
+![Sơ đồ sketchnote hai cột có dấu cộng ở giữa. Cột trái Prompt engineering lo viết lệnh với câu hỏi Mình nên nói thế nào. Cột phải Context engineering lo toàn bộ những gì mô hình thấy với câu hỏi AI đang thấy gì, còn thiếu gì, thừa gì. Dải dưới cùng ghi Cái sau không thay cái trước.](/images/blog/context-engineering-la-gi/ce-lenh-va-ngu-canh.webp)
+
+_Prompt engineering lo viết lệnh, context engineering lo toàn bộ những gì mô hình thấy; cái sau không thay cái trước._
 
 [Anthropic gọi context engineering là bước tiến tự nhiên của prompt engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Bảng dưới tóm lại chỗ khác nhau.
 
@@ -74,6 +83,10 @@ Nói rõ phạm vi: Chroma đo trên mô hình, Anthropic viết cho người d�
 ## Context engineering làm thế nào? 4 nhóm cách làm
 
 Các cách làm gom được vào 4 nhóm: ghi ra ngoài, chọn đúng phần cần, nén cho gọn, tách ra chỗ riêng.
+
+![Sơ đồ sketchnote bốn thẻ pastel xếp lưới hai nhân hai: Ghi là lưu ra ngoài ngữ cảnh với icon cuốn sổ, Chọn là kéo đúng phần cần vào với icon kính lúp, Nén là tóm tắt và cắt bớt với icon kẹp ép, Tách là chia việc ra chỗ riêng với icon hai ô tách đôi.](/images/blog/context-engineering-la-gi/ce-bon-nhom-cach-lam.webp)
+
+_Các cách làm context engineering gom được vào 4 nhóm: ghi, chọn, nén, tách._
 
 Cách chia này lấy từ bài viết ngày 2/7/2025 về [context engineering cho agent của LangChain](https://www.langchain.com/blog/context-engineering-for-agents). 4 chữ nghe như bài tập thể dục buổi sáng, nhưng thuộc rồi thì khỏi cần nhớ tên kỹ thuật nào.
 
