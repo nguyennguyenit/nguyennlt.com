@@ -8,6 +8,7 @@ tags: ['Search Intent', 'SEO', 'Google', 'Content']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/search-intent-la-gi/intent-nguoi-go-muon-gi.webp
 lang: vi
 ---
 
@@ -27,6 +28,10 @@ Bạn viết một bài rất kỹ, nhét đủ từ khóa, trang vẫn nằm im
 
 Search intent, tiếng Việt là ý định tìm kiếm, là mục đích đằng sau một lượt tìm kiếm: người gõ từ khóa đó thật sự muốn làm gì.
 
+![Sơ đồ sketchnote: người que cầm điện thoại với ô tìm kiếm có kính lúp ghi Từ khóa, bong bóng suy nghĩ lớn ghi Thật sự muốn làm gì. Khối vàng bên phải ghi Search intent là mục đích đằng sau một lượt tìm kiếm.](/images/blog/search-intent-la-gi/intent-nguoi-go-muon-gi.webp)
+
+_Search intent là mục đích đằng sau một lượt tìm kiếm: người gõ từ khóa đó thật sự muốn làm gì._
+
 User intent là tên gọi khác của khái niệm này, theo [Yoast](https://yoast.com/search-intent/) và [bảng thuật ngữ của Ahrefs](https://ahrefs.com/seo/glossary/search-intent). [Semrush](https://www.semrush.com/blog/keyword-intent/) thì gọi là keyword intent và ghi rõ đó cũng là search intent.
 
 Để dễ hình dung, giả sử bạn có một tiệm bánh kem nhỏ ở Đà Nẵng, mình gọi tạm là tiệm bánh Mây (tên bịa cho ví dụ), có nhận đặt bánh qua web. Một người gõ "cách bảo quản bánh kem qua đêm", người khác gõ "đặt bánh sinh nhật giao trong ngày Đà Nẵng". Cả 2 đều nhắc tới bánh kem, nhưng người đầu đang lo bánh chảy, người sau đang cầm sẵn tiền.
@@ -45,6 +50,10 @@ Cũng theo trang đó, trang có cùng từ khóa với truy vấn chỉ là tí
 ## Có mấy loại search intent?
 
 Cách chia phổ biến nhất là 4 loại: informational, navigational, commercial và transactional. Đây là cách phân loại của giới làm SEO, không phải bảng chính thức của Google.
+
+![Sơ đồ sketchnote bốn thẻ pastel xếp lưới hai nhân hai: Informational là tìm hiểu, muốn biết một điều gì đó với icon dấu hỏi; Navigational là tìm tới một thương hiệu hay website cụ thể với icon la bàn; Commercial là đang cân nhắc, so sánh, đọc đánh giá trước khi mua với icon cân hai đĩa; Transactional là muốn mua, đăng ký, tải ngay với icon giỏ hàng.](/images/blog/search-intent-la-gi/intent-bon-loai.webp)
+
+_Cách chia phổ biến nhất của giới làm SEO là 4 loại: informational, navigational, commercial và transactional._
 
 Định nghĩa theo [Semrush](https://www.semrush.com/blog/keyword-intent/) và [Search Engine Land](https://searchengineland.com/guide/search-intent-seo), cột ví dụ do mình tự đặt:
 
@@ -77,6 +86,10 @@ Theo mình, không có bảng phân loại chính thức duy nhất. 2 bộ nhã
 ## Cách tự xác định search intent trong 5 phút
 
 Gõ từ khóa lên Google rồi đọc top kết quả theo 3 câu hỏi: phần lớn là loại trang gì, viết theo định dạng nào, nhấn vào góc nào. Không cần tool trả tiền.
+
+![Sơ đồ sketchnote: khối Gõ từ khóa lên Google, đọc top kết quả với icon ô tìm kiếm, mũi tên dẫn tới ba thẻ câu hỏi: phần lớn là loại trang gì, viết theo định dạng nào, nhấn vào góc nào. Dải dưới cùng ghi không cần tool trả tiền.](/images/blog/search-intent-la-gi/intent-xac-dinh-5-phut.webp)
+
+_Đọc top kết quả theo 3 câu hỏi để đoán search intent, không cần tool trả tiền._
 
 Đây là khung 3C của [Ahrefs](https://ahrefs.com/blog/search-intent/), cách làm của Ahrefs chứ không phải chuẩn của Google. Con số 5 phút là ước lượng của mình cho một từ khóa, không phải số đo.
 
