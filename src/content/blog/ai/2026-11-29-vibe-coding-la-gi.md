@@ -8,6 +8,7 @@ tags: ['vibe coding', 'AI coding', 'AI Agent', 'agentic engineering']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/vibe-coding-la-gi/vc-ba-buoc.webp
 lang: vi
 ---
 
@@ -25,6 +26,10 @@ Dạo này mở mạng là thấy ai đó khoe vừa làm xong 1 cái app trong 
 
 Vibe coding là cách làm phần mềm mà bạn nói điều mình muốn bằng lời thường, để AI viết code và chấp nhận code đó mà không đọc.
 
+![Sơ đồ sketchnote ba khối nối bằng mũi tên: Bạn nói điều mình muốn bằng lời thường với người que đang nói, AI viết code với robot nhỏ gõ máy, rồi Chấp nhận code, không đọc với con mắt bị che. Dải dưới cùng ghi Chỉ xem kết quả.](/images/blog/vibe-coding-la-gi/vc-ba-buoc.webp)
+
+_Vibe coding: bạn nói bằng lời thường, AI viết code, còn bạn chấp nhận mà không đọc._
+
 Ngày 2/2/2025, Andrej Karpathy (đồng sáng lập OpenAI, cựu trưởng AI Tesla) đặt ra từ này trong [1 bài trên X](https://x.com/karpathy/status/1886192184808149383): `"fully give in to the vibes, embrace exponentials, and forget that the code even exists"`, tức thả hẳn theo cảm giác, quên luôn là code có tồn tại. Ông bấm `"Accept All"` (chấp nhận hết) mọi thay đổi AI đề xuất, không đọc diff (bản so sánh cho thấy code vừa đổi chỗ nào), gặp lỗi thì dán thông báo lỗi cho AI sửa.
 
 Ông cũng tự nói cách này `"not too bad for throwaway weekend projects"`, tức hợp với dự án làm chơi cuối tuần, dùng xong bỏ. Ngay từ câu gốc, vibe coding đã có giới hạn phạm vi do chính tác giả đặt.
@@ -38,6 +43,10 @@ Giả sử bạn có 1 shop cà phê rang xay bán online, không biết code (v
 ## Vibe coding khác lập trình có AI hỗ trợ ở đâu?
 
 Khác ở chỗ bạn có đọc và hiểu code hay không. Đọc lại, kiểm tra, giải thích được code làm gì thì là lập trình có AI hỗ trợ. Chấp nhận mà không đọc mới là vibe coding.
+
+![Sơ đồ sketchnote hai cột so sánh. Cột trái Lập trình có AI hỗ trợ có dấu tích với ba việc: đọc lại code, kiểm tra, giải thích được code làm gì. Cột phải Vibe coding có dấu X đỏ với dòng chấp nhận mà không đọc. Dải dưới ghi khác nhau ở chỗ có đọc và hiểu code hay không.](/images/blog/vibe-coding-la-gi/vc-khac-ai-ho-tro.webp)
+
+_Điểm khác nằm ở chỗ bạn có đọc và hiểu code hay không._
 
 Ngày 19/3/2025, trong bài ["Not all AI-assisted programming is vibe coding (but vibe coding rocks)"](https://simonwillison.net/2025/Mar/19/vibe-coding/), Simon Willison viết từ này đang bị dùng cho mọi kiểu code có AI giúp, làm loãng nghĩa. Quy tắc của ông với code dùng thật: không đưa code vào kho code (nơi lưu code chính thức của dự án) nếu không giải thích được chính xác nó làm gì cho người khác. Dù vậy, ông vẫn khen vibe coding cho việc nhỏ, rủi ro thấp.
 
@@ -103,6 +112,10 @@ Theo mình, điều đáng lấy vẫn là khoảng cách giữa cảm giác và
 ## Khi nào nên và không nên vibe coding?
 
 Nên khi thứ bạn làm hỏng cũng không ai bị thiệt ngoài bạn. Không nên tự làm một mình khi nó giữ tiền, dữ liệu khách hoặc có đăng nhập.
+
+![Sơ đồ sketchnote hai cột. Cột trái Nên có dấu tích xanh lá với dòng thứ bạn làm hỏng cũng không ai bị thiệt ngoài bạn. Cột phải Không nên tự làm một mình có dấu X đỏ với ba thẻ nhỏ: giữ tiền, dữ liệu khách và có đăng nhập, kèm icon đồng xu, người và ổ khóa.](/images/blog/vibe-coding-la-gi/vc-khi-nao-nen.webp)
+
+_Nên vibe coding khi hỏng cũng không ai bị thiệt; đừng tự làm một mình khi nó giữ tiền, dữ liệu khách hoặc có đăng nhập._
 
 Mình xếp lại từ phạm vi của Karpathy, Willison và vụ Replit:
 
