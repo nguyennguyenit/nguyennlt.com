@@ -8,6 +8,7 @@ tags: ['Core Web Vitals', 'SEO', 'Google', 'Technical SEO']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/core-web-vitals-la-gi/cwv-ba-chi-so-nguong-tot.webp
 lang: vi
 ---
 
@@ -34,6 +35,10 @@ Trang đó có ảnh bìa mãi mới hiện, nút menu bấm vào bị khựng v
 ## Các chỉ số Core Web Vitals và ngưỡng đạt
 
 Bộ Core Web Vitals hiện tại gồm 3 chỉ số tương ứng với tải, tương tác và ổn định hình ảnh.
+
+![Sketchnote ba thẻ chỉ số Core Web Vitals với ngưỡng Tốt: LCP (tải) trong 2,5 giây đầu, INP (phản hồi) dưới 200 mili giây, CLS (ổn định hình ảnh) dưới 0,1.](/images/blog/core-web-vitals-la-gi/cwv-ba-chi-so-nguong-tot.webp)
+
+_Core Web Vitals gồm 3 chỉ số cho tải, tương tác và ổn định hình ảnh, mỗi chỉ số có một ngưỡng Tốt._
 
 | Chỉ số | Đo khía cạnh nào | Ngưỡng Tốt | Ngưỡng Kém |
 |---|---|---|---|
@@ -63,6 +68,10 @@ Bạn có thể hình dung ví dụ giả định quen thuộc khi định bấm
 
 Ngưỡng nên đo là phân vị thứ 75 của các lượt tải trang, tách riêng thiết bị di động và máy tính.
 
+![Ba thẻ LCP, INP, CLS đều có dấu tích xanh, mũi tên dẫn tới khối Trang đạt, ghi chú đạt ở phân vị thứ 75. Bên dưới là hai thẻ Di động và Máy tính kèm chú thích đo riêng.](/images/blog/core-web-vitals-la-gi/cwv-trang-dat-phan-vi-75.webp)
+
+_Trang được tính là đạt khi cả 3 chỉ số đạt mục tiêu ở phân vị thứ 75, đo riêng cho di động và máy tính._
+
 Các công cụ đánh giá Core Web Vitals nên coi một trang là đạt nếu trang đạt mục tiêu khuyến nghị ở phân vị thứ 75 cho cả 3 chỉ số.
 
 ## Core Web Vitals có ảnh hưởng xếp hạng Google không?
@@ -82,6 +91,10 @@ Dữ liệu thực tế đến từ Chrome User Experience Report (CrUX), hệ t
 ## Cách đọc báo cáo Core Web Vitals trong Search Console
 
 Theo tài liệu Google Search Console Help, [báo cáo Core Web Vitals nhóm URL theo trạng thái, loại chỉ số và nhóm URL](https://support.google.com/webmasters/answer/9205520?hl=en).
+
+![Hai thẻ nối bằng mũi tên: thẻ Poor đánh số 1 kèm ghi chú sửa trước, thẻ Need improvement đánh số 2 kèm ghi chú ít quan trọng hơn. Tiêu đề: Nên sửa mục nào trước?](/images/blog/core-web-vitals-la-gi/cwv-sua-poor-truoc.webp)
+
+_Google khuyên sửa mọi mục Poor trước, còn URL Need improvement ít quan trọng hơn._
 
 Trạng thái gồm 3 mức là Kém, Cần cải thiện và Tốt; loại chỉ số gồm CLS, INP, LCP; còn nhóm URL gộp các trang tương tự nhau. Chỉ những URL đã được lập chỉ mục mới có thể xuất hiện trong báo cáo này.
 
