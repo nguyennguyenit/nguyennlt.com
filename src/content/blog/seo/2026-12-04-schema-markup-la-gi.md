@@ -8,6 +8,7 @@ tags: ['Schema Markup', 'SEO', 'Structured Data', 'Rich Results']
 draft: false
 featured: false
 author: nguyennlt
+ogImage: /images/blog/schema-markup-la-gi/schema-doan-ma-nho.webp
 lang: vi
 ---
 
@@ -24,6 +25,10 @@ Nói trước cho đỡ lo: rất có thể web của bạn đã có sẵn schem
 ## Schema markup là gì?
 
 Schema markup là một đoạn mã nhỏ gắn vào trang web để nói rõ với Google trang đó là gì và có những thông tin nào: đây là sản phẩm, tên này, giá này, còn hàng.
+
+![Sơ đồ sketchnote: một khung trình duyệt web có thẻ sản phẩm, kèm khối Đoạn mã nhỏ gắn vào trang gồm bốn dòng Đây là sản phẩm, Tên này, Giá này, Còn hàng. Mũi tên dẫn tới kính lúp ghi Google hiểu trang, chú thích người đọc không thấy, chỉ máy đọc.](/images/blog/schema-markup-la-gi/schema-doan-ma-nho.webp)
+
+_Schema markup là đoạn mã nhỏ nói rõ với Google trang đó là gì và có những thông tin nào; người đọc không thấy, chỉ máy đọc._
 
 Markup là phần mã đánh dấu thêm vào HTML (mã dựng nên trang web) để máy đọc. Google gọi thứ này là structured data (dữ liệu có cấu trúc), trong bài mình gọi gọn là "schema". Theo [phần giới thiệu về structured data của Google](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data), đây là cách chuẩn hóa để mô tả thông tin về một trang và phân loại nội dung của nó.
 
@@ -63,6 +68,10 @@ Cùng trang còn một khối `BreadcrumbList` khai đường dẫn Trang chủ 
 ## Schema làm được gì và không làm được gì?
 
 Schema giúp Google hiểu trang và giúp trang đủ điều kiện hiện rich result. Nó không làm trang lên hạng, cũng không bảo đảm rich result sẽ hiện.
+
+![Sơ đồ sketchnote hai cột. Cột trái Làm được có dấu tích xanh lá: giúp Google hiểu trang, giúp trang đủ điều kiện hiện rich result. Cột phải Không làm được có dấu X đỏ: không làm trang lên hạng, không bảo đảm rich result sẽ hiện.](/images/blog/schema-markup-la-gi/schema-lam-duoc-va-khong.webp)
+
+_Schema giúp Google hiểu trang và đủ điều kiện hiện rich result, nhưng không làm trang lên hạng và không bảo đảm rich result hiện._
 
 **Làm được: đủ điều kiện hiện rich result.** Rich result (kết quả nhiều định dạng, có nơi gọi rich snippet) là kết quả tìm kiếm có thêm hình, giá, sao đánh giá hay đường dẫn danh mục. Schema là vé vào vòng xét, không phải vé trúng.
 
@@ -118,6 +127,10 @@ Chưa có số liệu đã kiểm nào cho thấy schema làm tăng trích dẫn
 ## Shop nhỏ nên làm loại schema nào, làm thế nào?
 
 Shop nhỏ chỉ cần 3-4 loại: cửa hàng, sản phẩm, đường dẫn danh mục và bài viết nếu có blog. Nhiều khả năng nền tảng web đã làm sẵn, việc của bạn là kiểm lại chứ không phải gõ mã.
+
+![Sơ đồ sketchnote bốn thẻ pastel xếp lưới hai nhân hai: Cửa hàng với icon mái hiên, Sản phẩm với icon hộp quà, Đường dẫn danh mục với icon các mảnh nối, Bài viết nếu có blog với icon tờ giấy. Dải dưới ghi nền tảng web thường đã làm sẵn, kiểm lại chứ không phải gõ mã.](/images/blog/schema-markup-la-gi/schema-shop-nho.webp)
+
+_Shop nhỏ chỉ cần 3-4 loại schema; nhiều khả năng nền tảng web đã làm sẵn, việc của bạn là kiểm lại._
 
 | Loại | Khai gì | Trang nào (theo mình) |
 |---|---|---|
