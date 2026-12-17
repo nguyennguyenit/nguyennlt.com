@@ -226,13 +226,12 @@ function validateProvenance(provenance, route, groundTruth, location, errors) {
   }
   if (
     route === "imagegen" &&
-    !(typeof provenance.promptReviewedBy === "string" &&
-      /^Claude Opus(?: \d+(?:\.\d+)*)?$/.test(provenance.promptReviewedBy))
+    !nonEmptyString(provenance.promptReviewedBy)
   ) {
     add(
       errors,
       `${location}.promptReviewedBy`,
-      "must name a Claude Opus model (for example \"Claude Opus 5.5\") for imagegen",
+      "must name the model that reviewed the prompt (for example \"Claude Opus 5.5\") for imagegen",
     );
   }
   if (route === "imagegen" && !nonEmptyString(provenance.model)) {
@@ -305,7 +304,7 @@ function validateAsset(decision, slug, location, errors, assetRoot) {
     add(
       errors,
       `${location}.route`,
-      "explainer-sketchnote must use the imagegen route after a Claude Opus prompt pass, not deterministic SVG/HTML boxes",
+      "explainer-sketchnote must use the imagegen route after a prompt review pass, not deterministic SVG/HTML boxes",
     );
   }
   validateRepoPath(

@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   BUCKETS,
   DOMAINS,
@@ -24,13 +25,16 @@ function fail(message) {
   process.exit(1);
 }
 
+/** Quoted so the printed commands stay copyable when the install path has spaces. */
+const SELF = `"${fileURLToPath(import.meta.url)}"`;
+
 function usage() {
-  return `Usage (run from the site repository; $BW is the blog-write skill directory):
-  node $BW/scripts/terminology.mjs search <query> [--domain ${DOMAINS.join("|")}|<site domain>] [--json]
-  node $BW/scripts/terminology.mjs packet [--domain ...] [--json] [term ...]
-  node $BW/scripts/terminology.mjs check <article.md> [--json]
-  node $BW/scripts/terminology.mjs add --id <id> --bucket <bucket> --working-term <term> [options] [--core]
-  node $BW/scripts/terminology.mjs validate
+  return `Usage (run from the site repository):
+  node ${SELF} search <query> [--domain ${DOMAINS.join("|")}|<site domain>] [--json]
+  node ${SELF} packet [--domain ...] [--json] [term ...]
+  node ${SELF} check <article.md> [--json]
+  node ${SELF} add --id <id> --bucket <bucket> --working-term <term> [options] [--core]
+  node ${SELF} validate
 
 Terms = core lexicon (inside the skill) + site terms (${SITE_DIR}/terminology.json). add writes the site layer unless --core.
 
@@ -83,6 +87,7 @@ function parseArgs(argv) {
     } else if (value === "--json") {
       args.json = true;
     } else if (value === "--core") {
+      if (process.env.SEOKIT_DEV !== "1") fail("--core chỉ dùng khi phát triển bộ skill (SEOKIT_DEV=1). Trong gói đã cài, hãy ghi vào lớp site (.editorial/), bỏ cờ --core.");
       args.core = true;
     } else if (value === "--domain") {
       const domain = take();

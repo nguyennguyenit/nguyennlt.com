@@ -24,8 +24,7 @@ pnpm test         # vitest run
 pnpm test:watch   # vitest watch
 pnpm test:e2e     # playwright test (auto build+preview)
 pnpm lint         # eslint .ts,.astro
-pnpm skills:sync  # copy .agents/skills → .claude/.cursor
-pnpm skills:check # fail if those mirrors drifted
+pnpm terminology  # blog-write terminology CLI (skills installed from the SEOKit package)
 ```
 
 ## Requirements

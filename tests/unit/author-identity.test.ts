@@ -3,7 +3,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadAuthorIdentity } from '@/lib/author-identity';
 
-const SKILL_ROOTS = ['.agents/skills', '.claude/skills', '.cursor/skills'];
+// Skills are installed from the SEOKit package into .agents/skills; .claude/skills holds links to them.
+const SKILL_ROOTS = ['.agents/skills', '.claude/skills'];
 
 const PRIVATE_IDENTITY_MARKERS = [
   'Dewee',

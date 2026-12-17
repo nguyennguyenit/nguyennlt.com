@@ -19,9 +19,6 @@
     "launch:content-check": "node --experimental-strip-types scripts/check-launch-content.ts",
     "new:post": "node --experimental-strip-types scripts/new-post.ts",
     "terminology": "node .agents/skills/blog-write/scripts/terminology.mjs",
-    "skills:sync": "bash scripts/sync-agent-skills.sh",
-    "skills:check": "bash scripts/sync-agent-skills.sh --check",
-    "skills:pack": "bash scripts/pack-blog-skills.sh",
     "astro": "astro"
   },
   "dependencies": {

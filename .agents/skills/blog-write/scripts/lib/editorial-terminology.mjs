@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { findSitePack, sitePath } from "./site-pack.mjs";
 
+const EDITORIAL_CLI = `"${path.join(path.dirname(fileURLToPath(import.meta.url)), "../editorial.mjs")}"`;
+
 /** Core Vietnamese lexicon ships inside the skill; a site adds or overrides terms in `.editorial/terminology.json`. */
 export const CORE_LEXICON_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../data/terminology.json");
 export const BUCKETS = [
@@ -342,7 +344,7 @@ export function formatPacket({ matched, unmatched }) {
     }
   }
 
-  lines.push("", "Unmatched (classify with `node $BW/scripts/editorial.mjs search terminology bucket`, then add to the lexicon):");
+  lines.push("", `Unmatched (classify with \`node ${EDITORIAL_CLI} search terminology bucket\`, then add to the lexicon):`);
   if (unmatched.length === 0) lines.push("- (none)");
   else for (const query of unmatched) lines.push(`- ${query}`);
 

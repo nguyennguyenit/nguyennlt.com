@@ -1,4 +1,0 @@
-interface:
-  display_name: "Blog audit"
-  short_description: "Audit an article with evidence and a quality gate"
-  default_prompt: "Use $blog-audit to audit this article or revision and return an evidence-based PASS, REVISE, or BLOCK verdict."

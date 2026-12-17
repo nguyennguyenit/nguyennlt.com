@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thumbnail generator"
+  short_description: "Render a branded article cover image"
+  default_prompt: "Use $thumbnail-generator to render the cover image for this article from the site template in .editorial/thumbnail/; run init first if it is missing."
