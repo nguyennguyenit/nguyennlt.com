@@ -1,6 +1,6 @@
 # omnichannel
 
-Internal tool at `https://omnichannel.nguyennlt.com`: an interactive phase × channel diagram (6 phases × 19 channels, 69 blocks, 219 links) and a read-only MCP server over the same data. One Cloudflare Worker serves both. Cloudflare Access protects the diagram, `/api/*` and `/admin/*`. OAuth (Access for SaaS login) protects `/mcp`. Data permission: [`docs/permission.md`](docs/permission.md).
+Internal tool at `https://omnichannel.nguyennlt.com`: an interactive phase × channel diagram (6 phases × 19 channels, 69 blocks, 219 links) and a read-only MCP server over the same data, plus an owner-only marketing knowledge base. One Cloudflare Worker serves both. Cloudflare Access protects the diagram, `/api/*` and `/admin/*`. OAuth (Access for SaaS login) protects `/mcp`. Data permission: [`docs/permission.md`](docs/permission.md).
 
 Run every command from `workers/omnichannel/`. Use bare `pnpm` (v10).
 
@@ -17,13 +17,23 @@ The MCP URL is `https://omnichannel.nguyennlt.com/mcp`. Each client opens a cons
 
 Tools (all read-only): `omni_overview`, `omni_phase`, `omni_channel`, `omni_block`, `omni_search`, `omni_path`, `omni_plan`, `omni_audit`, `omni_notes`. Every returned item carries a deep link (`?block=`, `?phase=`, `?channel=`, `?platform=`, `?link=`, `?notes=`). `omni_audit` with channels only runs in coverage mode and never reports a broken chain; pass block statuses to get chain mode.
 
+Owner only (`OWNER_EMAIL`): `kb_search` (diacritic-insensitive BM25 over note sections → `ref`, title, section, snippet) and `kb_read` (`ref`, optional `section` by name or number → body, outline, `related` notes). Other allow-listed users never see these tools.
+
 ## Edit the data
 
 1. Edit `data/*.yaml`. Set `rewritten: true` on any phase, channel, block, link or note item you rewrite.
 2. `pnpm validate` must print `OK phases=6 platforms=10 channels=19 blocks=69 links=219 noteItems=42 brokenRefs=0`. An intentional change in counts updates `data/baseline.json` in the same commit.
 3. `pnpm count:rewritten` reports rewrite progress per entity.
 
-The source brand must never appear in `data/`, `generated/`, `dist/` or any response. `pnpm validate`, `pnpm build:data` and `pnpm scan:dist` enforce this.
+The source brand must never appear in `data/`, `generated/framework.json`, `dist/` or any `omni_*` response. `pnpm validate`, `pnpm build:data` and `pnpm scan:dist` enforce this.
+
+## Update the knowledge base
+
+`kb/<folder>/notes/*.md` mirrors the owner's local course notes (no transcripts, frames or videos).
+
+1. `pnpm import:kb --from <folder holding <name>/notes/*.md>` replaces `kb/` with every `*/notes/*.md` under it.
+2. `pnpm build:data` writes `generated/kb.json` and prints `notes=… chunks=…`. The build drops each note's header (source file, video, cross-references), skips notes without a `## ` section (pointers to another lesson), merges copies with identical bodies, and turns links between notes into two-way `related` refs.
+3. Commit `kb/` and push; CI deploys. The Worker bundle must stay under the plan's compressed size limit (`pnpm exec wrangler deploy --dry-run --outdir .wrangler/dry` prints it; 1.29 MB gzip at 153 notes).
 
 ## Develop and test
 

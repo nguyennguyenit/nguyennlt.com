@@ -1,6 +1,6 @@
 import framework from "../../generated/framework.json";
 import { requireAccess } from "./access";
-import type { WorkerEnv } from "./env";
+import { isOwner, type WorkerEnv } from "./env";
 import { forbidden, json } from "./http";
 
 const FRAMEWORK_BODY = JSON.stringify(framework);
@@ -19,7 +19,7 @@ export async function handleFramework(request: Request, env: WorkerEnv): Promise
  */
 export async function handleRevoke(request: Request, env: WorkerEnv): Promise<Response> {
   const { email: caller } = await requireAccess(request, env);
-  if (!env.OWNER_EMAIL || caller !== env.OWNER_EMAIL.trim().toLowerCase()) return forbidden();
+  if (!isOwner(caller, env)) return forbidden();
   if (request.headers.get("origin") !== env.PUBLIC_BASE_URL) return forbidden();
   if (!(request.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) {
     return json({ error: "unsupported_media_type" }, 415);

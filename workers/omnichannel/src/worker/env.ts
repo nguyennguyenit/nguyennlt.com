@@ -27,3 +27,8 @@ export function allowedEmails(env: Pick<WorkerEnv, "ALLOWED_EMAILS">): Set<strin
 export function isAllowed(email: unknown, env: Pick<WorkerEnv, "ALLOWED_EMAILS">): boolean {
   return typeof email === "string" && email.length > 0 && allowedEmails(env).has(email.trim().toLowerCase());
 }
+
+export function isOwner(email: unknown, env: Pick<WorkerEnv, "OWNER_EMAIL">): boolean {
+  const owner = env.OWNER_EMAIL?.trim().toLowerCase();
+  return typeof email === "string" && !!owner && email.trim().toLowerCase() === owner;
+}

@@ -1,5 +1,6 @@
 import { env, exports } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { z } from "zod";
 import { scanText } from "../../src/schema/patterns";
 import type { WorkerEnv } from "../../src/worker/env";
 import { guardedMcp } from "../../src/worker/mcp";
@@ -113,6 +114,25 @@ describe("MCP over OAuth", () => {
 
   test("a malformed bearer is 401", async () => {
     expect((await rpc("x", "tools/list")).status).toBe(401);
+  });
+});
+
+describe("knowledge base tools", () => {
+  test("only the owner gets kb_search and kb_read, and they answer end to end", async () => {
+    const { bearer: member } = await obtainTokens("member@test.vn");
+    const memberTools = (await rpc(member, "tools/list")).message!.result!.tools!.map((t) => t.name);
+    expect(memberTools.filter((n) => n.startsWith("kb_"))).toEqual([]);
+
+    const { bearer: owner } = await obtainTokens("owner@test.vn");
+    const tools = (await rpc(owner, "tools/list")).message!.result!.tools!;
+    expect(tools.map((t) => t.name).sort()).toEqual([...TOOLS, "kb_read", "kb_search"].sort());
+    for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true);
+
+    const search = await rpc(owner, "tools/call", { name: "kb_search", arguments: { q: "dataset capi", limit: 3 } });
+    const { hits } = z.object({ hits: z.array(z.object({ ref: z.string() })).min(1) }).parse(search.message!.result!.structuredContent);
+    const read = await rpc(owner, "tools/call", { name: "kb_read", arguments: { ref: hits[0]!.ref } });
+    const note = z.object({ ref: z.string(), body: z.string().min(1) }).parse(read.message!.result!.structuredContent);
+    expect(note.ref).toBe(hits[0]!.ref);
   });
 });
 
